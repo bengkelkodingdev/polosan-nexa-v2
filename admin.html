@@ -99,10 +99,6 @@
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Master Data</p>
           <div class="space-y-1.5">
-            <a href="admin-fleet-type.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="layers" class="size-4 shrink-0"></i>
-              <span>Tipe Mobil Dinas</span>
-            </a>
             <a href="admin-fleet.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="truck" class="size-4 shrink-0"></i>
               <span>Data Mobil Dinas</span>
@@ -126,15 +122,19 @@
           </div>
         </div>
         <div>
-          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety & Perawatan</p>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety &amp; Perawatan</p>
           <div class="space-y-1.5">
-            <a href="admin-templates.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="clipboard-check" class="size-4 shrink-0"></i>
-              <span>Template Checklist</span>
+            <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="hammer" class="size-4 shrink-0"></i>
+              <span>Perbaikan</span>
             </a>
-            <a href="admin-maintenance.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="wrench" class="size-4 shrink-0"></i>
-              <span>Perawatan</span>
+            <a href="admin-service.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="calendar-clock" class="size-4 shrink-0"></i>
+              <span>Servis Berkala</span>
+            </a>
+            <a href="admin-maintenance-history.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="history" class="size-4 shrink-0"></i>
+              <span>Riwayat Perawatan</span>
             </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
@@ -490,10 +490,10 @@
               <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#fef2f2;color:#dc2626">1</span>
               <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
             </a>
-            <a href="admin-maintenance.html" class="group flex items-center gap-3 flex-1 py-3">
+            <a href="admin-repair.html" class="group flex items-center gap-3 flex-1 py-3">
               <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#fffbeb"><i data-lucide="wrench" class="size-4" style="color:#d97706"></i></span>
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Servis Terlambat</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">B 6602 TRE (Melekat) · 23 hari</span></span>
-              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#fffbeb;color:#d97706">1</span>
+              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Perbaikan Menunggu Approval Admin</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">Diajukan Manager · B 1234 XY &amp; B 7720 SDA</span></span>
+              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#fffbeb;color:#d97706">2</span>
               <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
             </a>
             <a href="admin-driver.html" class="group flex items-center gap-3 flex-1 py-3">
@@ -502,10 +502,16 @@
               <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#f5f3ff;color:#7c3aed">3</span>
               <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
             </a>
-            <a href="admin-maintenance.html" class="group flex items-center gap-3 flex-1 py-3">
-              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#fffbeb"><i data-lucide="receipt" class="size-4" style="color:#d97706"></i></span>
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Lampiran Servis Perlu Revisi</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">B 7720 SDA · nota diminta ulang</span></span>
-              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#fffbeb;color:#d97706">1</span>
+            <a href="admin-service.html" class="group flex items-center gap-3 flex-1 py-3">
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#eff6ff"><i data-lucide="receipt" class="size-4" style="color:#2563eb"></i></span>
+              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Servis Berkala Menunggu Accept Admin</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">B 8812 FAD · nota &amp; Check Service Manager</span></span>
+              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#eff6ff;color:#2563eb">2</span>
+              <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
+            </a>
+            <a href="admin-mutation.html" class="group flex items-center gap-3 flex-1 py-3">
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#f0fdf4"><i data-lucide="arrow-left-right" class="size-4" style="color:#16a34a"></i></span>
+              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Mutasi Menunggu Persetujuan Executive</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">B 1190 HJK · penghapusan aset</span></span>
+              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#f0fdf4;color:#16a34a">1</span>
               <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
             </a>
           </div>

@@ -97,10 +97,6 @@
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Master Data</p>
           <div class="space-y-1.5">
-            <a href="admin-fleet-type.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="layers" class="size-4 shrink-0"></i>
-              <span>Tipe Mobil Dinas</span>
-            </a>
             <a href="admin-fleet.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="truck" class="size-4 shrink-0"></i>
               <span>Data Mobil Dinas</span>
@@ -124,15 +120,19 @@
           </div>
         </div>
         <div>
-          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety & Perawatan</p>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety &amp; Perawatan</p>
           <div class="space-y-1.5">
-            <a href="admin-templates.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="clipboard-check" class="size-4 shrink-0"></i>
-              <span>Template Checklist</span>
+            <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="hammer" class="size-4 shrink-0"></i>
+              <span>Perbaikan</span>
             </a>
-            <a href="admin-maintenance.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="wrench" class="size-4 shrink-0"></i>
-              <span>Perawatan</span>
+            <a href="admin-service.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="calendar-clock" class="size-4 shrink-0"></i>
+              <span>Servis Berkala</span>
+            </a>
+            <a href="admin-maintenance-history.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="history" class="size-4 shrink-0"></i>
+              <span>Riwayat Perawatan</span>
             </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
@@ -438,520 +438,7 @@
                   </th>
                 </tr>
               </thead>
-              <tbody
-                class="divide-y divide-[#f1f3f9] text-[13px]"
-                id="table-body"
-              >
-                <!-- Row 1 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'NX-GPS-882190',
-                      'Teltonika FMB920',
-                      'key_live_9a8f12c841',
-                      'Mercedes-Benz OH 1626 (B 7720 SDA)',
-                      '23/11/2026 14:28',
-                      'Active',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    1
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono font-bold text-xs text-[#1a1f36]"
-                  >
-                    NX-GPS-882190
-                  </td>
-                  <td class="py-3.5 px-4 font-semibold text-[#1a1f36]">
-                    Teltonika FMB920
-                  </td>
-                  <td class="py-3.5 px-4 text-[#52607a]">Telkomsel</td>
-                  <td class="py-3.5 px-4 font-mono text-[11.5px] text-[#52607a]">12 Feb 2025</td>
-                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
-                    <div class="flex items-center gap-1.5 max-w-[170px]">
-                      <span
-                        class="font-mono text-xs bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded text-[#71717a] truncate block"
-                        >key_live_9a8f12c841</span
-                      >
-                      <button
-                        onclick="copyApiKey('key_live_9a8f12c841', this)"
-                        class="p-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[#52607a]"
-                        title="Salin API Key"
-                      >
-                        <i data-lucide="copy" class="size-3"></i>
-                      </button>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <span class="font-semibold text-[#2563eb]"
-                      >Mercedes-Benz OH 1626 (B 7720 SDA)</span
-                    >
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[11.5px] text-[#52607a]"
-                  >
-                    23/11/2026 14:28
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#f0fdf4] text-[#16a34a] border border-[#dcfce7]"
-                      >Active</span
-                    >
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-32 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'NX-GPS-882190',
-                              'Teltonika FMB920',
-                              'key_live_9a8f12c841',
-                              'Mercedes-Benz OH 1626 (B 7720 SDA)',
-                              '23/11/2026 14:28',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'NX-GPS-882190',
-                              'Teltonika FMB920',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('NX-GPS-882190')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 2 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'NX-GPS-441203',
-                      'Concox WeTrack2',
-                      'key_live_4b7721cc09',
-                      'Toyota Hiace (B 5521 NNO)',
-                      '23/11/2026 14:25',
-                      'Active',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    2
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono font-bold text-xs text-[#1a1f36]"
-                  >
-                    NX-GPS-441203
-                  </td>
-                  <td class="py-3.5 px-4 font-semibold text-[#1a1f36]">
-                    Concox WeTrack2
-                  </td>
-                  <td class="py-3.5 px-4 text-[#52607a]">XL</td>
-                  <td class="py-3.5 px-4 font-mono text-[11.5px] text-[#52607a]">04 Mar 2025</td>
-                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
-                    <div class="flex items-center gap-1.5 max-w-[170px]">
-                      <span
-                        class="font-mono text-xs bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded text-[#71717a] truncate block"
-                        >key_live_4b7721cc09</span
-                      >
-                      <button
-                        onclick="copyApiKey('key_live_4b7721cc09', this)"
-                        class="p-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[#52607a]"
-                        title="Salin API Key"
-                      >
-                        <i data-lucide="copy" class="size-3"></i>
-                      </button>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <span class="font-semibold text-[#2563eb]"
-                      >Toyota Hiace (B 5521 NNO)</span
-                    >
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[11.5px] text-[#52607a]"
-                  >
-                    23/11/2026 14:25
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#f0fdf4] text-[#16a34a] border border-[#dcfce7]"
-                      >Active</span
-                    >
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-32 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'NX-GPS-441203',
-                              'Concox WeTrack2',
-                              'key_live_4b7721cc09',
-                              'Toyota Hiace (B 5521 NNO)',
-                              '23/11/2026 14:25',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'NX-GPS-441203',
-                              'Concox WeTrack2',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('NX-GPS-441203')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 3 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'NX-IOT-992381',
-                      'Queclink GV300',
-                      'key_live_1c3389bb77',
-                      'Toyota Innova (B 2290 PLM)',
-                      '22/11/2026 18:40',
-                      'Inactive',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    3
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono font-bold text-xs text-[#1a1f36]"
-                  >
-                    NX-IOT-992381
-                  </td>
-                  <td class="py-3.5 px-4 font-semibold text-[#1a1f36]">
-                    Queclink GV300
-                  </td>
-                  <td class="py-3.5 px-4 text-[#52607a]">Indosat</td>
-                  <td class="py-3.5 px-4 font-mono text-[11.5px] text-[#52607a]">21 Mei 2025</td>
-                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
-                    <div class="flex items-center gap-1.5 max-w-[170px]">
-                      <span
-                        class="font-mono text-xs bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded text-[#71717a] truncate block"
-                        >key_live_1c3389bb77</span
-                      >
-                      <button
-                        onclick="copyApiKey('key_live_1c3389bb77', this)"
-                        class="p-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[#52607a]"
-                        title="Salin API Key"
-                      >
-                        <i data-lucide="copy" class="size-3"></i>
-                      </button>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <span class="font-semibold text-[#2563eb]"
-                      >Toyota Innova (B 2290 PLM)</span
-                    >
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[11.5px] text-[#52607a]"
-                  >
-                    22/11/2026 18:40
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] border border-[#fee2e2]"
-                      >Inactive</span
-                    >
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-32 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'NX-IOT-992381',
-                              'Queclink GV300',
-                              'key_live_1c3389bb77',
-                              'Toyota Innova (B 2290 PLM)',
-                              '22/11/2026 18:40',
-                              'Inactive',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'NX-IOT-992381',
-                              'Queclink GV300',
-                              'Inactive',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('NX-IOT-992381')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 4 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'NX-GPS-110294',
-                      'Teltonika FMB920',
-                      'key_live_8e1199aa34',
-                      'Belum dipasang',
-                      'Belum pernah aktif',
-                      'Inactive',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    4
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono font-bold text-xs text-[#1a1f36]"
-                  >
-                    NX-GPS-110294
-                  </td>
-                  <td class="py-3.5 px-4 font-semibold text-[#1a1f36]">
-                    Teltonika FMB920
-                  </td>
-                  <td class="py-3.5 px-4 text-[#52607a]">Telkomsel</td>
-                  <td class="py-3.5 px-4 font-mono text-[11.5px] text-[#52607a]">—</td>
-                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
-                    <div class="flex items-center gap-1.5 max-w-[170px]">
-                      <span
-                        class="font-mono text-xs bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded text-[#71717a] truncate block"
-                        >key_live_8e1199aa34</span
-                      >
-                      <button
-                        onclick="copyApiKey('key_live_8e1199aa34', this)"
-                        class="p-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[#52607a]"
-                        title="Salin API Key"
-                      >
-                        <i data-lucide="copy" class="size-3"></i>
-                      </button>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <span class="text-[#9aa3bf] italic text-xs"
-                      >Belum dipasang</span
-                    >
-                  </td>
-                  <td class="py-3.5 px-3 text-[#9aa3bf] italic text-xs">
-                    Belum pernah aktif
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] border border-[#fee2e2]"
-                      >Inactive</span
-                    >
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-32 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'NX-GPS-110294',
-                              'Teltonika FMB920',
-                              'key_live_8e1199aa34',
-                              'Belum dipasang',
-                              'Belum pernah aktif',
-                              'Inactive',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'NX-GPS-110294',
-                              'Teltonika FMB920',
-                              'Inactive',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('NX-GPS-110294')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody class="divide-y divide-[#f1f3f9] text-[13px]" id="table-body"></tbody>
             </table>
           </div>
 
@@ -959,11 +446,8 @@
           <div
             class="px-5 py-3.5 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]"
           >
-            <div>
-              Menampilkan
-              <span class="font-semibold text-[#1a1f36]">1</span> sampai
-              <span class="font-semibold text-[#1a1f36]">4</span> dari
-              <span class="font-semibold text-[#1a1f36]">4</span> device
+            <div id="device-count-info">
+              Menampilkan <span class="font-semibold text-[#1a1f36]">1</span> sampai <span class="font-semibold text-[#1a1f36]">4</span> dari <span class="font-semibold text-[#1a1f36]">4</span> device
             </div>
             <div class="flex items-center gap-1.5">
               <button
@@ -1018,34 +502,55 @@
           <div class="space-y-3.5">
             <div>
               <label class="block text-xs font-semibold text-[#374151] mb-1.5"
-                >Serial Number Device *</label
-              >
-              <input
-                type="text"
-                id="input-serial"
-                required
-                placeholder="Misal: NX-GPS-xxxxxx"
-                class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]"
-              />
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5"
                 >Model / Tipe Device *</label
               >
               <input
                 type="text"
                 id="input-model"
+                list="device-models"
                 required
+                oninput="autoSerialFromModel()"
                 placeholder="Misal: Teltonika FMB920"
                 class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]"
               />
+              <datalist id="device-models">
+                <option value="Teltonika FMB920"></option>
+                <option value="Concox WeTrack2"></option>
+                <option value="Queclink GV300"></option>
+                <option value="Ruptela FM-Eco4"></option>
+              </datalist>
             </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-semibold text-[#374151]">Serial Number Device *</label>
+                <button type="button" onclick="regenSerial()" class="text-[11px] font-semibold text-[#2563eb] hover:underline flex items-center gap-1"><i data-lucide="refresh-cw" class="size-3"></i> Generate Ulang</button>
+              </div>
+              <input
+                type="text"
+                id="input-serial"
+                required
+                placeholder="Otomatis dari Model + RandomNumber"
+                class="w-full h-10 px-3 text-[13px] font-mono border border-[#d0d6e8] rounded-lg text-[#111827] bg-[#f8f9fc] focus:outline-none focus:border-[#2563eb]"
+              />
+              <p class="mt-1 text-[10.5px] text-[#9aa3bf]">Otomatis terbentuk dari Nama Model + angka acak (dapat disesuaikan).</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#374151] mb-1.5">API Key</label>
+              <input
+                type="text"
+                id="input-api"
+                readonly
+                class="w-full h-10 px-3 text-[13px] font-mono border border-[#e4e8f0] rounded-lg text-[#52607a] bg-[#f8f9fc]"
+              />
+            </div>
+
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-[#374151] mb-1.5">Provider SIM *</label>
                 <select id="input-provider" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
-                  <option>Telkomsel</option><option>XL</option><option>Indosat</option>
+                  <option>Telkomsel</option><option>XL</option><option>Indosat</option><option>Smartfren</option>
                 </select>
               </div>
               <div>
@@ -1054,19 +559,22 @@
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Pasang ke Mobil Dinas</label>
+              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Armada Terpasang</label>
               <select id="input-vehicle" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
-                <option value="">Belum dipasang (stok)</option>
-                <option>B 7781 TQS - Mercedes-Benz OH 1626</option>
-                <option>B 1023 KJA - Toyota Hiace Commuter</option>
-                <option>B 6614 RRA - Mitsubishi Pajero Sport</option>
+                <option value="Belum dipasang">Belum dipasang (stok)</option>
+                <option value="Mercedes-Benz OH 1626 (B 7720 SDA)">Mercedes-Benz OH 1626 (B 7720 SDA)</option>
+                <option value="Toyota Hiace (B 5521 NNO)">Toyota Hiace (B 5521 NNO)</option>
+                <option value="Toyota Innova (B 2290 PLM)">Toyota Innova (B 2290 PLM)</option>
+                <option value="Mercedes-Benz OH 1626 (B 1234 XY)">Mercedes-Benz OH 1626 (B 1234 XY)</option>
+                <option value="Toyota Hiace Commuter (B 1023 KJA)">Toyota Hiace Commuter (B 1023 KJA)</option>
+                <option value="Mitsubishi Pajero Sport (B 6614 RRA)">Mitsubishi Pajero Sport (B 6614 RRA)</option>
               </select>
               <p class="mt-1.5 text-[11px] text-[#9aa3bf]">Hanya kendaraan kategori Pool. Kendaraan Melekat tidak dilacak GPS.</p>
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-[#374151] mb-1.5"
-                >Status *</label
+                >Status Device *</label
               >
               <select
                 id="input-status"
@@ -1131,6 +639,14 @@
         </div>
 
         <div class="space-y-3 text-xs">
+          <div class="flex justify-between py-1.5 border-b border-gray-50">
+            <span class="text-gray-400">Provider SIM:</span>
+            <span class="font-bold text-[#111827]" id="detail-provider">Telkomsel</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-gray-50">
+            <span class="text-gray-400">Tanggal Pasang:</span>
+            <span class="font-mono font-bold text-[#111827]" id="detail-installed">12 Feb 2025</span>
+          </div>
           <div class="flex justify-between py-1.5 border-b border-gray-50">
             <span class="text-gray-400">API Key Telemetri:</span>
             <span class="font-mono font-bold text-[#111827]" id="detail-api"
@@ -1257,23 +773,99 @@
         menu.classList.toggle("hidden");
       }
 
+      function toast(msg) {
+        const t = document.createElement("div");
+        t.className = "fixed bottom-5 right-5 z-[70] flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1a1f36] text-white text-xs font-semibold shadow-lg";
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2600);
+      }
+
+      let DEVICES = [
+        { serial: "TELTONIKA-FMB920-882190", model: "Teltonika FMB920", provider: "Telkomsel", installed: "2025-02-12", api: "key_live_9a8f12c841", fleet: "Mercedes-Benz OH 1626 (B 7720 SDA)", active: "23/11/2026 14:28", status: "Active" },
+        { serial: "CONCOX-WETRACK2-441203", model: "Concox WeTrack2", provider: "XL", installed: "2025-03-04", api: "key_live_4b7721cc09", fleet: "Toyota Hiace (B 5521 NNO)", active: "23/11/2026 14:25", status: "Active" },
+        { serial: "QUECLINK-GV300-992381", model: "Queclink GV300", provider: "Indosat", installed: "2025-05-21", api: "key_live_1c3389bb77", fleet: "Toyota Innova (B 2290 PLM)", active: "22/11/2026 18:40", status: "Inactive" },
+        { serial: "TELTONIKA-FMB920-110294", model: "Teltonika FMB920", provider: "Telkomsel", installed: "", api: "key_live_8e1199aa34", fleet: "Belum dipasang", active: "Belum pernah aktif", status: "Inactive" },
+      ];
+
+      function fmtD(iso) {
+        if (!iso) return "—";
+        return new Date(iso + "T00:00:00").toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+      }
+
       // Checkboxes
       const checkAll = document.getElementById("check-all");
-      const rowCheckboxes = document.querySelectorAll(".row-checkbox");
       const btnDeleteBulk = document.getElementById("btn-delete-bulk");
+      let rowCheckboxes = [];
+
+      function bindCheckboxes() {
+        rowCheckboxes = Array.from(document.querySelectorAll(".row-checkbox"));
+        rowCheckboxes.forEach((cb) => cb.addEventListener("change", updateDeleteButton));
+        if (checkAll) checkAll.checked = false;
+        updateDeleteButton();
+      }
 
       checkAll?.addEventListener("change", () => {
         rowCheckboxes.forEach((cb) => (cb.checked = checkAll.checked));
         updateDeleteButton();
       });
 
-      rowCheckboxes.forEach((cb) =>
-        cb.addEventListener("change", updateDeleteButton),
-      );
-
       function updateDeleteButton() {
-        const anyChecked = Array.from(rowCheckboxes).some((cb) => cb.checked);
+        const anyChecked = rowCheckboxes.some((cb) => cb.checked);
         btnDeleteBulk.disabled = !anyChecked;
+      }
+
+      function renderDevices() {
+        const tbody = document.getElementById("table-body");
+        tbody.innerHTML = DEVICES.map((d, i) => {
+          const stBadge = d.status === "Active"
+            ? '<span class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#f0fdf4] text-[#16a34a] border border-[#dcfce7]">Active</span>'
+            : '<span class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] border border-[#fee2e2]">Inactive</span>';
+          const fleetHtml = d.fleet && d.fleet !== "Belum dipasang"
+            ? `<span class="font-semibold text-[#2563eb]">${d.fleet}</span>`
+            : '<span class="text-[#9aa3bf] italic text-xs">Belum dipasang</span>';
+          const actHtml = d.active === "Belum pernah aktif"
+            ? '<span class="text-[#9aa3bf] italic text-xs">Belum pernah aktif</span>'
+            : `<span class="font-mono text-[11.5px] text-[#52607a]">${d.active}</span>`;
+          return `
+            <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" onclick="openDetailByIdx(${i})">
+              <td class="py-3.5 pl-5 pr-2" onclick="event.stopPropagation()">
+                <input type="checkbox" data-serial="${d.serial}" class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
+              </td>
+              <td class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+              <td class="py-3.5 px-3 font-mono font-bold text-xs text-[#1a1f36]">${d.serial}</td>
+              <td class="py-3.5 px-4 font-semibold text-[#1a1f36]">${d.model}</td>
+              <td class="py-3.5 px-4 text-[#52607a]">${d.provider}</td>
+              <td class="py-3.5 px-4 font-mono text-[11.5px] text-[#52607a]">${fmtD(d.installed)}</td>
+              <td class="py-3.5 px-4" onclick="event.stopPropagation()">
+                <div class="flex items-center gap-1.5 max-w-[170px]">
+                  <span class="font-mono text-xs bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded text-[#71717a] truncate block">${d.api}</span>
+                  <button onclick="copyApiKey('${d.api}', this)" class="p-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[#52607a]" title="Salin API Key">
+                    <i data-lucide="copy" class="size-3"></i>
+                  </button>
+                </div>
+              </td>
+              <td class="py-3.5 px-4">${fleetHtml}</td>
+              <td class="py-3.5 px-3">${actHtml}</td>
+              <td class="py-3.5 px-3">${stBadge}</td>
+              <td class="py-3.5 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
+                <div class="relative inline-block text-left dropdown-parent">
+                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
+                    <i data-lucide="more-vertical" class="size-4"></i>
+                  </button>
+                  <div class="hidden row-menu absolute right-0 mt-1 w-32 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
+                    <button onclick="openDetailByIdx(${i})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"><i data-lucide="eye" class="size-3.5"></i> Detail</button>
+                    <button onclick="openEditByIdx(${i})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"><i data-lucide="pencil" class="size-3.5"></i> Edit</button>
+                    <div class="my-1 border-t border-gray-100"></div>
+                    <button onclick="openDeleteModal('${d.serial}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"><i data-lucide="trash-2" class="size-3.5 text-[#dc2626]"></i> Hapus</button>
+                  </div>
+                </div>
+              </td>
+            </tr>`;
+        }).join("");
+        bindCheckboxes();
+        applyFilters();
+        lucide.createIcons();
       }
 
       // Copy API Key Helper
@@ -1286,26 +878,70 @@
         }, 1500);
       }
 
-      // Modals
+      // Modals & Serial Generator (Nama Model + RandomNumber)
       const formModal = document.getElementById("form-modal");
       const modalTitle = document.getElementById("modal-title");
       const inputSerial = document.getElementById("input-serial");
       const inputModel = document.getElementById("input-model");
+      const inputApi = document.getElementById("input-api");
+      const inputProvider = document.getElementById("input-provider");
+      const inputInstalled = document.getElementById("input-installed");
+      const inputVehicle = document.getElementById("input-vehicle");
       const inputStatus = document.getElementById("input-status");
+      let editingIndex = null;
+      let randSuffix = Math.floor(100000 + Math.random() * 900000);
 
-      function openAddModal() {
-        modalTitle.innerText = "Tambah Device Baru";
-        inputSerial.value = "";
-        inputModel.value = "";
-        formModal.classList.remove("hidden");
+      function buildSerial(model) {
+        const slug = (model || "DEVICE")
+          .toUpperCase()
+          .replace(/[^A-Z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "DEVICE";
+        return `${slug}-${randSuffix}`;
+      }
+      function genApiKey() {
+        return "key_live_" + Math.random().toString(36).slice(2, 12);
+      }
+      function autoSerialFromModel() {
+        if (editingIndex !== null) return;
+        inputSerial.value = buildSerial(inputModel.value);
+      }
+      function regenSerial() {
+        randSuffix = Math.floor(100000 + Math.random() * 900000);
+        inputSerial.value = buildSerial(inputModel.value);
       }
 
-      function openEditModal(serial, model, status) {
-        modalTitle.innerText = "Edit Data Device";
-        inputSerial.value = serial;
-        inputModel.value = model;
-        inputStatus.value = status;
+      function openAddModal() {
+        editingIndex = null;
+        modalTitle.innerText = "Tambah Device Baru";
+        randSuffix = Math.floor(100000 + Math.random() * 900000);
+        inputModel.value = "Teltonika FMB920";
+        inputSerial.value = buildSerial(inputModel.value);
+        inputApi.value = genApiKey();
+        inputProvider.value = "Telkomsel";
+        inputInstalled.valueAsDate = new Date();
+        inputVehicle.value = "Belum dipasang";
+        inputStatus.value = "Active";
         formModal.classList.remove("hidden");
+        lucide.createIcons();
+      }
+
+      function openEditByIdx(idx) {
+        const d = DEVICES[idx];
+        if (!d) return;
+        editingIndex = idx;
+        modalTitle.innerText = "Edit Data Device";
+        inputModel.value = d.model;
+        inputSerial.value = d.serial;
+        inputApi.value = d.api;
+        inputProvider.value = d.provider;
+        inputInstalled.value = d.installed || "";
+        if (![...inputVehicle.options].some(o => o.value === d.fleet)) {
+          inputVehicle.add(new Option(d.fleet, d.fleet));
+        }
+        inputVehicle.value = d.fleet || "Belum dipasang";
+        inputStatus.value = d.status;
+        formModal.classList.remove("hidden");
+        lucide.createIcons();
       }
 
       function closeFormModal() {
@@ -1314,19 +950,43 @@
 
       function handleFormSubmit(e) {
         e.preventDefault();
-        alert(`Device "${inputSerial.value}" berhasil disimpan!`);
+        const fleet = inputVehicle.value || "Belum dipasang";
+        const payload = {
+          serial: inputSerial.value.trim(),
+          model: inputModel.value.trim(),
+          provider: inputProvider.value,
+          installed: inputInstalled.value,
+          api: inputApi.value || genApiKey(),
+          fleet,
+          active: fleet === "Belum dipasang" ? "Belum pernah aktif" : "Baru saja",
+          status: inputStatus.value,
+        };
+        if (editingIndex !== null) {
+          DEVICES[editingIndex] = { ...DEVICES[editingIndex], ...payload };
+          toast(`Device "${payload.serial}" berhasil diperbarui!`);
+        } else {
+          DEVICES.unshift(payload);
+          toast(`Device "${payload.serial}" berhasil ditambahkan!`);
+        }
         closeFormModal();
+        renderDevices();
       }
 
       // Detail Modal
       const detailModal = document.getElementById("detail-modal");
-      function openDetailModal(serial, model, api, fleet, active, status) {
-        document.getElementById("detail-serial").innerText = serial;
-        document.getElementById("detail-model").innerText = model;
-        document.getElementById("detail-api").innerText = api;
-        document.getElementById("detail-fleet").innerText = fleet;
-        document.getElementById("detail-active").innerText = active;
-        document.getElementById("detail-status").innerText = status;
+      function openDetailByIdx(idx) {
+        const d = DEVICES[idx];
+        if (!d) return;
+        document.getElementById("detail-serial").innerText = d.serial;
+        document.getElementById("detail-model").innerText = d.model;
+        document.getElementById("detail-provider").innerText = d.provider;
+        document.getElementById("detail-installed").innerText = fmtD(d.installed);
+        document.getElementById("detail-api").innerText = d.api;
+        document.getElementById("detail-fleet").innerText = d.fleet;
+        document.getElementById("detail-active").innerText = d.active;
+        const stEl = document.getElementById("detail-status");
+        stEl.innerText = d.status;
+        stEl.className = "font-bold " + (d.status === "Active" ? "text-[#16a34a]" : "text-[#dc2626]");
         detailModal.classList.remove("hidden");
       }
       function closeDetailModal() {
@@ -1335,15 +995,24 @@
 
       // Delete Modal
       const deleteModal = document.getElementById("delete-modal");
-      function openDeleteModal() {
+      let deletingSerial = null;
+      function openDeleteModal(serial = null) {
+        deletingSerial = serial;
         deleteModal.classList.remove("hidden");
       }
       function closeDeleteModal() {
         deleteModal.classList.add("hidden");
       }
       function confirmDelete() {
-        alert("Device berhasil dihapus!");
+        if (deletingSerial) {
+          DEVICES = DEVICES.filter(d => d.serial !== deletingSerial);
+        } else {
+          const set = new Set(rowCheckboxes.filter(cb => cb.checked).map(cb => cb.dataset.serial));
+          DEVICES = DEVICES.filter(d => !set.has(d.serial));
+        }
         closeDeleteModal();
+        renderDevices();
+        toast("Device berhasil dihapus!");
       }
 
       // Search & Filter
@@ -1354,17 +1023,24 @@
         const q = searchInput.value.toLowerCase();
         const s = filterStatus.value;
         const rows = document.querySelectorAll("#table-body tr");
+        let visible = 0;
 
         rows.forEach((r) => {
           const text = r.innerText.toLowerCase();
           const matchSearch = !q || text.includes(q);
           const matchStatus = !s || text.includes(s.toLowerCase());
-          r.style.display = matchSearch && matchStatus ? "" : "none";
+          const ok = matchSearch && matchStatus;
+          r.style.display = ok ? "" : "none";
+          if (ok) visible++;
         });
+        const info = document.getElementById("device-count-info");
+        if (info) info.innerHTML = `Menampilkan <span class="font-semibold text-[#1a1f36]">1</span> sampai <span class="font-semibold text-[#1a1f36]">${visible}</span> dari <span class="font-semibold text-[#1a1f36]">${DEVICES.length}</span> device`;
       }
 
       searchInput?.addEventListener("input", applyFilters);
       filterStatus?.addEventListener("change", applyFilters);
+
+      renderDevices();
     </script>
 </body>
 </html>
