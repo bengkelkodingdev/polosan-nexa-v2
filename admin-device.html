@@ -39,6 +39,18 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #9aa3bf;
       }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
     </style>
     <link rel="stylesheet" href="assets/sidebar.css" />
     <script src="assets/sidebar.js"></script>
@@ -105,7 +117,7 @@
               <i data-lucide="users" class="size-4 shrink-0"></i>
               <span>Data Driver</span>
             </a>
-            <a href="admin-device.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin-device.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="cpu" class="size-4 shrink-0 text-white"></i>
               <span>Data Device</span>
             </a>
@@ -196,7 +208,7 @@
           >
             <a
               href="index.html"
-              class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
               >FleetTrack</a
             >
             <i
@@ -205,7 +217,7 @@
             ></i>
             <a
               href="admin.html"
-              class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
               >Admin</a
             >
             <i
@@ -242,7 +254,7 @@
               class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors"
             >
               <div
-                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#16a34a] text-[11px] font-black text-white"
+                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white"
               >
                 AD
               </div>
@@ -250,7 +262,7 @@
                 <span class="text-[12.5px] font-bold text-[#111827]"
                   >Administrator</span
                 >
-                <span class="text-[10.5px] text-[#9aa3bf]">Admin</span>
+                <span class="text-[10.5px] text-[#52607a]">Admin</span>
               </div>
               <i
                 data-lucide="chevron-down"
@@ -260,7 +272,7 @@
 
             <div
               id="user-dropdown"
-              class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
             >
               <div class="px-4 py-2 border-b border-gray-100">
                 <p class="text-[11px] font-medium text-gray-400">
@@ -269,7 +281,7 @@
                 <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
               </div>
               <div
-                class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400"
+                class="px-3 py-2 text-[12px] font-semibold text-[#52607a]"
               >
                 Beralih Tampilan Role:
               </div>
@@ -329,7 +341,7 @@
 
         <!-- Data Table Card Container -->
         <div
-          class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden"
+          class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden"
         >
           <!-- Table Toolbar -->
           <div
@@ -395,44 +407,44 @@
                     />
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] w-14"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a] w-14"
                   >
                     No
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Serial Number
                   </th>
                   <th
-                    class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-4 text-[12px] font-semibold text-[#52607a]"
                   >
                     Model
                   </th>
-                  <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Provider</th>
-                  <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Tgl Pasang</th>
+                  <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Provider</th>
+                  <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Tgl Pasang</th>
                   <th
-                    class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-4 text-[12px] font-semibold text-[#52607a]"
                   >
                     API Key
                   </th>
                   <th
-                    class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-4 text-[12px] font-semibold text-[#52607a]"
                   >
                     Armada Terpasang
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Terakhir Aktif
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Status
                   </th>
                   <th
-                    class="py-3 pr-5 pl-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right w-20"
+                    class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-20"
                   >
                     Aksi
                   </th>
@@ -452,7 +464,7 @@
             <div class="flex items-center gap-1.5">
               <button
                 disabled
-                class="h-8 px-2.5 rounded-[6px] border border-[#d0d6e8] bg-white text-[#9aa3bf] disabled:opacity-50"
+                class="h-8 px-2.5 rounded-[6px] border border-[#d0d6e8] bg-white text-[#52607a] disabled:opacity-50"
               >
                 Sebelumnya
               </button>
@@ -463,7 +475,7 @@
               </button>
               <button
                 disabled
-                class="h-8 px-2.5 rounded-[6px] border border-[#d0d6e8] bg-white text-[#9aa3bf] disabled:opacity-50"
+                class="h-8 px-2.5 rounded-[6px] border border-[#d0d6e8] bg-white text-[#52607a] disabled:opacity-50"
               >
                 Selanjutnya
               </button>
@@ -483,7 +495,7 @@
         onclick="closeFormModal()"
       ></div>
       <div
-        class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 animate-fade-in"
+        class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 animate-fade-in"
       >
         <div
           class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4"
@@ -533,7 +545,7 @@
                 placeholder="Otomatis dari Model + RandomNumber"
                 class="w-full h-10 px-3 text-[13px] font-mono border border-[#d0d6e8] rounded-lg text-[#111827] bg-[#f8f9fc] focus:outline-none focus:border-[#2563eb]"
               />
-              <p class="mt-1 text-[10.5px] text-[#9aa3bf]">Otomatis terbentuk dari Nama Model + angka acak (dapat disesuaikan).</p>
+              <p class="mt-1 text-[10.5px] text-[#52607a]">Otomatis terbentuk dari Nama Model + angka acak (dapat disesuaikan).</p>
             </div>
 
             <div>
@@ -569,7 +581,7 @@
                 <option value="Toyota Hiace Commuter (B 1023 KJA)">Toyota Hiace Commuter (B 1023 KJA)</option>
                 <option value="Mitsubishi Pajero Sport (B 6614 RRA)">Mitsubishi Pajero Sport (B 6614 RRA)</option>
               </select>
-              <p class="mt-1.5 text-[11px] text-[#9aa3bf]">Hanya kendaraan kategori Pool. Kendaraan Melekat tidak dilacak GPS.</p>
+              <p class="mt-1.5 text-[11px] text-[#52607a]">Hanya kendaraan kategori Pool. Kendaraan Melekat tidak dilacak GPS.</p>
             </div>
 
             <div>
@@ -617,7 +629,7 @@
         onclick="closeDetailModal()"
       ></div>
       <div
-        class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 animate-fade-in"
+        class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 animate-fade-in"
       >
         <div
           class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4"
@@ -626,7 +638,7 @@
             <h3 class="text-base font-bold text-[#111827]" id="detail-serial">
               NX-GPS-882190
             </h3>
-            <p class="text-xs text-[#9aa3bf]" id="detail-model">
+            <p class="text-xs text-[#52607a]" id="detail-model">
               Teltonika FMB920
             </p>
           </div>
@@ -645,7 +657,7 @@
           </div>
           <div class="flex justify-between py-1.5 border-b border-gray-50">
             <span class="text-gray-400">Tanggal Pasang:</span>
-            <span class="font-mono font-bold text-[#111827]" id="detail-installed">12 Feb 2025</span>
+            <span class="tabular-nums font-bold text-[#111827]" id="detail-installed">12 Feb 2025</span>
           </div>
           <div class="flex justify-between py-1.5 border-b border-gray-50">
             <span class="text-gray-400">API Key Telemetri:</span>
@@ -694,7 +706,7 @@
         onclick="closeDeleteModal()"
       ></div>
       <div
-        class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center animate-fade-in"
+        class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center animate-fade-in"
       >
         <div
           class="size-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3.5"
@@ -818,28 +830,29 @@
       function renderDevices() {
         const tbody = document.getElementById("table-body");
         tbody.innerHTML = DEVICES.map((d, i) => {
+          // Status: titik + teks, bukan pill
           const stBadge = d.status === "Active"
-            ? '<span class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#f0fdf4] text-[#16a34a] border border-[#dcfce7]">Active</span>'
-            : '<span class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] border border-[#fee2e2]">Inactive</span>';
+            ? '<span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#111827] whitespace-nowrap"><span class="size-1.5 rounded-full bg-[#16a34a]"></span>Active</span>'
+            : '<span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#52607a] whitespace-nowrap"><span class="size-1.5 rounded-full bg-[#94a3b8]"></span>Inactive</span>';
           const fleetHtml = d.fleet && d.fleet !== "Belum dipasang"
-            ? `<span class="font-semibold text-[#2563eb]">${d.fleet}</span>`
-            : '<span class="text-[#9aa3bf] italic text-xs">Belum dipasang</span>';
+            ? `<span class="text-[12.5px] font-medium text-[#111827]">${d.fleet}</span>`
+            : '<span class="text-[#52607a] italic text-xs">Belum dipasang</span>';
           const actHtml = d.active === "Belum pernah aktif"
-            ? '<span class="text-[#9aa3bf] italic text-xs">Belum pernah aktif</span>'
-            : `<span class="font-mono text-[11.5px] text-[#52607a]">${d.active}</span>`;
+            ? '<span class="text-[#52607a] italic text-xs">Belum pernah aktif</span>'
+            : `<span class="tabular-nums text-[11.5px] text-[#52607a]">${d.active}</span>`;
           return `
             <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" onclick="openDetailByIdx(${i})">
               <td class="py-3.5 pl-5 pr-2" onclick="event.stopPropagation()">
                 <input type="checkbox" data-serial="${d.serial}" class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
               </td>
-              <td class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
-              <td class="py-3.5 px-3 font-mono font-bold text-xs text-[#1a1f36]">${d.serial}</td>
+              <td class="py-3.5 px-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+              <td class="py-3.5 px-3 font-mono font-medium text-[12px] text-[#111827]">${d.serial}</td>
               <td class="py-3.5 px-4 font-semibold text-[#1a1f36]">${d.model}</td>
               <td class="py-3.5 px-4 text-[#52607a]">${d.provider}</td>
-              <td class="py-3.5 px-4 font-mono text-[11.5px] text-[#52607a]">${fmtD(d.installed)}</td>
+              <td class="py-3.5 px-4 tabular-nums text-[11.5px] text-[#52607a]">${fmtD(d.installed)}</td>
               <td class="py-3.5 px-4" onclick="event.stopPropagation()">
                 <div class="flex items-center gap-1.5 max-w-[170px]">
-                  <span class="font-mono text-xs bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded text-[#71717a] truncate block">${d.api}</span>
+                  <span class="font-mono text-[11.5px] text-[#4b5675] truncate block">${d.api}</span>
                   <button onclick="copyApiKey('${d.api}', this)" class="p-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[#52607a]" title="Salin API Key">
                     <i data-lucide="copy" class="size-3"></i>
                   </button>
@@ -850,7 +863,7 @@
               <td class="py-3.5 px-3">${stBadge}</td>
               <td class="py-3.5 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
                 <div class="relative inline-block text-left dropdown-parent">
-                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
+                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#52607a] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
                     <i data-lucide="more-vertical" class="size-4"></i>
                   </button>
                   <div class="hidden row-menu absolute right-0 mt-1 w-32 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">

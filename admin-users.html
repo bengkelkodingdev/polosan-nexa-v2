@@ -55,6 +55,18 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #94a3b8;
       }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
     </style>
     <link rel="stylesheet" href="assets/sidebar.css" />
     <script src="assets/sidebar.js"></script>
@@ -130,7 +142,7 @@
               <i data-lucide="building-2" class="size-4 shrink-0"></i>
               <span>Unit Kerja</span>
             </a>
-            <a href="admin-users.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin-users.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="user-cog" class="size-4 shrink-0 text-white"></i>
               <span>Manajemen Pengguna</span>
             </a>
@@ -209,46 +221,126 @@
 
           <div class="w-px h-5 bg-[#e4e8f0] mr-3.5 shrink-0"></div>
 
+          <!-- Breadcrumb -->
           <nav
-            class="flex items-center gap-1.5 text-xs text-[#52607a] truncate font-medium"
+            class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden"
           >
-            <a href="admin.html" class="hover:text-[#111827] transition-colors"
-              >Admin</a
+            <a
+              href="index.html"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
+              >FleetTrack</a
             >
             <i
               data-lucide="chevron-right"
-              class="size-3 text-[#9aa3bf] shrink-0"
+              class="size-3 text-[#d0d6e8] stroke-[2.5]"
             ></i>
-            <span class="text-[#111827] font-semibold truncate"
-              >Manajemen Pengguna</span
-            >
+            <span class="text-[#52607a]">Admin</span>
+            <i
+              data-lucide="chevron-right"
+              class="size-3 text-[#d0d6e8] stroke-[2.5]"
+            ></i>
+            <span class="font-bold text-[#111827]">Manajemen Pengguna</span>
           </nav>
         </div>
 
-        <!-- Right Header Actions -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <!-- Notification Bell -->
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 shrink-0 pl-2">
           <button
-            class="relative size-8.5 rounded-md border border-[#e4e8f0] bg-white flex items-center justify-center text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-colors"
+            class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all"
           >
             <i data-lucide="bell" class="size-4"></i>
             <span
-              class="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-red-500"
+              class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"
             ></span>
           </button>
 
-          <!-- User Profile Pill -->
-          <div class="flex items-center gap-2 pl-2 border-l border-[#e4e8f0]">
-            <div
-              class="size-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs"
+          <button
+            title="Pengaturan"
+            class="flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all"
+          >
+            <i data-lucide="settings" class="size-4"></i>
+          </button>
+
+          <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
+
+          <!-- Role Switcher & Profile Dropdown -->
+          <div class="relative">
+            <button
+              id="user-menu-btn"
+              class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors"
             >
-              AD
-            </div>
-            <div class="hidden sm:flex flex-col text-left leading-tight">
-              <span class="text-xs font-semibold text-[#111827]"
-                >Administrator</span
+              <div
+                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white"
               >
-              <span class="text-[10px] text-[#52607a]">admin@nexa.id</span>
+                AD
+              </div>
+              <div class="hidden sm:flex flex-col text-left leading-tight">
+                <span class="text-[12.5px] font-bold text-[#111827]"
+                  >Administrator</span
+                >
+                <span class="text-[10.5px] text-[#52607a]">Admin</span>
+              </div>
+              <i
+                data-lucide="chevron-down"
+                class="size-3.5 text-[#9aa3bf] ml-0.5"
+              ></i>
+            </button>
+
+            <!-- Dropdown Popover -->
+            <div
+              id="user-dropdown"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
+            >
+              <div class="px-4 py-2 border-b border-gray-100">
+                <p class="text-[11px] font-medium text-gray-400">
+                  Masuk sebagai
+                </p>
+                <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
+              </div>
+              <div
+                class="px-3 py-2 text-[12px] font-semibold text-[#52607a]"
+              >
+                Beralih Tampilan Role:
+              </div>
+              <a
+                href="superadmin.html"
+                class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <span>Super Admin</span>
+              </a>
+              <a
+                href="executive.html"
+                class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <span>Executive</span>
+              </a>
+              <a
+                href="admin.html"
+                class="flex items-center justify-between px-4 py-2 text-blue-600 font-bold bg-blue-50/60"
+              >
+                <span>Admin</span>
+                <i data-lucide="check" class="size-3.5 text-blue-600"></i>
+              </a>
+              <a
+                href="manager.html"
+                class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <span>Manager</span>
+              </a>
+              <a
+                href="auditor.html"
+                class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <span>Auditor</span>
+              </a>
+              <div class="border-t border-gray-100 my-1"></div>
+              <a
+                href="index.html"
+                class="flex items-center gap-2 px-4 py-2 text-gray-600 hover:bg-gray-50"
+              >
+                <i data-lucide="home" class="size-3.5"></i>
+                <span>Kembali ke Beranda</span>
+              </a>
             </div>
           </div>
         </div>
@@ -287,7 +379,7 @@
         <div id="panel-users" class="space-y-5">
         <!-- Main Card Container -->
         <div
-          class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden"
+          class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden"
         >
           <!-- Toolbar & Filter Area -->
           <div
@@ -336,7 +428,7 @@
               <button
                 id="btn-reset-filter"
                 onclick="resetFilters()"
-                class="h-9 px-3 text-[12px] font-medium text-[#9aa3bf] hover:text-[#52607a] hover:bg-gray-100 rounded-[7px] transition-colors hidden"
+                class="h-9 px-3 text-[12px] font-medium text-[#52607a] hover:text-[#52607a] hover:bg-gray-100 rounded-[7px] transition-colors hidden"
               >
                 Reset
               </button>
@@ -377,39 +469,39 @@
                     />
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] w-14"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a] w-14"
                   >
                     No
                   </th>
                   <th
-                    class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-4 text-[12px] font-semibold text-[#52607a]"
                   >
                     Pengguna
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Email
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Role
                   </th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Unit Kerja</th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Izin (RBAC)</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Unit Kerja</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Izin (RBAC)</th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Terakhir Login
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Status
                   </th>
                   <th
-                    class="py-3 pr-5 pl-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right w-20"
+                    class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-20"
                   >
                     Aksi
                   </th>
@@ -452,11 +544,11 @@
 
         <!-- Panel 2: Matriks Pengaturan Izin (RBAC) -->
         <div id="panel-rbac" class="hidden space-y-4">
-          <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+          <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
             <div class="px-5 py-4 border-b border-[#e4e8f0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fcfdfe]">
               <div>
                 <h2 class="text-[14px] font-bold text-[#111827]">Matriks Hak Akses Peran (RBAC)</h2>
-                <p class="text-[12px] text-[#9aa3bf] mt-0.5">Atur izin default per role untuk Modul Administrasi, Operasional (prefix <code class="font-mono text-[#2563eb]">mobile.*</code>), Audit, dan Executive.</p>
+                <p class="text-[12px] text-[#52607a] mt-0.5">Atur izin default per role untuk Modul Administrasi, Operasional, Audit, dan Executive.</p>
               </div>
               <button type="button" onclick="saveRbacMatrix()" class="h-9 px-4 text-xs font-semibold rounded-[7px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] shadow-xs flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0">
                 <i data-lucide="save" class="size-3.5"></i><span>Simpan Pengaturan Izin</span>
@@ -466,12 +558,12 @@
               <table class="w-full border-collapse text-left min-w-[780px]">
                 <thead>
                   <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
-                    <th class="py-3 px-5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Modul / Permission Key</th>
-                    <th class="py-3 px-3 text-[10.5px] font-bold text-[#2563eb] uppercase tracking-[0.6px] text-center">Admin</th>
-                    <th class="py-3 px-3 text-[10.5px] font-bold text-[#ea580c] uppercase tracking-[0.6px] text-center">Executive</th>
-                    <th class="py-3 px-3 text-[10.5px] font-bold text-[#16a34a] uppercase tracking-[0.6px] text-center">Manager</th>
-                    <th class="py-3 px-3 text-[10.5px] font-bold text-[#7c3aed] uppercase tracking-[0.6px] text-center">Auditor</th>
-                    <th class="py-3 px-3 text-[10.5px] font-bold text-[#52607a] uppercase tracking-[0.6px] text-center">Driver (Mobile)</th>
+                    <th class="py-3 px-5 text-[12px] font-semibold text-[#52607a]">Modul / Permission Key</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Admin</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Executive</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Manager</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Auditor</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Driver (Mobile)</th>
                   </tr>
                 </thead>
                 <tbody id="rbac-matrix-body" class="divide-y divide-[#f1f3f9] text-[12.5px]"></tbody>
@@ -481,7 +573,7 @@
         </div>
         <!-- Log Aktivitas -->
         <div
-          class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs flex flex-col"
+          class="bg-white border border-[#e4e8f0] rounded-xl overflow-hidden shadow-xs flex flex-col"
         >
           <!-- Header -->
           <div
@@ -491,7 +583,7 @@
               <h2 class="text-[14px] font-bold text-[#111827]">
                 Log Aktivitas Pengguna
               </h2>
-              <p class="text-[12px] text-[#9aa3bf] mt-0.5">
+              <p class="text-[12px] text-[#52607a] mt-0.5">
                 Log Aktivitas Pengguna · real-time
               </p>
             </div>
@@ -511,9 +603,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Siti Rahma</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Mengunggah dokumen KIR untuk Bus B 1190 HJK dan menandai pengingat 60 hari</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">14:22 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">14:22 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f5f3ff] text-[#7c3aed]">Admin</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Admin</span>
             </div>
 
             <!-- Item 2 -->
@@ -522,9 +614,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Supardi Ardiansyah</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Mengirim checklist pra-trip Bus B 1234 XY lengkap dengan foto dan odometer</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">14:05 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">14:05 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f0fdf4] text-[#16a34a]">Driver</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Driver</span>
             </div>
 
             <!-- Item 3 -->
@@ -533,9 +625,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Hendra Pratama</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Memverifikasi perawatan Hiace B 8812 FAD beserta nota dan foto bengkel</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">13:50 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">13:50 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f5f3ff] text-[#7c3aed]">Manager</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Manager</span>
             </div>
 
             <!-- Item 4 -->
@@ -544,9 +636,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Siti Rahma</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Membuka temuan kritis: indikasi checklist fiktif pada Bus B 7720 SDA</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">12:15 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">12:15 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#eff6ff] text-[#2563eb]">Auditor</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Auditor</span>
             </div>
 
             <!-- Item 5 -->
@@ -555,9 +647,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Bambang Wijaya</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Mengunduh laporan kesiapan armada dan driver periode 30 hari</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">10:45 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">10:45 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fff7ed] text-[#92400e]">Executive</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Executive</span>
             </div>
 
           </div>
@@ -567,7 +659,7 @@
             class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center justify-center gap-1.5 shrink-0"
           >
             <i data-lucide="refresh-cw" class="size-3 text-[#9aa3bf]"></i>
-            <p class="text-[11.5px] text-[#9aa3bf]">
+            <p class="text-[11.5px] text-[#52607a]">
               Diperbarui setiap
               <span class="font-semibold text-[#4b5675]">30 detik</span>
             </p>
@@ -583,7 +675,7 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden transition-opacity"
     >
       <div
-        class="bg-white border border-[#e4e8f0] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
+        class="bg-white border border-[#e4e8f0] rounded-xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
       >
         <!-- Modal Header -->
         <div
@@ -598,14 +690,14 @@
             </h3>
             <p
               id="form-modal-subtitle"
-              class="text-[12px] text-[#9aa3bf] mt-0.5"
+              class="text-[12px] text-[#52607a] mt-0.5"
             >
               Tambah akun pengguna baru ke sistem
             </p>
           </div>
           <button
             onclick="closeFormModal()"
-            class="text-[#9aa3bf] hover:text-[#111827] p-1 rounded-md transition-colors"
+            class="text-[#52607a] hover:text-[#111827] p-1 rounded-md transition-colors"
           >
             <i data-lucide="x" class="size-5"></i>
           </button>
@@ -629,7 +721,7 @@
                 tabindex="0"
                 onclick="autoAvatar()"
                 title="Klik untuk unggah foto"
-                class="size-16 rounded-full bg-[#f8f9fc] border-2 border-dashed border-[#d0d6e8] hover:border-[#2563eb] cursor-pointer transition-colors flex flex-col items-center justify-center text-[#9aa3bf] text-[10px] font-medium shrink-0 overflow-hidden"
+                class="size-16 rounded-full bg-[#f8f9fc] border-2 border-dashed border-[#d0d6e8] hover:border-[#2563eb] cursor-pointer transition-colors flex flex-col items-center justify-center text-[#52607a] text-[10px] font-medium shrink-0 overflow-hidden"
               >
                 <i data-lucide="upload" class="size-4 mb-0.5"></i>
                 <span>Foto</span>
@@ -644,7 +736,7 @@
                   <i data-lucide="upload" class="size-3.5"></i>
                   <span id="user-photo-btn-label">Unggah Foto</span>
                 </button>
-                <p class="text-[11px] text-[#9aa3bf] mt-1">
+                <p class="text-[11px] text-[#52607a] mt-1">
                   PNG, JPG maksimal 5MB. Rekomendasi rasio 1:1.
                 </p>
               </div>
@@ -711,12 +803,12 @@
               <button
                 type="button"
                 onclick="togglePasswordVisibility()"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9aa3bf] hover:text-[#4b5675]"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#52607a] hover:text-[#4b5675]"
               >
                 <i data-lucide="eye" class="size-4" id="eye-icon"></i>
               </button>
             </div>
-            <p id="pwd-hint" class="text-[11px] text-[#9aa3bf]">
+            <p id="pwd-hint" class="text-[11px] text-[#52607a]">
               Gunakan kombinasi huruf, angka, dan simbol.
             </p>
           </div>
@@ -780,7 +872,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <p class="text-[12px] font-bold text-[#111827]">Pengaturan Izin (RBAC)</p>
-                <p class="text-[11px] text-[#9aa3bf]">Otomatis terisi sesuai Role, dapat disesuaikan per modul</p>
+                <p class="text-[11px] text-[#52607a]">Otomatis terisi sesuai Role, dapat disesuaikan per modul</p>
               </div>
               <button type="button" onclick="applyRolePresetToForm()" class="text-[11px] font-semibold text-[#2563eb] hover:underline">Reset ke Preset Role</button>
             </div>
@@ -816,30 +908,25 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden transition-opacity"
     >
       <div
-        class="bg-white border border-[#e4e8f0] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
+        class="bg-white border border-[#e4e8f0] rounded-xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
       >
         <!-- Detail Header -->
         <div
-          class="px-6 py-4 border-b border-[#e4e8f0] flex items-center justify-between bg-[#f8f9fc]"
+          class="px-6 py-4 border-b border-[#e4e8f0] flex items-center justify-between"
         >
           <div class="flex items-center gap-2">
-            <div
-              class="size-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center"
-            >
-              <i data-lucide="user" class="size-4.5"></i>
-            </div>
             <div>
               <h3 class="text-[15px] font-bold text-[#111827]">
                 Detail Profil Pengguna
               </h3>
-              <p class="text-[11px] text-[#9aa3bf]">
+              <p class="text-[11px] text-[#52607a]">
                 Informasi akun dan hak akses sistem
               </p>
             </div>
           </div>
           <button
             onclick="closeDetailModal()"
-            class="text-[#9aa3bf] hover:text-[#111827] p-1 rounded-md transition-colors"
+            class="text-[#52607a] hover:text-[#111827] p-1 rounded-md transition-colors"
           >
             <i data-lucide="x" class="size-5"></i>
           </button>
@@ -849,11 +936,11 @@
         <div class="p-6 space-y-5 text-[13px]">
           <!-- User Top Card -->
           <div
-            class="flex items-center gap-4 p-4 rounded-xl bg-[#f8f9fc] border border-[#e4e8f0]"
+            class="flex items-center gap-4"
           >
             <div
               id="detail-avatar"
-              class="size-14 rounded-full bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center select-none shadow-sm"
+              class="size-14 rounded-full bg-[#eef1f6] text-[#4b5675] font-bold text-lg flex items-center justify-center select-none"
             >
               RP
             </div>
@@ -864,17 +951,17 @@
                 </h4>
                 <span
                   id="detail-status"
-                  class="inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#f0fdf4] text-[#16a34a]"
+                  class="inline-flex items-center text-[12.5px] font-medium text-[#16a34a]"
                   >Active</span
                 >
               </div>
-              <p id="detail-username" class="text-xs text-[#9aa3bf] mt-0.5">
+              <p id="detail-username" class="text-xs text-[#52607a] mt-0.5">
                 @rian.pratama
               </p>
               <div class="mt-2">
                 <span
                   id="detail-role-badge"
-                  class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#eff6ff] text-[#2563eb] border border-[#bfdbfe]"
+                  class="inline-flex items-center text-[12px] font-medium px-2 py-0.5 rounded-md border border-[#e4e8f0] text-[#4b5675]"
                 >
                   Admin
                 </span>
@@ -883,10 +970,10 @@
           </div>
 
           <!-- Info Grid -->
-          <div class="grid grid-cols-2 gap-4">
-            <div class="p-3 rounded-lg border border-[#e4e8f0] bg-white">
+          <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-[#eef1f6] py-4">
+            <div>
               <span
-                class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf]"
+                class="text-[12px] font-semibold text-[#52607a]"
                 >Email Akun</span
               >
               <p
@@ -896,21 +983,21 @@
                 rian@nexa.id
               </p>
             </div>
-            <div class="p-3 rounded-lg border border-[#e4e8f0] bg-white">
+            <div>
               <span
-                class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf]"
+                class="text-[12px] font-semibold text-[#52607a]"
                 >Terakhir Login</span
               >
               <p
                 id="detail-lastlogin"
-                class="text-xs font-mono font-semibold text-[#1a1f36] mt-1 truncate"
+                class="text-xs tabular-nums font-semibold text-[#1a1f36] mt-1 truncate"
               >
                 23 Nov 2026, 09:15
               </p>
             </div>
-            <div class="p-3 rounded-lg border border-[#e4e8f0] bg-white">
+            <div>
               <span
-                class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf]"
+                class="text-[12px] font-semibold text-[#52607a]"
                 >Role Sistem</span
               >
               <p
@@ -920,9 +1007,9 @@
                 Tenant Administrator
               </p>
             </div>
-            <div class="p-3 rounded-lg border border-[#e4e8f0] bg-white">
+            <div>
               <span
-                class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf]"
+                class="text-[12px] font-semibold text-[#52607a]"
                 >Status Akses</span
               >
               <p
@@ -972,13 +1059,13 @@
 
     <!-- ─── MODAL: PENGATURAN IZIN KHUSUS PENGGUNA ─── -->
     <div id="modal-perm" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden">
-      <div class="bg-white border border-[#e4e8f0] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-white border border-[#e4e8f0] rounded-xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         <div class="px-6 py-4 border-b border-[#e4e8f0] flex items-center justify-between bg-[#f8f9fc]">
           <div>
             <h3 class="text-[15px] font-bold text-[#111827]">Pengaturan Izin Pengguna (RBAC)</h3>
-            <p id="perm-modal-sub" class="text-[12px] text-[#9aa3bf] mt-0.5">-</p>
+            <p id="perm-modal-sub" class="text-[12px] text-[#52607a] mt-0.5">-</p>
           </div>
-          <button onclick="closePermModal()" class="text-[#9aa3bf] hover:text-[#111827] p-1"><i data-lucide="x" class="size-5"></i></button>
+          <button onclick="closePermModal()" class="text-[#52607a] hover:text-[#111827] p-1"><i data-lucide="x" class="size-5"></i></button>
         </div>
         <div id="perm-modal-body" class="p-6 space-y-3 overflow-y-auto flex-1 text-xs"></div>
         <div class="px-6 py-4 border-t border-[#e4e8f0] flex items-center justify-between bg-[#f8f9fc]">
@@ -997,7 +1084,7 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden transition-opacity"
     >
       <div
-        class="bg-white border border-[#e4e8f0] rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden p-6 text-center animate-in fade-in zoom-in-95 duration-200"
+        class="bg-white border border-[#e4e8f0] rounded-xl w-full max-w-sm shadow-2xl overflow-hidden p-6 text-center animate-in fade-in zoom-in-95 duration-200"
       >
         <div
           class="size-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4"
@@ -1103,7 +1190,7 @@
         {
           id: "admin",
           title: "Modul Administrasi",
-          tone: "bg-blue-50 text-[#2563eb] border-blue-200",
+          tone: "border-[#e4e8f0] text-[#4b5675]",
           perms: [
             { key: "admin.dashboard", label: "Dashboard Aset" },
             { key: "admin.fleet", label: "Data & Tipe Mobil Dinas" },
@@ -1117,8 +1204,8 @@
         },
         {
           id: "ops",
-          title: "Operasional (dengan prefix mobile)",
-          tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          title: "Operasional",
+          tone: "border-[#e4e8f0] text-[#4b5675]",
           perms: [
             { key: "ops.dashboard", label: "Dashboard Operasional Manager" },
             { key: "ops.usage_approval", label: "Persetujuan Pemakaian Armada" },
@@ -1133,7 +1220,7 @@
         {
           id: "audit",
           title: "Audit",
-          tone: "bg-purple-50 text-purple-700 border-purple-200",
+          tone: "border-[#e4e8f0] text-[#4b5675]",
           perms: [
             { key: "audit.workspace", label: "Workspace Auditor" },
             { key: "audit.inspection", label: "Uji Petik Inspeksi 4-Dimensi" },
@@ -1144,7 +1231,7 @@
         {
           id: "exec",
           title: "Executive",
-          tone: "bg-orange-50 text-orange-700 border-orange-200",
+          tone: "border-[#e4e8f0] text-[#4b5675]",
           perms: [
             { key: "exec.overview", label: "Overview Kesiapan Eksekutif" },
             { key: "exec.fleet_readiness", label: "Monitoring Kesiapan Armada" },
@@ -1242,36 +1329,37 @@
       function renderUsers() {
         const tbody = document.getElementById("table-body");
         tbody.innerHTML = USERS.map((u, i) => {
-          const stCls = (STATUS_STYLE[u.status] || STATUS_STYLE.Inactive)[0];
+          // Status: titik + teks; warna teks hanya untuk kondisi bermasalah
+          const [stDot, stText] = { Active: ["#16a34a", "#111827"], Pending: ["#f59e0b", "#b45309"], Suspended: ["#dc2626", "#dc2626"] }[u.status] || ["#94a3b8", "#52607a"];
           const isSusp = u.status === "Suspended";
           return `
             <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" data-role="${u.role}" data-status="${u.status}" onclick="openDetailById(${u.id})">
               <td class="py-3.5 pl-5 pr-2" onclick="event.stopPropagation()">
                 <input type="checkbox" data-id="${u.id}" class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
               </td>
-              <td class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+              <td class="py-3.5 px-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
               <td class="py-3.5 px-4">
                 <div class="flex items-center gap-3">
-                  <div class="size-8 rounded-full ${u.bgClass} text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0">${u.initials}</div>
+                  <div class="size-8 rounded-full bg-[#eef1f6] text-[#4b5675] font-semibold text-[11.5px] flex items-center justify-center select-none shrink-0">${u.initials}</div>
                   <div class="flex flex-col leading-tight">
                     <span class="text-[13px] font-semibold text-[#1a1f36]">${u.name}</span>
-                    <span class="text-[11.5px] text-[#9aa3bf]">@${u.username}</span>
+                    <span class="text-[11.5px] text-[#52607a]">@${u.username}</span>
                   </div>
                 </div>
               </td>
               <td class="py-3.5 px-3 text-[#4b5675]">${u.email}</td>
-              <td class="py-3.5 px-3"><span class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${ROLE_STYLE[u.role] || ROLE_STYLE.Driver}">${u.role}</span></td>
+              <td class="py-3.5 px-3 text-[12.5px] font-medium text-[#111827]">${u.role}</td>
               <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">${u.unit || "-"}</td>
               <td class="py-3.5 px-3" onclick="event.stopPropagation()">
-                <button type="button" onclick="openPermModal(${u.id})" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#f8f9fc] text-[#2563eb] border border-[#e4e8f0] hover:border-[#2563eb]">
+                <button type="button" onclick="openPermModal(${u.id})" class="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#2563eb] hover:underline underline-offset-2">
                   <i data-lucide="shield" class="size-3"></i><span>${u.perms.length} izin</span>
                 </button>
               </td>
-              <td class="py-3.5 px-3 font-mono text-[12px] text-[#4b5675]">${u.lastLogin}</td>
-              <td class="py-3.5 px-3"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full ${stCls}">${u.status}</span></td>
+              <td class="py-3.5 px-3 tabular-nums text-[12.5px] text-[#4b5675] whitespace-nowrap">${u.lastLogin}</td>
+              <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium whitespace-nowrap" style="color:${stText}"><span class="size-1.5 rounded-full shrink-0" style="background:${stDot}"></span>${u.status}</span></td>
               <td class="py-3.5 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
                 <div class="relative inline-block text-left dropdown-parent">
-                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
+                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#52607a] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
                     <i data-lucide="more-vertical" class="size-4"></i>
                   </button>
                   <div class="hidden row-menu absolute right-0 mt-1 w-40 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
@@ -1298,13 +1386,12 @@
         const tbody = document.getElementById("rbac-matrix-body");
         tbody.innerHTML = RBAC_GROUPS.map(g => `
           <tr class="bg-[#f8f9fc]">
-            <td colspan="6" class="px-5 py-2.5 text-[11px] font-bold uppercase tracking-wide text-[#4b5675] border-y border-[#e4e8f0]">${g.title}</td>
+            <td colspan="6" class="px-5 py-2.5 text-[12px] font-semibold text-[#52607a] border-y border-[#e4e8f0]">${g.title}</td>
           </tr>
           ${g.perms.map(p => `
             <tr class="hover:bg-[#fcfdfe]">
               <td class="px-5 py-2.5">
-                <div class="font-semibold text-[#111827]">${p.label}</div>
-                <div class="font-mono text-[11px] ${p.key.startsWith("mobile.") ? "text-[#2563eb] font-semibold" : "text-[#9aa3bf]"}">${p.key}</div>
+                <div class="font-semibold text-[#111827]" title="${p.key}">${p.label}</div>
               </td>
               ${ROLES_LIST.map(role => {
                 const checked = ROLE_PRESETS[role].includes(p.key);
@@ -1349,8 +1436,7 @@
                   <label class="flex items-start gap-2 cursor-pointer text-[12px]">
                     <input type="checkbox" name="${inputName}" data-group="${g.id}" value="${p.key}" ${activeSet.has(p.key) ? "checked" : ""} class="mt-0.5 rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0" />
                     <span class="min-w-0 leading-snug">
-                      <span class="block font-medium text-[#111827]">${p.label}</span>
-                      <span class="block font-mono text-[10px] ${p.key.startsWith("mobile.") ? "text-[#2563eb] font-semibold" : "text-[#9aa3bf]"}">${p.key}</span>
+                      <span class="block font-medium text-[#111827]" title="${p.key}">${p.label}</span>
                     </span>
                   </label>`).join("")}
               </div>
@@ -1563,17 +1649,17 @@
 
         const avatarEl = document.getElementById("detail-avatar");
         avatarEl.innerText = u.initials;
-        avatarEl.className = `size-14 rounded-full ${u.bgClass} text-white font-extrabold text-lg flex items-center justify-center select-none shadow-sm`;
+        avatarEl.className = "size-14 rounded-full bg-[#eef1f6] text-[#4b5675] font-bold text-lg flex items-center justify-center select-none";
 
         const roleBadge = document.getElementById("detail-role-badge");
         roleBadge.innerText = u.role;
-        roleBadge.className = `inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${ROLE_STYLE[u.role] || ROLE_STYLE.Driver}`;
+        roleBadge.className = "inline-flex items-center text-[12px] font-medium px-2 py-0.5 rounded-md border border-[#e4e8f0] text-[#4b5675]";
         document.getElementById("detail-role-text").innerText = (u.role === "Admin" ? "Tenant Administrator" : `${u.role} User`) + ` (${u.unit})`;
 
         const st = STATUS_STYLE[u.status] || STATUS_STYLE.Inactive;
         const statusPill = document.getElementById("detail-status");
         statusPill.innerText = u.status;
-        statusPill.className = `inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full ${st[0]}`;
+        statusPill.className = `inline-flex items-center text-[12.5px] font-medium ${st[2]}`;
         const statusDesc = document.getElementById("detail-status-desc");
         statusDesc.innerText = st[1];
         statusDesc.className = `text-xs font-semibold ${st[2]} mt-1`;
@@ -1583,11 +1669,11 @@
           const owned = g.perms.filter(p => permSet.has(p.key));
           if (!owned.length) return "";
           return `<div>
-            <p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf] mb-1">${g.title}</p>
+            <p class="text-[12px] font-semibold text-[#52607a] mb-1">${g.title}</p>
             <div class="flex flex-wrap gap-1">${owned.map(p => `<span class="px-2 py-0.5 text-[11px] font-medium rounded-md border ${g.tone}">${p.label}</span>`).join("")}</div>
           </div>`;
         }).filter(Boolean).join("");
-        document.getElementById("detail-permissions-list").innerHTML = groupsHtml || '<p class="text-xs text-[#9aa3bf]">Belum ada izin yang diberikan.</p>';
+        document.getElementById("detail-permissions-list").innerHTML = groupsHtml || '<p class="text-xs text-[#52607a]">Belum ada izin yang diberikan.</p>';
 
         modalDetail.classList.remove("hidden");
       }
@@ -1701,6 +1787,18 @@
       }
 
       renderUsers();
+    </script>
+    <script>
+      // Dropdown profil di header (sama dengan halaman admin lain)
+      (function () {
+        const btn = document.getElementById("user-menu-btn");
+        const menu = document.getElementById("user-dropdown");
+        btn?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          menu.classList.toggle("hidden");
+        });
+        document.addEventListener("click", () => menu?.classList.add("hidden"));
+      })();
     </script>
 </body>
 </html>

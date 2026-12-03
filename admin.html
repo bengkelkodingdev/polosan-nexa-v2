@@ -40,6 +40,18 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #9aa3bf;
       }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
     </style>
     <link rel="stylesheet" href="assets/sidebar.css" />
     <script src="assets/sidebar.js"></script>
@@ -90,7 +102,7 @@
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Ringkasan</p>
           <div class="space-y-1.5">
-            <a href="admin.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="layout-grid" class="size-4 shrink-0 text-white"></i>
               <span>Dashboard</span>
             </a>
@@ -200,14 +212,14 @@
           >
             <a
               href="index.html"
-              class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
               >FleetTrack</a
             >
             <i
               data-lucide="chevron-right"
               class="size-3 text-[#d0d6e8] stroke-[2.5]"
             ></i>
-            <span class="text-[#9aa3bf]">Admin</span>
+            <span class="text-[#52607a]">Admin</span>
             <i
               data-lucide="chevron-right"
               class="size-3 text-[#d0d6e8] stroke-[2.5]"
@@ -243,7 +255,7 @@
               class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors"
             >
               <div
-                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#16a34a] text-[11px] font-black text-white"
+                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white"
               >
                 AD
               </div>
@@ -251,7 +263,7 @@
                 <span class="text-[12.5px] font-bold text-[#111827]"
                   >Administrator</span
                 >
-                <span class="text-[10.5px] text-[#9aa3bf]">Admin</span>
+                <span class="text-[10.5px] text-[#52607a]">Admin</span>
               </div>
               <i
                 data-lucide="chevron-down"
@@ -262,7 +274,7 @@
             <!-- Dropdown Popover -->
             <div
               id="user-dropdown"
-              class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
             >
               <div class="px-4 py-2 border-b border-gray-100">
                 <p class="text-[11px] font-medium text-gray-400">
@@ -271,7 +283,7 @@
                 <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
               </div>
               <div
-                class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400"
+                class="px-3 py-2 text-[12px] font-semibold text-[#52607a]"
               >
                 Beralih Tampilan Role:
               </div>
@@ -322,82 +334,72 @@
       <!-- Page Body -->
       <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
         <!-- Page Header -->
-        <div class="flex items-start justify-between mb-5.5">
-          <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">
-              Dashboard Aset
-            </h1>
-            <p class="text-xs sm:text-sm text-gray-500 mt-1">
-              Kondisi armada, pengemudi, dan administrasi yang perlu ditindaklanjuti Admin
-            </p>
-          </div>
+        <div class="mb-6">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-[-0.01em] text-[#111827] text-balance">
+            Dashboard Aset
+          </h1>
+          <p class="text-[13px] sm:text-sm text-[#52607a] mt-1">
+            Kondisi armada, pengemudi, dan administrasi yang perlu ditindaklanjuti Admin
+          </p>
         </div>
 
         <!-- ─── 1. RINGKASAN SUMBER DAYA ─── -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
-          <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Total Mobil Dinas</p>
-              <i data-lucide="car-front" class="size-4 text-[#2563eb]"></i>
-            </div>
-            <div class="mt-3 flex items-end gap-2">
-              <p class="text-4xl font-extrabold tracking-tight text-[#111827]">42</p>
-              <p class="pb-1 text-xs text-[#9aa3bf]">unit aktif</p>
-            </div>
-            <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">36</b> Pool (GPS) · 6 Melekat</p>
-          </div>
+        <!-- Satu panel bergaris rambut; tiap sel menautkan ke halaman yang menindaklanjutinya -->
+        <section
+          aria-label="Ringkasan sumber daya"
+          class="grid grid-cols-2 xl:grid-cols-4 gap-px overflow-hidden rounded-xl border border-[#e4e8f0] bg-[#e4e8f0] mb-4"
+        >
+          <a href="admin-fleet.html" class="group bg-white px-4 sm:px-5 py-4 hover:bg-[#f9fafc] transition-colors">
+            <p class="text-[13px] font-medium text-[#4b5675]">Total mobil dinas</p>
+            <p class="mt-2 flex items-baseline gap-1.5">
+              <span class="text-[28px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">42</span>
+              <span class="text-[13px] text-[#52607a]">unit aktif</span>
+            </p>
+            <p class="mt-2.5 text-[12.5px] text-[#52607a] truncate"><b class="font-semibold text-[#111827] tabular-nums">36</b> Pool (GPS) · <b class="font-semibold text-[#111827] tabular-nums">6</b> Melekat</p>
+          </a>
 
-          <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Armada Tidak Siap Jalan</p>
-              <i data-lucide="shield-alert" class="size-4 text-[#dc2626]"></i>
-            </div>
-            <div class="mt-3 flex items-end gap-2">
-              <p class="text-4xl font-extrabold tracking-tight text-[#111827]">3</p>
-              <p class="pb-1 text-xs text-[#9aa3bf]">unit</p>
-            </div>
-            <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#dc2626]">Diblokir</b> · 3 belum dinilai</p>
-          </div>
+          <a href="admin-fleet.html" class="group bg-white px-4 sm:px-5 py-4 hover:bg-[#f9fafc] transition-colors">
+            <p class="text-[13px] font-medium text-[#4b5675]">Armada tidak siap jalan</p>
+            <p class="mt-2 flex items-baseline gap-1.5">
+              <span class="text-[28px] leading-none font-bold tracking-[-0.02em] text-[#dc2626] tabular-nums">3</span>
+              <span class="text-[13px] text-[#52607a]">unit diblokir</span>
+            </p>
+            <p class="mt-2.5 text-[12.5px] text-[#52607a] truncate">+ <b class="font-semibold text-[#111827] tabular-nums">3</b> belum dinilai hari ini</p>
+          </a>
 
-          <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Dokumen Perlu Perhatian</p>
-              <i data-lucide="file-warning" class="size-4 text-[#dc2626]"></i>
-            </div>
-            <div class="mt-3 flex items-end gap-2">
-              <p class="text-4xl font-extrabold tracking-tight text-[#111827]">4</p>
-              <p class="pb-1 text-xs text-[#9aa3bf]">dokumen</p>
-            </div>
-            <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#dc2626]">1 kedaluwarsa</b> · 3 habis ≤60 hari</p>
-          </div>
+          <a href="admin-fleet.html" class="group bg-white px-4 sm:px-5 py-4 hover:bg-[#f9fafc] transition-colors">
+            <p class="text-[13px] font-medium text-[#4b5675]">Dokumen perlu perhatian</p>
+            <p class="mt-2 flex items-baseline gap-1.5">
+              <span class="text-[28px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">4</span>
+              <span class="text-[13px] text-[#52607a]">dokumen</span>
+            </p>
+            <p class="mt-2.5 text-[12.5px] text-[#52607a] truncate"><b class="font-semibold text-[#dc2626]">1 kedaluwarsa</b> · 3 habis ≤60 hari</p>
+          </a>
 
-          <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Servis Jatuh Tempo</p>
-              <i data-lucide="wrench" class="size-4 text-[#d97706]"></i>
-            </div>
-            <div class="mt-3 flex items-end gap-2">
-              <p class="text-4xl font-extrabold tracking-tight text-[#111827]">5</p>
-              <p class="pb-1 text-xs text-[#9aa3bf]">jadwal</p>
-            </div>
-            <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#dc2626]">1 terlambat</b> · 4 dalam ≤30 hari</p>
-          </div>
-        </div>
+          <a href="admin-service.html" class="group bg-white px-4 sm:px-5 py-4 hover:bg-[#f9fafc] transition-colors">
+            <p class="text-[13px] font-medium text-[#4b5675]">Servis jatuh tempo</p>
+            <p class="mt-2 flex items-baseline gap-1.5">
+              <span class="text-[28px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">5</span>
+              <span class="text-[13px] text-[#52607a]">jadwal</span>
+            </p>
+            <p class="mt-2.5 text-[12.5px] text-[#52607a] truncate"><b class="font-semibold text-[#dc2626]">1 terlambat</b> · 4 dalam ≤30 hari</p>
+          </a>
+        </section>
 
         <!-- ─── 2. KONDISI ARMADA + TINDAK LANJUT ADMIN ─── -->
-        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 mb-4">
-        <div class="xl:col-span-2 bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs">
+        <div class="grid grid-cols-1 xl:grid-cols-5 gap-4 mb-4">
+        <div class="xl:col-span-3 bg-white border border-[#e4e8f0] rounded-xl p-5 flex flex-col">
           <div class="mb-5">
             <h2 class="text-[14px] font-bold text-[#111827]">Kondisi &amp; Administrasi Armada</h2>
-            <p class="text-[12px] text-[#9aa3bf] mt-0.5">Status kesiapan 4-level seluruh mobil dinas</p>
+            <p class="text-[12px] text-[#52607a] mt-0.5">Status kesiapan 4-level seluruh mobil dinas</p>
           </div>
 
-          <div class="flex flex-col md:flex-row items-center gap-6">
+          <div class="flex-1 flex flex-col md:flex-row items-center gap-8">
             <div class="relative w-48 h-48 shrink-0 flex items-center justify-center">
               <div id="role-donut-chart" class="w-full h-full"></div>
               <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                 <span id="donut-center-value" class="text-[28px] font-extrabold text-[#111827] leading-none tracking-[-1px] transition-colors duration-200">42</span>
-                <span id="donut-center-label" class="text-[11px] font-medium text-[#9aa3bf] mt-0.5 max-w-[5.5rem] text-center leading-tight">Total Armada</span>
+                <span id="donut-center-label" class="text-[11px] font-medium text-[#52607a] mt-0.5 max-w-[5.5rem] text-center leading-tight">Total Armada</span>
               </div>
             </div>
 
@@ -414,7 +416,7 @@
                   <div class="h-full bg-[#16a34a] rounded-full" style="width: 67%"></div>
                 </div>
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-[#9aa3bf]">24 Pool · 4 Melekat</span>
+                  <span class="text-[#52607a]">24 Pool · 4 Melekat</span>
                   <span class="font-bold text-[#16a34a]">67%</span>
                 </div>
               </div>
@@ -431,7 +433,7 @@
                   <div class="h-full bg-[#f59e0b] rounded-full" style="width: 19%"></div>
                 </div>
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-[#9aa3bf]">Boleh jalan, perlu tindak lanjut</span>
+                  <span class="text-[#52607a]">Boleh jalan, perlu tindak lanjut</span>
                   <span class="font-bold text-[#f59e0b]">19%</span>
                 </div>
               </div>
@@ -448,7 +450,7 @@
                   <div class="h-full bg-[#dc2626] rounded-full" style="width: 7%"></div>
                 </div>
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-[#9aa3bf]">Diblokir dari penugasan</span>
+                  <span class="text-[#52607a]">Diblokir dari penugasan</span>
                   <span class="font-bold text-[#dc2626]">7%</span>
                 </div>
               </div>
@@ -465,196 +467,212 @@
                   <div class="h-full bg-[#94a3b8] rounded-full" style="width: 7%"></div>
                 </div>
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-[#9aa3bf]">Belum ada checklist hari ini</span>
+                  <span class="text-[#52607a]">Belum ada checklist hari ini</span>
                   <span class="font-bold text-[#94a3b8]">7%</span>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs flex flex-col">
-          <div class="mb-4">
-            <h2 class="text-[14px] font-bold text-[#111827]">Tindak Lanjut Admin</h2>
-            <p class="text-[12px] text-[#9aa3bf] mt-0.5">Urut dari yang paling mendesak</p>
-          </div>
-          <div class="flex-1 flex flex-col divide-y divide-[#e4e8f0]">
-            <a href="admin-fleet.html" class="group flex items-center gap-3 flex-1 py-3">
-              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#fef2f2"><i data-lucide="shield-alert" class="size-4" style="color:#dc2626"></i></span>
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Kendaraan Diblokir</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">B 7720 SDA · rem gagal pra-trip</span></span>
-              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#fef2f2;color:#dc2626">3</span>
-              <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
-            </a>
-            <a href="admin-fleet.html" class="group flex items-center gap-3 flex-1 py-3">
-              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#fef2f2"><i data-lucide="file-warning" class="size-4" style="color:#dc2626"></i></span>
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Dokumen Kedaluwarsa</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">KIR B 1190 HJK habis 18 Nov 2026</span></span>
-              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#fef2f2;color:#dc2626">1</span>
-              <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
-            </a>
-            <a href="admin-repair.html" class="group flex items-center gap-3 flex-1 py-3">
-              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#fffbeb"><i data-lucide="wrench" class="size-4" style="color:#d97706"></i></span>
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Perbaikan Menunggu Approval Admin</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">Diajukan Manager · B 1234 XY &amp; B 7720 SDA</span></span>
-              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#fffbeb;color:#d97706">2</span>
-              <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
-            </a>
-            <a href="admin-driver.html" class="group flex items-center gap-3 flex-1 py-3">
-              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#f5f3ff"><i data-lucide="id-card" class="size-4" style="color:#7c3aed"></i></span>
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Verifikasi Dokumen Driver</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">Unggahan dari aplikasi mobile</span></span>
-              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#f5f3ff;color:#7c3aed">3</span>
-              <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
-            </a>
-            <a href="admin-service.html" class="group flex items-center gap-3 flex-1 py-3">
-              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#eff6ff"><i data-lucide="receipt" class="size-4" style="color:#2563eb"></i></span>
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Servis Berkala Menunggu Accept Admin</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">B 8812 FAD · nota &amp; Check Service Manager</span></span>
-              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#eff6ff;color:#2563eb">2</span>
-              <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
-            </a>
-            <a href="admin-mutation.html" class="group flex items-center gap-3 flex-1 py-3">
-              <span class="flex size-9 shrink-0 items-center justify-center rounded-lg" style="background:#f0fdf4"><i data-lucide="arrow-left-right" class="size-4" style="color:#16a34a"></i></span>
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-[#111827] truncate">Mutasi Menunggu Persetujuan Executive</span><span class="block text-[11.5px] text-[#9aa3bf] truncate">B 1190 HJK · penghapusan aset</span></span>
-              <span class="rounded-full px-2 py-0.5 text-[10.5px] font-bold" style="background:#f0fdf4;color:#16a34a">1</span>
-              <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
-            </a>
-          </div>
-        </div>
+
+          <!-- Antrean kerja Admin: warna = tingkat urgensi, bukan kategori -->
+          <section class="xl:col-span-2 bg-white border border-[#e4e8f0] rounded-xl flex flex-col">
+            <div class="px-5 pt-4 pb-3">
+              <h2 class="text-[14px] font-bold text-[#111827]">Tindak Lanjut Admin</h2>
+              <p class="text-[12.5px] text-[#52607a] mt-0.5">Urut dari yang paling mendesak</p>
+            </div>
+            <div class="flex-1 flex flex-col divide-y divide-[#eef1f6] border-t border-[#eef1f6]">
+              <a href="admin-fleet.html" class="group flex flex-1 items-center gap-3 px-5 py-3 hover:bg-[#f9fafc] transition-colors">
+                <i data-lucide="shield-alert" class="size-4 shrink-0 text-[#dc2626]"></i>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[13px] font-semibold leading-snug text-[#111827]">Kendaraan Diblokir</span>
+                  <span class="block text-[12px] text-[#52607a] truncate">B 7720 SDA · rem gagal pra-trip</span>
+                </span>
+                <span class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#fef2f2] text-[#dc2626]">3</span>
+                <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
+              </a>
+              <a href="admin-fleet.html" class="group flex flex-1 items-center gap-3 px-5 py-3 hover:bg-[#f9fafc] transition-colors">
+                <i data-lucide="file-warning" class="size-4 shrink-0 text-[#dc2626]"></i>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[13px] font-semibold leading-snug text-[#111827]">Dokumen Kedaluwarsa</span>
+                  <span class="block text-[12px] text-[#52607a] truncate">KIR B 1190 HJK habis 18 Nov 2026</span>
+                </span>
+                <span class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#fef2f2] text-[#dc2626]">1</span>
+                <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
+              </a>
+              <a href="admin-repair.html" class="group flex flex-1 items-center gap-3 px-5 py-3 hover:bg-[#f9fafc] transition-colors">
+                <i data-lucide="wrench" class="size-4 shrink-0 text-[#d97706]"></i>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[13px] font-semibold leading-snug text-[#111827]">Perbaikan Menunggu Approval Admin</span>
+                  <span class="block text-[12px] text-[#52607a] truncate">Diajukan Manager · B 1234 XY &amp; B 7720 SDA</span>
+                </span>
+                <span class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#fffbeb] text-[#d97706]">2</span>
+                <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
+              </a>
+              <a href="admin-driver.html" class="group flex flex-1 items-center gap-3 px-5 py-3 hover:bg-[#f9fafc] transition-colors">
+                <i data-lucide="id-card" class="size-4 shrink-0 text-[#d97706]"></i>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[13px] font-semibold leading-snug text-[#111827]">Verifikasi Dokumen Driver</span>
+                  <span class="block text-[12px] text-[#52607a] truncate">Unggahan dari aplikasi mobile</span>
+                </span>
+                <span class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#fffbeb] text-[#d97706]">3</span>
+                <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
+              </a>
+              <a href="admin-service.html" class="group flex flex-1 items-center gap-3 px-5 py-3 hover:bg-[#f9fafc] transition-colors">
+                <i data-lucide="receipt" class="size-4 shrink-0 text-[#d97706]"></i>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[13px] font-semibold leading-snug text-[#111827]">Servis Berkala Menunggu Accept Admin</span>
+                  <span class="block text-[12px] text-[#52607a] truncate">B 8812 FAD · nota &amp; Check Service Manager</span>
+                </span>
+                <span class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#fffbeb] text-[#d97706]">2</span>
+                <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
+              </a>
+              <a href="admin-mutation.html" class="group flex flex-1 items-center gap-3 px-5 py-3 hover:bg-[#f9fafc] transition-colors">
+                <i data-lucide="arrow-left-right" class="size-4 shrink-0 text-[#9aa3bf]"></i>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[13px] font-semibold leading-snug text-[#111827]">Mutasi Menunggu Persetujuan Executive</span>
+                  <span class="block text-[12px] text-[#52607a] truncate">B 1190 HJK · penghapusan aset</span>
+                </span>
+                <span class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#f1f3f9] text-[#4b5675]">1</span>
+                <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
+              </a>
+            </div>
+          </section>
         </div>
 
         <!-- ─── 3. JATUH TEMPO + KONDISI PENGEMUDI ─── -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs flex flex-col">
-          <div class="px-5 py-4 border-b border-[#e4e8f0] flex items-center justify-between">
-            <div>
-              <h2 class="text-[14px] font-bold text-[#111827]">Jatuh Tempo Dokumen &amp; Servis</h2>
-              <p class="text-[12px] text-[#9aa3bf] mt-0.5">Kendaraan yang perlu diurus dalam 60 hari</p>
-            </div>
-            <a href="admin-fleet.html" class="flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline">
-              Lihat Armada <i data-lucide="chevron-right" class="size-3.5"></i>
-            </a>
-          </div>
-          <div class="flex-1 divide-y divide-[#e4e8f0]">
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>B 1190 HJK · Toyota Hiace Commuter</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">KIR sudah kedaluwarsa, kendaraan otomatis tidak siap jalan</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">18 Nov 2026</p>
+          <section class="bg-white border border-[#e4e8f0] rounded-xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-[#e4e8f0] flex items-start justify-between gap-4">
+              <div>
+                <h2 class="text-[14px] font-bold text-[#111827]">Jatuh Tempo Dokumen &amp; Servis</h2>
+                <p class="text-[12.5px] text-[#52607a] mt-0.5">Kendaraan yang perlu diurus dalam 60 hari</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fef2f2] text-[#dc2626]">Kedaluwarsa</span>
+              <a href="admin-fleet.html" class="shrink-0 flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline underline-offset-2">
+                Lihat Armada <i data-lucide="chevron-right" class="size-3.5"></i>
+              </a>
             </div>
+            <ul class="flex-1 divide-y divide-[#eef1f6]">
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">B 1190 HJK · Toyota Hiace Commuter</p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">KIR sudah kedaluwarsa, kendaraan otomatis tidak siap jalan</p>
+                </div>
+                <div class="shrink-0 text-right">
+                  <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#fef2f2] text-[#dc2626]">Kedaluwarsa</span>
+                  <p class="mt-1 text-[11.5px] text-[#52607a] tabular-nums">18 Nov 2026</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">B 6602 TRE · Toyota Innova Zenix</p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">Servis berkala terlambat 23 hari · pemegang: Kepala Biro Umum</p>
+                </div>
+                <div class="shrink-0 text-right">
+                  <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#fef2f2] text-[#dc2626]">Terlambat</span>
+                  <p class="mt-1 text-[11.5px] text-[#52607a] tabular-nums">03 Nov 2026</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#f59e0b] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">B 8812 FAD · Toyota Hiace Premio</p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">Servis berkala 62.000 km</p>
+                </div>
+                <div class="shrink-0 text-right">
+                  <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#fffbeb] text-[#d97706] tabular-nums">9 hari</span>
+                  <p class="mt-1 text-[11.5px] text-[#52607a] tabular-nums">04 Des 2026</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#f59e0b] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">B 4470 UVW · Hino RK8</p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">Pajak tahunan</p>
+                </div>
+                <div class="shrink-0 text-right">
+                  <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#fffbeb] text-[#d97706] tabular-nums">21 hari</span>
+                  <p class="mt-1 text-[11.5px] text-[#52607a] tabular-nums">16 Des 2026</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#f59e0b] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">B 3307 KLM · Toyota Camry</p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">Asuransi kendaraan</p>
+                </div>
+                <div class="shrink-0 text-right">
+                  <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#fffbeb] text-[#d97706] tabular-nums">38 hari</span>
+                  <p class="mt-1 text-[11.5px] text-[#52607a] tabular-nums">02 Jan 2027</p>
+                </div>
+              </li>
+            </ul>
+            <div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center gap-1.5 shrink-0">
+              <i data-lucide="bell" class="size-3.5 text-[#9aa3bf]"></i>
+              <p class="text-[12px] text-[#52607a]">Pengingat otomatis <span class="font-semibold text-[#4b5675]">60 hari</span> sebelum jatuh tempo</p>
+            </div>
+          </section>
 
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>B 6602 TRE · Toyota Innova Zenix</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">Servis berkala terlambat 23 hari · pemegang: Kepala Biro Umum</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">03 Nov 2026</p>
+          <section class="bg-white border border-[#e4e8f0] rounded-xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-[#e4e8f0] flex items-start justify-between gap-4">
+              <div>
+                <h2 class="text-[14px] font-bold text-[#111827]">Kondisi &amp; Administrasi Pengemudi</h2>
+                <p class="text-[12.5px] text-[#52607a] mt-0.5">SIM, MCU, dan dokumen dari aplikasi mobile</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fef2f2] text-[#dc2626]">Terlambat</span>
+              <a href="admin-driver.html" class="shrink-0 flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline underline-offset-2">
+                Lihat Driver <i data-lucide="chevron-right" class="size-3.5"></i>
+              </a>
             </div>
-
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#f59e0b] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>B 8812 FAD · Toyota Hiace Premio</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">Servis berkala 62.000 km</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">04 Des 2026</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fffbeb] text-[#d97706]">9 hari</span>
+            <ul class="flex-1 divide-y divide-[#eef1f6]">
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">Dedi Wahyu <span class="ml-1 font-mono text-[11px] font-normal text-[#52607a]">DRV-004</span></p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">SIM B2 kedaluwarsa sejak 14 Mar 2026 · MCU belum ada</p>
+                </div>
+                <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#fef2f2] text-[#dc2626]">Tidak Siap</span>
+              </li>
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">Budi Setiadi <span class="ml-1 font-mono text-[11px] font-normal text-[#52607a]">DRV-002</span></p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">SIM A kedaluwarsa sejak 04 Sep 2026 · perpanjangan sudah diunggah, menunggu verifikasi</p>
+                </div>
+                <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#fffbeb] text-[#d97706]">Verifikasi</span>
+              </li>
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#f59e0b] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">Ahmad Fauzi <span class="ml-1 font-mono text-[11px] font-normal text-[#52607a]">DRV-003</span></p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">MCU berakhir 15 Des 2026</p>
+                </div>
+                <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#fffbeb] text-[#d97706] tabular-nums">20 hari</span>
+              </li>
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#16a34a] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">Supardi Ardiansyah <span class="ml-1 font-mono text-[11px] font-normal text-[#52607a]">DRV-001</span></p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">SIM &amp; MCU berlaku · 14 perjalanan bulan ini</p>
+                </div>
+                <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#f0fdf4] text-[#16a34a]">Lengkap</span>
+              </li>
+              <li class="flex items-start gap-3 px-5 py-3">
+                <span class="size-2 rounded-full bg-[#16a34a] shrink-0 mt-[7px]"></span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-[13px] font-semibold text-[#111827] leading-snug">Gita Rahayu <span class="ml-1 font-mono text-[11px] font-normal text-[#52607a]">DRV-005</span></p>
+                  <p class="text-[12.5px] text-[#4b5675] mt-0.5">SIM &amp; MCU berlaku · 9 perjalanan bulan ini</p>
+                </div>
+                <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#f0fdf4] text-[#16a34a]">Lengkap</span>
+              </li>
+            </ul>
+            <div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center gap-1.5 shrink-0">
+              <i data-lucide="users" class="size-3.5 text-[#9aa3bf]"></i>
+              <p class="text-[12px] text-[#52607a]"><span class="font-semibold text-[#4b5675] tabular-nums">48</span> driver aktif · 38 siap bertugas</p>
             </div>
-
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#f59e0b] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>B 4470 UVW · Hino RK8</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">Pajak tahunan</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">16 Des 2026</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fffbeb] text-[#d97706]">21 hari</span>
-            </div>
-
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#f59e0b] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>B 3307 KLM · Toyota Camry</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">Asuransi kendaraan</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">02 Jan 2027</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fffbeb] text-[#d97706]">38 hari</span>
-            </div>
-
-          </div>
-          <div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center justify-center gap-1.5 shrink-0">
-            <i data-lucide="bell" class="size-3 text-[#9aa3bf]"></i>
-            <p class="text-[11.5px] text-[#9aa3bf]">Pengingat otomatis <span class="font-semibold text-[#4b5675]">60 hari</span> sebelum jatuh tempo</p>
-          </div>
-        </div>
-
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs flex flex-col">
-          <div class="px-5 py-4 border-b border-[#e4e8f0] flex items-center justify-between">
-            <div>
-              <h2 class="text-[14px] font-bold text-[#111827]">Kondisi &amp; Administrasi Pengemudi</h2>
-              <p class="text-[12px] text-[#9aa3bf] mt-0.5">SIM, MCU, dan dokumen dari aplikasi mobile</p>
-            </div>
-            <a href="admin-driver.html" class="flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline">
-              Lihat Driver <i data-lucide="chevron-right" class="size-3.5"></i>
-            </a>
-          </div>
-          <div class="flex-1 divide-y divide-[#e4e8f0]">
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Dedi Wahyu</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">SIM B2 kedaluwarsa sejak 14 Mar 2026 · MCU belum ada</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">DRV-004</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fef2f2] text-[#dc2626]">Tidak Siap</span>
-            </div>
-
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Budi Setiadi</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">SIM A kedaluwarsa sejak 04 Sep 2026 · perpanjangan sudah diunggah, menunggu verifikasi</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">DRV-002</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f5f3ff] text-[#7c3aed]">Verifikasi</span>
-            </div>
-
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#f59e0b] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Ahmad Fauzi</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">MCU berakhir 15 Des 2026</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">DRV-003</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fffbeb] text-[#d97706]">20 hari</span>
-            </div>
-
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#16a34a] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Supardi Ardiansyah</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">SIM & MCU berlaku · 14 perjalanan bulan ini</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">DRV-001</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f0fdf4] text-[#16a34a]">Lengkap</span>
-            </div>
-
-            <div class="flex items-start gap-2.5 px-5 py-3.25 hover:bg-[#f9fafc] transition-colors">
-              <span class="size-2 rounded-full bg-[#16a34a] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Gita Rahayu</strong></p>
-                <p class="text-[12px] text-[#4b5675] mt-0.5">SIM & MCU berlaku · 9 perjalanan bulan ini</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">DRV-005</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f0fdf4] text-[#16a34a]">Lengkap</span>
-            </div>
-
-          </div>
-          <div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center justify-center gap-1.5 shrink-0">
-            <i data-lucide="users" class="size-3 text-[#9aa3bf]"></i>
-            <p class="text-[11.5px] text-[#9aa3bf]"><span class="font-semibold text-[#4b5675]">48</span> driver aktif · 38 siap bertugas</p>
-          </div>
-        </div>
+          </section>
         </div>
       </main>
     </div>
@@ -801,6 +819,7 @@
         donutOptions,
       );
       donutChart.render();
+
     </script>
 </body>
 </html>

@@ -39,6 +39,18 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #9aa3bf;
       }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
     </style>
     <link rel="stylesheet" href="assets/sidebar.css" />
     <script src="assets/sidebar.js"></script>
@@ -102,7 +114,7 @@
               <i data-lucide="truck" class="size-4 shrink-0"></i>
               <span>Data Mobil Dinas</span>
             </a>
-            <a href="admin-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="users" class="size-4 shrink-0 text-white"></i>
               <span>Data Driver</span>
             </a>
@@ -197,7 +209,7 @@
           >
             <a
               href="index.html"
-              class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
               >FleetTrack</a
             >
             <i
@@ -206,7 +218,7 @@
             ></i>
             <a
               href="admin.html"
-              class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
               >Admin</a
             >
             <i
@@ -245,7 +257,7 @@
               class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors"
             >
               <div
-                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#16a34a] text-[11px] font-black text-white"
+                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white"
               >
                 AD
               </div>
@@ -253,7 +265,7 @@
                 <span class="text-[12.5px] font-bold text-[#111827]"
                   >Administrator</span
                 >
-                <span class="text-[10.5px] text-[#9aa3bf]">Admin</span>
+                <span class="text-[10.5px] text-[#52607a]">Admin</span>
               </div>
               <i
                 data-lucide="chevron-down"
@@ -263,7 +275,7 @@
 
             <div
               id="user-dropdown"
-              class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
             >
               <div class="px-4 py-2 border-b border-gray-100">
                 <p class="text-[11px] font-medium text-gray-400">
@@ -272,7 +284,7 @@
                 <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
               </div>
               <div
-                class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400"
+                class="px-3 py-2 text-[12px] font-semibold text-[#52607a]"
               >
                 Beralih Tampilan Role:
               </div>
@@ -333,7 +345,7 @@
 
         <!-- Data Table Card Container -->
         <div
-          class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden"
+          class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden"
         >
           <!-- Table Toolbar -->
           <div
@@ -393,7 +405,7 @@
               >
                 <i data-lucide="file-check-2" class="size-4"></i>
                 <span>Verifikasi Dokumen</span>
-                <span class="rounded-full bg-[#f5f3ff] px-1.5 py-0.5 text-[10.5px] font-bold text-[#7c3aed]">3</span>
+                <span class="rounded-md bg-[#f1f3f9] px-1.5 py-0.5 text-[11.5px] font-semibold text-[#4b5675] tabular-nums">3</span>
               </button>
 
               <button
@@ -418,15 +430,15 @@
                       class="rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
                     />
                   </th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] w-14">No</th>
-                  <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Nama Lengkap</th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">SIM Dimiliki</th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Nomor HP</th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Masa Berlaku SIM</th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Armada Terplot</th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Kesehatan Pra-Trip</th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Status Akun</th>
-                  <th class="py-3 pr-5 pl-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right w-20">Aksi</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] w-14">No</th>
+                  <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Nama Lengkap</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">SIM Dimiliki</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Nomor HP</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Masa Berlaku SIM</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Armada Terplot</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Kesehatan Pra-Trip</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Status Akun</th>
+                  <th class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-20">Aksi</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#f1f3f9] text-[13px]" id="table-body"></tbody>
@@ -471,28 +483,28 @@
             <p class="text-sm text-[#52607a] mt-1">Informasi lengkap driver</p>
           </div>
 
-          <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+          <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
             <div class="flex flex-col md:flex-row">
               <!-- Kiri: profil -->
               <aside class="md:w-72 shrink-0 p-6 border-b md:border-b-0 md:border-r border-[#e4e8f0] flex flex-col items-center">
                 <img id="d-photo" alt="Foto driver" class="size-32 rounded-full object-cover border-4 border-white shadow-md ring-1 ring-[#e4e8f0]">
                 <h2 id="d-name" class="mt-4 text-lg font-bold text-[#111827] text-center">-</h2>
-                <p id="d-code" class="mt-1 font-mono text-[12px] text-[#9aa3bf]">DRV-000</p>
+                <p id="d-code" class="mt-1 font-mono text-[12px] text-[#52607a]">DRV-000</p>
                 <span id="d-status" class="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold px-3 py-1 rounded-full">-</span>
                 <div class="w-full mt-5 pt-5 border-t border-[#e4e8f0] space-y-3">
                   <div class="rounded-lg border border-[#e4e8f0] p-3">
                     <div class="flex items-center justify-between gap-2">
-                      <p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Armada Terplot</p>
+                      <p class="text-[12px] font-semibold text-[#52607a]">Armada Terplot</p>
                       <button type="button" onclick="openPlotModal()" class="text-[11px] font-semibold text-[#2563eb] hover:underline">Atur Plotting</button>
                     </div>
                     <p class="mt-1.5 flex items-center gap-2 text-[13px] font-semibold text-[#2563eb]"><i data-lucide="truck" class="size-4 shrink-0"></i><span id="d-vehicle" class="truncate">-</span></p>
                   </div>
                   <div class="rounded-lg border border-[#e4e8f0] p-3">
-                    <p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Kesehatan Pra-Trip</p>
+                    <p class="text-[12px] font-semibold text-[#52607a]">Kesehatan Pra-Trip</p>
                     <div id="d-health-status" class="mt-1.5"></div>
                   </div>
                   <div class="rounded-lg border border-[#e4e8f0] p-3">
-                    <p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Jumlah Insiden</p>
+                    <p class="text-[12px] font-semibold text-[#52607a]">Jumlah Insiden</p>
                     <p id="d-incidents" class="mt-1.5 flex items-center gap-2 text-[14px] font-bold text-[#dc2626]"></p>
                   </div>
                 </div>
@@ -502,40 +514,40 @@
               <div class="flex-1 min-w-0 divide-y divide-[#e4e8f0]">
                 <section class="p-6">
                   <div class="flex items-center justify-between">
-                    <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="id-card" class="size-4"></i>Informasi SIM (Multiple Lisensi)</h3>
-                    <span class="text-xs text-[#9aa3bf]" id="d-sim-count">0 SIM</span>
+                    <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="id-card" class="size-4"></i>Informasi SIM (Multiple Lisensi)</h3>
+                    <span class="text-xs text-[#52607a]" id="d-sim-count">0 SIM</span>
                   </div>
                   <div id="d-sims-list" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                   <div class="mt-4 pt-4 border-t border-[#f1f3f9] grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Tanggal Bergabung</p><p id="d-join" class="mt-1 text-[14px] font-semibold text-[#111827]">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Status MCU</p><p id="d-mcu" class="mt-1 text-[14px] font-semibold text-[#111827]">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">Tanggal Bergabung</p><p id="d-join" class="mt-1 text-[14px] font-semibold text-[#111827]">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">Status MCU</p><p id="d-mcu" class="mt-1 text-[14px] font-semibold text-[#111827]">-</p></div>
                   </div>
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="phone" class="size-4"></i>Informasi Kontak &amp; Domisili</h3>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="phone" class="size-4"></i>Informasi Kontak &amp; Domisili</h3>
                   <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
-                    <div class="flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="phone" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#9aa3bf]">Nomor Telepon</p><p id="d-phone" class="text-[15px] font-semibold text-[#111827]">-</p></div></div>
-                    <div class="flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="mail" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#9aa3bf]">Email</p><p id="d-email" class="text-[15px] font-semibold text-[#111827] truncate">-</p></div></div>
-                    <div class="sm:col-span-2 flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="map-pin" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#9aa3bf]">Alamat Domisili</p><p id="d-address" class="text-[15px] font-semibold text-[#111827]">-</p></div></div>
+                    <div class="flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="phone" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#52607a]">Nomor Telepon</p><p id="d-phone" class="text-[15px] font-semibold text-[#111827]">-</p></div></div>
+                    <div class="flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="mail" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#52607a]">Email</p><p id="d-email" class="text-[15px] font-semibold text-[#111827] truncate">-</p></div></div>
+                    <div class="sm:col-span-2 flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="map-pin" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#52607a]">Alamat Domisili</p><p id="d-address" class="text-[15px] font-semibold text-[#111827]">-</p></div></div>
                   </div>
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="briefcase" class="size-4"></i>Kepegawaian &amp; Penugasan</h3>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="briefcase" class="size-4"></i>Kepegawaian &amp; Penugasan</h3>
                   <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">No. Pegawai</p><p id="d-nip" class="mt-1 text-[15px] font-semibold text-[#111827] font-mono">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Unit Kerja</p><p id="d-unit" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Tipe Penugasan</p><p id="d-assign" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">No. Pegawai</p><p id="d-nip" class="mt-1 text-[15px] font-semibold text-[#111827] font-mono">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">Unit Kerja</p><p id="d-unit" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">Tipe Penugasan</p><p id="d-assign" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
                   </div>
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="folder-open" class="size-4"></i>Dokumen</h3>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="folder-open" class="size-4"></i>Dokumen</h3>
                   <div class="mt-4 overflow-hidden rounded-xl border border-[#e4e8f0]">
                     <table class="w-full text-left text-[12.5px]">
                       <thead class="bg-[#f8f9fc]"><tr>
-                        <th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Dokumen</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Berlaku Sampai</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Sumber</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf] text-right">Status</th>
+                        <th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Dokumen</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Berlaku Sampai</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Sumber</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a] text-right">Status</th>
                       </tr></thead>
                       <tbody id="d-docs" class="divide-y divide-[#f1f3f9]"></tbody>
                     </table>
@@ -543,11 +555,11 @@
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="history" class="size-4"></i>Riwayat Mobil yang Dipakai</h3>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="history" class="size-4"></i>Riwayat Mobil yang Dipakai</h3>
                   <div class="mt-4 overflow-x-auto rounded-xl border border-[#e4e8f0]">
                     <table class="w-full text-left text-[12.5px] min-w-[520px]">
                       <thead class="bg-[#f8f9fc]"><tr>
-                        <th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tanggal</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Kendaraan</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tujuan / Jarak</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Temuan</th>
+                        <th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Tanggal</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Kendaraan</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Tujuan / Jarak</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Temuan</th>
                       </tr></thead>
                       <tbody id="d-trips" class="divide-y divide-[#f1f3f9]"></tbody>
                     </table>
@@ -555,8 +567,8 @@
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="bar-chart-3" class="size-4"></i>Performa &amp; Keamanan</h3>
-                  <p class="mt-3 text-[13px] text-[#9aa3bf]">Belum ada data performa untuk driver ini.</p>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="bar-chart-3" class="size-4"></i>Performa &amp; Keamanan</h3>
+                  <p class="mt-3 text-[13px] text-[#52607a]">Belum ada data performa untuk driver ini.</p>
                 </section>
               </div>
             </div>
@@ -576,11 +588,11 @@
     <!-- ─── MODAL: WIZARD TAMBAH / EDIT DRIVER ─── -->
     <div id="form-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
       <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closeFormModal()"></div>
-      <div class="relative w-full max-w-xl max-h-[92vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] z-10 animate-fade-in overflow-hidden">
+      <div class="relative w-full max-w-xl max-h-[92vh] flex flex-col bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 animate-fade-in overflow-hidden">
         <div class="flex items-start justify-between px-6 pt-5 pb-4 border-b border-[#e4e8f0] shrink-0">
           <div>
             <h3 id="modal-title" class="text-lg font-bold text-[#111827]">Tambah Driver</h3>
-            <p id="modal-sub" class="text-[13px] text-[#9aa3bf] mt-0.5">Wizard pendaftaran data driver</p>
+            <p id="modal-sub" class="text-[13px] text-[#52607a] mt-0.5">Wizard pendaftaran data driver</p>
           </div>
           <button onclick="closeFormModal()" class="text-[#52607a] hover:text-[#111827] p-1"><i data-lucide="x" class="size-5"></i></button>
         </div>
@@ -591,19 +603,19 @@
             <li>
               <button type="button" onclick="goDriverStep(1)" class="w-full flex items-center gap-2 text-left">
                 <span id="dstep-dot-1" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
-                <span class="min-w-0"><span id="dstep-lbl-1" class="block font-bold truncate">Akun &amp; Foto</span><span class="block text-[10px] text-[#9aa3bf] truncate">Identitas login</span></span>
+                <span class="min-w-0"><span id="dstep-lbl-1" class="block font-bold truncate">Akun &amp; Foto</span><span class="block text-[10px] text-[#52607a] truncate">Identitas login</span></span>
               </button>
             </li>
             <li>
               <button type="button" onclick="goDriverStep(2)" class="w-full flex items-center gap-2 text-left">
                 <span id="dstep-dot-2" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
-                <span class="min-w-0"><span id="dstep-lbl-2" class="block font-bold truncate">Kontak &amp; Unit</span><span class="block text-[10px] text-[#9aa3bf] truncate">Domisili &amp; NIP</span></span>
+                <span class="min-w-0"><span id="dstep-lbl-2" class="block font-bold truncate">Kontak &amp; Unit</span><span class="block text-[10px] text-[#52607a] truncate">Domisili &amp; NIP</span></span>
               </button>
             </li>
             <li>
               <button type="button" onclick="goDriverStep(3)" class="w-full flex items-center gap-2 text-left">
                 <span id="dstep-dot-3" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
-                <span class="min-w-0"><span id="dstep-lbl-3" class="block font-bold truncate">SIM &amp; Plotting</span><span class="block text-[10px] text-[#9aa3bf] truncate">Multiple SIM &amp; Armada</span></span>
+                <span class="min-w-0"><span id="dstep-lbl-3" class="block font-bold truncate">SIM &amp; Plotting</span><span class="block text-[10px] text-[#52607a] truncate">Multiple SIM &amp; Armada</span></span>
               </button>
             </li>
           </ol>
@@ -615,7 +627,7 @@
             <div id="driver-step-1" class="space-y-4">
               <div class="flex justify-center">
                 <button type="button" id="avatar-box" onclick="pickPhoto()" title="Klik untuk unggah foto"
-                  class="relative size-24 rounded-full border-2 border-dashed border-[#c9d0e4] bg-[#f8f9fc] hover:border-[#2563eb] text-[#9aa3bf] flex flex-col items-center justify-center text-[12px] font-medium overflow-hidden transition-colors">
+                  class="relative size-24 rounded-full border-2 border-dashed border-[#c9d0e4] bg-[#f8f9fc] hover:border-[#2563eb] text-[#52607a] flex flex-col items-center justify-center text-[12px] font-medium overflow-hidden transition-colors">
                   <i data-lucide="camera" class="size-5 mb-0.5"></i><span>Upload</span>
                 </button>
               </div>
@@ -690,7 +702,7 @@
                 <div class="flex items-center justify-between mb-2">
                   <div>
                     <p class="text-[12.5px] font-bold text-[#111827]">Lisensi SIM (Multiple Input)</p>
-                    <p class="text-[11px] text-[#9aa3bf]">Driver dapat memiliki lebih dari 1 tipe SIM (mis. SIM A &amp; SIM B2)</p>
+                    <p class="text-[11px] text-[#52607a]">Driver dapat memiliki lebih dari 1 tipe SIM (mis. SIM A &amp; SIM B2)</p>
                   </div>
                   <button type="button" onclick="addSimRow()" class="h-8 px-3 rounded-lg bg-[#eff6ff] text-[#2563eb] hover:bg-blue-100 text-xs font-semibold flex items-center gap-1 shrink-0">
                     <i data-lucide="plus" class="size-3.5"></i> Tambah SIM
@@ -712,7 +724,7 @@
                   <select id="input-vehicle" class="w-full h-10 px-3 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></select>
                 </div>
               </div>
-              <p class="text-[11px] text-[#9aa3bf]">Status kesehatan driver bersumber otomatis dari deklarasi Pra-Trip pada aplikasi mobile driver.</p>
+              <p class="text-[11px] text-[#52607a]">Status kesehatan driver bersumber otomatis dari deklarasi Pra-Trip pada aplikasi mobile driver.</p>
             </div>
             <p id="driver-wiz-err" class="hidden mt-3 text-xs font-semibold text-rose-600"></p>
           </div>
@@ -731,7 +743,7 @@
     <!-- ─── MODAL: PLOTTING DRIVER KE ARMADA ─── -->
     <div id="plot-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
       <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closePlotModal()"></div>
-      <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] z-10 overflow-hidden">
+      <div class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 overflow-hidden">
         <div class="flex items-start justify-between p-5 border-b border-[#e4e8f0]">
           <div>
             <h3 class="text-base font-bold text-[#111827]">Plotting Driver ke Armada</h3>
@@ -764,11 +776,11 @@
     <!-- ─── MODAL: VERIFIKASI DOKUMEN MOBILE ─── -->
     <div id="queue-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
       <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closeQueueModal()"></div>
-      <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] z-10 max-h-[90vh] overflow-y-auto">
+      <div class="relative w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 max-h-[90vh] overflow-y-auto">
         <div class="flex items-start justify-between p-6 pb-4 border-b border-[#e4e8f0]">
           <div>
             <h3 class="text-lg font-bold text-[#111827]">Verifikasi Dokumen dari Aplikasi Mobile</h3>
-            <p class="text-xs text-[#9aa3bf] mt-0.5">Dokumen yang diunggah driver. Data SIM / sertifikat diperbarui setelah disetujui.</p>
+            <p class="text-xs text-[#52607a] mt-0.5">Dokumen yang diunggah driver. Data SIM / sertifikat diperbarui setelah disetujui.</p>
           </div>
           <button onclick="closeQueueModal()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="size-5"></i></button>
         </div>
@@ -776,7 +788,7 @@
           <div class="overflow-hidden rounded-xl border border-[#e4e8f0]">
             <table class="w-full text-left text-[12.5px]">
               <thead class="bg-[#f8f9fc]"><tr>
-                <th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Driver</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Dokumen</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Dikirim</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf] text-right">Aksi</th>
+                <th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Driver</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Dokumen</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Dikirim</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a] text-right">Aksi</th>
               </tr></thead>
               <tbody id="queue-body" class="divide-y divide-[#f1f3f9]"></tbody>
             </table>
@@ -798,7 +810,7 @@
         onclick="closeDeleteModal()"
       ></div>
       <div
-        class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center animate-fade-in"
+        class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center animate-fade-in"
       >
         <div
           class="size-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3.5"
@@ -979,12 +991,7 @@
         const [y, m, d] = iso.split("-");
         return `${+d} ${MONTHS[+m - 1]} ${y}`;
       };
-      const SIM_BADGE = {
-        "SIM A": "bg-[#eff6ff] text-[#2563eb]",
-        "SIM B1": "bg-[#f0fdf4] text-[#16a34a]",
-        "SIM B2": "bg-[#fff7ed] text-[#ea580c]",
-        "SIM C": "bg-slate-100 text-slate-700",
-      };
+      const SIM_BADGE = {}; // chip SIM netral, warna tidak membedakan jenis SIM
       const STATUS_CHIP = {
         Active: ["bg-[#f0fdf4] text-[#16a34a]", "#16a34a"],
         "Under Review": ["bg-[#fffbeb] text-[#d97706]", "#d97706"],
@@ -998,26 +1005,26 @@
         "Dedi Wahyu": ["sehat", "25 Nov 2026 05:55"],
         "Gita Rahayu": ["sehat", "25 Nov 2026 06:12"],
       };
-      const HEALTH = {
-        sehat: ["bg-emerald-50 text-emerald-700 border-emerald-200", "SEHAT"],
-        tidak: ["bg-rose-50 text-rose-700 border-rose-200", "TIDAK SEHAT"],
-        izin: ["bg-amber-50 text-amber-700 border-amber-200", "IZIN"],
-      };
+      const HEALTH_TONE = { sehat: ["ok", "Sehat"], tidak: ["bad", "Tidak sehat"], izin: ["warn", "Izin"] };
       function healthBadge(name) {
-        if (!PRETRIP[name]) return '<span class="text-[#9aa3bf] text-xs">Belum Pra-Trip</span>';
+        if (!PRETRIP[name]) return '<span class="text-[#52607a] text-xs">Belum Pra-Trip</span>';
         const [key, time] = PRETRIP[name];
-        const [cls, label] = HEALTH[key];
-        return `<span class="inline-flex px-2.5 py-1 rounded-full text-[10.5px] font-bold border whitespace-nowrap ${cls}">${label}</span><div class="text-[11px] text-[#9aa3bf] mt-0.5 font-mono whitespace-nowrap">${time}</div>`;
+        const [tone, label] = HEALTH_TONE[key];
+        return `${statusText(tone, label)}<div class="text-[11.5px] text-[#52607a] mt-0.5 tabular-nums whitespace-nowrap">${time}</div>`;
       }
 
       const DOC_CLS = { ok: ["bg-emerald-50 text-emerald-700 border-emerald-200", "LENGKAP"], soon: ["bg-amber-50 text-amber-700 border-amber-200", "≤60 HARI"], exp: ["bg-rose-50 text-rose-700 border-rose-200", "KEDALUWARSA"], none: ["bg-slate-100 text-slate-600 border-slate-200", "BELUM ADA"], wait: ["bg-violet-50 text-violet-700 border-violet-200", "MENUNGGU VERIFIKASI"] };
       const docState = (iso) => { if (!iso) return "none"; const d = Math.ceil((new Date(iso) - TODAY) / 86400000); return d < 0 ? "exp" : d <= 60 ? "soon" : "ok"; };
+      // Status di tabel: titik + teks, warna hanya untuk kondisi yang perlu perhatian
+      const TONE = { ok: ["#16a34a", "#111827"], warn: ["#f59e0b", "#b45309"], bad: ["#dc2626", "#dc2626"], idle: ["#94a3b8", "#52607a"] };
+      const statusText = (tone, label) => `<span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium whitespace-nowrap" style="color:${TONE[tone][1]}"><span class="size-1.5 rounded-full shrink-0" style="background:${TONE[tone][0]}"></span>${label}</span>`;
+      const SIM_STATE = { ok: ["ok", "Berlaku"], soon: ["warn", "≤60 hari"], exp: ["bad", "Kedaluwarsa"], none: ["idle", "Belum ada"] };
       const simStatePill = (iso) => {
-        const st = docState(iso);
-        const label = st === "ok" ? "BERLAKU" : DOC_CLS[st][1];
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border whitespace-nowrap ${DOC_CLS[st][0]}">${label}</span>`;
+        const [tone, label] = SIM_STATE[docState(iso)];
+        return statusText(tone, label);
       };
-      const docPill = (k) => `<span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold border ${DOC_CLS[k][0]}">${DOC_CLS[k][1]}</span>`;
+      const DOC_TONE = { ok: ["ok", "Lengkap"], soon: ["warn", "≤60 hari"], exp: ["bad", "Kedaluwarsa"], none: ["idle", "Belum ada"], wait: ["warn", "Menunggu verifikasi"], approved: ["ok", "Disetujui"], rejected: ["bad", "Ditolak"] };
+      const docPill = (k) => statusText(...DOC_TONE[k]);
 
       function earliestSim(drv) {
         if (!drv.sims || !drv.sims.length) return { exp: "", type: "-", num: "-" };
@@ -1028,33 +1035,32 @@
         const tbody = document.getElementById("table-body");
         tbody.innerHTML = DRIVER_LIST.map((d, i) => {
           const priSim = earliestSim(d);
-          const chip = STATUS_CHIP[d.status] || STATUS_CHIP["On Leave"];
           const mcuHtml = d.mcu
-            ? `<div class="text-[11px] ${docState(d.mcu) === "soon" ? "text-amber-600" : "text-[#16a34a]"}">MCU: ${fmtDate(d.mcu)}</div>`
-            : `<div class="text-[11px] text-amber-600">MCU: Belum ada</div>`;
-          const simBadges = d.sims.map(s => `<span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded ${SIM_BADGE[s.type] || "bg-slate-100 text-slate-700"}">${s.type}</span>`).join(" ");
+            ? `<div class="text-[11.5px] ${{ soon: "text-[#b45309]", exp: "text-[#dc2626]" }[docState(d.mcu)] || "text-[#52607a]"}">MCU ${fmtDate(d.mcu)}</div>`
+            : `<div class="text-[11.5px] text-[#b45309]">MCU belum ada</div>`;
+          const simBadges = d.sims.map(s => `<span class="inline-block px-1.5 py-px text-[11.5px] font-medium rounded border border-[#e4e8f0] text-[#4b5675]">${s.type}</span>`).join(" ");
           const plotCell = d.vehicle && d.vehicle !== "-"
-            ? `<span class="inline-flex items-center gap-1 text-xs font-semibold text-[#2563eb]"><i data-lucide="truck" class="size-3.5 shrink-0"></i><span>${d.vehicle}</span></span><div class="text-[10.5px] text-[#9aa3bf]">${d.assign}</div>`
+            ? `<div class="text-[13px] font-medium text-[#111827]">${d.vehicle}</div><div class="text-[11.5px] text-[#52607a]">${d.assign}</div>`
             : `<button type="button" onclick="event.stopPropagation(); openPlotModal('${d.id}')" class="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="plus-circle" class="size-3.5"></i>Plot Armada</button>`;
           return `
             <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" onclick="openDetailById('${d.id}')">
               <td class="py-3.5 pl-5 pr-2" onclick="event.stopPropagation()">
                 <input type="checkbox" data-id="${d.id}" class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
               </td>
-              <td class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+              <td class="py-3.5 px-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
               <td class="py-3.5 px-4">
                 <div class="font-semibold text-[#1a1f36]">${d.name}</div>
                 ${mcuHtml}
               </td>
               <td class="py-3.5 px-3"><div class="flex flex-wrap gap-1">${simBadges}</div></td>
-              <td class="py-3.5 px-3 font-mono text-[#52607a]">${d.phone}</td>
-              <td class="py-3.5 px-3">${simStatePill(priSim.exp)}<div class="text-[11px] text-[#9aa3bf] mt-0.5 font-mono">${fmtDate(priSim.exp)}${d.sims.length > 1 ? ` · +${d.sims.length - 1} SIM` : ""}</div></td>
+              <td class="py-3.5 px-3 tabular-nums text-[#4b5675]">${d.phone}</td>
+              <td class="py-3.5 px-3">${simStatePill(priSim.exp)}<div class="text-[11px] text-[#52607a] mt-0.5 tabular-nums">${fmtDate(priSim.exp)}${d.sims.length > 1 ? ` · +${d.sims.length - 1} SIM` : ""}</div></td>
               <td class="py-3.5 px-3" onclick="event.stopPropagation()">${plotCell}</td>
               <td class="py-3.5 px-3">${healthBadge(d.name)}</td>
-              <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${chip[0]}"><span class="size-1.5 rounded-full" style="background:${chip[1]}"></span>${d.status}</span></td>
+              <td class="py-3.5 px-3">${statusText({ Active: "ok", "Under Review": "warn", Suspended: "bad" }[d.status] || "idle", d.status)}</td>
               <td class="py-3.5 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
                 <div class="relative inline-block text-left dropdown-parent">
-                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
+                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#52607a] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
                     <i data-lucide="more-vertical" class="size-4"></i>
                   </button>
                   <div class="hidden row-menu absolute right-0 mt-1 w-40 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
@@ -1075,7 +1081,7 @@
       }
 
       // ---- Foto dummy ----
-      const AV_BG = ["#2563eb", "#7c3aed", "#0891b2", "#16a34a", "#f97316", "#db2777"];
+      const AV_BG = ["#94a3b8"]; // placeholder foto netral
       function dummyPhoto(seed) {
         let h = 0; for (const ch of seed || "x") h = (h * 31 + ch.charCodeAt(0)) >>> 0;
         const bg = AV_BG[h % AV_BG.length];
@@ -1111,7 +1117,7 @@
         document.getElementById("sim-rows").innerHTML = formSims.map((s, idx) => `
           <div class="p-3 rounded-xl border border-[#e4e8f0] bg-[#f8f9fc] space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wide text-[#52607a]">SIM #${idx + 1}</span>
+              <span class="text-[12px] font-semibold text-[#52607a]">SIM #${idx + 1}</span>
               ${formSims.length > 1 ? `<button type="button" onclick="removeSimRow(${idx})" class="text-[11px] font-semibold text-[#dc2626] hover:underline flex items-center gap-1"><i data-lucide="trash-2" class="size-3"></i> Hapus</button>` : ""}
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1287,7 +1293,7 @@
         plottingDriverId = d.id;
         document.getElementById("plot-driver-sub").textContent = `${d.name} (${d.id}) · ${d.unit}`;
         document.getElementById("plot-driver-sims").innerHTML = d.sims.map(s =>
-          `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${SIM_BADGE[s.type] || "bg-slate-100 text-slate-700"}">${s.type} · ${fmtDate(s.exp)}</span>`
+          `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border border-[#e4e8f0] text-[#4b5675]">${s.type} · ${fmtDate(s.exp)}</span>`
         ).join("");
         document.getElementById("plot-assign").value = d.assign || "Pool (bergantian)";
         const sel = document.getElementById("plot-vehicle");
@@ -1352,11 +1358,11 @@
           const st = docState(s.exp);
           return `<div class="rounded-xl border border-[#e4e8f0] p-3.5 bg-[#fcfdfe]">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 text-[11px] font-bold rounded ${SIM_BADGE[s.type] || "bg-slate-100 text-slate-700"}">${s.type}</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded border border-[#e4e8f0] text-[#4b5675]">${s.type}</span>
               ${docPill(st === "ok" ? "ok" : st)}
             </div>
             <p class="mt-2 font-mono text-[13.5px] font-bold text-[#111827]">${s.num}</p>
-            <p class="mt-0.5 text-[11.5px] text-[#52607a]">Berlaku s/d <span class="font-mono font-semibold">${fmtDate(s.exp)}</span></p>
+            <p class="mt-0.5 text-[11.5px] text-[#52607a]">Berlaku s/d <span class="tabular-nums font-semibold">${fmtDate(s.exp)}</span></p>
           </div>`;
         }).join("");
 
@@ -1382,16 +1388,16 @@
 
         // Dokumen
         const docs = [["KTP", "Seumur hidup", "Admin", "ok"], ...d.sims.map(s => [s.type + " (" + s.num + ")", fmtDate(s.exp), d.pending ? "Mobile" : "Admin", d.pending ? "wait" : docState(s.exp)]), ["Sertifikat Defensive Driving", d.cert ? fmtDate(d.cert) : "-", "Admin", docState(d.cert)]];
-        document.getElementById("d-docs").innerHTML = docs.map(([n, dt, src, k]) => `<tr><td class="px-4 py-2.5 font-semibold text-[#1a1f36]">${n}</td><td class="px-4 py-2.5 font-mono text-[#52607a]">${dt}</td><td class="px-4 py-2.5 text-[#52607a]">${src}</td><td class="px-4 py-2.5 text-right">${docPill(k)}</td></tr>`).join("");
+        document.getElementById("d-docs").innerHTML = docs.map(([n, dt, src, k]) => `<tr><td class="px-4 py-2.5 font-semibold text-[#1a1f36]">${n}</td><td class="px-4 py-2.5 tabular-nums text-[#52607a]">${dt}</td><td class="px-4 py-2.5 text-[#52607a]">${src}</td><td class="px-4 py-2.5 text-right">${docPill(k)}</td></tr>`).join("");
 
         // Riwayat Mobil
         const trips = d.trips || [];
         document.getElementById("d-trips").innerHTML = trips.length ? trips.map(([dt, plate, dest, km, find]) => `<tr>
-            <td class="px-4 py-2.5 font-mono text-[#52607a]">${fmtDate(dt)}</td>
-            <td class="px-4 py-2.5 font-mono font-bold text-[#2563eb]">${plate}</td>
-            <td class="px-4 py-2.5"><div class="text-[#52607a]">${dest}</div><div class="font-mono text-[11px] text-[#9aa3bf]">${km} km</div></td>
-            <td class="px-4 py-2.5 ${find === "-" ? "text-[#9aa3bf]" : "font-semibold text-amber-700"}">${find === "-" ? "—" : find}</td>
-          </tr>`).join("") : '<tr><td colspan="4" class="px-4 py-6 text-center text-[#9aa3bf]">Belum ada perjalanan.</td></tr>';
+            <td class="px-4 py-2.5 tabular-nums text-[#52607a]">${fmtDate(dt)}</td>
+            <td class="px-4 py-2.5 tabular-nums font-bold text-[#2563eb]">${plate}</td>
+            <td class="px-4 py-2.5"><div class="text-[#52607a]">${dest}</div><div class="tabular-nums text-[11px] text-[#52607a]">${km} km</div></td>
+            <td class="px-4 py-2.5 ${find === "-" ? "text-[#52607a]" : "font-semibold text-amber-700"}">${find === "-" ? "—" : find}</td>
+          </tr>`).join("") : '<tr><td colspan="4" class="px-4 py-6 text-center text-[#52607a]">Belum ada perjalanan.</td></tr>';
 
         listView.classList.add("hidden");
         detailView.classList.remove("hidden");
@@ -1487,7 +1493,7 @@
         document.getElementById("queue-body").innerHTML = QUEUE.map(([n, doc, sent], i) => `<tr>
             <td class="px-4 py-3"><div class="flex items-center gap-2.5"><img src="${dummyPhoto(n)}" class="size-8 rounded-full"><span class="font-semibold text-[#1a1f36]">${n}</span></div></td>
             <td class="px-4 py-3 text-[#52607a]">${doc}<div><a class="text-[11px] font-semibold text-[#2563eb] cursor-pointer hover:underline">Lihat foto</a></div></td>
-            <td class="px-4 py-3 font-mono text-[11.5px] text-[#52607a]">${sent}</td>
+            <td class="px-4 py-3 tabular-nums text-[11.5px] text-[#52607a]">${sent}</td>
             <td class="px-4 py-3 text-right whitespace-nowrap" id="q-act-${i}">
               <button onclick="decideQueue(${i}, true)" class="px-3 py-1.5 text-[11.5px] font-semibold text-white bg-[#16a34a] hover:bg-[#15803d] rounded-lg">Setujui</button>
               <button onclick="decideQueue(${i}, false)" class="px-3 py-1.5 text-[11.5px] font-semibold text-[#dc2626] border border-[#fecaca] hover:bg-[#fef2f2] rounded-lg">Tolak</button>
@@ -1497,7 +1503,7 @@
       }
       function closeQueueModal() { document.getElementById("queue-modal").classList.add("hidden"); }
       function decideQueue(i, ok) {
-        document.getElementById("q-act-" + i).innerHTML = ok ? docPill("ok").replace("LENGKAP", "DISETUJUI") : docPill("exp").replace("KEDALUWARSA", "DITOLAK");
+        document.getElementById("q-act-" + i).innerHTML = ok ? docPill("approved") : docPill("rejected");
       }
 
       renderDrivers();

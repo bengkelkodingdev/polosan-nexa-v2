@@ -24,6 +24,18 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
   </style>
   <link rel="stylesheet" href="assets/sidebar.css">
   <script src="assets/sidebar.js"></script>
@@ -86,7 +98,7 @@
       <div>
         <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety &amp; Perawatan</p>
         <div class="space-y-1.5">
-          <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+          <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
             <i data-lucide="hammer" class="size-4 shrink-0 text-white"></i>
             <span>Perbaikan</span>
           </a>
@@ -135,9 +147,9 @@
         </button>
         <div class="w-px h-5 bg-[#e4e8f0] mr-3.5 shrink-0"></div>
         <nav class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden">
-          <a href="index.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">FleetTrack</a>
+          <a href="index.html" class="text-[#52607a] hover:text-[#2563eb] transition-colors">FleetTrack</a>
           <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
-          <a href="admin.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">Admin</a>
+          <a href="admin.html" class="text-[#52607a] hover:text-[#2563eb] transition-colors">Admin</a>
           <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
           <span class="font-bold text-[#111827]">Perbaikan</span>
         </nav>
@@ -153,19 +165,19 @@
         <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
         <div class="relative">
           <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
-            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#16a34a] text-[11px] font-black text-white">AD</div>
+            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">AD</div>
             <div class="hidden sm:flex flex-col text-left leading-tight">
               <span class="text-[12.5px] font-bold text-[#111827]">Administrator</span>
-              <span class="text-[10.5px] text-[#9aa3bf]">Admin</span>
+              <span class="text-[10.5px] text-[#52607a]">Admin</span>
             </div>
             <i data-lucide="chevron-down" class="size-3.5 text-[#9aa3bf] ml-0.5"></i>
           </button>
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
             <div class="px-4 py-2 border-b border-gray-100">
               <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
               <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
             </div>
-            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">Beralih Tampilan Role:</div>
+            <div class="px-3 py-2 text-[12px] font-semibold text-[#52607a]">Beralih Tampilan Role:</div>
             <a href="superadmin.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"><span>Super Admin</span></a>
             <a href="executive.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"><span>Executive</span></a>
             <a href="admin.html" class="flex items-center justify-between px-4 py-2 text-blue-600 font-bold bg-blue-50/60"><span>Admin</span><i data-lucide="check" class="size-3.5 text-blue-600"></i></a>
@@ -186,15 +198,15 @@
       </div>
 
       <!-- KPI Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4"><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Menunggu Approval</p><p id="repair-req" class="text-xl font-bold text-[#2563eb] mt-0.5">0</p></div>
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4"><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Tidak Siap Jalan</p><p id="repair-unready" class="text-xl font-bold text-rose-600 mt-0.5">0</p></div>
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4"><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Siap Dengan Catatan</p><p id="repair-exec" class="text-xl font-bold text-amber-600 mt-0.5">0</p></div>
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4"><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Menunggu Verifikasi</p><p id="repair-verify" class="text-xl font-bold text-amber-600 mt-0.5">0</p></div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-[#e4e8f0] bg-[#e4e8f0] mb-5">
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Menunggu Approval</p><p id="repair-req" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Tidak Siap Jalan</p><p id="repair-unready" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#dc2626] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Siap Dengan Catatan</p><p id="repair-exec" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Menunggu Verifikasi</p><p id="repair-verify" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
       </div>
 
       <!-- Main Table Card -->
-      <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+      <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
         <div class="px-4 py-3 border-b border-[#e4e8f0] flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5 flex-1">
             <div class="relative flex-1 min-w-[200px] max-w-xs">
@@ -215,17 +227,17 @@
           <table class="w-full border-collapse text-left">
             <thead>
               <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Nama Armada</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Tipe Armada</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Masalah</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right">Biaya</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Status</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right">Aksi</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Nama Armada</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Tipe Armada</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Masalah</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a] text-right">Biaya</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Status</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a] text-right">Aksi</th>
               </tr>
             </thead>
             <tbody id="repair-body" class="divide-y divide-[#f1f3f9] text-[13px]"></tbody>
           </table>
-          <p id="repair-empty" class="hidden py-10 text-center text-sm text-[#9aa3bf]">Tidak ada permintaan perbaikan aktif.</p>
+          <p id="repair-empty" class="hidden py-10 text-center text-sm text-[#52607a]">Tidak ada permintaan perbaikan aktif.</p>
           <div id="pager-repair" class="px-4 py-3 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]"></div>
         </div>
       </div>
@@ -248,10 +260,10 @@
 
       el('repair-body').innerHTML = paginate('repair', filtered).map(item => `
         <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" onclick="openDetailById('${esc(item.id)}')">
-          <td class="py-3 px-4"><p class="font-semibold text-[#1a1f36] whitespace-nowrap">${esc(item.vehicle)}</p><p class="text-[11px] font-mono text-[#9aa3bf]">${esc(item.id)}</p></td>
+          <td class="py-3 px-4"><p class="font-semibold text-[#1a1f36] whitespace-nowrap">${esc(item.vehicle)}</p><p class="text-[11px] font-mono text-[#52607a]">${esc(item.id)}</p></td>
           <td class="py-3 px-4 text-[#52607a] whitespace-nowrap">${esc(item.fleetType)}</td>
-          <td class="py-3 px-4"><p class="text-[#1a1f36] font-medium">${esc(item.issue)}</p><p class="text-[11px] text-[#9aa3bf]">${esc(item.requester)}</p></td>
-          <td class="py-3 px-4 text-right font-mono font-semibold text-[#1a1f36] whitespace-nowrap">${rp(item.cost)}</td>
+          <td class="py-3 px-4"><p class="text-[#1a1f36] font-medium">${esc(item.issue)}</p><p class="text-[11px] text-[#52607a]">${esc(item.requester)}</p></td>
+          <td class="py-3 px-4 text-right tabular-nums font-semibold text-[#1a1f36] whitespace-nowrap">${rp(item.cost)}</td>
           <td class="py-3 px-4">${statusCellHtml(item)}</td>
           <td class="py-3 px-4 text-right whitespace-nowrap">${rowActionsHtml(item)}</td>
         </tr>`).join('');

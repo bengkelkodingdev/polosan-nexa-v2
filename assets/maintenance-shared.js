@@ -176,17 +176,27 @@
     return { label: 'Menunggu Approval', cls: 'bg-blue-50 text-blue-700 border-blue-200' };
   }
 
+  // Status: titik + teks; warna teks hanya untuk kondisi yang perlu perhatian
+  const STATUS_TONE = {
+    'Siap Jalan': ['#16a34a', '#111827'],
+    'Menunggu Approval': ['#2563eb', '#111827'],
+    'Menunggu Verifikasi': ['#f59e0b', '#b45309'],
+    'Siap Dengan Catatan': ['#f59e0b', '#b45309'],
+    'Tidak Siap Jalan': ['#dc2626', '#dc2626'],
+    'Ditolak': ['#dc2626', '#dc2626'],
+  };
+  const dotText = (dot, text, label) => `<span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium" style="color:${text}"><span class="size-1.5 rounded-full shrink-0" style="background:${dot}"></span>${esc(label)}</span>`;
   function statusCellHtml(item) {
     const st = getUnifiedStatus(item);
-    return badge(st.cls, st.label);
+    const [dot, text] = STATUS_TONE[st.label] || ['#94a3b8', '#52607a'];
+    return dotText(dot, text, st.label);
   }
 
   function proofButton(item) {
     const totalPhotos = 1 + (item.photos ? item.photos.length : 1);
-    return `<button type="button" onclick="event.stopPropagation(); openDetailById('${esc(item.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors" title="Lihat nota &amp; bukti pengerjaan">
-      <i data-lucide="receipt" class="size-3.5"></i>
-      <i data-lucide="camera" class="size-3.5"></i>
-      <span class="text-[11px] font-semibold">${totalPhotos} Bukti</span>
+    return `<button type="button" onclick="event.stopPropagation(); openDetailById('${esc(item.id)}')" class="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#2563eb] hover:underline underline-offset-2" title="Lihat nota &amp; bukti pengerjaan">
+      <i data-lucide="paperclip" class="size-3.5"></i>
+      <span>${totalPhotos} bukti</span>
     </button>`;
   }
 
@@ -200,7 +210,7 @@
       return `<div class="inline-flex items-center justify-end gap-1.5">
         ${btnDetail}
         <button type="button" onclick="event.stopPropagation(); acceptById('${id}')" title="${acceptTitle}" class="h-8 px-2.5 rounded-[7px] text-[11.5px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Accept</button>
-        <button type="button" onclick="event.stopPropagation(); openRejectById('${id}')" class="h-8 px-2.5 rounded-[7px] text-[11.5px] font-semibold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100">Reject</button>
+        <button type="button" onclick="event.stopPropagation(); openRejectById('${id}')" class="h-8 px-2.5 rounded-[7px] text-[11.5px] font-semibold text-[#dc2626] hover:bg-[#fef2f2]">Reject</button>
       </div>`;
     }
     if (item.stage === 'executing') {
@@ -258,20 +268,20 @@
       document.body.insertAdjacentHTML('beforeend', `
         <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
           <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closeDetail()"></div>
-          <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] z-10 max-h-[90vh] flex flex-col overflow-hidden">
+          <div class="relative w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 max-h-[90vh] flex flex-col overflow-hidden">
             <div class="flex items-start justify-between gap-3 p-6 pb-4 border-b border-[#e4e8f0] shrink-0">
               <div>
-                <p id="d-code" class="font-mono text-[11px] text-[#9aa3bf]">-</p>
                 <h3 id="d-title" class="text-lg font-bold text-[#111827]">-</h3>
+                <p id="d-code" class="text-[12px] text-[#52607a]">-</p>
                 <p id="d-sub" class="text-xs text-[#52607a] mt-0.5">-</p>
                 <div id="d-badges" class="mt-2.5 flex flex-wrap gap-1.5"></div>
               </div>
               <button type="button" onclick="closeDetail()" class="text-gray-400 hover:text-gray-600 p-1" title="Tutup"><i data-lucide="x" class="size-5"></i></button>
             </div>
             <div class="p-6 space-y-5 overflow-y-auto">
-              <div class="rounded-xl border border-[#e4e8f0] bg-[#f8f9fc] p-4">
-                <p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf] mb-3">Pelacakan Alur Perawatan</p>
-                <div id="d-stepper" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+              <div>
+                <p class="text-[13px] font-bold text-[#111827] mb-3">Pelacakan Alur Perawatan</p>
+                <ol id="d-stepper" class="grid grid-cols-2 sm:grid-cols-4 gap-y-3"></ol>
               </div>
               <div id="d-exec-sim" class="hidden rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="text-[12px] text-amber-900">
@@ -281,23 +291,23 @@
                 <button type="button" onclick="simulateManagerComplete()" class="h-8 px-3 rounded-[7px] text-[11.5px] font-semibold bg-amber-600 text-white hover:bg-amber-700 whitespace-nowrap shrink-0">Simulasi Manager Selesai</button>
               </div>
               <div id="d-reject-box" class="hidden rounded-xl border border-rose-200 bg-rose-50/70 p-4">
-                <p class="text-[10.5px] font-bold uppercase tracking-wide text-rose-700">Catatan Penolakan / Revisi Admin</p>
+                <p class="text-[12.5px] font-semibold text-rose-700">Catatan Penolakan / Revisi Admin</p>
                 <p id="d-reject-text" class="mt-1 text-[12.5px] text-[#4b5675]"></p>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div class="rounded-xl bg-[#f8f9fc] border border-[#e4e8f0] p-3.5"><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Nama Armada</p><p id="d-vehicle" class="mt-1 text-[12.5px] font-semibold text-[#111827]">-</p></div>
-                <div class="rounded-xl bg-[#f8f9fc] border border-[#e4e8f0] p-3.5"><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tipe Armada</p><p id="d-fleet-type" class="mt-1 text-[12.5px] font-semibold text-[#111827]">-</p></div>
-                <div class="rounded-xl bg-[#f8f9fc] border border-[#e4e8f0] p-3.5"><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tanggal</p><p id="d-date" class="mt-1 text-[12.5px] font-semibold text-[#111827]">-</p></div>
-                <div class="rounded-xl bg-[#f8f9fc] border border-[#e4e8f0] p-3.5"><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Bengkel</p><p id="d-shop" class="mt-1 text-[12.5px] font-semibold text-[#111827]">-</p></div>
-                <div class="rounded-xl bg-[#f8f9fc] border border-[#e4e8f0] p-3.5"><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Biaya</p><p id="d-cost" class="mt-1 text-[12.5px] font-semibold font-mono text-[#111827]">-</p></div>
-                <div class="rounded-xl bg-[#f8f9fc] border border-[#e4e8f0] p-3.5"><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]" id="d-extra-label">Sumber Pengajuan</p><p id="d-extra-val" class="mt-1 text-[12.5px] font-semibold text-[#111827]">-</p></div>
-              </div>
-              <div id="d-check-box" class="hidden rounded-xl border border-[#e4e8f0] p-4">
+              <dl class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 border-y border-[#eef1f6] py-4">
+                <div><dt class="text-[12px] text-[#52607a]">Nama Armada</dt><dd id="d-vehicle" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
+                <div><dt class="text-[12px] text-[#52607a]">Tipe Armada</dt><dd id="d-fleet-type" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
+                <div><dt class="text-[12px] text-[#52607a]">Tanggal</dt><dd id="d-date" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
+                <div><dt class="text-[12px] text-[#52607a]">Bengkel</dt><dd id="d-shop" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
+                <div><dt class="text-[12px] text-[#52607a]">Biaya</dt><dd id="d-cost" class="mt-0.5 text-[13px] font-medium text-[#111827] tabular-nums">-</dd></div>
+                <div><dt class="text-[12px] text-[#52607a]" id="d-extra-label">Sumber Pengajuan</dt><dd id="d-extra-val" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
+              </dl>
+              <div id="d-check-box" class="hidden">
                 <div class="flex items-center justify-between mb-3">
                   <h4 class="text-[13px] font-bold text-[#111827]">Hasil Check Service (Dari Manager)</h4>
-                  <span id="d-check-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md"></span>
+                  <span id="d-check-badge" class="text-[12.5px] font-medium"></span>
                 </div>
-                <div id="d-check-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <div id="d-check-list" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 border-t border-[#eef1f6]"></div>
               </div>
               <div id="d-proofs" class="space-y-4">
                 <div>
@@ -322,7 +332,7 @@
 
         <div id="reject-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
           <div class="fixed inset-0 bg-black/50" onclick="closeReject()"></div>
-          <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] z-10 overflow-hidden">
+          <div class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 overflow-hidden">
             <div class="px-5 py-4 border-b border-[#e4e8f0] flex items-center justify-between">
               <div>
                 <h3 id="rej-title" class="text-[15px] font-bold text-[#111827]">Tolak / Minta Revisi</h3>
@@ -459,7 +469,7 @@
     const item = findItem(id);
     if (!item) return;
     curId = id;
-    el('d-code').textContent = `${item.id} · ${item.kind === 'repair' ? 'PERBAIKAN' : 'SERVIS BERKALA'}`;
+    el('d-code').textContent = `${item.id} · ${item.kind === 'repair' ? 'Perbaikan' : 'Servis Berkala'}`;
     el('d-title').textContent = item.kind === 'repair' ? item.issue : item.serviceType;
     el('d-sub').textContent = `${item.vehicle} · ${item.fleetType} · ${fmtDate(item.date)} · Kesiapan: ${item.readiness}`;
     el('d-badges').innerHTML = statusCellHtml(item);
@@ -474,11 +484,13 @@
     el('d-stepper').innerHTML = steps.map((s, si) => {
       const done = rank > si || (item.stage === 'done' && si === 3);
       const curr = (item.stage === 'requested' && si === 0) || (item.stage === 'executing' && si === 2) || (item.stage === 'verify' && si === 3);
-      const cls = done ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : curr ? 'border-blue-300 bg-blue-50 text-blue-700' : 'border-[#e4e8f0] bg-white text-[#9aa3bf]';
-      return `<div class="rounded-lg border px-2.5 py-2 text-[11px] font-semibold flex items-center gap-1.5 ${cls}">
-        <span class="size-2 rounded-full ${done ? 'bg-emerald-500' : curr ? 'bg-[#2563eb]' : 'bg-[#d0d6e8]'} shrink-0"></span>
-        <span class="leading-tight">${s.n}</span>
-      </div>`;
+      // Garis progres di atas tiap langkah; warna hanya untuk selesai (hijau) & aktif (biru)
+      const bar = done ? 'bg-[#16a34a]' : curr ? 'bg-[#2563eb]' : 'bg-[#e4e8f0]';
+      const txt = done ? 'text-[#111827] font-medium' : curr ? 'text-[#2563eb] font-semibold' : 'text-[#52607a]';
+      return `<li class="pr-2">
+        <span class="block h-1 rounded-full ${bar}"></span>
+        <span class="mt-2 block text-[12px] leading-snug ${txt}">${s.n}</span>
+      </li>`;
     }).join('');
 
     el('d-exec-sim').classList.toggle('hidden', item.stage !== 'executing');
@@ -505,13 +517,13 @@
       const passCount = CHECK_COMPONENTS.filter(c => res[c.key] === 'Lulus').length;
       const allOk = passCount === CHECK_COMPONENTS.length;
       el('d-check-badge').textContent = `${passCount}/${CHECK_COMPONENTS.length} Lulus`;
-      el('d-check-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded-md border ' + (allOk ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200');
+      el('d-check-badge').className = 'text-[12.5px] font-medium ' + (allOk ? 'text-[#4b5675]' : 'text-[#dc2626]');
       el('d-check-list').innerHTML = CHECK_COMPONENTS.map(c => {
         const val = res[c.key] || 'Lulus';
         const ok = val === 'Lulus';
-        return `<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#f8f9fc] border border-[#e4e8f0] text-[12px]">
-          <span class="font-medium text-[#1a1f36]">${esc(c.label)}</span>
-          <span class="text-[10.5px] font-bold px-2 py-0.5 rounded border ${ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">${val}</span>
+        return `<div class="flex items-center justify-between py-2.5 border-b border-[#eef1f6] text-[13px]">
+          <span class="text-[#111827]">${esc(c.label)}</span>
+          ${ok ? dotText('#16a34a', '#111827', val) : dotText('#dc2626', '#dc2626', val)}
         </div>`;
       }).join('');
     }
@@ -526,11 +538,11 @@
 
     let footer = `<button type="button" onclick="closeDetail()" class="h-9 px-3.5 rounded-lg text-xs font-semibold border border-[#d0d6e8] text-[#374151] hover:bg-[#f5f7fb]">Tutup</button>`;
     if (item.stage === 'requested') {
-      footer += `<button type="button" onclick="openRejectById('${esc(id)}')" class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">Reject</button>
-        <button type="button" onclick="acceptById('${esc(id)}')" class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-[#2563eb] text-white hover:bg-[#1d4ed8]">Approve -> Eksekusi Manager</button>`;
+      footer += `<button type="button" onclick="openRejectById('${esc(id)}')" class="h-9 px-3.5 rounded-lg text-xs font-semibold text-[#dc2626] hover:bg-[#fef2f2]">Reject</button>
+        <button type="button" onclick="acceptById('${esc(id)}')" class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-[#2563eb] text-white hover:bg-[#1d4ed8]">Approve → Eksekusi Manager</button>`;
     } else if (item.stage === 'verify') {
-      footer += `<button type="button" onclick="openRejectById('${esc(id)}')" class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">Reject (Minta Revisi)</button>
-        <button type="button" onclick="acceptById('${esc(id)}')" class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Accept -> Selesai &amp; Siap Jalan</button>`;
+      footer += `<button type="button" onclick="openRejectById('${esc(id)}')" class="h-9 px-3.5 rounded-lg text-xs font-semibold text-[#dc2626] hover:bg-[#fef2f2]">Reject (Minta Revisi)</button>
+        <button type="button" onclick="acceptById('${esc(id)}')" class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Accept → Selesai &amp; Siap Jalan</button>`;
     }
     el('d-actions').innerHTML = footer;
     el('detail-modal').classList.remove('hidden');
