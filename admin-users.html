@@ -55,6 +55,18 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #94a3b8;
       }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
     </style>
     <link rel="stylesheet" href="assets/sidebar.css" />
     <script src="assets/sidebar.js"></script>
@@ -114,10 +126,6 @@
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Master Data</p>
           <div class="space-y-1.5">
-            <a href="admin-fleet-type.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="layers" class="size-4 shrink-0"></i>
-              <span>Tipe Mobil Dinas</span>
-            </a>
             <a href="admin-fleet.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="truck" class="size-4 shrink-0"></i>
               <span>Data Mobil Dinas</span>
@@ -134,22 +142,26 @@
               <i data-lucide="building-2" class="size-4 shrink-0"></i>
               <span>Unit Kerja</span>
             </a>
-            <a href="admin-users.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin-users.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="user-cog" class="size-4 shrink-0 text-white"></i>
               <span>Manajemen Pengguna</span>
             </a>
           </div>
         </div>
         <div>
-          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety & Perawatan</p>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety &amp; Perawatan</p>
           <div class="space-y-1.5">
-            <a href="admin-templates.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="clipboard-check" class="size-4 shrink-0"></i>
-              <span>Template Checklist</span>
+            <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="hammer" class="size-4 shrink-0"></i>
+              <span>Perbaikan</span>
             </a>
-            <a href="admin-maintenance.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="wrench" class="size-4 shrink-0"></i>
-              <span>Perawatan</span>
+            <a href="admin-service.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="calendar-clock" class="size-4 shrink-0"></i>
+              <span>Servis Berkala</span>
+            </a>
+            <a href="admin-maintenance-history.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="history" class="size-4 shrink-0"></i>
+              <span>Riwayat Perawatan</span>
             </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
@@ -209,46 +221,126 @@
 
           <div class="w-px h-5 bg-[#e4e8f0] mr-3.5 shrink-0"></div>
 
+          <!-- Breadcrumb -->
           <nav
-            class="flex items-center gap-1.5 text-xs text-[#52607a] truncate font-medium"
+            class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden"
           >
-            <a href="admin.html" class="hover:text-[#111827] transition-colors"
-              >Admin</a
+            <a
+              href="index.html"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
+              >FleetTrack</a
             >
             <i
               data-lucide="chevron-right"
-              class="size-3 text-[#9aa3bf] shrink-0"
+              class="size-3 text-[#d0d6e8] stroke-[2.5]"
             ></i>
-            <span class="text-[#111827] font-semibold truncate"
-              >Manajemen Pengguna</span
-            >
+            <span class="text-[#52607a]">Admin</span>
+            <i
+              data-lucide="chevron-right"
+              class="size-3 text-[#d0d6e8] stroke-[2.5]"
+            ></i>
+            <span class="font-bold text-[#111827]">Manajemen Pengguna</span>
           </nav>
         </div>
 
-        <!-- Right Header Actions -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <!-- Notification Bell -->
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 shrink-0 pl-2">
           <button
-            class="relative size-8.5 rounded-md border border-[#e4e8f0] bg-white flex items-center justify-center text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-colors"
+            class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all"
           >
             <i data-lucide="bell" class="size-4"></i>
             <span
-              class="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-red-500"
+              class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"
             ></span>
           </button>
 
-          <!-- User Profile Pill -->
-          <div class="flex items-center gap-2 pl-2 border-l border-[#e4e8f0]">
-            <div
-              class="size-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs"
+          <button
+            title="Pengaturan"
+            class="flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all"
+          >
+            <i data-lucide="settings" class="size-4"></i>
+          </button>
+
+          <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
+
+          <!-- Role Switcher & Profile Dropdown -->
+          <div class="relative">
+            <button
+              id="user-menu-btn"
+              class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors"
             >
-              AD
-            </div>
-            <div class="hidden sm:flex flex-col text-left leading-tight">
-              <span class="text-xs font-semibold text-[#111827]"
-                >Administrator</span
+              <div
+                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white"
               >
-              <span class="text-[10px] text-[#52607a]">admin@nexa.id</span>
+                AD
+              </div>
+              <div class="hidden sm:flex flex-col text-left leading-tight">
+                <span class="text-[12.5px] font-bold text-[#111827]"
+                  >Administrator</span
+                >
+                <span class="text-[10.5px] text-[#52607a]">Admin</span>
+              </div>
+              <i
+                data-lucide="chevron-down"
+                class="size-3.5 text-[#9aa3bf] ml-0.5"
+              ></i>
+            </button>
+
+            <!-- Dropdown Popover -->
+            <div
+              id="user-dropdown"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
+            >
+              <div class="px-4 py-2 border-b border-gray-100">
+                <p class="text-[11px] font-medium text-gray-400">
+                  Masuk sebagai
+                </p>
+                <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
+              </div>
+              <div
+                class="px-3 py-2 text-[12px] font-semibold text-[#52607a]"
+              >
+                Beralih Tampilan Role:
+              </div>
+              <a
+                href="superadmin.html"
+                class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <span>Super Admin</span>
+              </a>
+              <a
+                href="executive.html"
+                class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <span>Executive</span>
+              </a>
+              <a
+                href="admin.html"
+                class="flex items-center justify-between px-4 py-2 text-blue-600 font-bold bg-blue-50/60"
+              >
+                <span>Admin</span>
+                <i data-lucide="check" class="size-3.5 text-blue-600"></i>
+              </a>
+              <a
+                href="manager.html"
+                class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <span>Manager</span>
+              </a>
+              <a
+                href="auditor.html"
+                class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <span>Auditor</span>
+              </a>
+              <div class="border-t border-gray-100 my-1"></div>
+              <a
+                href="index.html"
+                class="flex items-center gap-2 px-4 py-2 text-gray-600 hover:bg-gray-50"
+              >
+                <i data-lucide="home" class="size-3.5"></i>
+                <span>Kembali ke Beranda</span>
+              </a>
             </div>
           </div>
         </div>
@@ -272,19 +364,22 @@
             </p>
           </div>
           <div class="flex items-center gap-2 self-start sm:self-auto">
-            <a
-              href="index.html"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#4b5675] bg-white border border-[#d0d6e8] rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <i data-lucide="arrow-left" class="size-3.5"></i>
-              <span>Portal Role</span>
-            </a>
+            <div role="tablist" class="inline-flex p-1 rounded-lg bg-white border border-[#e4e8f0]">
+              <button type="button" role="tab" id="utab-users" onclick="switchUserTab('users')" class="px-3.5 py-1.5 text-xs font-semibold rounded-md bg-[#222845] text-white transition-colors flex items-center gap-1.5">
+                <i data-lucide="users" class="size-3.5"></i><span>Daftar Pengguna</span>
+              </button>
+              <button type="button" role="tab" id="utab-rbac" onclick="switchUserTab('rbac')" class="px-3.5 py-1.5 text-xs font-semibold rounded-md text-[#52607a] hover:text-[#111827] transition-colors flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="size-3.5"></i><span>Pengaturan Izin (RBAC)</span>
+              </button>
+            </div>
           </div>
         </div>
 
+        <!-- Panel 1: Daftar Pengguna -->
+        <div id="panel-users" class="space-y-5">
         <!-- Main Card Container -->
         <div
-          class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden"
+          class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden"
         >
           <!-- Toolbar & Filter Area -->
           <div
@@ -333,7 +428,7 @@
               <button
                 id="btn-reset-filter"
                 onclick="resetFilters()"
-                class="h-9 px-3 text-[12px] font-medium text-[#9aa3bf] hover:text-[#52607a] hover:bg-gray-100 rounded-[7px] transition-colors hidden"
+                class="h-9 px-3 text-[12px] font-medium text-[#52607a] hover:text-[#52607a] hover:bg-gray-100 rounded-[7px] transition-colors hidden"
               >
                 Reset
               </button>
@@ -374,38 +469,39 @@
                     />
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] w-14"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a] w-14"
                   >
                     No
                   </th>
                   <th
-                    class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-4 text-[12px] font-semibold text-[#52607a]"
                   >
                     Pengguna
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Email
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Role
                   </th>
-                  <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Unit Kerja</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Unit Kerja</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Izin (RBAC)</th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Terakhir Login
                   </th>
                   <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
+                    class="py-3 px-3 text-[12px] font-semibold text-[#52607a]"
                   >
                     Status
                   </th>
                   <th
-                    class="py-3 pr-5 pl-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right w-20"
+                    class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-20"
                   >
                     Aksi
                   </th>
@@ -414,1117 +510,7 @@
               <tbody
                 class="divide-y divide-[#f1f3f9] text-[13px]"
                 id="table-body"
-              >
-                <!-- Row 1: Admin -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Rian Pratama',
-                      'rian.pratama',
-                      'rian@nexa.id',
-                      'Admin',
-                      'Active',
-                      '23 Nov 2026, 09:15',
-                      'RP',
-                      'bg-blue-600',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    1
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="size-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0"
-                      >
-                        RP
-                      </div>
-                      <div class="flex flex-col leading-tight">
-                        <span class="text-[13px] font-semibold text-[#1a1f36]"
-                          >Rian Pratama</span
-                        >
-                        <span class="text-[11.5px] text-[#9aa3bf]"
-                          >@rian.pratama</span
-                        >
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-3 text-[#4b5675]">rian@nexa.id</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md tracking-[0.2px] bg-[#eff6ff] text-[#2563eb] border border-[#bfdbfe]"
-                    >
-                      Admin
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">Semua Unit</td>
-                  <td class="py-3.5 px-3 font-mono text-[12px] text-[#4b5675]">
-                    23 Nov 2026, 09:15
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-[0.2px] bg-[#f0fdf4] text-[#16a34a]"
-                    >
-                      Active
-                    </span>
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Rian Pratama',
-                              'rian.pratama',
-                              'rian@nexa.id',
-                              'Admin',
-                              'Active',
-                              '23 Nov 2026, 09:15',
-                              'RP',
-                              'bg-blue-600',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Rian Pratama',
-                              'rian.pratama',
-                              'rian@nexa.id',
-                              'Admin',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendUser('Rian Pratama')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Rian Pratama')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 2: Executive -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Sarah Jenkins',
-                      'sjenkins',
-                      'sjenkins@nexa.id',
-                      'Executive',
-                      'Active',
-                      '23 Nov 2026, 08:30',
-                      'SJ',
-                      'bg-orange-600',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    2
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="size-8 rounded-full bg-orange-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0"
-                      >
-                        SJ
-                      </div>
-                      <div class="flex flex-col leading-tight">
-                        <span class="text-[13px] font-semibold text-[#1a1f36]"
-                          >Sarah Jenkins</span
-                        >
-                        <span class="text-[11.5px] text-[#9aa3bf]"
-                          >@sjenkins</span
-                        >
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-3 text-[#4b5675]">sjenkins@nexa.id</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md tracking-[0.2px] bg-[#fff7ed] text-[#ea580c] border border-[#fed7aa]"
-                    >
-                      Executive
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">Pimpinan</td>
-                  <td class="py-3.5 px-3 font-mono text-[12px] text-[#4b5675]">
-                    23 Nov 2026, 08:30
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-[0.2px] bg-[#f0fdf4] text-[#16a34a]"
-                    >
-                      Active
-                    </span>
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Sarah Jenkins',
-                              'sjenkins',
-                              'sjenkins@nexa.id',
-                              'Executive',
-                              'Active',
-                              '23 Nov 2026, 08:30',
-                              'SJ',
-                              'bg-orange-600',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Sarah Jenkins',
-                              'sjenkins',
-                              'sjenkins@nexa.id',
-                              'Executive',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendUser('Sarah Jenkins')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Sarah Jenkins')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 3: Manager -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Bambang Wijaya',
-                      'bambang.w',
-                      'bambang@nexa.id',
-                      'Manager',
-                      'Active',
-                      '22 Nov 2026, 17:42',
-                      'BW',
-                      'bg-emerald-600',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    3
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="size-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0"
-                      >
-                        BW
-                      </div>
-                      <div class="flex flex-col leading-tight">
-                        <span class="text-[13px] font-semibold text-[#1a1f36]"
-                          >Bambang Wijaya</span
-                        >
-                        <span class="text-[11.5px] text-[#9aa3bf]"
-                          >@bambang.w</span
-                        >
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-3 text-[#4b5675]">bambang@nexa.id</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md tracking-[0.2px] bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0]"
-                    >
-                      Manager
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">Pool Kantor Pusat</td>
-                  <td class="py-3.5 px-3 font-mono text-[12px] text-[#4b5675]">
-                    22 Nov 2026, 17:42
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-[0.2px] bg-[#f0fdf4] text-[#16a34a]"
-                    >
-                      Active
-                    </span>
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Bambang Wijaya',
-                              'bambang.w',
-                              'bambang@nexa.id',
-                              'Manager',
-                              'Active',
-                              '22 Nov 2026, 17:42',
-                              'BW',
-                              'bg-emerald-600',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Bambang Wijaya',
-                              'bambang.w',
-                              'bambang@nexa.id',
-                              'Manager',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendUser('Bambang Wijaya')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Bambang Wijaya')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 4: Auditor -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Anita Rahmawati',
-                      'anita.r',
-                      'anita.r@nexa.id',
-                      'Auditor',
-                      'Active',
-                      '21 Nov 2026, 14:10',
-                      'AR',
-                      'bg-purple-600',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    4
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="size-8 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0"
-                      >
-                        AR
-                      </div>
-                      <div class="flex flex-col leading-tight">
-                        <span class="text-[13px] font-semibold text-[#1a1f36]"
-                          >Anita Rahmawati</span
-                        >
-                        <span class="text-[11.5px] text-[#9aa3bf]"
-                          >@anita.r</span
-                        >
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-3 text-[#4b5675]">anita.r@nexa.id</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md tracking-[0.2px] bg-[#f5f3ff] text-[#7c3aed] border border-[#ddd6fe]"
-                    >
-                      Auditor
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">SPI</td>
-                  <td class="py-3.5 px-3 font-mono text-[12px] text-[#4b5675]">
-                    21 Nov 2026, 14:10
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-[0.2px] bg-[#f0fdf4] text-[#16a34a]"
-                    >
-                      Active
-                    </span>
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Anita Rahmawati',
-                              'anita.r',
-                              'anita.r@nexa.id',
-                              'Auditor',
-                              'Active',
-                              '21 Nov 2026, 14:10',
-                              'AR',
-                              'bg-purple-600',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Anita Rahmawati',
-                              'anita.r',
-                              'anita.r@nexa.id',
-                              'Auditor',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendUser('Anita Rahmawati')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Anita Rahmawati')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 5: Driver -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Supardi Ardiansyah',
-                      'supardi',
-                      'supardi.a@nexa.id',
-                      'Driver',
-                      'Active',
-                      '20 Nov 2026, 11:05',
-                      'SA',
-                      'bg-slate-600',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    5
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="size-8 rounded-full bg-slate-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0"
-                      >
-                        SA
-                      </div>
-                      <div class="flex flex-col leading-tight">
-                        <span class="text-[13px] font-semibold text-[#1a1f36]"
-                          >Supardi Ardiansyah</span
-                        >
-                        <span class="text-[11.5px] text-[#9aa3bf]"
-                          >@supardi</span
-                        >
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-3 text-[#4b5675]">supardi.a@nexa.id</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md tracking-[0.2px] bg-[#f8f9fc] text-[#6b7280] border border-[#e4e8f0]"
-                    >
-                      Driver
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">Pool Bus Antar-Jemput</td>
-                  <td class="py-3.5 px-3 font-mono text-[12px] text-[#4b5675]">
-                    20 Nov 2026, 11:05
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-[0.2px] bg-[#f0fdf4] text-[#16a34a]"
-                    >
-                      Active
-                    </span>
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Supardi Ardiansyah',
-                              'supardi',
-                              'supardi.a@nexa.id',
-                              'Driver',
-                              'Active',
-                              '20 Nov 2026, 11:05',
-                              'SA',
-                              'bg-slate-600',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Supardi Ardiansyah',
-                              'supardi',
-                              'supardi.a@nexa.id',
-                              'Driver',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendUser('Supardi Ardiansyah')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Supardi Ardiansyah')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 6: Suspended Manager -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Denny Hartanto',
-                      'denny.h',
-                      'denny.h@nexa.id',
-                      'Manager',
-                      'Suspended',
-                      '15 Nov 2026, 16:20',
-                      'DH',
-                      'bg-red-600',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    6
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="size-8 rounded-full bg-red-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0"
-                      >
-                        DH
-                      </div>
-                      <div class="flex flex-col leading-tight">
-                        <span class="text-[13px] font-semibold text-[#1a1f36]"
-                          >Denny Hartanto</span
-                        >
-                        <span class="text-[11.5px] text-[#9aa3bf]"
-                          >@denny.h</span
-                        >
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-3 text-[#4b5675]">denny.h@nexa.id</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md tracking-[0.2px] bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0]"
-                    >
-                      Manager
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">Pool Operasional Regional 1</td>
-                  <td class="py-3.5 px-3 font-mono text-[12px] text-[#4b5675]">
-                    15 Nov 2026, 16:20
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-[0.2px] bg-[#fef2f2] text-[#dc2626]"
-                    >
-                      Suspended
-                    </span>
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Denny Hartanto',
-                              'denny.h',
-                              'denny.h@nexa.id',
-                              'Manager',
-                              'Suspended',
-                              '15 Nov 2026, 16:20',
-                              'DH',
-                              'bg-red-600',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Denny Hartanto',
-                              'denny.h',
-                              'denny.h@nexa.id',
-                              'Manager',
-                              'Suspended',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendUser('Denny Hartanto')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#16a34a] hover:bg-[#f0fdf4] text-left"
-                        >
-                          <i
-                            data-lucide="check-circle"
-                            class="size-3.5 text-[#16a34a]"
-                          ></i>
-                          Aktifkan
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Denny Hartanto')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 7: Pending Auditor -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Maya Safitri',
-                      'maya.s',
-                      'maya@nexa.id',
-                      'Auditor',
-                      'Pending',
-                      '—',
-                      'MS',
-                      'bg-amber-600',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    7
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="size-8 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0"
-                      >
-                        MS
-                      </div>
-                      <div class="flex flex-col leading-tight">
-                        <span class="text-[13px] font-semibold text-[#1a1f36]"
-                          >Maya Safitri</span
-                        >
-                        <span class="text-[11.5px] text-[#9aa3bf]"
-                          >@maya.s</span
-                        >
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-3 text-[#4b5675]">maya@nexa.id</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md tracking-[0.2px] bg-[#f5f3ff] text-[#7c3aed] border border-[#ddd6fe]"
-                    >
-                      Auditor
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">SPI</td>
-                  <td class="py-3.5 px-3 text-[#9aa3bf]">—</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-[0.2px] bg-[#fffbeb] text-[#d97706]"
-                    >
-                      Pending
-                    </span>
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Maya Safitri',
-                              'maya.s',
-                              'maya@nexa.id',
-                              'Auditor',
-                              'Pending',
-                              '—',
-                              'MS',
-                              'bg-amber-600',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Maya Safitri',
-                              'maya.s',
-                              'maya@nexa.id',
-                              'Auditor',
-                              'Pending',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendUser('Maya Safitri')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Maya Safitri')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 8: Inactive Admin -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Hendra Kusuma',
-                      'hendra.k',
-                      'hendra@nexa.id',
-                      'Admin',
-                      'Inactive',
-                      '02 Okt 2026, 10:11',
-                      'HK',
-                      'bg-gray-600',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    8
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="flex items-center gap-3">
-                      <div
-                        class="size-8 rounded-full bg-gray-600 text-white font-bold text-xs flex items-center justify-center select-none shadow-xs shrink-0"
-                      >
-                        HK
-                      </div>
-                      <div class="flex flex-col leading-tight">
-                        <span class="text-[13px] font-semibold text-[#1a1f36]"
-                          >Hendra Kusuma</span
-                        >
-                        <span class="text-[11.5px] text-[#9aa3bf]"
-                          >@hendra.k</span
-                        >
-                      </div>
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-3 text-[#4b5675]">hendra@nexa.id</td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md tracking-[0.2px] bg-[#eff6ff] text-[#2563eb] border border-[#bfdbfe]"
-                    >
-                      Admin
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">Semua Unit</td>
-                  <td class="py-3.5 px-3 font-mono text-[12px] text-[#4b5675]">
-                    02 Okt 2026, 10:11
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full tracking-[0.2px] bg-[#f8f9fc] text-[#6b7280]"
-                    >
-                      Inactive
-                    </span>
-                  </td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Hendra Kusuma',
-                              'hendra.k',
-                              'hendra@nexa.id',
-                              'Admin',
-                              'Inactive',
-                              '02 Okt 2026, 10:11',
-                              'HK',
-                              'bg-gray-600',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Hendra Kusuma',
-                              'hendra.k',
-                              'hendra@nexa.id',
-                              'Admin',
-                              'Inactive',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendUser('Hendra Kusuma')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Hendra Kusuma')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
+              ></tbody>
             </table>
           </div>
 
@@ -1532,7 +518,7 @@
           <div
             class="px-5 py-3.5 border-t border-[#e4e8f0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#52607a]"
           >
-            <span id="pagination-info">Menampilkan 8 dari 65 akun</span>
+            <span id="pagination-info">Menampilkan 8 dari 8 akun</span>
             <div class="flex items-center gap-1 self-center sm:self-auto">
               <button
                 class="px-3 py-1.5 border border-[#d0d6e8] rounded-md hover:bg-gray-50 text-[#1a1f36] disabled:opacity-50 disabled:pointer-events-none transition-colors"
@@ -1546,7 +532,7 @@
                 1
               </button>
               <button
-                class="px-3 py-1.5 border border-[#d0d6e8] rounded-md hover:bg-gray-50 text-[#1a1f36] disabled:opacity-50 disabled:pointer-events-none transition-colors"
+                class="px-3 py-1.5 border border-[#d0d6e8] bg-white hover:bg-gray-50 text-[#1a1f36] disabled:opacity-50 disabled:pointer-events-none transition-colors"
                 disabled
               >
                 Selanjutnya
@@ -1554,9 +540,40 @@
             </div>
           </div>
         </div>
+        </div>
+
+        <!-- Panel 2: Matriks Pengaturan Izin (RBAC) -->
+        <div id="panel-rbac" class="hidden space-y-4">
+          <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#e4e8f0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fcfdfe]">
+              <div>
+                <h2 class="text-[14px] font-bold text-[#111827]">Matriks Hak Akses Peran (RBAC)</h2>
+                <p class="text-[12px] text-[#52607a] mt-0.5">Atur izin default per role untuk Modul Administrasi, Operasional, Audit, dan Executive.</p>
+              </div>
+              <button type="button" onclick="saveRbacMatrix()" class="h-9 px-4 text-xs font-semibold rounded-[7px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] shadow-xs flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap shrink-0">
+                <i data-lucide="save" class="size-3.5"></i><span>Simpan Pengaturan Izin</span>
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left min-w-[780px]">
+                <thead>
+                  <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
+                    <th class="py-3 px-5 text-[12px] font-semibold text-[#52607a]">Modul / Permission Key</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Admin</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Executive</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Manager</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Auditor</th>
+                    <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] text-center">Driver (Mobile)</th>
+                  </tr>
+                </thead>
+                <tbody id="rbac-matrix-body" class="divide-y divide-[#f1f3f9] text-[12.5px]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
         <!-- Log Aktivitas -->
         <div
-          class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs flex flex-col"
+          class="bg-white border border-[#e4e8f0] rounded-xl overflow-hidden shadow-xs flex flex-col"
         >
           <!-- Header -->
           <div
@@ -1566,7 +583,7 @@
               <h2 class="text-[14px] font-bold text-[#111827]">
                 Log Aktivitas Pengguna
               </h2>
-              <p class="text-[12px] text-[#9aa3bf] mt-0.5">
+              <p class="text-[12px] text-[#52607a] mt-0.5">
                 Log Aktivitas Pengguna · real-time
               </p>
             </div>
@@ -1586,9 +603,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Siti Rahma</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Mengunggah dokumen KIR untuk Bus B 1190 HJK dan menandai pengingat 60 hari</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">14:22 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">14:22 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f5f3ff] text-[#7c3aed]">Admin</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Admin</span>
             </div>
 
             <!-- Item 2 -->
@@ -1597,9 +614,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Supardi Ardiansyah</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Mengirim checklist pra-trip Bus B 1234 XY lengkap dengan foto dan odometer</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">14:05 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">14:05 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f0fdf4] text-[#16a34a]">Driver</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Driver</span>
             </div>
 
             <!-- Item 3 -->
@@ -1608,9 +625,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Hendra Pratama</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Memverifikasi perawatan Hiace B 8812 FAD beserta nota dan foto bengkel</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">13:50 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">13:50 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f5f3ff] text-[#7c3aed]">Manager</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Manager</span>
             </div>
 
             <!-- Item 4 -->
@@ -1619,9 +636,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Siti Rahma</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Membuka temuan kritis: indikasi checklist fiktif pada Bus B 7720 SDA</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">12:15 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">12:15 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#eff6ff] text-[#2563eb]">Auditor</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Auditor</span>
             </div>
 
             <!-- Item 5 -->
@@ -1630,9 +647,9 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-medium text-[#111827] leading-snug"><strong>Bambang Wijaya</strong></p>
                 <p class="text-[12px] text-[#4b5675] mt-0.5">Mengunduh laporan kesiapan armada dan driver periode 30 hari</p>
-                <p class="font-mono text-[11px] text-[#9aa3bf] mt-0.5">10:45 WIB</p>
+                <p class="tabular-nums text-[11px] text-[#52607a] mt-0.5">10:45 WIB</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fff7ed] text-[#92400e]">Executive</span>
+              <span class="text-[12px] font-medium text-[#52607a] shrink-0">Executive</span>
             </div>
 
           </div>
@@ -1642,7 +659,7 @@
             class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center justify-center gap-1.5 shrink-0"
           >
             <i data-lucide="refresh-cw" class="size-3 text-[#9aa3bf]"></i>
-            <p class="text-[11.5px] text-[#9aa3bf]">
+            <p class="text-[11.5px] text-[#52607a]">
               Diperbarui setiap
               <span class="font-semibold text-[#4b5675]">30 detik</span>
             </p>
@@ -1658,7 +675,7 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden transition-opacity"
     >
       <div
-        class="bg-white border border-[#e4e8f0] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
+        class="bg-white border border-[#e4e8f0] rounded-xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
       >
         <!-- Modal Header -->
         <div
@@ -1673,14 +690,14 @@
             </h3>
             <p
               id="form-modal-subtitle"
-              class="text-[12px] text-[#9aa3bf] mt-0.5"
+              class="text-[12px] text-[#52607a] mt-0.5"
             >
               Tambah akun pengguna baru ke sistem
             </p>
           </div>
           <button
             onclick="closeFormModal()"
-            class="text-[#9aa3bf] hover:text-[#111827] p-1 rounded-md transition-colors"
+            class="text-[#52607a] hover:text-[#111827] p-1 rounded-md transition-colors"
           >
             <i data-lucide="x" class="size-5"></i>
           </button>
@@ -1704,7 +721,7 @@
                 tabindex="0"
                 onclick="autoAvatar()"
                 title="Klik untuk unggah foto"
-                class="size-16 rounded-full bg-[#f8f9fc] border-2 border-dashed border-[#d0d6e8] hover:border-[#2563eb] cursor-pointer transition-colors flex flex-col items-center justify-center text-[#9aa3bf] text-[10px] font-medium shrink-0 overflow-hidden"
+                class="size-16 rounded-full bg-[#f8f9fc] border-2 border-dashed border-[#d0d6e8] hover:border-[#2563eb] cursor-pointer transition-colors flex flex-col items-center justify-center text-[#52607a] text-[10px] font-medium shrink-0 overflow-hidden"
               >
                 <i data-lucide="upload" class="size-4 mb-0.5"></i>
                 <span>Foto</span>
@@ -1719,7 +736,7 @@
                   <i data-lucide="upload" class="size-3.5"></i>
                   <span id="user-photo-btn-label">Unggah Foto</span>
                 </button>
-                <p class="text-[11px] text-[#9aa3bf] mt-1">
+                <p class="text-[11px] text-[#52607a] mt-1">
                   PNG, JPG maksimal 5MB. Rekomendasi rasio 1:1.
                 </p>
               </div>
@@ -1786,18 +803,18 @@
               <button
                 type="button"
                 onclick="togglePasswordVisibility()"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9aa3bf] hover:text-[#4b5675]"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#52607a] hover:text-[#4b5675]"
               >
                 <i data-lucide="eye" class="size-4" id="eye-icon"></i>
               </button>
             </div>
-            <p id="pwd-hint" class="text-[11px] text-[#9aa3bf]">
+            <p id="pwd-hint" class="text-[11px] text-[#52607a]">
               Gunakan kombinasi huruf, angka, dan simbol.
             </p>
           </div>
 
-          <!-- Role & Status -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Role, Unit Kerja & Status -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="space-y-1.5">
               <label class="text-[12px] font-semibold text-[#4b5675]"
                 >Role <span class="text-red-500">*</span></label
@@ -1805,6 +822,7 @@
               <select
                 id="input-role"
                 required
+                onchange="applyRolePresetToForm()"
                 class="w-full h-9 px-3 text-[13px] bg-white border border-[#e4e8f0] rounded-[7px] text-[#111827] focus:outline-none focus:border-[#2563eb]"
               >
                 <option value="Admin">Admin</option>
@@ -1812,6 +830,23 @@
                 <option value="Manager">Manager</option>
                 <option value="Auditor">Auditor</option>
                 <option value="Driver">Driver</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-[12px] font-semibold text-[#4b5675]">Unit Kerja</label>
+              <select
+                id="input-unit"
+                class="w-full h-9 px-3 text-[13px] bg-white border border-[#e4e8f0] rounded-[7px] text-[#111827] focus:outline-none focus:border-[#2563eb]"
+              >
+                <option value="Semua Unit">Semua Unit</option>
+                <option value="Pimpinan">Pimpinan</option>
+                <option value="SPI">SPI</option>
+                <option value="Pool Kantor Pusat">Pool Kantor Pusat</option>
+                <option value="Pool Operasional Regional 1">Pool Operasional Regional 1</option>
+                <option value="Pool Operasional Regional 2">Pool Operasional Regional 2</option>
+                <option value="Pool Transportasi VIP">Pool Transportasi VIP</option>
+                <option value="Pool Bus Antar-Jemput">Pool Bus Antar-Jemput</option>
               </select>
             </div>
 
@@ -1830,6 +865,18 @@
                 <option value="Pending">Pending</option>
               </select>
             </div>
+          </div>
+
+          <!-- Pengaturan Izin RBAC -->
+          <div class="pt-2 border-t border-[#e4e8f0] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[12px] font-bold text-[#111827]">Pengaturan Izin (RBAC)</p>
+                <p class="text-[11px] text-[#52607a]">Otomatis terisi sesuai Role, dapat disesuaikan per modul</p>
+              </div>
+              <button type="button" onclick="applyRolePresetToForm()" class="text-[11px] font-semibold text-[#2563eb] hover:underline">Reset ke Preset Role</button>
+            </div>
+            <div id="form-permissions-box" class="space-y-2.5"></div>
           </div>
 
           <!-- Modal Footer -->
@@ -1861,30 +908,25 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden transition-opacity"
     >
       <div
-        class="bg-white border border-[#e4e8f0] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
+        class="bg-white border border-[#e4e8f0] rounded-xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
       >
         <!-- Detail Header -->
         <div
-          class="px-6 py-4 border-b border-[#e4e8f0] flex items-center justify-between bg-[#f8f9fc]"
+          class="px-6 py-4 border-b border-[#e4e8f0] flex items-center justify-between"
         >
           <div class="flex items-center gap-2">
-            <div
-              class="size-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center"
-            >
-              <i data-lucide="user" class="size-4.5"></i>
-            </div>
             <div>
               <h3 class="text-[15px] font-bold text-[#111827]">
                 Detail Profil Pengguna
               </h3>
-              <p class="text-[11px] text-[#9aa3bf]">
+              <p class="text-[11px] text-[#52607a]">
                 Informasi akun dan hak akses sistem
               </p>
             </div>
           </div>
           <button
             onclick="closeDetailModal()"
-            class="text-[#9aa3bf] hover:text-[#111827] p-1 rounded-md transition-colors"
+            class="text-[#52607a] hover:text-[#111827] p-1 rounded-md transition-colors"
           >
             <i data-lucide="x" class="size-5"></i>
           </button>
@@ -1894,11 +936,11 @@
         <div class="p-6 space-y-5 text-[13px]">
           <!-- User Top Card -->
           <div
-            class="flex items-center gap-4 p-4 rounded-xl bg-[#f8f9fc] border border-[#e4e8f0]"
+            class="flex items-center gap-4"
           >
             <div
               id="detail-avatar"
-              class="size-14 rounded-full bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center select-none shadow-sm"
+              class="size-14 rounded-full bg-[#eef1f6] text-[#4b5675] font-bold text-lg flex items-center justify-center select-none"
             >
               RP
             </div>
@@ -1909,17 +951,17 @@
                 </h4>
                 <span
                   id="detail-status"
-                  class="inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#f0fdf4] text-[#16a34a]"
+                  class="inline-flex items-center text-[12.5px] font-medium text-[#16a34a]"
                   >Active</span
                 >
               </div>
-              <p id="detail-username" class="text-xs text-[#9aa3bf] mt-0.5">
+              <p id="detail-username" class="text-xs text-[#52607a] mt-0.5">
                 @rian.pratama
               </p>
               <div class="mt-2">
                 <span
                   id="detail-role-badge"
-                  class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#eff6ff] text-[#2563eb] border border-[#bfdbfe]"
+                  class="inline-flex items-center text-[12px] font-medium px-2 py-0.5 rounded-md border border-[#e4e8f0] text-[#4b5675]"
                 >
                   Admin
                 </span>
@@ -1928,10 +970,10 @@
           </div>
 
           <!-- Info Grid -->
-          <div class="grid grid-cols-2 gap-4">
-            <div class="p-3 rounded-lg border border-[#e4e8f0] bg-white">
+          <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-[#eef1f6] py-4">
+            <div>
               <span
-                class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf]"
+                class="text-[12px] font-semibold text-[#52607a]"
                 >Email Akun</span
               >
               <p
@@ -1941,21 +983,21 @@
                 rian@nexa.id
               </p>
             </div>
-            <div class="p-3 rounded-lg border border-[#e4e8f0] bg-white">
+            <div>
               <span
-                class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf]"
+                class="text-[12px] font-semibold text-[#52607a]"
                 >Terakhir Login</span
               >
               <p
                 id="detail-lastlogin"
-                class="text-xs font-mono font-semibold text-[#1a1f36] mt-1 truncate"
+                class="text-xs tabular-nums font-semibold text-[#1a1f36] mt-1 truncate"
               >
                 23 Nov 2026, 09:15
               </p>
             </div>
-            <div class="p-3 rounded-lg border border-[#e4e8f0] bg-white">
+            <div>
               <span
-                class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf]"
+                class="text-[12px] font-semibold text-[#52607a]"
                 >Role Sistem</span
               >
               <p
@@ -1965,9 +1007,9 @@
                 Tenant Administrator
               </p>
             </div>
-            <div class="p-3 rounded-lg border border-[#e4e8f0] bg-white">
+            <div>
               <span
-                class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf]"
+                class="text-[12px] font-semibold text-[#52607a]"
                 >Status Akses</span
               >
               <p
@@ -1981,38 +1023,15 @@
 
           <!-- Permissions / Role Info -->
           <div
-            class="p-4 rounded-xl border border-[#e4e8f0] bg-white space-y-2"
+            class="p-4 rounded-xl border border-[#e4e8f0] bg-white space-y-2.5"
           >
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-[#111827]"
-                >Hak Akses Modul</span
+                >Hak Akses Modul (RBAC)</span
               >
-              <span class="text-[11px] text-blue-600 font-semibold"
-                >Tersinkronisasi</span
-              >
+              <button type="button" onclick="openPermFromDetail()" class="text-[11px] text-blue-600 font-semibold hover:underline">Atur Izin</button>
             </div>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              <span
-                class="px-2 py-0.5 text-[11px] font-medium bg-gray-100 text-gray-700 rounded-md"
-                >Dashboard Ringkasan</span
-              >
-              <span
-                class="px-2 py-0.5 text-[11px] font-medium bg-gray-100 text-gray-700 rounded-md"
-                >Manajemen Armada</span
-              >
-              <span
-                class="px-2 py-0.5 text-[11px] font-medium bg-gray-100 text-gray-700 rounded-md"
-                >Data Driver</span
-              >
-              <span
-                class="px-2 py-0.5 text-[11px] font-medium bg-gray-100 text-gray-700 rounded-md"
-                >Data Device IoT</span
-              >
-              <span
-                class="px-2 py-0.5 text-[11px] font-medium bg-gray-100 text-gray-700 rounded-md"
-                >Manajemen User</span
-              >
-            </div>
+            <div id="detail-permissions-list" class="space-y-2 pt-1 max-h-44 overflow-y-auto"></div>
           </div>
         </div>
 
@@ -2038,13 +1057,34 @@
       </div>
     </div>
 
+    <!-- ─── MODAL: PENGATURAN IZIN KHUSUS PENGGUNA ─── -->
+    <div id="modal-perm" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden">
+      <div class="bg-white border border-[#e4e8f0] rounded-xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="px-6 py-4 border-b border-[#e4e8f0] flex items-center justify-between bg-[#f8f9fc]">
+          <div>
+            <h3 class="text-[15px] font-bold text-[#111827]">Pengaturan Izin Pengguna (RBAC)</h3>
+            <p id="perm-modal-sub" class="text-[12px] text-[#52607a] mt-0.5">-</p>
+          </div>
+          <button onclick="closePermModal()" class="text-[#52607a] hover:text-[#111827] p-1"><i data-lucide="x" class="size-5"></i></button>
+        </div>
+        <div id="perm-modal-body" class="p-6 space-y-3 overflow-y-auto flex-1 text-xs"></div>
+        <div class="px-6 py-4 border-t border-[#e4e8f0] flex items-center justify-between bg-[#f8f9fc]">
+          <button type="button" onclick="resetPermModalPreset()" class="text-xs font-semibold text-[#2563eb] hover:underline">Reset ke Preset Role</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closePermModal()" class="h-9 px-4 text-xs font-medium rounded-lg border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-gray-50">Batal</button>
+            <button type="button" onclick="savePermModal()" class="h-9 px-4 text-xs font-semibold rounded-lg bg-[#2563eb] text-white hover:bg-[#1d4ed8]">Simpan Izin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ─── MODAL: KONFIRMASI HAPUS ─── -->
     <div
       id="modal-delete"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs hidden transition-opacity"
     >
       <div
-        class="bg-white border border-[#e4e8f0] rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden p-6 text-center animate-in fade-in zoom-in-95 duration-200"
+        class="bg-white border border-[#e4e8f0] rounded-xl w-full max-w-sm shadow-2xl overflow-hidden p-6 text-center animate-in fade-in zoom-in-95 duration-200"
       >
         <div
           class="size-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4"
@@ -2145,37 +1185,273 @@
         }
       });
 
-      // Checkbox & Bulk Actions
+      // ─── RBAC Permission Definition (4 Modul sesuai Revisi) ───
+      const RBAC_GROUPS = [
+        {
+          id: "admin",
+          title: "Modul Administrasi",
+          tone: "border-[#e4e8f0] text-[#4b5675]",
+          perms: [
+            { key: "admin.dashboard", label: "Dashboard Aset" },
+            { key: "admin.fleet", label: "Data & Tipe Mobil Dinas" },
+            { key: "admin.driver", label: "Data Driver & Plotting Armada" },
+            { key: "admin.device", label: "Data Device IoT" },
+            { key: "admin.work_units", label: "Unit Kerja / Pool" },
+            { key: "admin.users", label: "Manajemen Pengguna & RBAC" },
+            { key: "admin.maintenance", label: "Approval & Accept Perawatan" },
+            { key: "admin.mutation", label: "Pengajuan Mutasi & Penghapusan" },
+          ],
+        },
+        {
+          id: "ops",
+          title: "Operasional",
+          tone: "border-[#e4e8f0] text-[#4b5675]",
+          perms: [
+            { key: "ops.dashboard", label: "Dashboard Operasional Manager" },
+            { key: "ops.usage_approval", label: "Persetujuan Pemakaian Armada" },
+            { key: "ops.templates", label: "Template Checklist Keselamatan" },
+            { key: "ops.maintenance_request", label: "Pengajuan & Eksekusi Perawatan" },
+            { key: "mobile.fit_to_drive", label: "Deklarasi Fit-to-Drive" },
+            { key: "mobile.pretrip", label: "Checklist Pra-Trip" },
+            { key: "mobile.posttrip", label: "Checklist Pasca-Trip" },
+            { key: "mobile.doc_upload", label: "Unggah Dokumen Driver" },
+          ],
+        },
+        {
+          id: "audit",
+          title: "Audit",
+          tone: "border-[#e4e8f0] text-[#4b5675]",
+          perms: [
+            { key: "audit.workspace", label: "Workspace Auditor" },
+            { key: "audit.inspection", label: "Uji Petik Inspeksi 4-Dimensi" },
+            { key: "audit.cases", label: "Manajemen Kasus & Temuan" },
+            { key: "audit.risk_rules", label: "Pengaturan Aturan Risiko" },
+          ],
+        },
+        {
+          id: "exec",
+          title: "Executive",
+          tone: "border-[#e4e8f0] text-[#4b5675]",
+          perms: [
+            { key: "exec.overview", label: "Overview Kesiapan Eksekutif" },
+            { key: "exec.fleet_readiness", label: "Monitoring Kesiapan Armada" },
+            { key: "exec.driver_readiness", label: "Monitoring Kesiapan Driver" },
+            { key: "exec.compliance", label: "Peringkat & Kepatuhan Unit" },
+            { key: "exec.maintenance_cost", label: "Biaya Pemeliharaan" },
+            { key: "exec.mutation_approval", label: "Persetujuan Mutasi & Penghapusan" },
+          ],
+        },
+      ];
+      const ALL_PERMS = RBAC_GROUPS.flatMap(g => g.perms);
+      const ROLES_LIST = ["Admin", "Executive", "Manager", "Auditor", "Driver"];
+      const ROLE_PRESETS = {
+        Admin: RBAC_GROUPS[0].perms.map(p => p.key),
+        Manager: ["ops.dashboard", "ops.usage_approval", "ops.templates", "ops.maintenance_request"],
+        Driver: ["mobile.fit_to_drive", "mobile.pretrip", "mobile.posttrip", "mobile.doc_upload"],
+        Auditor: RBAC_GROUPS[2].perms.map(p => p.key),
+        Executive: RBAC_GROUPS[3].perms.map(p => p.key),
+      };
+
+      const ROLE_STYLE = {
+        Admin: "bg-[#eff6ff] text-[#2563eb] border-[#bfdbfe]",
+        Executive: "bg-[#fff7ed] text-[#ea580c] border-[#fed7aa]",
+        Manager: "bg-[#f0fdf4] text-[#16a34a] border-[#bbf7d0]",
+        Auditor: "bg-[#f5f3ff] text-[#7c3aed] border-[#ddd6fe]",
+        Driver: "bg-[#f8f9fc] text-[#6b7280] border-[#e4e8f0]",
+      };
+      const STATUS_STYLE = {
+        Active: ["bg-[#f0fdf4] text-[#16a34a]", "Akun Aktif & Terverifikasi", "text-[#16a34a]"],
+        Suspended: ["bg-[#fef2f2] text-[#dc2626]", "Akun Ditangguhkan (Suspended)", "text-[#dc2626]"],
+        Pending: ["bg-[#fffbeb] text-[#d97706]", "Menunggu Konfirmasi Aktivasi", "text-[#d97706]"],
+        Inactive: ["bg-[#f8f9fc] text-[#6b7280]", "Akun Tidak Aktif", "text-[#6b7280]"],
+      };
+
+      let USERS = [
+        { id: 1, name: "Rian Pratama", username: "rian.pratama", email: "rian@nexa.id", role: "Admin", unit: "Semua Unit", status: "Active", lastLogin: "23 Nov 2026, 09:15", initials: "RP", bgClass: "bg-blue-600", perms: [...ROLE_PRESETS.Admin] },
+        { id: 2, name: "Sarah Jenkins", username: "sjenkins", email: "sjenkins@nexa.id", role: "Executive", unit: "Pimpinan", status: "Active", lastLogin: "23 Nov 2026, 08:30", initials: "SJ", bgClass: "bg-orange-600", perms: [...ROLE_PRESETS.Executive] },
+        { id: 3, name: "Bambang Wijaya", username: "bambang.w", email: "bambang@nexa.id", role: "Manager", unit: "Pool Kantor Pusat", status: "Active", lastLogin: "22 Nov 2026, 17:42", initials: "BW", bgClass: "bg-emerald-600", perms: [...ROLE_PRESETS.Manager] },
+        { id: 4, name: "Anita Rahmawati", username: "anita.r", email: "anita.r@nexa.id", role: "Auditor", unit: "SPI", status: "Active", lastLogin: "21 Nov 2026, 14:10", initials: "AR", bgClass: "bg-purple-600", perms: [...ROLE_PRESETS.Auditor] },
+        { id: 5, name: "Supardi Ardiansyah", username: "supardi", email: "supardi.a@nexa.id", role: "Driver", unit: "Pool Bus Antar-Jemput", status: "Active", lastLogin: "20 Nov 2026, 11:05", initials: "SA", bgClass: "bg-slate-600", perms: [...ROLE_PRESETS.Driver] },
+        { id: 6, name: "Denny Hartanto", username: "denny.h", email: "denny.h@nexa.id", role: "Manager", unit: "Pool Operasional Regional 1", status: "Suspended", lastLogin: "15 Nov 2026, 16:20", initials: "DH", bgClass: "bg-red-600", perms: [...ROLE_PRESETS.Manager] },
+        { id: 7, name: "Maya Safitri", username: "maya.s", email: "maya@nexa.id", role: "Auditor", unit: "SPI", status: "Pending", lastLogin: "—", initials: "MS", bgClass: "bg-amber-600", perms: [...ROLE_PRESETS.Auditor] },
+        { id: 8, name: "Hendra Kusuma", username: "hendra.k", email: "hendra@nexa.id", role: "Admin", unit: "Semua Unit", status: "Inactive", lastLogin: "02 Okt 2026, 10:11", initials: "HK", bgClass: "bg-gray-600", perms: [...ROLE_PRESETS.Admin] },
+      ];
+
+      // Tab switcher: Daftar Pengguna vs Matriks RBAC
+      function switchUserTab(tab) {
+        const isUsers = tab === "users";
+        document.getElementById("panel-users").classList.toggle("hidden", !isUsers);
+        document.getElementById("panel-rbac").classList.toggle("hidden", isUsers);
+        const bu = document.getElementById("utab-users");
+        const br = document.getElementById("utab-rbac");
+        bu.className = "px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5 " + (isUsers ? "bg-[#222845] text-white" : "text-[#52607a] hover:text-[#111827]");
+        br.className = "px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5 " + (!isUsers ? "bg-[#222845] text-white" : "text-[#52607a] hover:text-[#111827]");
+        if (!isUsers) renderRbacMatrix();
+        lucide.createIcons();
+      }
+
+      // Render Daftar Pengguna
       const checkAll = document.getElementById("check-all");
-      const rowCheckboxes = document.querySelectorAll(".row-checkbox");
       const btnDeleteBulk = document.getElementById("btn-delete-bulk");
+      let rowCheckboxes = [];
+
+      function bindCheckboxes() {
+        rowCheckboxes = Array.from(document.querySelectorAll(".row-checkbox"));
+        rowCheckboxes.forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const allChecked = rowCheckboxes.every((c) => c.checked);
+            const anyChecked = rowCheckboxes.some((c) => c.checked);
+            if (checkAll) {
+              checkAll.checked = allChecked;
+              checkAll.indeterminate = anyChecked && !allChecked;
+            }
+            updateBulkState();
+          });
+        });
+        if (checkAll) { checkAll.checked = false; checkAll.indeterminate = false; }
+        updateBulkState();
+      }
 
       checkAll?.addEventListener("change", () => {
         rowCheckboxes.forEach((cb) => (cb.checked = checkAll.checked));
         updateBulkState();
       });
 
-      rowCheckboxes.forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const allChecked = Array.from(rowCheckboxes).every((c) => c.checked);
-          const anyChecked = Array.from(rowCheckboxes).some((c) => c.checked);
-          if (checkAll) {
-            checkAll.checked = allChecked;
-            checkAll.indeterminate = anyChecked && !allChecked;
-          }
-          updateBulkState();
-        });
-      });
-
       function updateBulkState() {
-        const selected = Array.from(rowCheckboxes).filter(
-          (c) => c.checked,
-        ).length;
+        const selected = rowCheckboxes.filter((c) => c.checked).length;
         if (btnDeleteBulk) {
           btnDeleteBulk.disabled = selected === 0;
           btnDeleteBulk.innerHTML = `<i data-lucide="trash-2" class="size-4"></i><span>Hapus ${selected > 0 ? `(${selected})` : ""}</span>`;
           lucide.createIcons();
         }
+      }
+
+      function renderUsers() {
+        const tbody = document.getElementById("table-body");
+        tbody.innerHTML = USERS.map((u, i) => {
+          // Status: titik + teks; warna teks hanya untuk kondisi bermasalah
+          const [stDot, stText] = { Active: ["#16a34a", "#111827"], Pending: ["#f59e0b", "#b45309"], Suspended: ["#dc2626", "#dc2626"] }[u.status] || ["#94a3b8", "#52607a"];
+          const isSusp = u.status === "Suspended";
+          return `
+            <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" data-role="${u.role}" data-status="${u.status}" onclick="openDetailById(${u.id})">
+              <td class="py-3.5 pl-5 pr-2" onclick="event.stopPropagation()">
+                <input type="checkbox" data-id="${u.id}" class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
+              </td>
+              <td class="py-3.5 px-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+              <td class="py-3.5 px-4">
+                <div class="flex items-center gap-3">
+                  <div class="size-8 rounded-full bg-[#eef1f6] text-[#4b5675] font-semibold text-[11.5px] flex items-center justify-center select-none shrink-0">${u.initials}</div>
+                  <div class="flex flex-col leading-tight">
+                    <span class="text-[13px] font-semibold text-[#1a1f36]">${u.name}</span>
+                    <span class="text-[11.5px] text-[#52607a]">@${u.username}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3.5 px-3 text-[#4b5675]">${u.email}</td>
+              <td class="py-3.5 px-3 text-[12.5px] font-medium text-[#111827]">${u.role}</td>
+              <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">${u.unit || "-"}</td>
+              <td class="py-3.5 px-3" onclick="event.stopPropagation()">
+                <button type="button" onclick="openPermModal(${u.id})" class="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#2563eb] hover:underline underline-offset-2">
+                  <i data-lucide="shield" class="size-3"></i><span>${u.perms.length} izin</span>
+                </button>
+              </td>
+              <td class="py-3.5 px-3 tabular-nums text-[12.5px] text-[#4b5675] whitespace-nowrap">${u.lastLogin}</td>
+              <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium whitespace-nowrap" style="color:${stText}"><span class="size-1.5 rounded-full shrink-0" style="background:${stDot}"></span>${u.status}</span></td>
+              <td class="py-3.5 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
+                <div class="relative inline-block text-left dropdown-parent">
+                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#52607a] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
+                    <i data-lucide="more-vertical" class="size-4"></i>
+                  </button>
+                  <div class="hidden row-menu absolute right-0 mt-1 w-40 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
+                    <button onclick="openDetailById(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"><i data-lucide="eye" class="size-3.5"></i> Detail</button>
+                    <button onclick="openPermModal(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#2563eb] hover:bg-[#eff6ff] text-left"><i data-lucide="shield-check" class="size-3.5"></i> Atur Izin</button>
+                    <button onclick="openEditById(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"><i data-lucide="pencil" class="size-3.5"></i> Edit</button>
+                    <button onclick="suspendUser(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 ${isSusp ? "text-[#16a34a] hover:bg-[#f0fdf4]" : "text-[#f97316] hover:bg-[#fff7ed]"} text-left">
+                      <i data-lucide="${isSusp ? "check-circle" : "ban"}" class="size-3.5"></i> ${isSusp ? "Aktifkan" : "Suspend"}
+                    </button>
+                    <div class="my-1 border-t border-gray-100"></div>
+                    <button onclick="openDeleteModal(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"><i data-lucide="trash-2" class="size-3.5 text-[#dc2626]"></i> Hapus</button>
+                  </div>
+                </div>
+              </td>
+            </tr>`;
+        }).join("");
+        bindCheckboxes();
+        applyFilters();
+        lucide.createIcons();
+      }
+
+      // Render Matriks RBAC Global per Role
+      function renderRbacMatrix() {
+        const tbody = document.getElementById("rbac-matrix-body");
+        tbody.innerHTML = RBAC_GROUPS.map(g => `
+          <tr class="bg-[#f8f9fc]">
+            <td colspan="6" class="px-5 py-2.5 text-[12px] font-semibold text-[#52607a] border-y border-[#e4e8f0]">${g.title}</td>
+          </tr>
+          ${g.perms.map(p => `
+            <tr class="hover:bg-[#fcfdfe]">
+              <td class="px-5 py-2.5">
+                <div class="font-semibold text-[#111827]" title="${p.key}">${p.label}</div>
+              </td>
+              ${ROLES_LIST.map(role => {
+                const checked = ROLE_PRESETS[role].includes(p.key);
+                return `<td class="px-3 py-2.5 text-center">
+                  <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleMatrixPerm('${role}', '${p.key}', this.checked)" class="size-4 rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
+                </td>`;
+              }).join("")}
+            </tr>`).join("")}
+        `).join("");
+      }
+
+      function toggleMatrixPerm(role, key, checked) {
+        const list = ROLE_PRESETS[role];
+        const idx = list.indexOf(key);
+        if (checked && idx < 0) list.push(key);
+        if (!checked && idx >= 0) list.splice(idx, 1);
+      }
+
+      function saveRbacMatrix() {
+        USERS.forEach(u => {
+          u.perms = [...(ROLE_PRESETS[u.role] || [])];
+        });
+        renderUsers();
+        showToast("Matriks izin RBAC berhasil disimpan & diterapkan ke role.");
+      }
+
+      // Helper render group permissions checkboxes (dipakai di Modal Form & Modal Perm)
+      function renderPermissionCheckboxes(containerId, activeList, inputName) {
+        const activeSet = new Set(activeList || []);
+        document.getElementById(containerId).innerHTML = RBAC_GROUPS.map(g => {
+          const allChecked = g.perms.every(p => activeSet.has(p.key));
+          return `
+            <div class="rounded-xl border border-[#e4e8f0] overflow-hidden">
+              <div class="px-3.5 py-2 bg-[#f8f9fc] border-b border-[#e4e8f0] flex items-center justify-between">
+                <span class="text-[11.5px] font-bold text-[#111827]">${g.title}</span>
+                <button type="button" onclick="toggleGroupPerms('${containerId}', '${g.id}', '${inputName}')" class="text-[11px] font-semibold text-[#2563eb] hover:underline">
+                  ${allChecked ? "Kosongkan" : "Pilih Semua"}
+                </button>
+              </div>
+              <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white">
+                ${g.perms.map(p => `
+                  <label class="flex items-start gap-2 cursor-pointer text-[12px]">
+                    <input type="checkbox" name="${inputName}" data-group="${g.id}" value="${p.key}" ${activeSet.has(p.key) ? "checked" : ""} class="mt-0.5 rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0" />
+                    <span class="min-w-0 leading-snug">
+                      <span class="block font-medium text-[#111827]" title="${p.key}">${p.label}</span>
+                    </span>
+                  </label>`).join("")}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      function toggleGroupPerms(containerId, groupId, inputName) {
+        const cbs = Array.from(document.querySelectorAll(`#${containerId} input[name="${inputName}"][data-group="${groupId}"]`));
+        const allOn = cbs.every(c => c.checked);
+        cbs.forEach(c => (c.checked = !allOn));
+      }
+
+      function readCheckedPerms(containerId, inputName) {
+        return Array.from(document.querySelectorAll(`#${containerId} input[name="${inputName}"]:checked`)).map(c => c.value);
       }
 
       // Search and Filter logic
@@ -2188,8 +1464,8 @@
 
       function applyFilters() {
         const q = searchInput.value.toLowerCase().trim();
-        const r = filterRole.value.toLowerCase();
-        const s = filterStatus.value.toLowerCase();
+        const r = filterRole.value;
+        const s = filterStatus.value;
 
         const rows = tableBody.querySelectorAll("tr");
         let visibleCount = 0;
@@ -2197,8 +1473,8 @@
         rows.forEach((row) => {
           const text = row.innerText.toLowerCase();
           const matchesSearch = !q || text.includes(q);
-          const matchesRole = !r || text.includes(r);
-          const matchesStatus = !s || text.includes(s);
+          const matchesRole = !r || row.dataset.role === r;
+          const matchesStatus = !s || row.dataset.status === s;
 
           if (matchesSearch && matchesRole && matchesStatus) {
             row.style.display = "";
@@ -2208,16 +1484,9 @@
           }
         });
 
-        if (q || r || s) {
-          btnReset.classList.remove("hidden");
-        } else {
-          btnReset.classList.add("hidden");
-        }
-
+        btnReset.classList.toggle("hidden", !(q || r || s));
         if (paginationInfo) {
-          paginationInfo.innerText = (q || r || s)
-            ? `Menampilkan ${visibleCount} hasil dari 65 akun`
-            : `Menampilkan ${visibleCount} dari 65 akun`;
+          paginationInfo.innerText = `Menampilkan ${visibleCount} dari ${USERS.length} akun`;
         }
       }
 
@@ -2239,13 +1508,17 @@
       const btnSaveLabel = document.getElementById("btn-save-label");
       const pwdRequired = document.getElementById("pwd-required-indicator");
       const pwdHint = document.getElementById("pwd-hint");
+      let currentEditingId = null;
 
-      let currentEditingUser = null;
+      function applyRolePresetToForm() {
+        const role = document.getElementById("input-role").value;
+        renderPermissionCheckboxes("form-permissions-box", ROLE_PRESETS[role] || [], "form-perm");
+      }
 
       function openAddModal() {
-        currentEditingUser = null;
+        currentEditingId = null;
         formTitle.innerText = "Tambah Pengguna Baru";
-        formSubtitle.innerText = "Tambah akun pengguna baru ke sistem";
+        formSubtitle.innerText = "Tambah akun pengguna beserta unit kerja & izin RBAC";
         btnSaveLabel.innerText = "Simpan Pengguna";
 
         document.getElementById("input-name").value = "";
@@ -2254,15 +1527,15 @@
         document.getElementById("input-password").value = "";
         document.getElementById("input-password").required = true;
         document.getElementById("input-role").value = "Admin";
+        document.getElementById("input-unit").value = "Semua Unit";
         document.getElementById("input-status").value = "Active";
+        applyRolePresetToForm();
 
         pwdRequired.style.display = "inline";
         pwdHint.innerText = "Minimal 8 karakter.";
 
-        // Reset avatar preview
         const previewBox = document.getElementById("avatar-preview-box");
-        previewBox.innerHTML =
-          '<i data-lucide="upload" class="size-4 mb-0.5"></i><span>Foto</span>';
+        previewBox.innerHTML = '<i data-lucide="upload" class="size-4 mb-0.5"></i><span>Foto</span>';
         previewBox.classList.add("border-dashed", "border-[#d0d6e8]");
         previewBox.classList.remove("border-solid", "border-emerald-400");
         document.getElementById("user-photo-btn-label").textContent = "Unggah Foto";
@@ -2271,31 +1544,31 @@
         modalForm.classList.remove("hidden");
       }
 
-      function openEditModal(name, username, email, role, status) {
-        currentEditingUser = { name, username, email, role, status };
+      function openEditById(id) {
+        const u = USERS.find(x => x.id === id);
+        if (!u) return;
+        currentEditingId = id;
         formTitle.innerText = "Edit Pengguna";
-        formSubtitle.innerText = `Perbarui informasi akun untuk ${name}`;
+        formSubtitle.innerText = `Perbarui akun & hak akses untuk ${u.name}`;
         btnSaveLabel.innerText = "Simpan Perubahan";
 
-        document.getElementById("input-name").value = name;
-        document.getElementById("input-username").value = username;
-        document.getElementById("input-email").value = email;
+        document.getElementById("input-name").value = u.name;
+        document.getElementById("input-username").value = u.username;
+        document.getElementById("input-email").value = u.email;
         document.getElementById("input-password").value = "";
         document.getElementById("input-password").required = false;
-        document.getElementById("input-role").value = role;
-        document.getElementById("input-status").value = status;
+        document.getElementById("input-role").value = u.role;
+        const unitSel = document.getElementById("input-unit");
+        if (![...unitSel.options].some(o => o.value === u.unit)) unitSel.add(new Option(u.unit, u.unit));
+        unitSel.value = u.unit || "Semua Unit";
+        document.getElementById("input-status").value = u.status;
+        renderPermissionCheckboxes("form-permissions-box", u.perms, "form-perm");
 
         pwdRequired.style.display = "none";
         pwdHint.innerText = "Kosongkan jika tidak ingin mengubah password.";
 
         const previewBox = document.getElementById("avatar-preview-box");
-        const initials = name
-          .split(" ")
-          .map((n) => n[0])
-          .join("")
-          .substring(0, 2)
-          .toUpperCase();
-        previewBox.innerHTML = `<span class="text-sm font-bold text-blue-600">${initials}</span>`;
+        previewBox.innerHTML = `<span class="text-sm font-bold text-blue-600">${u.initials}</span>`;
         previewBox.classList.add("border-dashed", "border-[#d0d6e8]");
         previewBox.classList.remove("border-solid", "border-emerald-400");
         document.getElementById("user-photo-btn-label").textContent = "Ganti Foto";
@@ -2303,21 +1576,33 @@
         modalForm.classList.remove("hidden");
       }
 
-      function closeFormModal() {
-        modalForm.classList.add("hidden");
-      }
+      function closeFormModal() { modalForm.classList.add("hidden"); }
 
       function handleFormSubmit(e) {
         e.preventDefault();
-        const isEdit = !!currentEditingUser;
-        const name = document.getElementById("input-name").value;
+        const name = document.getElementById("input-name").value.trim();
+        const username = document.getElementById("input-username").value.trim();
+        const email = document.getElementById("input-email").value.trim();
+        const role = document.getElementById("input-role").value;
+        const unit = document.getElementById("input-unit").value;
+        const status = document.getElementById("input-status").value;
+        const perms = readCheckedPerms("form-permissions-box", "form-perm");
+        const initials = name.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase() || "US";
+        const bgMap = { Admin: "bg-blue-600", Executive: "bg-orange-600", Manager: "bg-emerald-600", Auditor: "bg-purple-600", Driver: "bg-slate-600" };
 
+        if (currentEditingId) {
+          const u = USERS.find(x => x.id === currentEditingId);
+          if (u) Object.assign(u, { name, username, email, role, unit, status, initials, perms });
+          showToast(`Data & izin pengguna "${name}" berhasil diperbarui!`);
+        } else {
+          USERS.unshift({
+            id: Date.now(), name, username, email, role, unit, status,
+            lastLogin: "Baru dibuat", initials, bgClass: bgMap[role] || "bg-blue-600", perms
+          });
+          showToast(`Pengguna "${name}" dengan ${perms.length} izin berhasil ditambahkan!`);
+        }
         closeFormModal();
-        showToast(
-          isEdit
-            ? `Data pengguna "${name}" berhasil diperbarui!`
-            : `Pengguna "${name}" berhasil ditambahkan!`,
-        );
+        renderUsers();
       }
 
       function togglePasswordVisibility() {
@@ -2333,7 +1618,6 @@
         lucide.createIcons();
       }
 
-      // Simulasi unggah: klik langsung mengisi foto profil contoh
       const AVATAR_BG = ["#2563eb", "#7c3aed", "#0891b2", "#16a34a", "#f97316"];
       let avatarN = 0;
       function autoAvatar() {
@@ -2349,118 +1633,105 @@
         document.getElementById("user-photo-btn-label").textContent = "Ganti Foto";
       }
 
-      function previewAvatar(e) {
-        const file = e.target.files?.[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const previewBox = document.getElementById("avatar-preview-box");
-            previewBox.innerHTML = `<img src="${ev.target.result}" alt="Avatar" class="w-full h-full object-cover">`;
-          };
-          reader.readAsDataURL(file);
-        }
-      }
-
       // Detail Modal
       const modalDetail = document.getElementById("modal-detail");
-      let currentDetailData = null;
+      let currentDetailId = null;
 
-      function openDetailModal(
-        name,
-        username,
-        email,
-        role,
-        status,
-        lastLogin,
-        initials,
-        bgClass,
-      ) {
-        currentDetailData = {
-          name,
-          username,
-          email,
-          role,
-          status,
-          lastLogin,
-          initials,
-          bgClass,
-        };
+      function openDetailById(id) {
+        const u = USERS.find(x => x.id === id);
+        if (!u) return;
+        currentDetailId = id;
 
-        document.getElementById("detail-name").innerText = name;
-        document.getElementById("detail-username").innerText = `@${username}`;
-        document.getElementById("detail-email").innerText = email;
-        document.getElementById("detail-lastlogin").innerText = lastLogin;
+        document.getElementById("detail-name").innerText = u.name;
+        document.getElementById("detail-username").innerText = `@${u.username}`;
+        document.getElementById("detail-email").innerText = u.email;
+        document.getElementById("detail-lastlogin").innerText = u.lastLogin;
 
         const avatarEl = document.getElementById("detail-avatar");
-        avatarEl.innerText = initials;
-        avatarEl.className = `size-14 rounded-full ${bgClass} text-white font-extrabold text-lg flex items-center justify-center select-none shadow-sm`;
+        avatarEl.innerText = u.initials;
+        avatarEl.className = "size-14 rounded-full bg-[#eef1f6] text-[#4b5675] font-bold text-lg flex items-center justify-center select-none";
 
-        // Role badge
         const roleBadge = document.getElementById("detail-role-badge");
-        roleBadge.innerText = role;
-        document.getElementById("detail-role-text").innerText =
-          role === "Admin" ? "Tenant Administrator" : `${role} User`;
+        roleBadge.innerText = u.role;
+        roleBadge.className = "inline-flex items-center text-[12px] font-medium px-2 py-0.5 rounded-md border border-[#e4e8f0] text-[#4b5675]";
+        document.getElementById("detail-role-text").innerText = (u.role === "Admin" ? "Tenant Administrator" : `${u.role} User`) + ` (${u.unit})`;
 
-        // Status pill
+        const st = STATUS_STYLE[u.status] || STATUS_STYLE.Inactive;
         const statusPill = document.getElementById("detail-status");
-        statusPill.innerText = status;
+        statusPill.innerText = u.status;
+        statusPill.className = `inline-flex items-center text-[12.5px] font-medium ${st[2]}`;
         const statusDesc = document.getElementById("detail-status-desc");
+        statusDesc.innerText = st[1];
+        statusDesc.className = `text-xs font-semibold ${st[2]} mt-1`;
 
-        if (status === "Active") {
-          statusPill.className =
-            "inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#f0fdf4] text-[#16a34a]";
-          statusDesc.innerText = "Akun Aktif & Terverifikasi";
-          statusDesc.className = "text-xs font-semibold text-[#16a34a] mt-1";
-        } else if (status === "Suspended") {
-          statusPill.className =
-            "inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626]";
-          statusDesc.innerText = "Akun Ditangguhkan (Suspended)";
-          statusDesc.className = "text-xs font-semibold text-[#dc2626] mt-1";
-        } else if (status === "Pending") {
-          statusPill.className =
-            "inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#fffbeb] text-[#d97706]";
-          statusDesc.innerText = "Menunggu Konfirmasi Aktivasi";
-          statusDesc.className = "text-xs font-semibold text-[#d97706] mt-1";
-        } else {
-          statusPill.className =
-            "inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#f8f9fc] text-[#6b7280]";
-          statusDesc.innerText = "Akun Tidak Aktif";
-          statusDesc.className = "text-xs font-semibold text-[#6b7280] mt-1";
-        }
+        const permSet = new Set(u.perms);
+        const groupsHtml = RBAC_GROUPS.map(g => {
+          const owned = g.perms.filter(p => permSet.has(p.key));
+          if (!owned.length) return "";
+          return `<div>
+            <p class="text-[12px] font-semibold text-[#52607a] mb-1">${g.title}</p>
+            <div class="flex flex-wrap gap-1">${owned.map(p => `<span class="px-2 py-0.5 text-[11px] font-medium rounded-md border ${g.tone}">${p.label}</span>`).join("")}</div>
+          </div>`;
+        }).filter(Boolean).join("");
+        document.getElementById("detail-permissions-list").innerHTML = groupsHtml || '<p class="text-xs text-[#52607a]">Belum ada izin yang diberikan.</p>';
 
         modalDetail.classList.remove("hidden");
       }
 
-      function closeDetailModal() {
-        modalDetail.classList.add("hidden");
-      }
+      function closeDetailModal() { modalDetail.classList.add("hidden"); }
 
       function editFromDetail() {
-        if (currentDetailData) {
+        if (currentDetailId) {
+          const id = currentDetailId;
           closeDetailModal();
-          openEditModal(
-            currentDetailData.name,
-            currentDetailData.username,
-            currentDetailData.email,
-            currentDetailData.role,
-            currentDetailData.status,
-          );
+          openEditById(id);
         }
+      }
+
+      // Dedicated Permission Modal
+      let permTargetId = null;
+      function openPermModal(id) {
+        const u = USERS.find(x => x.id === id);
+        if (!u) return;
+        permTargetId = id;
+        document.getElementById("perm-modal-sub").textContent = `${u.name} (@${u.username}) · Role: ${u.role} · ${u.unit}`;
+        renderPermissionCheckboxes("perm-modal-body", u.perms, "modal-perm");
+        document.getElementById("modal-perm").classList.remove("hidden");
+        lucide.createIcons();
+      }
+      function openPermFromDetail() {
+        if (!currentDetailId) return;
+        const id = currentDetailId;
+        closeDetailModal();
+        openPermModal(id);
+      }
+      function resetPermModalPreset() {
+        const u = USERS.find(x => x.id === permTargetId);
+        if (!u) return;
+        renderPermissionCheckboxes("perm-modal-body", ROLE_PRESETS[u.role] || [], "modal-perm");
+      }
+      function closePermModal() { document.getElementById("modal-perm").classList.add("hidden"); }
+      function savePermModal() {
+        const u = USERS.find(x => x.id === permTargetId);
+        if (!u) return;
+        u.perms = readCheckedPerms("perm-modal-body", "modal-perm");
+        closePermModal();
+        renderUsers();
+        showToast(`Izin RBAC untuk "${u.name}" disimpan (${u.perms.length} izin aktif).`);
       }
 
       // Delete Modal
       const modalDelete = document.getElementById("modal-delete");
-      let deleteTargetName = null;
+      let deleteTargetId = null;
 
-      function openDeleteModal(name = null) {
-        deleteTargetName = name;
+      function openDeleteModal(id = null) {
+        deleteTargetId = id;
         const msgEl = document.getElementById("delete-modal-msg");
-        if (name) {
-          msgEl.innerHTML = `Apakah Anda yakin ingin menghapus akun pengguna <strong>"${name}"</strong>?`;
+        if (id) {
+          const u = USERS.find(x => x.id === id);
+          msgEl.innerHTML = `Apakah Anda yakin ingin menghapus akun pengguna <strong>"${u?.name || ""}"</strong>?`;
         } else {
-          const selected = Array.from(rowCheckboxes).filter(
-            (c) => c.checked,
-          ).length;
+          const selected = rowCheckboxes.filter((c) => c.checked).length;
           msgEl.innerHTML = `Apakah Anda yakin ingin menghapus <strong>${selected} akun pengguna</strong> yang dipilih?`;
         }
         modalDelete.classList.remove("hidden");
@@ -2468,24 +1739,29 @@
 
       function closeDeleteModal() {
         modalDelete.classList.add("hidden");
-        deleteTargetName = null;
+        deleteTargetId = null;
       }
 
       function confirmDeleteAction() {
-        closeDeleteModal();
-        if (deleteTargetName) {
-          showToast(`Pengguna "${deleteTargetName}" berhasil dihapus.`);
+        if (deleteTargetId) {
+          const u = USERS.find(x => x.id === deleteTargetId);
+          USERS = USERS.filter(x => x.id !== deleteTargetId);
+          showToast(`Pengguna "${u?.name || ""}" berhasil dihapus.`);
         } else {
+          const ids = new Set(rowCheckboxes.filter(c => c.checked).map(c => Number(c.dataset.id)));
+          USERS = USERS.filter(x => !ids.has(x.id));
           showToast(`Pengguna yang dipilih berhasil dihapus.`);
-          rowCheckboxes.forEach((cb) => (cb.checked = false));
-          if (checkAll) checkAll.checked = false;
-          updateBulkState();
         }
+        closeDeleteModal();
+        renderUsers();
       }
 
-      // Suspend Toggle Action
-      function suspendUser(name) {
-        showToast(`Status pengguna "${name}" berhasil diperbarui.`);
+      function suspendUser(id) {
+        const u = USERS.find(x => x.id === id);
+        if (!u) return;
+        u.status = u.status === "Suspended" ? "Active" : "Suspended";
+        renderUsers();
+        showToast(`Status pengguna "${u.name}" diubah menjadi ${u.status}.`);
       }
 
       // Toast Function
@@ -2497,28 +1773,32 @@
         msg.innerText = message;
         if (isError) {
           icon.className = "text-red-400";
-          icon.innerHTML =
-            '<i data-lucide="alert-circle" class="size-4.5"></i>';
+          icon.innerHTML = '<i data-lucide="alert-circle" class="size-4.5"></i>';
         } else {
           icon.className = "text-emerald-400";
-          icon.innerHTML =
-            '<i data-lucide="check-circle" class="size-4.5"></i>';
+          icon.innerHTML = '<i data-lucide="check-circle" class="size-4.5"></i>';
         }
         lucide.createIcons();
 
-        toast.classList.remove(
-          "translate-y-12",
-          "opacity-0",
-          "pointer-events-none",
-        );
+        toast.classList.remove("translate-y-12", "opacity-0", "pointer-events-none");
         setTimeout(() => {
-          toast.classList.add(
-            "translate-y-12",
-            "opacity-0",
-            "pointer-events-none",
-          );
+          toast.classList.add("translate-y-12", "opacity-0", "pointer-events-none");
         }, 3500);
       }
+
+      renderUsers();
+    </script>
+    <script>
+      // Dropdown profil di header (sama dengan halaman admin lain)
+      (function () {
+        const btn = document.getElementById("user-menu-btn");
+        const menu = document.getElementById("user-dropdown");
+        btn?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          menu.classList.toggle("hidden");
+        });
+        document.addEventListener("click", () => menu?.classList.add("hidden"));
+      })();
     </script>
 </body>
 </html>
