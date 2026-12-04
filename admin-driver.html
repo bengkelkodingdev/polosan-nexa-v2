@@ -39,6 +39,18 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #9aa3bf;
       }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
     </style>
     <link rel="stylesheet" href="assets/sidebar.css" />
     <script src="assets/sidebar.js"></script>
@@ -98,15 +110,11 @@
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Master Data</p>
           <div class="space-y-1.5">
-            <a href="admin-fleet-type.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="layers" class="size-4 shrink-0"></i>
-              <span>Tipe Mobil Dinas</span>
-            </a>
             <a href="admin-fleet.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="truck" class="size-4 shrink-0"></i>
               <span>Data Mobil Dinas</span>
             </a>
-            <a href="admin-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="users" class="size-4 shrink-0 text-white"></i>
               <span>Data Driver</span>
             </a>
@@ -125,15 +133,19 @@
           </div>
         </div>
         <div>
-          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety & Perawatan</p>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety &amp; Perawatan</p>
           <div class="space-y-1.5">
-            <a href="admin-templates.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="clipboard-check" class="size-4 shrink-0"></i>
-              <span>Template Checklist</span>
+            <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="hammer" class="size-4 shrink-0"></i>
+              <span>Perbaikan</span>
             </a>
-            <a href="admin-maintenance.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="wrench" class="size-4 shrink-0"></i>
-              <span>Perawatan</span>
+            <a href="admin-service.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="calendar-clock" class="size-4 shrink-0"></i>
+              <span>Servis Berkala</span>
+            </a>
+            <a href="admin-maintenance-history.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="history" class="size-4 shrink-0"></i>
+              <span>Riwayat Perawatan</span>
             </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
@@ -197,7 +209,7 @@
           >
             <a
               href="index.html"
-              class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
               >FleetTrack</a
             >
             <i
@@ -206,7 +218,7 @@
             ></i>
             <a
               href="admin.html"
-              class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors"
+              class="text-[#52607a] hover:text-[#2563eb] transition-colors"
               >Admin</a
             >
             <i
@@ -245,7 +257,7 @@
               class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors"
             >
               <div
-                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#16a34a] text-[11px] font-black text-white"
+                class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white"
               >
                 AD
               </div>
@@ -253,7 +265,7 @@
                 <span class="text-[12.5px] font-bold text-[#111827]"
                   >Administrator</span
                 >
-                <span class="text-[10.5px] text-[#9aa3bf]">Admin</span>
+                <span class="text-[10.5px] text-[#52607a]">Admin</span>
               </div>
               <i
                 data-lucide="chevron-down"
@@ -263,7 +275,7 @@
 
             <div
               id="user-dropdown"
-              class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs"
             >
               <div class="px-4 py-2 border-b border-gray-100">
                 <p class="text-[11px] font-medium text-gray-400">
@@ -272,7 +284,7 @@
                 <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
               </div>
               <div
-                class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400"
+                class="px-3 py-2 text-[12px] font-semibold text-[#52607a]"
               >
                 Beralih Tampilan Role:
               </div>
@@ -333,7 +345,7 @@
 
         <!-- Data Table Card Container -->
         <div
-          class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden"
+          class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden"
         >
           <!-- Table Toolbar -->
           <div
@@ -393,7 +405,7 @@
               >
                 <i data-lucide="file-check-2" class="size-4"></i>
                 <span>Verifikasi Dokumen</span>
-                <span class="rounded-full bg-[#f5f3ff] px-1.5 py-0.5 text-[10.5px] font-bold text-[#7c3aed]">3</span>
+                <span class="rounded-md bg-[#f1f3f9] px-1.5 py-0.5 text-[11.5px] font-semibold text-[#4b5675] tabular-nums">3</span>
               </button>
 
               <button
@@ -408,7 +420,7 @@
 
           <!-- Table -->
           <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left" id="main-table">
+            <table class="w-full border-collapse text-left min-w-[1040px]" id="main-table">
               <thead>
                 <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
                   <th class="py-3 pl-5 pr-2 w-10">
@@ -418,619 +430,25 @@
                       class="rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
                     />
                   </th>
-                  <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] w-14"
-                  >
-                    No
-                  </th>
-                  <th
-                    class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
-                  >
-                    Nama Lengkap
-                  </th>
-                  <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
-                  >
-                    Tipe SIM
-                  </th>
-                  <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
-                  >
-                    Nomor HP
-                  </th>
-                  <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
-                  >
-                    Masa Berlaku SIM
-                  </th>
-                  <th
-                    class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]"
-                  >
-                    Kesehatan Pra-Trip
-                  </th>
-                  <th
-                    class="py-3 pr-5 pl-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right w-20"
-                  >
-                    Aksi
-                  </th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] w-14">No</th>
+                  <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Nama Lengkap</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">SIM Dimiliki</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Nomor HP</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Masa Berlaku SIM</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Armada Terplot</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Kesehatan Pra-Trip</th>
+                  <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Status Akun</th>
+                  <th class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-20">Aksi</th>
                 </tr>
               </thead>
-              <tbody
-                class="divide-y divide-[#f1f3f9] text-[13px]"
-                id="table-body"
-              >
-                <!-- Row 1 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Supardi Ardiansyah',
-                      'SIM B2',
-                      'SIM-B2-990123',
-                      '081122334455',
-                      'Active',
-                      '12 Jan 2022',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    1
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="font-semibold text-[#1a1f36]">Supardi Ardiansyah</div>
-                    <div class="text-[11px] text-[#16a34a]">MCU: 10 Mei 2027</div>
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="px-2 py-0.5 text-[11px] font-bold rounded bg-[#fff7ed] text-[#ea580c]"
-                      >SIM B2</span
-                    >
-                  </td>
-                  <td class="py-3.5 px-3 font-mono text-[#52607a]">
-                    081122334455
-                  </td>
-                  <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200 whitespace-nowrap">BERLAKU</span><div class="text-[11px] text-[#9aa3bf] mt-0.5 font-mono">12 Mar 2027</div></td>
-                  <td class="py-3.5 px-3" data-health="Supardi Ardiansyah"></td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Supardi Ardiansyah',
-                              'SIM B2',
-                              'SIM-B2-990123',
-                              '081122334455',
-                              'Active',
-                              '12 Jan 2022',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Supardi Ardiansyah',
-                              'SIM B2',
-                              'SIM-B2-990123',
-                              '081122334455',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendDriver('Supardi Ardiansyah')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Supardi Ardiansyah')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 2 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Budi Setiadi',
-                      'SIM B1',
-                      'SIM-B1-441290',
-                      '081299887766',
-                      'Active',
-                      '05 Mar 2022',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    2
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="font-semibold text-[#1a1f36]">Budi Setiadi</div>
-                    <div class="text-[11px] text-[#16a34a]">MCU: 01 Feb 2027</div>
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="px-2 py-0.5 text-[11px] font-bold rounded bg-[#f0fdf4] text-[#16a34a]"
-                      >SIM B1</span
-                    >
-                  </td>
-                  <td class="py-3.5 px-3 font-mono text-[#52607a]">
-                    081299887766
-                  </td>
-                  <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border bg-rose-50 text-rose-700 border-rose-200 whitespace-nowrap">KEDALUWARSA</span><div class="text-[11px] text-[#9aa3bf] mt-0.5 font-mono">04 Sep 2026</div></td>
-                  <td class="py-3.5 px-3" data-health="Budi Setiadi"></td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Budi Setiadi',
-                              'SIM B1',
-                              'SIM-B1-441290',
-                              '081299887766',
-                              'Active',
-                              '05 Mar 2022',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Budi Setiadi',
-                              'SIM B1',
-                              'SIM-B1-441290',
-                              '081299887766',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendDriver('Budi Setiadi')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Budi Setiadi')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 3 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Ahmad Fauzi',
-                      'SIM B2',
-                      'SIM-B2-881231',
-                      '081233445566',
-                      'Under Review',
-                      '18 Jun 2023',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    3
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="font-semibold text-[#1a1f36]">Ahmad Fauzi</div>
-                    <div class="text-[11px] text-amber-600">MCU: 15 Des 2026</div>
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="px-2 py-0.5 text-[11px] font-bold rounded bg-[#fff7ed] text-[#ea580c]"
-                      >SIM B2</span
-                    >
-                  </td>
-                  <td class="py-3.5 px-3 font-mono text-[#52607a]">
-                    081233445566
-                  </td>
-                  <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border bg-amber-50 text-amber-700 border-amber-200 whitespace-nowrap">≤60 HARI</span><div class="text-[11px] text-[#9aa3bf] mt-0.5 font-mono">20 Jan 2027</div></td>
-                  <td class="py-3.5 px-3" data-health="Ahmad Fauzi"></td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Ahmad Fauzi',
-                              'SIM B2',
-                              'SIM-B2-881231',
-                              '081233445566',
-                              'Under Review',
-                              '18 Jun 2023',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Ahmad Fauzi',
-                              'SIM B2',
-                              'SIM-B2-881231',
-                              '081233445566',
-                              'Under Review',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendDriver('Ahmad Fauzi')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Ahmad Fauzi')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 4 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Dedi Wahyu',
-                      'SIM B2',
-                      'SIM-B2-772109',
-                      '081244556677',
-                      'Suspended',
-                      '10 Jan 2023',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    4
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="font-semibold text-[#1a1f36]">Dedi Wahyu</div>
-                    <div class="text-[11px] text-amber-600">MCU: Belum ada</div>
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="px-2 py-0.5 text-[11px] font-bold rounded bg-[#fff7ed] text-[#ea580c]"
-                      >SIM B2</span
-                    >
-                  </td>
-                  <td class="py-3.5 px-3 font-mono text-[#52607a]">
-                    081244556677
-                  </td>
-                  <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border bg-rose-50 text-rose-700 border-rose-200 whitespace-nowrap">KEDALUWARSA</span><div class="text-[11px] text-[#9aa3bf] mt-0.5 font-mono">14 Mar 2026</div></td>
-                  <td class="py-3.5 px-3" data-health="Dedi Wahyu"></td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Dedi Wahyu',
-                              'SIM B2',
-                              'SIM-B2-772109',
-                              '081244556677',
-                              'Suspended',
-                              '10 Jan 2023',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Dedi Wahyu',
-                              'SIM B2',
-                              'SIM-B2-772109',
-                              '081244556677',
-                              'Suspended',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Dedi Wahyu')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 5 -->
-                <tr
-                  class="hover:bg-[#f8f9fc] transition-colors cursor-pointer"
-                  onclick="
-                    openDetailModal(
-                      'Gita Rahayu',
-                      'SIM A',
-                      'SIM-A-220199',
-                      '081277889900',
-                      'Active',
-                      '20 Agu 2023',
-                    )
-                  "
-                >
-                  <td
-                    class="py-3.5 pl-5 pr-2"
-                    onclick="event.stopPropagation()"
-                  >
-                    <input
-                      type="checkbox"
-                      class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer"
-                    />
-                  </td>
-                  <td
-                    class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]"
-                  >
-                    5
-                  </td>
-                  <td class="py-3.5 px-4">
-                    <div class="font-semibold text-[#1a1f36]">Gita Rahayu</div>
-                    <div class="text-[11px] text-[#16a34a]">MCU: 20 Sep 2027</div>
-                  </td>
-                  <td class="py-3.5 px-3">
-                    <span
-                      class="px-2 py-0.5 text-[11px] font-bold rounded bg-[#eff6ff] text-[#2563eb]"
-                      >SIM A</span
-                    >
-                  </td>
-                  <td class="py-3.5 px-3 font-mono text-[#52607a]">
-                    081277889900
-                  </td>
-                  <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200 whitespace-nowrap">BERLAKU</span><div class="text-[11px] text-[#9aa3bf] mt-0.5 font-mono">30 Jun 2028</div></td>
-                  <td class="py-3.5 px-3" data-health="Gita Rahayu"></td>
-                  <td
-                    class="py-3.5 pr-5 pl-3 text-right"
-                    onclick="event.stopPropagation()"
-                  >
-                    <div
-                      class="relative inline-block text-left dropdown-parent"
-                    >
-                      <button
-                        class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors"
-                        onclick="toggleRowMenu(event, this)"
-                      >
-                        <i data-lucide="more-vertical" class="size-4"></i>
-                      </button>
-                      <div
-                        class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs"
-                      >
-                        <button
-                          onclick="
-                            openDetailModal(
-                              'Gita Rahayu',
-                              'SIM A',
-                              'SIM-A-220199',
-                              '081277889900',
-                              'Active',
-                              '20 Agu 2023',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="eye" class="size-3.5"></i> Detail
-                        </button>
-                        <button
-                          onclick="
-                            openEditModal(
-                              'Gita Rahayu',
-                              'SIM A',
-                              'SIM-A-220199',
-                              '081277889900',
-                              'Active',
-                            )
-                          "
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"
-                        >
-                          <i data-lucide="pencil" class="size-3.5"></i> Edit
-                        </button>
-                        <button
-                          onclick="suspendDriver('Gita Rahayu')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"
-                        >
-                          <i
-                            data-lucide="ban"
-                            class="size-3.5 text-[#f97316]"
-                          ></i>
-                          Suspend
-                        </button>
-                        <div class="my-1 border-t border-gray-100"></div>
-                        <button
-                          onclick="openDeleteModal('Gita Rahayu')"
-                          class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"
-                        >
-                          <i
-                            data-lucide="trash-2"
-                            class="size-3.5 text-[#dc2626]"
-                          ></i>
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody class="divide-y divide-[#f1f3f9] text-[13px]" id="table-body"></tbody>
             </table>
           </div>
 
           <!-- Table Pagination Footer -->
-          <div
-            class="px-5 py-3.5 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]"
-          >
-            <div>
-              Menampilkan
-              <span class="font-semibold text-[#1a1f36]">1</span> sampai
-              <span class="font-semibold text-[#1a1f36]">5</span> dari
-              <span class="font-semibold text-[#1a1f36]">48</span> driver
+          <div class="px-5 py-3.5 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]">
+            <div id="driver-count-info">
+              Menampilkan <span class="font-semibold text-[#1a1f36]">1</span> sampai <span class="font-semibold text-[#1a1f36]">5</span> dari <span class="font-semibold text-[#1a1f36]">48</span> driver
             </div>
             <div class="flex items-center gap-1.5">
               <button
@@ -1065,25 +483,28 @@
             <p class="text-sm text-[#52607a] mt-1">Informasi lengkap driver</p>
           </div>
 
-          <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+          <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
             <div class="flex flex-col md:flex-row">
               <!-- Kiri: profil -->
               <aside class="md:w-72 shrink-0 p-6 border-b md:border-b-0 md:border-r border-[#e4e8f0] flex flex-col items-center">
                 <img id="d-photo" alt="Foto driver" class="size-32 rounded-full object-cover border-4 border-white shadow-md ring-1 ring-[#e4e8f0]">
                 <h2 id="d-name" class="mt-4 text-lg font-bold text-[#111827] text-center">-</h2>
-                <p id="d-code" class="mt-1 font-mono text-[12px] text-[#9aa3bf]">DRV-000</p>
+                <p id="d-code" class="mt-1 font-mono text-[12px] text-[#52607a]">DRV-000</p>
                 <span id="d-status" class="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold px-3 py-1 rounded-full">-</span>
                 <div class="w-full mt-5 pt-5 border-t border-[#e4e8f0] space-y-3">
                   <div class="rounded-lg border border-[#e4e8f0] p-3">
-                    <p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Kendaraan</p>
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-[12px] font-semibold text-[#52607a]">Armada Terplot</p>
+                      <button type="button" onclick="openPlotModal()" class="text-[11px] font-semibold text-[#2563eb] hover:underline">Atur Plotting</button>
+                    </div>
                     <p class="mt-1.5 flex items-center gap-2 text-[13px] font-semibold text-[#2563eb]"><i data-lucide="truck" class="size-4 shrink-0"></i><span id="d-vehicle" class="truncate">-</span></p>
                   </div>
                   <div class="rounded-lg border border-[#e4e8f0] p-3">
-                    <p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Kesehatan Pra-Trip</p>
+                    <p class="text-[12px] font-semibold text-[#52607a]">Kesehatan Pra-Trip</p>
                     <div id="d-health-status" class="mt-1.5"></div>
                   </div>
                   <div class="rounded-lg border border-[#e4e8f0] p-3">
-                    <p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Jumlah Insiden</p>
+                    <p class="text-[12px] font-semibold text-[#52607a]">Jumlah Insiden</p>
                     <p id="d-incidents" class="mt-1.5 flex items-center gap-2 text-[14px] font-bold text-[#dc2626]"></p>
                   </div>
                 </div>
@@ -1092,40 +513,41 @@
               <!-- Kanan: detail -->
               <div class="flex-1 min-w-0 divide-y divide-[#e4e8f0]">
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="id-card" class="size-4"></i>Informasi SIM</h3>
-                  <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Nomor SIM</p><p id="d-lic-num" class="mt-1 font-mono text-[15px] font-semibold text-[#111827]">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Tipe SIM</p><p id="d-license" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Tanggal Bergabung</p><p id="d-join" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Masa Berlaku SIM</p><p id="d-exp" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Status MCU</p><p id="d-mcu" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
+                  <div class="flex items-center justify-between">
+                    <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="id-card" class="size-4"></i>Informasi SIM (Multiple Lisensi)</h3>
+                    <span class="text-xs text-[#52607a]" id="d-sim-count">0 SIM</span>
+                  </div>
+                  <div id="d-sims-list" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                  <div class="mt-4 pt-4 border-t border-[#f1f3f9] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">Tanggal Bergabung</p><p id="d-join" class="mt-1 text-[14px] font-semibold text-[#111827]">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">Status MCU</p><p id="d-mcu" class="mt-1 text-[14px] font-semibold text-[#111827]">-</p></div>
                   </div>
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="phone" class="size-4"></i>Informasi Kontak</h3>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="phone" class="size-4"></i>Informasi Kontak &amp; Domisili</h3>
                   <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
-                    <div class="flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="phone" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#9aa3bf]">Nomor Telepon</p><p id="d-phone" class="text-[15px] font-semibold text-[#111827]">-</p></div></div>
-                    <div class="flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="mail" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#9aa3bf]">Email</p><p id="d-email" class="text-[15px] font-semibold text-[#111827] truncate">-</p></div></div>
-                    <div class="sm:col-span-2 flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="map-pin" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#9aa3bf]">Alamat</p><p id="d-address" class="text-[15px] font-semibold text-[#111827]">-</p></div></div>
+                    <div class="flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="phone" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#52607a]">Nomor Telepon</p><p id="d-phone" class="text-[15px] font-semibold text-[#111827]">-</p></div></div>
+                    <div class="flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="mail" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#52607a]">Email</p><p id="d-email" class="text-[15px] font-semibold text-[#111827] truncate">-</p></div></div>
+                    <div class="sm:col-span-2 flex items-start gap-3"><span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f4f6fb] text-[#52607a]"><i data-lucide="map-pin" class="size-4"></i></span><div class="min-w-0"><p class="text-[12px] text-[#52607a]">Alamat Domisili</p><p id="d-address" class="text-[15px] font-semibold text-[#111827]">-</p></div></div>
                   </div>
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="briefcase" class="size-4"></i>Kepegawaian &amp; Penugasan</h3>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="briefcase" class="size-4"></i>Kepegawaian &amp; Penugasan</h3>
                   <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">No. Pegawai</p><p id="d-nip" class="mt-1 text-[15px] font-semibold text-[#111827] font-mono">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Unit Kerja</p><p id="d-unit" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
-                    <div><p class="text-[11.5px] font-semibold uppercase text-[#9aa3bf]">Tipe Penugasan</p><p id="d-assign" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">No. Pegawai</p><p id="d-nip" class="mt-1 text-[15px] font-semibold text-[#111827] font-mono">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">Unit Kerja</p><p id="d-unit" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
+                    <div><p class="text-[12px] font-semibold text-[#52607a]">Tipe Penugasan</p><p id="d-assign" class="mt-1 text-[15px] font-semibold text-[#111827]">-</p></div>
                   </div>
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="folder-open" class="size-4"></i>Dokumen</h3>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="folder-open" class="size-4"></i>Dokumen</h3>
                   <div class="mt-4 overflow-hidden rounded-xl border border-[#e4e8f0]">
                     <table class="w-full text-left text-[12.5px]">
                       <thead class="bg-[#f8f9fc]"><tr>
-                        <th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Dokumen</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Berlaku Sampai</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Sumber</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf] text-right">Status</th>
+                        <th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Dokumen</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Berlaku Sampai</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Sumber</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a] text-right">Status</th>
                       </tr></thead>
                       <tbody id="d-docs" class="divide-y divide-[#f1f3f9]"></tbody>
                     </table>
@@ -1133,11 +555,11 @@
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="history" class="size-4"></i>Riwayat Mobil yang Dipakai</h3>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="history" class="size-4"></i>Riwayat Mobil yang Dipakai</h3>
                   <div class="mt-4 overflow-x-auto rounded-xl border border-[#e4e8f0]">
                     <table class="w-full text-left text-[12.5px] min-w-[520px]">
                       <thead class="bg-[#f8f9fc]"><tr>
-                        <th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tanggal</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Kendaraan</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tujuan / Jarak</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Temuan</th>
+                        <th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Tanggal</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Kendaraan</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Tujuan / Jarak</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Temuan</th>
                       </tr></thead>
                       <tbody id="d-trips" class="divide-y divide-[#f1f3f9]"></tbody>
                     </table>
@@ -1145,8 +567,8 @@
                 </section>
 
                 <section class="p-6">
-                  <h3 class="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-[#8a94b0]"><i data-lucide="bar-chart-3" class="size-4"></i>Performa &amp; Keamanan</h3>
-                  <p class="mt-3 text-[13px] text-[#9aa3bf]">Belum ada data performa untuk driver ini.</p>
+                  <h3 class="flex items-center gap-2 text-[12px] font-semibold text-[#52607a]"><i data-lucide="bar-chart-3" class="size-4"></i>Performa &amp; Keamanan</h3>
+                  <p class="mt-3 text-[13px] text-[#52607a]">Belum ada data performa untuk driver ini.</p>
                 </section>
               </div>
             </div>
@@ -1163,61 +585,202 @@
       </main>
     </div>
 
-    <!-- ─── MODAL: TAMBAH / EDIT DRIVER ─── -->
+    <!-- ─── MODAL: WIZARD TAMBAH / EDIT DRIVER ─── -->
     <div id="form-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
       <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closeFormModal()"></div>
-      <div class="relative w-full max-w-xl max-h-[92vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] z-10 animate-fade-in overflow-hidden">
-        <div class="flex items-start justify-between px-6 pt-6 pb-4 border-b border-[#e4e8f0] shrink-0">
+      <div class="relative w-full max-w-xl max-h-[92vh] flex flex-col bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 animate-fade-in overflow-hidden">
+        <div class="flex items-start justify-between px-6 pt-5 pb-4 border-b border-[#e4e8f0] shrink-0">
           <div>
             <h3 id="modal-title" class="text-lg font-bold text-[#111827]">Tambah Driver</h3>
-            <p id="modal-sub" class="text-[13px] text-[#9aa3bf] mt-1">Tambah driver baru ke sistem</p>
+            <p id="modal-sub" class="text-[13px] text-[#52607a] mt-0.5">Wizard pendaftaran data driver</p>
           </div>
           <button onclick="closeFormModal()" class="text-[#52607a] hover:text-[#111827] p-1"><i data-lucide="x" class="size-5"></i></button>
         </div>
-        <form onsubmit="handleFormSubmit(event)" class="flex flex-col min-h-0 flex-1">
-          <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
-            <div class="flex justify-center">
-              <button type="button" id="avatar-box" onclick="pickPhoto()" title="Klik untuk unggah foto"
-                class="relative size-24 rounded-full border-2 border-dashed border-[#c9d0e4] bg-[#f8f9fc] hover:border-[#2563eb] text-[#9aa3bf] flex flex-col items-center justify-center text-[12px] font-medium overflow-hidden transition-colors">
-                <i data-lucide="camera" class="size-5 mb-0.5"></i><span>Upload</span>
+
+        <!-- Stepper -->
+        <div class="px-6 py-3 bg-[#f8f9fc] border-b border-[#e4e8f0] shrink-0">
+          <ol class="grid grid-cols-3 gap-2 text-xs">
+            <li>
+              <button type="button" onclick="goDriverStep(1)" class="w-full flex items-center gap-2 text-left">
+                <span id="dstep-dot-1" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
+                <span class="min-w-0"><span id="dstep-lbl-1" class="block font-bold truncate">Akun &amp; Foto</span><span class="block text-[10px] text-[#52607a] truncate">Identitas login</span></span>
               </button>
+            </li>
+            <li>
+              <button type="button" onclick="goDriverStep(2)" class="w-full flex items-center gap-2 text-left">
+                <span id="dstep-dot-2" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+                <span class="min-w-0"><span id="dstep-lbl-2" class="block font-bold truncate">Kontak &amp; Unit</span><span class="block text-[10px] text-[#52607a] truncate">Domisili &amp; NIP</span></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="goDriverStep(3)" class="w-full flex items-center gap-2 text-left">
+                <span id="dstep-dot-3" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+                <span class="min-w-0"><span id="dstep-lbl-3" class="block font-bold truncate">SIM &amp; Plotting</span><span class="block text-[10px] text-[#52607a] truncate">Multiple SIM &amp; Armada</span></span>
+              </button>
+            </li>
+          </ol>
+        </div>
+
+        <form onsubmit="handleFormSubmit(event)" class="flex flex-col min-h-0 flex-1">
+          <div class="flex-1 overflow-y-auto px-6 py-5">
+            <!-- Step 1: Akun & Profil -->
+            <div id="driver-step-1" class="space-y-4">
+              <div class="flex justify-center">
+                <button type="button" id="avatar-box" onclick="pickPhoto()" title="Klik untuk unggah foto"
+                  class="relative size-24 rounded-full border-2 border-dashed border-[#c9d0e4] bg-[#f8f9fc] hover:border-[#2563eb] text-[#52607a] flex flex-col items-center justify-center text-[12px] font-medium overflow-hidden transition-colors">
+                  <i data-lucide="camera" class="size-5 mb-0.5"></i><span>Upload</span>
+                </button>
+              </div>
+              <div>
+                <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Nama Lengkap <span class="text-red-500">*</span></label>
+                <input type="text" id="input-name" placeholder="Masukkan nama lengkap" required class="w-full h-10 px-3.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb]">
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Username <span class="text-red-500">*</span></label>
+                  <input type="text" id="input-username" placeholder="e.g. john.doe" required class="w-full h-10 px-3.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb]">
+                </div>
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Password <span id="pwd-req" class="text-red-500">*</span></label>
+                  <input type="password" id="input-password" placeholder="Min. 8 karakter" minlength="8" class="w-full h-10 px-3.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb]">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Tanggal Bergabung <span class="text-red-500">*</span></label>
+                  <input type="date" id="input-join" required class="w-full h-10 px-3.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                </div>
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Status Account <span class="text-red-500">*</span></label>
+                  <select id="input-status" class="w-full h-10 px-3.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                    <option value="Active">Active</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Suspended">Suspended</option>
+                    <option value="On Leave">On Leave</option>
+                  </select>
+                </div>
+              </div>
             </div>
-            <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Nama Lengkap<span class="text-red-500 ml-1">*</span></label><input type="text" id="input-name" placeholder="Masukkan nama lengkap" required class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Username<span class="text-red-500 ml-1">*</span></label><input type="text" id="input-username" placeholder="e.g. john.doe" required class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"></div>
-              <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Password<span id="pwd-req" class="text-red-500 ml-1">*</span></label><input type="password" id="input-password" placeholder="Min. 8 characters" minlength="8" class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"></div>
+
+            <!-- Step 2: Kontak, Domisili & Kepegawaian -->
+            <div id="driver-step-2" class="hidden space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Nomor Telepon <span class="text-red-500">*</span></label>
+                  <input type="tel" id="input-phone" placeholder="08XX atau +628XX" required class="w-full h-10 px-3.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                </div>
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Email</label>
+                  <input type="email" id="input-email" placeholder="driver@nexa.id" class="w-full h-10 px-3.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Alamat Domisili</label>
+                <textarea id="input-address" rows="3" placeholder="Masukkan alamat domisili lengkap" class="w-full px-3.5 py-2.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb] resize-y"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">No. Pegawai (NIP)</label>
+                  <input type="text" id="input-nip" placeholder="19900101..." class="w-full h-10 px-3.5 text-[13px] font-mono border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                </div>
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Unit Kerja</label>
+                  <select id="input-unit" class="w-full h-10 px-3.5 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                    <option>Pool Kantor Pusat</option>
+                    <option>Pool Operasional Regional 1</option>
+                    <option>Pool Operasional Regional 2</option>
+                    <option>Pool Transportasi VIP</option>
+                    <option>Pool Bus Antar-Jemput</option>
+                  </select>
+                </div>
+              </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Nomor SIM<span class="text-red-500 ml-1">*</span></label><input type="text" id="input-lic-num" placeholder="Format: XXXX-XXXX-XXXXXX" required class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"></div>
-              <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Tipe SIM<span class="text-red-500 ml-1">*</span></label><select id="input-license" class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"><option value="" disabled selected>Pilih tipe SIM</option><option value="SIM A">SIM A</option><option value="SIM B1">SIM B1</option><option value="SIM B2">SIM B2</option><option value="SIM C">SIM C</option></select></div>
+
+            <!-- Step 3: Multiple Input SIM & Plotting Armada -->
+            <div id="driver-step-3" class="hidden space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div>
+                    <p class="text-[12.5px] font-bold text-[#111827]">Lisensi SIM (Multiple Input)</p>
+                    <p class="text-[11px] text-[#52607a]">Driver dapat memiliki lebih dari 1 tipe SIM (mis. SIM A &amp; SIM B2)</p>
+                  </div>
+                  <button type="button" onclick="addSimRow()" class="h-8 px-3 rounded-lg bg-[#eff6ff] text-[#2563eb] hover:bg-blue-100 text-xs font-semibold flex items-center gap-1 shrink-0">
+                    <i data-lucide="plus" class="size-3.5"></i> Tambah SIM
+                  </button>
+                </div>
+                <div id="sim-rows" class="space-y-2.5"></div>
+              </div>
+
+              <div class="pt-3 border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Tipe Penugasan</label>
+                  <select id="input-assign" class="w-full h-10 px-3 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                    <option value="Pool (bergantian)">Pool (bergantian)</option>
+                    <option value="Tetap (pejabat)">Tetap (pejabat)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[12.5px] font-semibold text-[#4b5675] mb-1.5">Plotting Armada</label>
+                  <select id="input-vehicle" class="w-full h-10 px-3 text-[13px] border border-[#e4e8f0] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></select>
+                </div>
+              </div>
+              <p class="text-[11px] text-[#52607a]">Status kesehatan driver bersumber otomatis dari deklarasi Pra-Trip pada aplikasi mobile driver.</p>
             </div>
-            <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Masa Berlaku SIM<span class="text-red-500 ml-1">*</span></label><input type="date" id="input-sim-exp" placeholder="Pilih tanggal" required class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Nomor Telepon<span class="text-red-500 ml-1">*</span></label><input type="tel" id="input-phone" placeholder="Format 08XX or +628XX" required class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"></div>
-              <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Email</label><input type="email" id="input-email" placeholder="driver@example.com"  class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"></div>
-            </div>
-            <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Alamat</label><textarea id="input-address" rows="3" placeholder="Masukkan alamat lengkap" class="w-full px-3.5 py-3 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] resize-y"></textarea></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Tanggal Bergabung<span class="text-red-500 ml-1">*</span></label><input type="date" id="input-join" placeholder="Pilih tanggal" required class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"></div>
-              <div><label class="block text-[13px] font-semibold text-[#4b5675] mb-2">Status<span class="text-red-500 ml-1">*</span></label><select id="input-status" class="w-full h-11 px-3.5 text-[14px] border border-[#e4e8f0] rounded-lg text-[#111827] placeholder-[#a8b0c6] bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb]"><option value="Active">Active</option><option value="Under Review">Under Review</option><option value="Suspended">Suspended</option><option value="On Leave">On Leave</option></select></div>
-            </div>
+            <p id="driver-wiz-err" class="hidden mt-3 text-xs font-semibold text-rose-600"></p>
           </div>
-          <div class="grid grid-cols-2 gap-4 px-6 py-4 border-t border-[#e4e8f0] shrink-0">
-            <button type="button" onclick="closeFormModal()" class="h-11 rounded-lg bg-[#f1f3f9] hover:bg-[#e6e9f2] text-[14px] font-semibold text-[#52607a] transition-colors">Cancel</button>
-            <button type="submit" class="h-11 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-[14px] font-semibold text-white transition-colors">Save Driver</button>
+          <div class="flex items-center justify-between gap-3 px-6 py-4 border-t border-[#e4e8f0] shrink-0 bg-white">
+            <button type="button" onclick="closeFormModal()" class="h-10 px-4 rounded-lg bg-[#f1f3f9] hover:bg-[#e6e9f2] text-[13px] font-semibold text-[#52607a] transition-colors">Batal</button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-dwiz-prev" onclick="prevDriverStep()" class="hidden h-10 px-4 rounded-lg border border-[#d0d6e8] text-[13px] font-semibold text-[#374151] hover:bg-[#f5f7fb]">Kembali</button>
+              <button type="button" id="btn-dwiz-next" onclick="nextDriverStep()" class="h-10 px-5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-[13px] font-semibold text-white">Lanjut</button>
+              <button type="submit" id="btn-dwiz-save" class="hidden h-10 px-5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-[13px] font-semibold text-white transition-colors">Simpan Driver</button>
+            </div>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- ─── MODAL: PLOTTING DRIVER KE ARMADA ─── -->
+    <div id="plot-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closePlotModal()"></div>
+      <div class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 overflow-hidden">
+        <div class="flex items-start justify-between p-5 border-b border-[#e4e8f0]">
+          <div>
+            <h3 class="text-base font-bold text-[#111827]">Plotting Driver ke Armada</h3>
+            <p id="plot-driver-sub" class="text-xs text-[#52607a] mt-0.5">-</p>
+          </div>
+          <button onclick="closePlotModal()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="size-5"></i></button>
+        </div>
+        <div class="p-5 space-y-3.5 text-xs">
+          <div id="plot-driver-sims" class="flex flex-wrap gap-1.5"></div>
+          <div>
+            <label class="block text-xs font-semibold text-[#374151] mb-1.5">Tipe Penugasan</label>
+            <select id="plot-assign" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+              <option value="Pool (bergantian)">Pool (bergantian)</option>
+              <option value="Tetap (pejabat)">Tetap (pejabat)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#374151] mb-1.5">Pilih Armada</label>
+            <select id="plot-vehicle" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></select>
+          </div>
+          <p id="plot-compat-note" class="text-[11px] text-[#52607a] bg-[#f8f9fc] border border-[#e4e8f0] rounded-lg p-2.5"></p>
+        </div>
+        <div class="px-5 py-4 border-t border-[#e4e8f0] flex justify-end gap-2.5 bg-[#f8f9fc]">
+          <button type="button" onclick="closePlotModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Batal</button>
+          <button type="button" onclick="savePlotDriver()" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Simpan Plotting</button>
+        </div>
       </div>
     </div>
 
     <!-- ─── MODAL: VERIFIKASI DOKUMEN MOBILE ─── -->
     <div id="queue-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
       <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closeQueueModal()"></div>
-      <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] z-10 max-h-[90vh] overflow-y-auto">
+      <div class="relative w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 max-h-[90vh] overflow-y-auto">
         <div class="flex items-start justify-between p-6 pb-4 border-b border-[#e4e8f0]">
           <div>
             <h3 class="text-lg font-bold text-[#111827]">Verifikasi Dokumen dari Aplikasi Mobile</h3>
-            <p class="text-xs text-[#9aa3bf] mt-0.5">Dokumen yang diunggah driver. Data SIM / sertifikat diperbarui setelah disetujui.</p>
+            <p class="text-xs text-[#52607a] mt-0.5">Dokumen yang diunggah driver. Data SIM / sertifikat diperbarui setelah disetujui.</p>
           </div>
           <button onclick="closeQueueModal()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="size-5"></i></button>
         </div>
@@ -1225,7 +788,7 @@
           <div class="overflow-hidden rounded-xl border border-[#e4e8f0]">
             <table class="w-full text-left text-[12.5px]">
               <thead class="bg-[#f8f9fc]"><tr>
-                <th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Driver</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Dokumen</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Dikirim</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf] text-right">Aksi</th>
+                <th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Driver</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Dokumen</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Dikirim</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a] text-right">Aksi</th>
               </tr></thead>
               <tbody id="queue-body" class="divide-y divide-[#f1f3f9]"></tbody>
             </table>
@@ -1247,7 +810,7 @@
         onclick="closeDeleteModal()"
       ></div>
       <div
-        class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center animate-fade-in"
+        class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center animate-fade-in"
       >
         <div
           class="size-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3.5"
@@ -1324,45 +887,117 @@
         menu.classList.toggle("hidden");
       }
 
+      const FLEET_OPTIONS = [
+        { value: "-", label: "Belum di-plot" },
+        { value: "B 7720 SDA - Bus", label: "B 7720 SDA · Mercedes-Benz OH 1626 (Bus · Pool)", req: "SIM B2" },
+        { value: "B 1234 XY - Bus Medium", label: "B 1234 XY · Mercedes-Benz OH 1626 (Bus · Pool)", req: "SIM B2" },
+        { value: "B 5521 NNO - Hiace Commuter", label: "B 5521 NNO · Toyota Hiace Commuter (Hiace · Pool)", req: "SIM B1" },
+        { value: "B 8812 FAD - Hiace Premio", label: "B 8812 FAD · Toyota Hiace Premio (Hiace · Pool)", req: "SIM B1" },
+        { value: "B 2290 PLM - Innova Zenix", label: "B 2290 PLM · Toyota Innova Zenix (Mobil Dinas · Melekat)", req: "SIM A" },
+        { value: "B 9014 PQR - CR-V", label: "B 9014 PQR · Honda CR-V (Mobil Dinas · Pool)", req: "SIM A" },
+        { value: "B 6614 RRA - Pajero Sport", label: "B 6614 RRA · Mitsubishi Pajero Sport (Mobil Dinas · Pool)", req: "SIM A" },
+      ];
+
+      function toast(msg) {
+        const t = document.createElement("div");
+        t.className = "fixed bottom-5 right-5 z-[70] flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1a1f36] text-white text-xs font-semibold shadow-lg";
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2600);
+      }
+
       // Checkboxes
       const checkAll = document.getElementById("check-all");
-      const rowCheckboxes = document.querySelectorAll(".row-checkbox");
       const btnDeleteBulk = document.getElementById("btn-delete-bulk");
+      let rowCheckboxes = [];
+
+      function bindCheckboxes() {
+        rowCheckboxes = Array.from(document.querySelectorAll(".row-checkbox"));
+        rowCheckboxes.forEach((cb) => cb.addEventListener("change", updateDeleteButton));
+        if (checkAll) checkAll.checked = false;
+        updateDeleteButton();
+      }
 
       checkAll?.addEventListener("change", () => {
         rowCheckboxes.forEach((cb) => (cb.checked = checkAll.checked));
         updateDeleteButton();
       });
 
-      rowCheckboxes.forEach((cb) =>
-        cb.addEventListener("change", updateDeleteButton),
-      );
-
       function updateDeleteButton() {
-        const anyChecked = Array.from(rowCheckboxes).some((cb) => cb.checked);
+        const anyChecked = rowCheckboxes.some((cb) => cb.checked);
         btnDeleteBulk.disabled = !anyChecked;
       }
 
-      // Modals
-      const formModal = document.getElementById("form-modal");
-      const modalTitle = document.getElementById("modal-title");
-      const inputName = document.getElementById("input-name");
-      const inputLicense = document.getElementById("input-license");
-      const inputLicNum = document.getElementById("input-lic-num");
-      const inputPhone = document.getElementById("input-phone");
-      const inputStatus = document.getElementById("input-status");
+      // ---- Master Data Driver (Multiple SIM & Plotting Armada) ----
+      let DRIVER_LIST = [
+        {
+          id: "DRV-001", name: "Supardi Ardiansyah", user: "supardi", phone: "081122334455", email: "supardi.a@nexa.test",
+          addr: "Jl. Pandanaran No. 12, Semarang Tengah, Kota Semarang, Jawa Tengah 50134",
+          join: "2022-01-12", status: "Active", mcu: "2027-05-10",
+          vehicle: "B 1234 XY - Bus Medium", inc: 0, nip: "198705122010011003", unit: "Pool Kantor Pusat", assign: "Pool (bergantian)", cert: "2027-09-01",
+          sims: [
+            { type: "SIM B2", num: "SIM-B2-990123", exp: "2027-03-12" },
+            { type: "SIM A", num: "SIM-A-990124", exp: "2028-04-18" },
+          ],
+          trips: [["2026-11-24", "B 7720 SDA", "Antar-jemput Rute B", 144, "Pedal rem terasa dalam di akhir rute"], ["2026-11-24", "B 1234 XY", "Study tour pegawai", 290, "Lampu kabut kiri mati"], ["2026-11-20", "B 1234 XY", "Antar-jemput Rute C", 140, "-"]]
+        },
+        {
+          id: "DRV-002", name: "Budi Setiadi", user: "budi.s", phone: "081299887766", email: "budi.setiadi@nexa.test",
+          addr: "Jl. Gajah Raya No. 45, Gayamsari, Kota Semarang, Jawa Tengah 50166",
+          join: "2022-03-05", status: "Active", mcu: "2027-02-01",
+          vehicle: "B 5521 NNO - Hiace Commuter", inc: 1, nip: "198911032012011005", unit: "Pool Operasional Regional 1", assign: "Pool (bergantian)", cert: "2026-12-30", pending: true,
+          sims: [
+            { type: "SIM B1", num: "SIM-B1-441290", exp: "2026-09-04" },
+          ],
+          trips: [["2026-11-19", "B 9014 PQR", "Monitoring lapangan Kec. Mijen", 198, "Ban kanan depan aus, perlu dicek"]]
+        },
+        {
+          id: "DRV-003", name: "Ahmad Fauzi", user: "ahmad.f", phone: "081233445566", email: "ahmad.fauzi@nexa.test",
+          addr: "Jl. Imam Bonjol No. 207, Pendrikan Kidul, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50131",
+          join: "2023-06-18", status: "Under Review", mcu: "2026-12-15",
+          vehicle: "-", inc: 0, nip: "199202142015011002", unit: "Pool Kantor Pusat", assign: "Pool (bergantian)", cert: "2027-04-11",
+          sims: [
+            { type: "SIM B2", num: "SIM-B2-881231", exp: "2027-01-20" },
+          ],
+          trips: [["2026-11-21", "B 9014 PQR", "Antar dokumen ke Bappeda", 52, "-"]]
+        },
+        {
+          id: "DRV-004", name: "Dedi Wahyu", user: "dedi.w", phone: "081244556677", email: "dedi.wahyu@nexa.test",
+          addr: "Jl. Setiabudi No. 88, Banyumanik, Kota Semarang, Jawa Tengah 50263",
+          join: "2023-01-10", status: "Suspended", mcu: "",
+          vehicle: "B 7720 SDA - Bus", inc: 3, nip: "198301302008011004", unit: "Pool Bus Antar-Jemput", assign: "Pool (bergantian)", cert: "",
+          sims: [
+            { type: "SIM B2", num: "SIM-B2-772109", exp: "2026-03-14" },
+          ],
+          trips: [["2026-11-25", "B 7720 SDA", "Antar-jemput Rute A", 40, "Rem utama gagal uji pra-trip, perjalanan dibatalkan"], ["2026-11-22", "B 7720 SDA", "Kunjungan kerja Kab. Kendal", 242, "-"]]
+        },
+        {
+          id: "DRV-005", name: "Gita Rahayu", user: "gita.r", phone: "081277889900", email: "gita.rahayu@nexa.test",
+          addr: "Jl. Pemuda No. 3, Semarang Tengah, Kota Semarang, Jawa Tengah 50139",
+          join: "2023-08-20", status: "Active", mcu: "2027-09-20",
+          vehicle: "B 2290 PLM - Innova Zenix", inc: 0, nip: "199506212019012001", unit: "Pool Transportasi VIP", assign: "Tetap (pejabat)", cert: "2028-02-11",
+          sims: [
+            { type: "SIM A", num: "SIM-A-220199", exp: "2028-06-30" },
+            { type: "SIM C", num: "SIM-C-220200", exp: "2027-11-12" },
+          ],
+          trips: [["2026-11-24", "B 9014 PQR", "Rapat koordinasi Provinsi", 80, "Spion kiri retak (terserempet di parkiran)"], ["2026-11-24", "B 2290 PLM", "Antar tamu dinas ke bandara", 60, "-"]]
+        },
+      ];
 
-      // ---- Data tambahan driver (contoh) ----
-      const DRIVERS = {
-        "Supardi Ardiansyah": { id: "DRV-001", user: "supardi", email: "supardi.a@nexa.test", addr: "Jl. Pandanaran No. 12, Semarang Tengah, Kota Semarang, Jawa Tengah 50134", exp: "2027-03-12", mcu: "2027-05-10", vehicle: "B 1234 XY - Bus Medium", inc: 0 },
-        "Budi Setiadi": { id: "DRV-002", user: "budi.s", email: "budi.setiadi@nexa.test", addr: "Jl. Gajah Raya No. 45, Gayamsari, Kota Semarang, Jawa Tengah 50166", exp: "2026-09-04", mcu: "2027-02-01", vehicle: "B 5521 NNO - Hiace Commuter", inc: 1 },
-        "Ahmad Fauzi": { id: "DRV-003", user: "ahmad.f", email: "ahmad.fauzi@nexa.test", addr: "Jl. Imam Bonjol No. 207, Pendrikan Kidul, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50131", exp: "2027-01-20", mcu: "2026-12-15", vehicle: "-", inc: 0 },
-        "Dedi Wahyu": { id: "DRV-004", user: "dedi.w", email: "dedi.wahyu@nexa.test", addr: "Jl. Setiabudi No. 88, Banyumanik, Kota Semarang, Jawa Tengah 50263", exp: "2026-03-14", mcu: "", vehicle: "B 7720 SDA - Bus", inc: 3 },
-        "Gita Rahayu": { id: "DRV-005", user: "gita.r", email: "gita.rahayu@nexa.test", addr: "Jl. Pemuda No. 3, Semarang Tengah, Kota Semarang, Jawa Tengah 50139", exp: "2028-06-30", mcu: "2027-09-20", vehicle: "B 2290 PLM - Innova Zenix", inc: 0 },
-      };
+      const TODAY = new Date("2026-11-25T00:00:00+07:00");
       const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-      const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
-      // ---- Status kesehatan dari deklarasi pra-trip (contoh) ----
+      const fmtDate = (iso) => {
+        if (!iso) return "-";
+        const [y, m, d] = iso.split("-");
+        return `${+d} ${MONTHS[+m - 1]} ${y}`;
+      };
+      const SIM_BADGE = {}; // chip SIM netral, warna tidak membedakan jenis SIM
+      const STATUS_CHIP = {
+        Active: ["bg-[#f0fdf4] text-[#16a34a]", "#16a34a"],
+        "Under Review": ["bg-[#fffbeb] text-[#d97706]", "#d97706"],
+        Suspended: ["bg-[#fef2f2] text-[#dc2626]", "#dc2626"],
+        "On Leave": ["bg-[#f1f5f9] text-[#52607a]", "#52607a"],
+      };
       const PRETRIP = {
         "Supardi Ardiansyah": ["sehat", "25 Nov 2026 05:42"],
         "Budi Setiadi": ["tidak", "25 Nov 2026 06:05"],
@@ -1370,24 +1005,83 @@
         "Dedi Wahyu": ["sehat", "25 Nov 2026 05:55"],
         "Gita Rahayu": ["sehat", "25 Nov 2026 06:12"],
       };
-      const HEALTH = {
-        sehat: ["bg-emerald-50 text-emerald-700 border-emerald-200", "SEHAT"],
-        tidak: ["bg-rose-50 text-rose-700 border-rose-200", "TIDAK SEHAT"],
-        izin: ["bg-amber-50 text-amber-700 border-amber-200", "IZIN"],
-      };
+      const HEALTH_TONE = { sehat: ["ok", "Sehat"], tidak: ["bad", "Tidak sehat"], izin: ["warn", "Izin"] };
       function healthBadge(name) {
-        if (!PRETRIP[name]) return '<span class="text-[#9aa3bf]">-</span>';
+        if (!PRETRIP[name]) return '<span class="text-[#52607a] text-xs">Belum Pra-Trip</span>';
         const [key, time] = PRETRIP[name];
-        const [cls, label] = HEALTH[key];
-        return `<span class="inline-flex px-2.5 py-1 rounded-full text-[10.5px] font-bold border whitespace-nowrap ${cls}">${label}</span><div class="text-[11px] text-[#9aa3bf] mt-0.5 font-mono whitespace-nowrap">${time}</div>`;
+        const [tone, label] = HEALTH_TONE[key];
+        return `${statusText(tone, label)}<div class="text-[11.5px] text-[#52607a] mt-0.5 tabular-nums whitespace-nowrap">${time}</div>`;
       }
-      document.querySelectorAll("[data-health]").forEach((td) => (td.innerHTML = healthBadge(td.dataset.health)));
 
-      const MON_IDX = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", Mei: "05", Jun: "06", Jul: "07", Agu: "08", Sep: "09", Okt: "10", Nov: "11", Des: "12" };
-      const joinToIso = (t) => { const m = (t || "").match(/(\d+)\s+(\w+)\s+(\d{4})/); return m && MON_IDX[m[2]] ? `${m[3]}-${MON_IDX[m[2]]}-${m[1].padStart(2, "0")}` : ""; };
+      const DOC_CLS = { ok: ["bg-emerald-50 text-emerald-700 border-emerald-200", "LENGKAP"], soon: ["bg-amber-50 text-amber-700 border-amber-200", "≤60 HARI"], exp: ["bg-rose-50 text-rose-700 border-rose-200", "KEDALUWARSA"], none: ["bg-slate-100 text-slate-600 border-slate-200", "BELUM ADA"], wait: ["bg-violet-50 text-violet-700 border-violet-200", "MENUNGGU VERIFIKASI"] };
+      const docState = (iso) => { if (!iso) return "none"; const d = Math.ceil((new Date(iso) - TODAY) / 86400000); return d < 0 ? "exp" : d <= 60 ? "soon" : "ok"; };
+      // Status di tabel: titik + teks, warna hanya untuk kondisi yang perlu perhatian
+      const TONE = { ok: ["#16a34a", "#111827"], warn: ["#f59e0b", "#b45309"], bad: ["#dc2626", "#dc2626"], idle: ["#94a3b8", "#52607a"] };
+      const statusText = (tone, label) => `<span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium whitespace-nowrap" style="color:${TONE[tone][1]}"><span class="size-1.5 rounded-full shrink-0" style="background:${TONE[tone][0]}"></span>${label}</span>`;
+      const SIM_STATE = { ok: ["ok", "Berlaku"], soon: ["warn", "≤60 hari"], exp: ["bad", "Kedaluwarsa"], none: ["idle", "Belum ada"] };
+      const simStatePill = (iso) => {
+        const [tone, label] = SIM_STATE[docState(iso)];
+        return statusText(tone, label);
+      };
+      const DOC_TONE = { ok: ["ok", "Lengkap"], soon: ["warn", "≤60 hari"], exp: ["bad", "Kedaluwarsa"], none: ["idle", "Belum ada"], wait: ["warn", "Menunggu verifikasi"], approved: ["ok", "Disetujui"], rejected: ["bad", "Ditolak"] };
+      const docPill = (k) => statusText(...DOC_TONE[k]);
+
+      function earliestSim(drv) {
+        if (!drv.sims || !drv.sims.length) return { exp: "", type: "-", num: "-" };
+        return [...drv.sims].sort((a, b) => (a.exp || "9999").localeCompare(b.exp || "9999"))[0];
+      }
+
+      function renderDrivers() {
+        const tbody = document.getElementById("table-body");
+        tbody.innerHTML = DRIVER_LIST.map((d, i) => {
+          const priSim = earliestSim(d);
+          const mcuHtml = d.mcu
+            ? `<div class="text-[11.5px] ${{ soon: "text-[#b45309]", exp: "text-[#dc2626]" }[docState(d.mcu)] || "text-[#52607a]"}">MCU ${fmtDate(d.mcu)}</div>`
+            : `<div class="text-[11.5px] text-[#b45309]">MCU belum ada</div>`;
+          const simBadges = d.sims.map(s => `<span class="inline-block px-1.5 py-px text-[11.5px] font-medium rounded border border-[#e4e8f0] text-[#4b5675]">${s.type}</span>`).join(" ");
+          const plotCell = d.vehicle && d.vehicle !== "-"
+            ? `<div class="text-[13px] font-medium text-[#111827]">${d.vehicle}</div><div class="text-[11.5px] text-[#52607a]">${d.assign}</div>`
+            : `<button type="button" onclick="event.stopPropagation(); openPlotModal('${d.id}')" class="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="plus-circle" class="size-3.5"></i>Plot Armada</button>`;
+          return `
+            <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" onclick="openDetailById('${d.id}')">
+              <td class="py-3.5 pl-5 pr-2" onclick="event.stopPropagation()">
+                <input type="checkbox" data-id="${d.id}" class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
+              </td>
+              <td class="py-3.5 px-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+              <td class="py-3.5 px-4">
+                <div class="font-semibold text-[#1a1f36]">${d.name}</div>
+                ${mcuHtml}
+              </td>
+              <td class="py-3.5 px-3"><div class="flex flex-wrap gap-1">${simBadges}</div></td>
+              <td class="py-3.5 px-3 tabular-nums text-[#4b5675]">${d.phone}</td>
+              <td class="py-3.5 px-3">${simStatePill(priSim.exp)}<div class="text-[11px] text-[#52607a] mt-0.5 tabular-nums">${fmtDate(priSim.exp)}${d.sims.length > 1 ? ` · +${d.sims.length - 1} SIM` : ""}</div></td>
+              <td class="py-3.5 px-3" onclick="event.stopPropagation()">${plotCell}</td>
+              <td class="py-3.5 px-3">${healthBadge(d.name)}</td>
+              <td class="py-3.5 px-3">${statusText({ Active: "ok", "Under Review": "warn", Suspended: "bad" }[d.status] || "idle", d.status)}</td>
+              <td class="py-3.5 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
+                <div class="relative inline-block text-left dropdown-parent">
+                  <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#52607a] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
+                    <i data-lucide="more-vertical" class="size-4"></i>
+                  </button>
+                  <div class="hidden row-menu absolute right-0 mt-1 w-40 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
+                    <button onclick="openDetailById('${d.id}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"><i data-lucide="eye" class="size-3.5"></i> Detail</button>
+                    <button onclick="openPlotModal('${d.id}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#2563eb] hover:bg-[#eff6ff] text-left"><i data-lucide="truck" class="size-3.5"></i> Plot Armada</button>
+                    <button onclick="openEditById('${d.id}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"><i data-lucide="pencil" class="size-3.5"></i> Edit</button>
+                    <button onclick="suspendDriver('${d.id}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#f97316] hover:bg-[#fff7ed] text-left"><i data-lucide="ban" class="size-3.5 text-[#f97316]"></i> Suspend</button>
+                    <div class="my-1 border-t border-gray-100"></div>
+                    <button onclick="openDeleteModal('${d.id}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"><i data-lucide="trash-2" class="size-3.5 text-[#dc2626]"></i> Hapus</button>
+                  </div>
+                </div>
+              </td>
+            </tr>`;
+        }).join("");
+        bindCheckboxes();
+        applyFilters();
+        lucide.createIcons();
+      }
 
       // ---- Foto dummy ----
-      const AV_BG = ["#2563eb", "#7c3aed", "#0891b2", "#16a34a", "#f97316", "#db2777"];
+      const AV_BG = ["#94a3b8"]; // placeholder foto netral
       function dummyPhoto(seed) {
         let h = 0; for (const ch of seed || "x") h = (h * 31 + ch.charCodeAt(0)) >>> 0;
         const bg = AV_BG[h % AV_BG.length];
@@ -1409,114 +1103,301 @@
       }
       function pickPhoto() { setAvatar(dummyPhoto("foto-" + photoN++)); }
 
-      // ---- Form Tambah / Edit ----
-      const inputUser = document.getElementById("input-username");
-      const inputPwd = document.getElementById("input-password");
-      const inputExp = document.getElementById("input-sim-exp");
-      const inputEmail = document.getElementById("input-email");
-      const inputAddr = document.getElementById("input-address");
-      const inputJoin = document.getElementById("input-join");
-      const modalSub = document.getElementById("modal-sub");
-      const pwdReq = document.getElementById("pwd-req");
+      // ---- Wizard Form Tambah / Edit & Multiple SIM ----
+      const formModal = document.getElementById("form-modal");
+      let editingDriverId = null;
+      let driverStep = 1;
+      let formSims = [];
+
+      function populateVehicleOptions(selectEl, selectedVal = "-") {
+        selectEl.innerHTML = FLEET_OPTIONS.map(o => `<option value="${o.value}" ${o.value === selectedVal ? "selected" : ""}>${o.label}</option>`).join("");
+      }
+
+      function renderSimRows() {
+        document.getElementById("sim-rows").innerHTML = formSims.map((s, idx) => `
+          <div class="p-3 rounded-xl border border-[#e4e8f0] bg-[#f8f9fc] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-semibold text-[#52607a]">SIM #${idx + 1}</span>
+              ${formSims.length > 1 ? `<button type="button" onclick="removeSimRow(${idx})" class="text-[11px] font-semibold text-[#dc2626] hover:underline flex items-center gap-1"><i data-lucide="trash-2" class="size-3"></i> Hapus</button>` : ""}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4b5675] mb-1">Tipe SIM *</label>
+                <select onchange="updateSimField(${idx}, 'type', this.value)" class="w-full h-9 px-2.5 text-[12.5px] border border-[#d0d6e8] rounded-lg bg-white text-[#111827] focus:outline-none focus:border-[#2563eb]">
+                  ${["SIM A", "SIM B1", "SIM B2", "SIM C"].map(t => `<option value="${t}" ${s.type === t ? "selected" : ""}>${t}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4b5675] mb-1">Nomor SIM *</label>
+                <input type="text" value="${s.num}" oninput="updateSimField(${idx}, 'num', this.value)" placeholder="SIM-B2-XXXXXX" class="w-full h-9 px-2.5 text-[12.5px] font-mono border border-[#d0d6e8] rounded-lg bg-white text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#4b5675] mb-1">Masa Berlaku *</label>
+                <input type="date" value="${s.exp}" onchange="updateSimField(${idx}, 'exp', this.value)" class="w-full h-9 px-2.5 text-[12.5px] border border-[#d0d6e8] rounded-lg bg-white text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+              </div>
+            </div>
+          </div>`).join("");
+        lucide.createIcons();
+      }
+      function addSimRow() {
+        formSims.push({ type: "SIM A", num: "", exp: "" });
+        renderSimRows();
+      }
+      function removeSimRow(idx) {
+        if (formSims.length <= 1) return;
+        formSims.splice(idx, 1);
+        renderSimRows();
+      }
+      function updateSimField(idx, key, val) {
+        if (formSims[idx]) formSims[idx][key] = val;
+      }
+
+      function validateDriverStep(step) {
+        const err = document.getElementById("driver-wiz-err");
+        if (step === 1) {
+          const n = document.getElementById("input-name").value.trim();
+          const u = document.getElementById("input-username").value.trim();
+          const p = document.getElementById("input-password").value;
+          const j = document.getElementById("input-join").value;
+          if (!n || !u || !j || (!editingDriverId && p.length < 8)) {
+            err.textContent = "Lengkapi Nama Lengkap, Username, Password (min. 8 karakter), dan Tanggal Bergabung.";
+            err.classList.remove("hidden");
+            return false;
+          }
+        }
+        if (step === 2) {
+          if (!document.getElementById("input-phone").value.trim()) {
+            err.textContent = "Nomor Telepon wajib diisi.";
+            err.classList.remove("hidden");
+            return false;
+          }
+        }
+        err.classList.add("hidden");
+        return true;
+      }
+
+      function goDriverStep(step) {
+        if (step > driverStep && !validateDriverStep(driverStep)) return;
+        driverStep = step;
+        document.getElementById("driver-wiz-err").classList.add("hidden");
+        [1, 2, 3].forEach(s => {
+          document.getElementById("driver-step-" + s).classList.toggle("hidden", s !== step);
+          const dot = document.getElementById("dstep-dot-" + s);
+          const lbl = document.getElementById("dstep-lbl-" + s);
+          const active = s === step, done = s < step;
+          dot.className = "size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 " +
+            (active ? "bg-[#2563eb] text-white" : done ? "bg-emerald-600 text-white" : "bg-[#e4e8f0] text-[#52607a]");
+          dot.innerHTML = done ? '<i data-lucide="check" class="size-3.5"></i>' : String(s);
+          lbl.className = "block font-bold truncate " + (active ? "text-[#2563eb]" : done ? "text-emerald-700" : "text-[#52607a]");
+        });
+        document.getElementById("btn-dwiz-prev").classList.toggle("hidden", step === 1);
+        document.getElementById("btn-dwiz-next").classList.toggle("hidden", step === 3);
+        document.getElementById("btn-dwiz-save").classList.toggle("hidden", step !== 3);
+        lucide.createIcons();
+      }
+      function nextDriverStep() { if (validateDriverStep(driverStep)) goDriverStep(Math.min(3, driverStep + 1)); }
+      function prevDriverStep() { goDriverStep(Math.max(1, driverStep - 1)); }
 
       function openAddModal() {
-        modalTitle.innerText = "Tambah Driver";
-        modalSub.innerText = "Tambah driver baru ke sistem";
-        [inputName, inputUser, inputPwd, inputLicNum, inputExp, inputPhone, inputEmail, inputAddr, inputJoin].forEach((i) => (i.value = ""));
-        inputLicense.selectedIndex = 0;
-        inputStatus.value = "Active";
-        inputPwd.required = true;
-        pwdReq.style.display = "inline";
+        editingDriverId = null;
+        document.getElementById("modal-title").innerText = "Tambah Driver";
+        document.getElementById("modal-sub").innerText = "Wizard pendaftaran data driver baru (3 langkah)";
+        ["input-name", "input-username", "input-password", "input-phone", "input-email", "input-address", "input-join", "input-nip"].forEach(id => (document.getElementById(id).value = ""));
+        document.getElementById("input-status").value = "Active";
+        document.getElementById("input-unit").value = "Pool Kantor Pusat";
+        document.getElementById("input-assign").value = "Pool (bergantian)";
+        document.getElementById("input-password").required = true;
+        document.getElementById("pwd-req").style.display = "inline";
+        populateVehicleOptions(document.getElementById("input-vehicle"), "-");
+        formSims = [{ type: "SIM A", num: "", exp: "" }];
+        renderSimRows();
         resetAvatar();
+        driverStep = 1;
+        goDriverStep(1);
         formModal.classList.remove("hidden");
       }
 
-      function openEditModal(name, lic, licNum, phone, status, join) {
-        const x = DRIVERS[name] || {};
-        modalTitle.innerText = "Edit Driver";
-        modalSub.innerText = "Perbarui data driver";
-        inputName.value = name;
-        inputUser.value = x.user || "";
-        inputPwd.value = "";
-        inputPwd.required = false;
-        pwdReq.style.display = "none";
-        inputLicense.value = lic;
-        inputLicNum.value = licNum;
-        inputExp.value = x.exp || "";
-        inputPhone.value = phone;
-        inputEmail.value = x.email || "";
-        inputAddr.value = x.addr || "";
-        inputJoin.value = joinToIso(join);
-        inputStatus.value = status;
-        setAvatar(dummyPhoto(name));
+      function openEditById(id) {
+        const d = DRIVER_LIST.find(x => x.id === id);
+        if (!d) return;
+        editingDriverId = id;
+        document.getElementById("modal-title").innerText = "Edit Driver";
+        document.getElementById("modal-sub").innerText = "Perbarui data driver " + d.name;
+        document.getElementById("input-name").value = d.name;
+        document.getElementById("input-username").value = d.user || "";
+        document.getElementById("input-password").value = "";
+        document.getElementById("input-password").required = false;
+        document.getElementById("pwd-req").style.display = "none";
+        document.getElementById("input-join").value = d.join || "";
+        document.getElementById("input-status").value = d.status;
+        document.getElementById("input-phone").value = d.phone;
+        document.getElementById("input-email").value = d.email || "";
+        document.getElementById("input-address").value = d.addr || "";
+        document.getElementById("input-nip").value = d.nip || "";
+        document.getElementById("input-unit").value = d.unit || "Pool Kantor Pusat";
+        document.getElementById("input-assign").value = d.assign || "Pool (bergantian)";
+        populateVehicleOptions(document.getElementById("input-vehicle"), d.vehicle || "-");
+        formSims = (d.sims || []).map(s => ({ ...s }));
+        if (!formSims.length) formSims = [{ type: "SIM A", num: "", exp: "" }];
+        renderSimRows();
+        setAvatar(dummyPhoto(d.name));
+        driverStep = 1;
+        goDriverStep(1);
         formModal.classList.remove("hidden");
       }
 
-      function closeFormModal() {
-        formModal.classList.add("hidden");
-      }
+      function closeFormModal() { formModal.classList.add("hidden"); }
 
       function handleFormSubmit(e) {
         e.preventDefault();
-        alert(`Data driver "${inputName.value}" berhasil disimpan!`);
+        const err = document.getElementById("driver-wiz-err");
+        if (formSims.some(s => !s.num.trim() || !s.exp)) {
+          err.textContent = "Lengkapi Nomor SIM dan Masa Berlaku pada seluruh entri SIM.";
+          err.classList.remove("hidden");
+          return;
+        }
+        const payload = {
+          name: document.getElementById("input-name").value.trim(),
+          user: document.getElementById("input-username").value.trim(),
+          join: document.getElementById("input-join").value,
+          status: document.getElementById("input-status").value,
+          phone: document.getElementById("input-phone").value.trim(),
+          email: document.getElementById("input-email").value.trim() || "-",
+          addr: document.getElementById("input-address").value.trim() || "-",
+          nip: document.getElementById("input-nip").value.trim() || "-",
+          unit: document.getElementById("input-unit").value,
+          assign: document.getElementById("input-assign").value,
+          vehicle: document.getElementById("input-vehicle").value,
+          sims: formSims.map(s => ({ type: s.type, num: s.num.trim(), exp: s.exp })),
+        };
+        if (editingDriverId) {
+          const idx = DRIVER_LIST.findIndex(x => x.id === editingDriverId);
+          if (idx > -1) Object.assign(DRIVER_LIST[idx], payload);
+          toast(`Data driver "${payload.name}" berhasil diperbarui!`);
+          if (currentDetailId === editingDriverId) openDetailById(editingDriverId);
+        } else {
+          const newId = "DRV-" + String(DRIVER_LIST.length + 1).padStart(3, "0");
+          DRIVER_LIST.unshift({ id: newId, mcu: "", inc: 0, cert: "", trips: [], ...payload });
+          toast(`Driver "${payload.name}" berhasil ditambahkan!`);
+        }
         closeFormModal();
+        renderDrivers();
+      }
+
+      // ---- Plotting Driver ke Armada Modal ----
+      let plottingDriverId = null;
+      function openPlotModal(id) {
+        const targetId = id || currentDetailId;
+        const d = DRIVER_LIST.find(x => x.id === targetId);
+        if (!d) return;
+        plottingDriverId = d.id;
+        document.getElementById("plot-driver-sub").textContent = `${d.name} (${d.id}) · ${d.unit}`;
+        document.getElementById("plot-driver-sims").innerHTML = d.sims.map(s =>
+          `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border border-[#e4e8f0] text-[#4b5675]">${s.type} · ${fmtDate(s.exp)}</span>`
+        ).join("");
+        document.getElementById("plot-assign").value = d.assign || "Pool (bergantian)";
+        const sel = document.getElementById("plot-vehicle");
+        populateVehicleOptions(sel, d.vehicle || "-");
+        const updateCompat = () => {
+          const opt = FLEET_OPTIONS.find(o => o.value === sel.value);
+          const note = document.getElementById("plot-compat-note");
+          if (!opt || !opt.req) {
+            note.textContent = "Driver belum di-plot ke armada manapun (status cadangan / standby).";
+            return;
+          }
+          const hasSim = d.sims.some(s => s.type === opt.req || (opt.req === "SIM B1" && s.type === "SIM B2"));
+          note.innerHTML = hasSim
+            ? `<span class="text-emerald-700 font-semibold">Sesuai:</span> Driver memiliki ${opt.req} yang dibutuhkan untuk armada ini.`
+            : `<span class="text-amber-700 font-semibold">Perhatian:</span> Armada ini menyarankan ${opt.req}, sementara driver memiliki ${d.sims.map(s => s.type).join(", ")}.`;
+        };
+        sel.onchange = updateCompat;
+        updateCompat();
+        document.getElementById("plot-modal").classList.remove("hidden");
+        lucide.createIcons();
+      }
+      function closePlotModal() { document.getElementById("plot-modal").classList.add("hidden"); }
+      function savePlotDriver() {
+        const d = DRIVER_LIST.find(x => x.id === plottingDriverId);
+        if (!d) return;
+        d.assign = document.getElementById("plot-assign").value;
+        d.vehicle = document.getElementById("plot-vehicle").value;
+        closePlotModal();
+        renderDrivers();
+        if (!document.getElementById("detail-view").classList.contains("hidden") && currentDetailId === d.id) {
+          openDetailById(d.id);
+        }
+        toast(`Plotting armada untuk ${d.name} diperbarui.`);
       }
 
       // ---- Detail (halaman) ----
       const listView = document.getElementById("list-view");
       const detailView = document.getElementById("detail-view");
       const crumbDriver = document.getElementById("crumb-driver");
-      const STATUS_CHIP = {
-        Active: ["bg-[#f0fdf4] text-[#16a34a]", "#16a34a"],
-        "Under Review": ["bg-[#fffbeb] text-[#d97706]", "#d97706"],
-        Suspended: ["bg-[#fef2f2] text-[#dc2626]", "#dc2626"],
-        "On Leave": ["bg-[#f1f5f9] text-[#52607a]", "#52607a"],
-      };
-      let current = null;
+      let currentDetailId = null;
 
-      function openDetailModal(name, lic, licNum, phone, status, join) {
-        const x = DRIVERS[name] || { id: "DRV-000", email: "-", addr: "-", exp: "", vehicle: "-", inc: 0 };
-        current = { name, lic, licNum, phone, status, join };
-        const set = (id, v) => (document.getElementById(id).innerText = v);
-        set("d-name", name);
-        set("d-code", x.id);
-        set("d-license", lic);
-        set("d-lic-num", licNum);
-        set("d-phone", phone);
-        set("d-email", x.email);
-        set("d-address", x.addr);
-        set("d-join", join);
-        set("d-vehicle", x.vehicle);
-        document.getElementById("d-photo").src = dummyPhoto(name);
+      function openDetailById(id) {
+        const d = DRIVER_LIST.find(x => x.id === id);
+        if (!d) return;
+        currentDetailId = id;
+        const set = (elId, v) => (document.getElementById(elId).innerText = v);
+        set("d-name", d.name);
+        set("d-code", d.id);
+        set("d-phone", d.phone);
+        set("d-email", d.email || "-");
+        set("d-address", d.addr || "-");
+        set("d-join", fmtDate(d.join));
+        set("d-vehicle", d.vehicle || "-");
+        set("d-nip", d.nip || "-");
+        set("d-unit", d.unit || "-");
+        set("d-assign", d.assign || "-");
+        document.getElementById("d-photo").src = dummyPhoto(d.name);
 
-        const expEl = document.getElementById("d-exp");
-        if (x.exp) {
-          const days = Math.ceil((new Date(x.exp) - new Date("2026-11-25T00:00:00+07:00")) / 86400000);
-          const tone = days < 0 ? "text-[#dc2626]" : days <= 60 ? "text-amber-600" : "text-[#111827]";
-          expEl.innerText = fmtDate(x.exp) + (days < 0 ? " · KEDALUWARSA" : days <= 60 ? " · " + days + " hari lagi" : "");
-          expEl.className = "mt-1 text-[15px] font-semibold " + tone;
-          expEl.title = days < 0 ? "SIM sudah kedaluwarsa" : days <= 60 ? "SIM akan habis dalam 60 hari" : "";
-        } else expEl.innerText = "-";
+        // Multiple SIM cards
+        set("d-sim-count", d.sims.length + " SIM");
+        document.getElementById("d-sims-list").innerHTML = d.sims.map(s => {
+          const st = docState(s.exp);
+          return `<div class="rounded-xl border border-[#e4e8f0] p-3.5 bg-[#fcfdfe]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded border border-[#e4e8f0] text-[#4b5675]">${s.type}</span>
+              ${docPill(st === "ok" ? "ok" : st)}
+            </div>
+            <p class="mt-2 font-mono text-[13.5px] font-bold text-[#111827]">${s.num}</p>
+            <p class="mt-0.5 text-[11.5px] text-[#52607a]">Berlaku s/d <span class="tabular-nums font-semibold">${fmtDate(s.exp)}</span></p>
+          </div>`;
+        }).join("");
 
         const mcuEl = document.getElementById("d-mcu");
-        if (x.mcu) {
-          mcuEl.innerText = "Berlaku s/d " + fmtDate(x.mcu);
-          mcuEl.className = "mt-1 text-[15px] font-semibold text-[#111827]";
+        if (d.mcu) {
+          mcuEl.innerText = "Berlaku s/d " + fmtDate(d.mcu);
+          mcuEl.className = "mt-1 text-[14px] font-semibold text-[#111827]";
         } else {
           mcuEl.innerText = "Belum ada";
-          mcuEl.className = "mt-1 text-[15px] font-semibold text-amber-600";
+          mcuEl.className = "mt-1 text-[14px] font-semibold text-amber-600";
         }
 
-        document.getElementById("d-health-status").innerHTML = healthBadge(name);
+        document.getElementById("d-health-status").innerHTML = healthBadge(d.name);
 
-        const chip = STATUS_CHIP[status] || STATUS_CHIP["On Leave"];
+        const chip = STATUS_CHIP[d.status] || STATUS_CHIP["On Leave"];
         const st = document.getElementById("d-status");
         st.className = "mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold px-3 py-1 rounded-full " + chip[0];
-        st.innerHTML = `<span class="size-1.5 rounded-full" style="background:${chip[1]}"></span>${status}`;
+        st.innerHTML = `<span class="size-1.5 rounded-full" style="background:${chip[1]}"></span>${d.status}`;
 
         const inc = document.getElementById("d-incidents");
-        inc.className = "mt-1.5 flex items-center gap-2 text-[14px] font-bold " + (x.inc ? "text-[#dc2626]" : "text-[#16a34a]");
-        inc.innerHTML = `<i data-lucide="${x.inc ? "alert-triangle" : "shield-check"}" class="size-4"></i>${x.inc} incidents`;
+        inc.className = "mt-1.5 flex items-center gap-2 text-[14px] font-bold " + (d.inc ? "text-[#dc2626]" : "text-[#16a34a]");
+        inc.innerHTML = `<i data-lucide="${d.inc ? "alert-triangle" : "shield-check"}" class="size-4"></i>${d.inc || 0} incidents`;
+
+        // Dokumen
+        const docs = [["KTP", "Seumur hidup", "Admin", "ok"], ...d.sims.map(s => [s.type + " (" + s.num + ")", fmtDate(s.exp), d.pending ? "Mobile" : "Admin", d.pending ? "wait" : docState(s.exp)]), ["Sertifikat Defensive Driving", d.cert ? fmtDate(d.cert) : "-", "Admin", docState(d.cert)]];
+        document.getElementById("d-docs").innerHTML = docs.map(([n, dt, src, k]) => `<tr><td class="px-4 py-2.5 font-semibold text-[#1a1f36]">${n}</td><td class="px-4 py-2.5 tabular-nums text-[#52607a]">${dt}</td><td class="px-4 py-2.5 text-[#52607a]">${src}</td><td class="px-4 py-2.5 text-right">${docPill(k)}</td></tr>`).join("");
+
+        // Riwayat Mobil
+        const trips = d.trips || [];
+        document.getElementById("d-trips").innerHTML = trips.length ? trips.map(([dt, plate, dest, km, find]) => `<tr>
+            <td class="px-4 py-2.5 tabular-nums text-[#52607a]">${fmtDate(dt)}</td>
+            <td class="px-4 py-2.5 tabular-nums font-bold text-[#2563eb]">${plate}</td>
+            <td class="px-4 py-2.5"><div class="text-[#52607a]">${dest}</div><div class="tabular-nums text-[11px] text-[#52607a]">${km} km</div></td>
+            <td class="px-4 py-2.5 ${find === "-" ? "text-[#52607a]" : "font-semibold text-amber-700"}">${find === "-" ? "—" : find}</td>
+          </tr>`).join("") : '<tr><td colspan="4" class="px-4 py-6 text-center text-[#52607a]">Belum ada perjalanan.</td></tr>';
 
         listView.classList.add("hidden");
         detailView.classList.remove("hidden");
@@ -1524,7 +1405,7 @@
         crumbDriver.onclick = closeDetailModal;
         document.getElementById("crumb-sep").classList.remove("hidden");
         const cid = document.getElementById("crumb-id");
-        cid.innerText = x.id;
+        cid.innerText = d.id;
         cid.classList.remove("hidden");
         document.getElementById("main-scroll").scrollTo(0, 0);
         window.scrollTo(0, 0);
@@ -1539,26 +1420,39 @@
         document.getElementById("crumb-id").classList.add("hidden");
       }
       function editFromDetail() {
-        if (!current) return;
-        const c = current;
-        openEditModal(c.name, c.lic, c.licNum, c.phone, c.status, c.join);
+        if (currentDetailId) openEditById(currentDetailId);
       }
 
       // Delete Modal
       const deleteModal = document.getElementById("delete-modal");
-      function openDeleteModal() {
+      let deletingDriverId = null;
+      function openDeleteModal(id = null) {
+        deletingDriverId = id;
         deleteModal.classList.remove("hidden");
       }
       function closeDeleteModal() {
         deleteModal.classList.add("hidden");
       }
       function confirmDelete() {
-        alert("Data driver berhasil dihapus!");
+        if (deletingDriverId) {
+          DRIVER_LIST = DRIVER_LIST.filter(x => x.id !== deletingDriverId);
+          if (currentDetailId === deletingDriverId) closeDetailModal();
+        } else {
+          const ids = new Set(rowCheckboxes.filter(cb => cb.checked).map(cb => cb.dataset.id));
+          DRIVER_LIST = DRIVER_LIST.filter(x => !ids.has(x.id));
+        }
         closeDeleteModal();
+        renderDrivers();
+        toast("Data driver berhasil dihapus!");
       }
 
-      function suspendDriver(name) {
-        alert(`Status pengemudi "${name}" telah di-suspend!`);
+      function suspendDriver(id) {
+        const d = DRIVER_LIST.find(x => x.id === id);
+        if (d) {
+          d.status = d.status === "Suspended" ? "Active" : "Suspended";
+          renderDrivers();
+          toast(`Status pengemudi "${d.name}" diubah menjadi ${d.status}.`);
+        }
       }
 
       // Search & Filter
@@ -1571,66 +1465,35 @@
         const l = filterLicense.value;
         const s = filterStatus.value;
         const rows = document.querySelectorAll("#table-body tr");
+        let visible = 0;
 
         rows.forEach((r) => {
           const text = r.innerText.toLowerCase();
           const matchSearch = !q || text.includes(q);
           const matchLic = !l || text.includes(l.toLowerCase());
           const matchStatus = !s || text.includes(s.toLowerCase());
-          r.style.display =
-            matchSearch && matchLic && matchStatus ? "" : "none";
+          const ok = matchSearch && matchLic && matchStatus;
+          r.style.display = ok ? "" : "none";
+          if (ok) visible++;
         });
+        const info = document.getElementById("driver-count-info");
+        if (info) info.innerHTML = `Menampilkan <span class="font-semibold text-[#1a1f36]">${visible}</span> dari <span class="font-semibold text-[#1a1f36]">${DRIVER_LIST.length}</span> driver`;
       }
 
       searchInput?.addEventListener("input", applyFilters);
       filterLicense?.addEventListener("change", applyFilters);
       filterStatus?.addEventListener("change", applyFilters);
-      // ─── Tambahan: kepegawaian, dokumen, riwayat mobil ───
-      const EXTRA = {
-        "Supardi Ardiansyah": { nip: "198705122010011003", unit: "Pool Kantor Pusat", assign: "Pool (bergantian)", cert: "2027-09-01",
-          trips: [["2026-11-24", "B 7720 SDA", "Antar-jemput Rute B", 144, "Pedal rem terasa dalam di akhir rute"], ["2026-11-24", "B 1234 XY", "Study tour pegawai", 290, "Lampu kabut kiri mati"], ["2026-11-20", "B 1234 XY", "Antar-jemput Rute C", 140, "-"]] },
-        "Budi Setiadi": { nip: "198911032012011005", unit: "Pool Operasional Regional 1", assign: "Pool (bergantian)", cert: "2026-12-30", pending: true,
-          trips: [["2026-11-19", "B 9014 PQR", "Monitoring lapangan Kec. Mijen", 198, "Ban kanan depan aus, perlu dicek"]] },
-        "Ahmad Fauzi": { nip: "199202142015011002", unit: "Pool Kantor Pusat", assign: "Pool (bergantian)", cert: "2027-04-11",
-          trips: [["2026-11-21", "B 9014 PQR", "Antar dokumen ke Bappeda", 52, "-"]] },
-        "Dedi Wahyu": { nip: "198301302008011004", unit: "Pool Bus Antar-Jemput", assign: "Pool (bergantian)", cert: "",
-          trips: [["2026-11-25", "B 7720 SDA", "Antar-jemput Rute A", 40, "Rem utama gagal uji pra-trip, perjalanan dibatalkan"], ["2026-11-22", "B 7720 SDA", "Kunjungan kerja Kab. Kendal", 242, "-"]] },
-        "Gita Rahayu": { nip: "199506212019012001", unit: "Pool Transportasi VIP", assign: "Tetap (pejabat)", cert: "2028-02-11",
-          trips: [["2026-11-24", "B 9014 PQR", "Rapat koordinasi Provinsi", 80, "Spion kiri retak (terserempet di parkiran)"], ["2026-11-24", "B 2290 PLM", "Antar tamu dinas ke bandara", 60, "-"]] },
-      };
+
       const QUEUE = [
         ["Budi Setiadi", "SIM A (perpanjangan)", "25 Nov 2026 08:14"],
         ["Dedi Wahyu", "SIM B2 (perpanjangan)", "24 Nov 2026 16:40"],
         ["Gita Rahayu", "Sertifikat P3K", "23 Nov 2026 10:02"],
       ];
-      const DOC_CLS = { ok: ["bg-emerald-50 text-emerald-700 border-emerald-200", "LENGKAP"], soon: ["bg-amber-50 text-amber-700 border-amber-200", "≤60 HARI"], exp: ["bg-rose-50 text-rose-700 border-rose-200", "KEDALUWARSA"], none: ["bg-slate-100 text-slate-600 border-slate-200", "BELUM ADA"], wait: ["bg-violet-50 text-violet-700 border-violet-200", "MENUNGGU VERIFIKASI"] };
-      const docState = (iso) => { if (!iso) return "none"; const d = Math.ceil((new Date(iso) - new Date("2026-11-25T00:00:00+07:00")) / 86400000); return d < 0 ? "exp" : d <= 60 ? "soon" : "ok"; };
-      const docPill = (k) => `<span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold border ${DOC_CLS[k][0]}">${DOC_CLS[k][1]}</span>`;
-
-      function renderDriverExtra(name, lic) {
-        const x = DRIVERS[name] || {};
-        const e = EXTRA[name] || { nip: "-", unit: "-", assign: "-", cert: "", trips: [] };
-        document.getElementById("d-nip").innerText = e.nip;
-        document.getElementById("d-unit").innerText = e.unit;
-        document.getElementById("d-assign").innerText = e.assign;
-        const docs = [["KTP", "Seumur hidup", "Admin", "ok"], [lic || "SIM", x.exp ? fmtDate(x.exp) : "-", e.pending ? "Mobile" : "Admin", e.pending ? "wait" : docState(x.exp)], ["Sertifikat Defensive Driving", e.cert ? fmtDate(e.cert) : "-", "Admin", docState(e.cert)]];
-        document.getElementById("d-docs").innerHTML = docs.map(([n, d, s, k]) => `<tr><td class="px-4 py-2.5 font-semibold text-[#1a1f36]">${n}</td><td class="px-4 py-2.5 font-mono text-[#52607a]">${d}</td><td class="px-4 py-2.5 text-[#52607a]">${s}</td><td class="px-4 py-2.5 text-right">${docPill(k)}</td></tr>`).join("");
-        document.getElementById("d-trips").innerHTML = e.trips.length ? e.trips.map(([d, plate, dest, km, find]) => `<tr>
-            <td class="px-4 py-2.5 font-mono text-[#52607a]">${fmtDate(d)}</td>
-            <td class="px-4 py-2.5 font-mono font-bold text-[#2563eb]">${plate}</td>
-            <td class="px-4 py-2.5"><div class="text-[#52607a]">${dest}</div><div class="font-mono text-[11px] text-[#9aa3bf]">${km} km</div></td>
-            <td class="px-4 py-2.5 ${find === "-" ? "text-[#9aa3bf]" : "font-semibold text-amber-700"}">${find === "-" ? "—" : find}</td>
-          </tr>`).join("") : '<tr><td colspan="4" class="px-4 py-6 text-center text-[#9aa3bf]">Belum ada perjalanan.</td></tr>';
-        lucide.createIcons();
-      }
-      const _openDetail = openDetailModal;
-      openDetailModal = function (name, lic, ...rest) { _openDetail(name, lic, ...rest); renderDriverExtra(name, lic); };
-
       function openQueueModal() {
         document.getElementById("queue-body").innerHTML = QUEUE.map(([n, doc, sent], i) => `<tr>
             <td class="px-4 py-3"><div class="flex items-center gap-2.5"><img src="${dummyPhoto(n)}" class="size-8 rounded-full"><span class="font-semibold text-[#1a1f36]">${n}</span></div></td>
             <td class="px-4 py-3 text-[#52607a]">${doc}<div><a class="text-[11px] font-semibold text-[#2563eb] cursor-pointer hover:underline">Lihat foto</a></div></td>
-            <td class="px-4 py-3 font-mono text-[11.5px] text-[#52607a]">${sent}</td>
+            <td class="px-4 py-3 tabular-nums text-[11.5px] text-[#52607a]">${sent}</td>
             <td class="px-4 py-3 text-right whitespace-nowrap" id="q-act-${i}">
               <button onclick="decideQueue(${i}, true)" class="px-3 py-1.5 text-[11.5px] font-semibold text-white bg-[#16a34a] hover:bg-[#15803d] rounded-lg">Setujui</button>
               <button onclick="decideQueue(${i}, false)" class="px-3 py-1.5 text-[11.5px] font-semibold text-[#dc2626] border border-[#fecaca] hover:bg-[#fef2f2] rounded-lg">Tolak</button>
@@ -1640,8 +1503,10 @@
       }
       function closeQueueModal() { document.getElementById("queue-modal").classList.add("hidden"); }
       function decideQueue(i, ok) {
-        document.getElementById("q-act-" + i).innerHTML = ok ? docPill("ok").replace("LENGKAP", "DISETUJUI") : docPill("exp").replace("KEDALUWARSA", "DITOLAK");
+        document.getElementById("q-act-" + i).innerHTML = ok ? docPill("approved") : docPill("rejected");
       }
+
+      renderDrivers();
 
     </script>
 </body>

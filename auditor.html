@@ -13,7 +13,7 @@
   <script>
     tailwind.config = {
       theme: {
-        extend: {
+        extend: { spacing: { '1.25': '0.3125rem', '1.75': '0.4375rem', '3.25': '0.8125rem', '4.5': '1.125rem', '5.5': '1.375rem', '7.5': '1.875rem', '8.5': '2.125rem' },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
@@ -35,74 +35,71 @@
   <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden transition-opacity duration-300"></div>
 
   <!-- ─── SIDEBAR ─── -->
-  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#222845] text-white/85 flex flex-col transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0">
-    <!-- Logo -->
-    <div class="h-14 px-4 flex items-center gap-2.5 border-b border-white/5">
-      <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
-        <img src="assets/nexa-logo.png" alt="Nexa" class="h-5.5 object-contain" onerror="this.src='https://placehold.co/72x22/222845/ffffff?text=NEXA'">
-        <span class="text-[9px] font-bold uppercase tracking-[2px] text-white/40 whitespace-nowrap">Fleet Track</span>
-      </a>
-      <button id="sidebar-close-btn" class="ml-auto lg:hidden text-white/50 hover:text-white p-1">
-        <i data-lucide="x" class="size-5"></i>
-      </button>
-    </div>
-
-    <!-- Navigation Menu (Auditor structure) -->
-    <div class="flex-1 overflow-y-auto px-2.5 py-3 space-y-4 text-xs font-medium">
-      <!-- Section: Ringkasan -->
-      <div>
-        <p class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/35">Ringkasan</p>
-        <div class="space-y-0.5">
-          <a href="auditor.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/10 text-white font-semibold shadow-xs">
-            <i data-lucide="layout-grid" class="size-4 shrink-0 text-blue-400"></i>
-            <span>Dashboard</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Section: Investigasi -->
-      <div>
-        <p class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/35">Investigasi</p>
-        <div class="space-y-0.5">
-          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors">
-            <i data-lucide="search" class="size-4 shrink-0"></i>
-            <span>Investigasi Kasus</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Section: Aturan & Laporan -->
-      <div>
-        <p class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/35">Aturan &amp; Laporan</p>
-        <div class="space-y-0.5">
-          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors">
-            <i data-lucide="clipboard-list" class="size-4 shrink-0"></i>
-            <span>Manajemen Aturan</span>
-          </a>
-          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors">
-            <i data-lucide="file-chart-column" class="size-4 shrink-0"></i>
-            <span>Laporan</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sidebar User Footer -->
-    <div class="p-2.5 pt-0 border-t border-white/5">
-      <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/8">
-        <div class="flex size-8 shrink-0 items-center justify-center rounded-full bg-red-600 font-bold text-white text-xs select-none shadow-xs">
-          AU
-        </div>
-        <div class="flex flex-col leading-tight min-w-0 flex-1">
-          <span class="text-sm font-bold text-white/90 truncate">Auditor Internal</span>
-          <span class="text-[11px] text-white/50 truncate">Auditor</span>
-        </div>
-        <a href="index.html" title="Kembali ke Beranda" class="size-7 flex items-center justify-center text-white/40 hover:bg-red-500 hover:text-white rounded-md transition-colors">
-          <i data-lucide="log-out" class="size-4"></i>
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#222845] text-slate-300 flex flex-col transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+      <!-- Logo -->
+      <div class="h-14 px-4 flex items-center gap-2.5">
+        <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+          <img src="assets/nexa-logo.png" alt="Nexa" class="h-9 object-contain" onerror="this.src='https://placehold.co/72x22/222845/ffffff?text=NEXA'">
+          <span class="text-[9px] font-bold uppercase tracking-[2px] text-white/40 whitespace-nowrap">Fleet Management</span>
         </a>
+        <button id="sidebar-close-btn" class="ml-auto lg:hidden text-white/50 hover:text-white p-1">
+          <i data-lucide="x" class="size-5"></i>
+        </button>
       </div>
-    </div>
-  </aside>
+
+      <!-- Navigation Menu (Auditor structure) -->
+      <div class="flex-1 overflow-y-auto pl-0 pr-3 py-3 space-y-3 text-xs font-medium">
+        <div>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Ringkasan</p>
+          <div class="space-y-1.5">
+            <a href="auditor.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20" aria-current="page">
+              <i data-lucide="layout-grid" class="size-4 shrink-0 text-white"></i>
+              <span>Dashboard</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Audit Operasional</p>
+          <div class="space-y-1.5">
+            <a href="auditor-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="user-round-x" class="size-4 shrink-0"></i>
+              <span>Audit Driver</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
+            </a>
+            <a href="auditor-vehicle.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="car-front" class="size-4 shrink-0"></i>
+              <span>Audit Kendaraan</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Aturan &amp; Laporan</p>
+          <div class="space-y-1.5">
+            <a href="auditor-rules.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="sliders-horizontal" class="size-4 shrink-0"></i>
+              <span>Aturan Risiko</span>
+            </a>
+            <a href="auditor-reports.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="file-text" class="size-4 shrink-0"></i>
+              <span>Laporan</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar User Footer -->
+      <div class="p-2.5 pt-0 border-t border-white/5">
+        <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/8">
+          <div class="flex size-8 shrink-0 items-center justify-center rounded-full bg-rose-600 font-bold text-white text-xs select-none shadow-xs">AU</div>
+          <div class="flex flex-col leading-tight min-w-0 flex-1">
+            <span class="text-sm font-bold text-white/90 truncate">Auditor Internal</span>
+            <span class="text-[11px] text-white/50 truncate">auditor@nexa.id</span>
+          </div>
+          <a href="index.html" title="Kembali ke Beranda" class="size-7 flex items-center justify-center text-white/40 hover:bg-red-500 hover:text-white rounded-md transition-colors">
+            <i data-lucide="log-out" class="size-4"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
 
   <!-- ─── MAIN CONTENT WRAPPER ─── -->
   <div class="flex-1 flex flex-col min-w-0 lg:pl-64 transition-all duration-300">
@@ -196,95 +193,42 @@
         <div>
           <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Ringkasan Dashboard</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">
-            Pemantauan dan analisis armada kendaraan secara real-time
+            Pengawasan independen atas perilaku driver dan kepatuhan kendaraan selama operasional
           </p>
         </div>
       </div>
 
       <!-- ─── 1. KPI CARDS (Auditor) ─── -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
         
         <!-- Status Armada -->
-        <div class="relative overflow-hidden bg-white rounded-xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-          <span class="absolute inset-x-0 top-0 h-1 bg-[#2563eb]"></span>
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <p class="text-[11.5px] font-semibold uppercase tracking-[.5px] text-[#9aa3bf]">Status Armada</p>
-              <p class="mt-1 pb-0.5 text-[28px] font-extrabold leading-none text-[#111827] tracking-[-1px]">28</p>
-            </div>
-            <div class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#eff6ff] text-[#2563eb]">
-              <i data-lucide="truck" class="size-5"></i>
-            </div>
+        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Temuan Kritis Terbuka</p>
+            <i data-lucide="octagon-alert" class="size-4 text-[#dc2626]"></i>
           </div>
-          <div class="mt-3 flex flex-col gap-1 text-[12px]">
-            <div class="flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-[#2563eb] shrink-0"></span>
-              <strong class="font-semibold text-[#111827]">22</strong>
-              <span class="text-[#9aa3bf] truncate">Armada Aktif</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-[#06b6d4] shrink-0"></span>
-              <strong class="font-semibold text-[#111827]">6</strong>
-              <span class="text-[#9aa3bf] truncate">Armada Tidak Aktif</span>
-            </div>
-          </div>
+          <div class="mt-3 flex items-end gap-2"><p class="text-4xl font-extrabold tracking-tight text-[#111827]">3</p></div>
+          <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">2</b> Kendaraan diblokir tetap dipakai · <b class="text-[#111827]">1</b> Mengemudi tanpa lolos fit-to-drive</p>
         </div>
 
         <!-- Kasus Terbuka -->
-        <div class="relative overflow-hidden bg-white rounded-xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-          <span class="absolute inset-x-0 top-0 h-1 bg-[#dc2626]"></span>
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <p class="text-[11.5px] font-semibold uppercase tracking-[.5px] text-[#9aa3bf]">Kasus Terbuka</p>
-              <p class="mt-1 pb-0.5 text-[28px] font-extrabold leading-none text-[#dc2626] tracking-[-1px]">9</p>
-            </div>
-            <div class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#fef2f2] text-[#dc2626]">
-              <i data-lucide="alert-circle" class="size-5"></i>
-            </div>
+        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Kasus Terbuka</p>
+            <i data-lucide="alert-circle" class="size-4 text-[#dc2626]"></i>
           </div>
-          <div class="mt-3 flex flex-col gap-1 text-[12px]">
-            <div class="flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-[#dc2626] shrink-0"></span>
-              <strong class="font-semibold text-[#111827]">3</strong>
-              <span class="text-[#9aa3bf] truncate">Risiko Tinggi (High)</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-[#f97316] shrink-0"></span>
-              <strong class="font-semibold text-[#111827]">4</strong>
-              <span class="text-[#9aa3bf] truncate">Risiko Sedang (Medium)</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-[#d97706] shrink-0"></span>
-              <strong class="font-semibold text-[#111827]">2</strong>
-              <span class="text-[#9aa3bf] truncate">Risiko Rendah (Low)</span>
-            </div>
-          </div>
+          <div class="mt-3 flex items-end gap-2"><p class="text-4xl font-extrabold tracking-tight text-[#111827]">16</p></div>
+          <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">7</b> Audit Driver · <b class="text-[#111827]">4</b> Audit Kendaraan · <b class="text-[#111827]">5</b> Uji Petik Menunggu Review</p>
         </div>
 
         <!-- Kasus Diselesaikan -->
-        <div class="relative overflow-hidden bg-white rounded-xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-          <span class="absolute inset-x-0 top-0 h-1 bg-[#16a34a]"></span>
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <p class="text-[11.5px] font-semibold uppercase tracking-[.5px] text-[#9aa3bf]">Kasus Diselesaikan</p>
-              <p class="mt-1 pb-0.5 text-[28px] font-extrabold leading-none text-[#111827] tracking-[-1px]">45</p>
-            </div>
-            <div class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#f0fdf4] text-[#16a34a]">
-              <i data-lucide="shield-alert" class="size-5"></i>
-            </div>
+        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Kasus Diselesaikan</p>
+            <i data-lucide="shield-alert" class="size-4 text-[#16a34a]"></i>
           </div>
-          <div class="mt-3 flex flex-col gap-1 text-[12px]">
-            <div class="flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-[#16a34a] shrink-0"></span>
-              <strong class="font-semibold text-[#111827]">4.2%</strong>
-              <span class="text-[#9aa3bf] truncate">False Positive Rate</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-[#7c3aed] shrink-0"></span>
-              <strong class="font-semibold text-[#111827]">38</strong>
-              <span class="text-[#9aa3bf] truncate">Kasus Dikonfirmasi Valid</span>
-            </div>
-          </div>
+          <div class="mt-3 flex items-end gap-2"><p class="text-4xl font-extrabold tracking-tight text-[#111827]">45</p></div>
+          <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">4.2%</b> False Positive Rate · <b class="text-[#111827]">38</b> Pelanggaran Dikonfirmasi</p>
         </div>
 
       </div>
@@ -299,7 +243,7 @@
           <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs">
             <div class="mb-4">
               <h2 class="text-[14px] font-bold text-[#111827]">Distribusi Kasus</h2>
-              <p class="text-[12px] text-[#9aa3bf] mt-0.5">Distribusi berdasarkan kategori template aturan V2</p>
+              <p class="text-[12px] text-[#9aa3bf] mt-0.5">Distribusi berdasarkan jenis pelanggaran (30 hari)</p>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center gap-6">
@@ -320,16 +264,16 @@
                   <div class="flex items-center justify-between mb-1">
                     <div class="flex items-center gap-1.5 min-w-0">
                       <span class="size-2 rounded-full shrink-0 bg-[#dc2626]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Potensi Pencurian BBM</span>
+                      <span class="text-[12px] font-semibold text-[#111827] truncate">Kebut-kebutan</span>
                     </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">14</span>
+                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">18</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#dc2626] rounded-full" style="width: 26%;"></div>
+                    <div class="h-full bg-[#dc2626] rounded-full" style="width: 33%;"></div>
                   </div>
                   <div class="flex items-center justify-between text-[10.5px]">
                     <span class="text-[#9aa3bf]">3 aktif</span>
-                    <span class="font-bold text-[#dc2626]">26%</span>
+                    <span class="font-bold text-[#dc2626]">33%</span>
                   </div>
                 </div>
 
@@ -338,16 +282,16 @@
                   <div class="flex items-center justify-between mb-1">
                     <div class="flex items-center gap-1.5 min-w-0">
                       <span class="size-2 rounded-full shrink-0 bg-[#f97316]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Batas Kecepatan</span>
+                      <span class="text-[12px] font-semibold text-[#111827] truncate">Idle Tidak Wajar</span>
                     </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">18</span>
+                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">11</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#f97316] rounded-full" style="width: 33%;"></div>
+                    <div class="h-full bg-[#f97316] rounded-full" style="width: 20%;"></div>
                   </div>
                   <div class="flex items-center justify-between text-[10.5px]">
                     <span class="text-[#9aa3bf]">2 aktif</span>
-                    <span class="font-bold text-[#f97316]">33%</span>
+                    <span class="font-bold text-[#f97316]">20%</span>
                   </div>
                 </div>
 
@@ -356,16 +300,16 @@
                   <div class="flex items-center justify-between mb-1">
                     <div class="flex items-center gap-1.5 min-w-0">
                       <span class="size-2 rounded-full shrink-0 bg-[#7c3aed]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Penggunaan Tidak Sah</span>
+                      <span class="text-[12px] font-semibold text-[#111827] truncate">Rem / Akselerasi Mendadak</span>
                     </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">6</span>
+                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">9</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#7c3aed] rounded-full" style="width: 11%;"></div>
+                    <div class="h-full bg-[#7c3aed] rounded-full" style="width: 17%;"></div>
                   </div>
                   <div class="flex items-center justify-between text-[10.5px]">
                     <span class="text-[#9aa3bf]">1 aktif</span>
-                    <span class="font-bold text-[#7c3aed]">11%</span>
+                    <span class="font-bold text-[#7c3aed]">17%</span>
                   </div>
                 </div>
 
@@ -374,16 +318,16 @@
                   <div class="flex items-center justify-between mb-1">
                     <div class="flex items-center gap-1.5 min-w-0">
                       <span class="size-2 rounded-full shrink-0 bg-[#d97706]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Deviasi Rute</span>
+                      <span class="text-[12px] font-semibold text-[#111827] truncate">Melebihi Jam Mengemudi</span>
                     </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">9</span>
+                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">7</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#d97706] rounded-full" style="width: 17%;"></div>
+                    <div class="h-full bg-[#d97706] rounded-full" style="width: 13%;"></div>
                   </div>
                   <div class="flex items-center justify-between text-[10.5px]">
                     <span class="text-[#9aa3bf]">2 aktif</span>
-                    <span class="font-bold text-[#d97706]">17%</span>
+                    <span class="font-bold text-[#d97706]">13%</span>
                   </div>
                 </div>
 
@@ -392,16 +336,16 @@
                   <div class="flex items-center justify-between mb-1">
                     <div class="flex items-center gap-1.5 min-w-0">
                       <span class="size-2 rounded-full shrink-0 bg-[#2563eb]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Idle Berlebihan (Mesin Diam &gt;30 mnt)</span>
+                      <span class="text-[12px] font-semibold text-[#111827] truncate">Blokir Dilanggar &amp; Checklist Tidak Sah (Kendaraan)</span>
                     </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">7</span>
+                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">9</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#2563eb] rounded-full" style="width: 13%;"></div>
+                    <div class="h-full bg-[#2563eb] rounded-full" style="width: 17%;"></div>
                   </div>
                   <div class="flex items-center justify-between text-[10.5px]">
                     <span class="text-[#9aa3bf]">1 aktif</span>
-                    <span class="font-bold text-[#2563eb]">13%</span>
+                    <span class="font-bold text-[#2563eb]">17%</span>
                   </div>
                 </div>
 
@@ -465,7 +409,7 @@
               <h2 class="text-[14px] font-bold text-[#111827]">Kasus Terbaru</h2>
               <p class="text-[12px] text-[#9aa3bf] mt-0.5">Kasus yang terdeteksi sistem secara real-time</p>
             </div>
-            <a href="#" class="flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline">
+            <a href="auditor-driver.html" class="flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline">
               Semua Kasus <i data-lucide="chevron-right" class="size-3.5"></i>
             </a>
           </div>
@@ -478,9 +422,9 @@
               <span class="size-2 rounded-full bg-[#2563eb] shrink-0 mt-1.5"></span>
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Agus Susanto</strong> (B 9481 KPA)
+                  <strong>B 7720 SDA</strong> (Bus)
                 </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Potensi Pencurian BBM · Tingkat Risiko: HIGH</p>
+                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Kendaraan diblokir (rem gagal) bergerak 14 km · CRITICAL</p>
                 <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 14:18 WIB</p>
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#eff6ff] text-[#2563eb]">NEW</span>
@@ -491,9 +435,9 @@
               <span class="size-2 rounded-full bg-[#f97316] shrink-0 mt-1.5"></span>
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Rahmat Hidayat</strong> (B 9102 JKL)
+                  <strong>Rudi Hartono</strong> (B 1234 XY)
                 </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Pelanggaran Batas Kecepatan · Tingkat Risiko: MEDIUM</p>
+                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Kebut-kebutan 92 km/jam di zona sekolah · HIGH</p>
                 <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 13:52 WIB</p>
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fff7ed] text-[#92400e]">REVIEW</span>
@@ -504,9 +448,9 @@
               <span class="size-2 rounded-full bg-[#16a34a] shrink-0 mt-1.5"></span>
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Dedi Setiawan</strong> (B 9772 QRT)
+                  <strong>Agus Setiawan</strong> (B 8812 FAD)
                 </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Idle Berlebihan (&gt;45 mnt) · Tingkat Risiko: LOW</p>
+                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Idle tidak wajar 48 mnt di luar titik tugas · MEDIUM</p>
                 <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 12:40 WIB</p>
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f0fdf4] text-[#16a34a]">RESOLVED</span>
@@ -517,9 +461,9 @@
               <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-1.5"></span>
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Wahyu Pratama</strong> (B 9318 XYZ)
+                  <strong>Dedi Wahyu</strong> (B 9014 PQR)
                 </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Penggunaan Kendaraan di Luar Jam Dinas · Risiko: HIGH</p>
+                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Mengemudi tanpa lolos fit-to-drive · CRITICAL</p>
                 <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 11:15 WIB</p>
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fef2f2] text-[#dc2626]">CONFIRMED</span>
@@ -530,9 +474,9 @@
               <span class="size-2 rounded-full bg-[#f97316] shrink-0 mt-1.5"></span>
               <div class="flex-1 min-w-0">
                 <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Slamet Riyadi</strong> (B 9044 BCD)
+                  <strong>Checklist B 3307 KLM</strong> (Uji Petik)
                 </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Deviasi Rute Hauling Batubara · Tingkat Risiko: MEDIUM</p>
+                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Lokasi pengisian 6,2 km dari garasi · MEDIUM</p>
                 <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 09:30 WIB</p>
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fff7ed] text-[#92400e]">REVIEW</span>
@@ -599,13 +543,13 @@
 
     // ── ANOMALY DONUT CHART ──
     const anomalyDonutOptions = {
-      series: [14, 18, 6, 9, 7],
+      series: [18, 11, 9, 7, 9],
       labels: [
-        'Potensi Pencurian BBM',
-        'Pelanggaran Batas Kecepatan',
-        'Penggunaan Kendaraan Tidak Sah',
-        'Pelanggaran Rute Operasional',
-        'Idle Berlebihan (Mesin Diam)'
+        'Kebut-kebutan',
+        'Idle Tidak Wajar',
+        'Rem / Akselerasi Mendadak',
+        'Melebihi Jam Mengemudi',
+        'Blokir Dilanggar & Checklist Tidak Sah'
       ],
       colors: ['#dc2626', '#f97316', '#7c3aed', '#d97706', '#2563eb'],
       chart: {

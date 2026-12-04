@@ -26,6 +26,18 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
   </style>
 <link rel="stylesheet" href="assets/sidebar.css">
 <script src="assets/sidebar.js"></script>
@@ -62,10 +74,6 @@
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Master Data</p>
           <div class="space-y-1.5">
-            <a href="admin-fleet-type.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="layers" class="size-4 shrink-0"></i>
-              <span>Tipe Mobil Dinas</span>
-            </a>
             <a href="admin-fleet.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="truck" class="size-4 shrink-0"></i>
               <span>Data Mobil Dinas</span>
@@ -89,17 +97,21 @@
           </div>
         </div>
         <div>
-          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety & Perawatan</p>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety &amp; Perawatan</p>
           <div class="space-y-1.5">
-            <a href="admin-templates.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="clipboard-check" class="size-4 shrink-0"></i>
-              <span>Template Checklist</span>
+            <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="hammer" class="size-4 shrink-0"></i>
+              <span>Perbaikan</span>
             </a>
-            <a href="admin-maintenance.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="wrench" class="size-4 shrink-0"></i>
-              <span>Perawatan</span>
+            <a href="admin-service.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="calendar-clock" class="size-4 shrink-0"></i>
+              <span>Servis Berkala</span>
             </a>
-            <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin-maintenance-history.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="history" class="size-4 shrink-0"></i>
+              <span>Riwayat Perawatan</span>
+            </a>
+            <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0 text-white"></i>
               <span>Mutasi &amp; Penghapusan</span>
             </a>
@@ -143,9 +155,9 @@
 
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden">
-          <a href="index.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">FleetTrack</a>
+          <a href="index.html" class="text-[#52607a] hover:text-[#2563eb] transition-colors">FleetTrack</a>
           <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
-          <a href="admin.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">Admin</a>
+          <a href="admin.html" class="text-[#52607a] hover:text-[#2563eb] transition-colors">Admin</a>
           <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
           <span class="font-bold text-[#111827]">Mutasi &amp; Penghapusan</span>
         </nav>
@@ -167,23 +179,23 @@
         <!-- Profile Dropdown -->
         <div class="relative">
           <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
-            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#16a34a] text-[11px] font-black text-white">
+            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
               AD
             </div>
             <div class="hidden sm:flex flex-col text-left leading-tight">
               <span class="text-[12.5px] font-bold text-[#111827]">Administrator</span>
-              <span class="text-[10.5px] text-[#9aa3bf]">Admin</span>
+              <span class="text-[10.5px] text-[#52607a]">Admin</span>
             </div>
             <i data-lucide="chevron-down" class="size-3.5 text-[#9aa3bf] ml-0.5"></i>
           </button>
 
           <!-- Dropdown Popover -->
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
             <div class="px-4 py-2 border-b border-gray-100">
               <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
               <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
             </div>
-            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+            <div class="px-3 py-2 text-[12px] font-semibold text-[#52607a]">
               Beralih Tampilan Role:
             </div>
             <a href="superadmin.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50">
@@ -216,34 +228,40 @@
     <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
       <div class="mb-5.5">
         <h1 class="text-2xl font-bold text-[#1a1f36]">Mutasi &amp; Penghapusan</h1>
-        <p class="text-sm text-[#52607a] mt-1">Ajukan perpindahan unit kerja, perubahan kategori Pool / Melekat, penarikan, dan penghapusan mobil dinas. Persetujuan oleh Manager.</p>
+        <p class="text-sm text-[#52607a] mt-1">Ajukan perpindahan unit kerja, penarikan, dan penghapusan mobil dinas. Persetujuan oleh Executive.</p>
       </div>
 
 
       <!-- KPI -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 flex items-center gap-3.5">
-          <div class="size-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="arrow-left-right" class="size-5"></i></div>
-          <div><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Mutasi Unit</p><p id="kpi-pool" class="text-xl font-bold text-[#1a1f36]">0</p></div>
-        </div>
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 flex items-center gap-3.5">
-          <div class="size-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center"><i data-lucide="repeat" class="size-5"></i></div>
-          <div><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Perubahan Kategori</p><p id="kpi-fleet" class="text-xl font-bold text-[#1a1f36]">0</p></div>
-        </div>
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 flex items-center gap-3.5">
-          <div class="size-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="archive-x" class="size-5"></i></div>
-          <div><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Penarikan &amp; Penghapusan</p><p id="kpi-driver" class="text-xl font-bold text-[#1a1f36]">0</p></div>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-xl border border-[#e4e8f0] bg-[#e4e8f0] mb-5">
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Mutasi Unit</p><p id="kpi-pool" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Penarikan &amp; Penghapusan</p><p id="kpi-driver" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Menunggu</p><p id="kpi-fleet" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
       </div>
 
-      <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div class="relative flex-1 max-w-sm">
-            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9aa3bf]"></i>
-            <input type="text" id="search-input" placeholder="Cari plat nomor, jenis, atau unit..."
-              class="w-full h-9 pl-9 pr-3 text-[13px] bg-white border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] placeholder-[#9aa3bf] focus:outline-none focus:border-[#2563eb] transition-colors" />
+      <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
+            <div class="relative flex-1 min-w-[220px] max-w-sm">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9aa3bf]"></i>
+              <input type="text" id="search-input" placeholder="Cari plat nomor, jenis, atau unit..."
+                class="w-full h-9 pl-9 pr-3 text-[13px] bg-white border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] placeholder-[#9aa3bf] focus:outline-none focus:border-[#2563eb] transition-colors" />
+            </div>
+            <select id="filter-type" class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]">
+              <option value="">Semua Jenis</option>
+              <option value="Mutasi Unit">Mutasi Unit</option>
+              <option value="Penarikan">Penarikan</option>
+              <option value="Penghapusan">Penghapusan</option>
+              <option value="Penjualan">Penjualan</option>
+            </select>
+            <select id="filter-status" class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]">
+              <option value="">Semua Status</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Disetujui">Disetujui</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
           </div>
-          <button onclick="openAddModal()" class="h-9 px-3.5 text-[12.5px] font-semibold rounded-[7px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer self-end sm:self-auto">
+          <button onclick="openAddModal()" class="h-9 px-3.5 text-[12.5px] font-semibold rounded-[7px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer self-end lg:self-auto">
             <i data-lucide="plus" class="size-4"></i><span>Ajukan Mutasi</span>
           </button>
         </div>
@@ -252,18 +270,18 @@
           <table class="w-full border-collapse text-left">
             <thead>
               <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
-                <th class="py-3 pl-5 pr-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] w-14">No</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Tanggal</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Mobil Dinas</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Jenis</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Dari → Ke</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Status</th>
-                <th class="py-3 pr-5 pl-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right w-20">Aksi</th>
+                <th class="py-3 pl-5 pr-3 text-[12px] font-semibold text-[#52607a] w-14">No</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Tanggal</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Mobil Dinas</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Jenis</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Dari → Ke</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Status</th>
+                <th class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-20">Aksi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#f1f3f9] text-[13px]" id="table-body"></tbody>
           </table>
-          <p id="empty-state" class="hidden py-10 text-center text-sm text-[#9aa3bf]">Tidak ada pengajuan yang cocok.</p>
+          <p id="empty-state" class="hidden py-10 text-center text-sm text-[#52607a]">Tidak ada pengajuan yang cocok.</p>
         </div>
 
         <div class="px-5 py-3.5 border-t border-[#e4e8f0] text-xs text-[#52607a]" id="table-footer"></div>
@@ -276,42 +294,114 @@
   <!-- Modal Tambah / Edit -->
   <div id="form-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="fixed inset-0 bg-black/50" onclick="closeFormModal()"></div>
-    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10">
+    <div class="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
         <h3 id="modal-title" class="text-base font-bold text-[#111827]">Ajukan Mutasi</h3>
         <button onclick="closeFormModal()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="size-5"></i></button>
       </div>
       <form onsubmit="handleFormSubmit(event)">
         <div class="space-y-3.5">
-          <div><label class="block text-xs font-semibold text-[#374151] mb-1.5">Mobil Dinas *</label><select id="f-vehicle" required class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
-            <option value="">Pilih mobil dinas...</option>
-            <option>B 7720 SDA</option><option>B 1190 HJK</option><option>B 6602 TRE</option><option>B 1234 XY</option><option>B 3307 KLM</option><option>B 9014 PQR</option><option>B 2290 PLM</option>
-          </select></div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-[#374151] mb-1.5">Jenis *</label><select id="f-type" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
-              <option>Mutasi Unit</option><option>Perubahan Kategori</option><option>Penarikan</option><option>Penghapusan</option><option>Penjualan</option>
-            </select></div>
-            <div><label class="block text-xs font-semibold text-[#374151] mb-1.5">Tanggal Efektif *</label><input id="f-date" type="date" required class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]" /></div>
+          <div>
+            <label class="block text-xs font-semibold text-[#374151] mb-1.5">Mobil Dinas *</label>
+            <select id="f-vehicle" required onchange="syncContextualFields()" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+              <option value="">Pilih mobil dinas...</option>
+            </select>
+            <p id="f-vehicle-meta" class="hidden mt-1 text-[11px] text-[#52607a]"></p>
           </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-[#374151] mb-1.5">Dari</label><input id="f-from" placeholder="Unit / kategori saat ini" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]" /></div>
-            <div><label class="block text-xs font-semibold text-[#374151] mb-1.5">Ke *</label><input id="f-to" required placeholder="Unit / kategori tujuan" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]" /></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Jenis Pengajuan *</label>
+              <select id="f-type" onchange="syncContextualFields()" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                <option value="Mutasi Unit">Mutasi Unit</option>
+                <option value="Penarikan">Penarikan</option>
+                <option value="Penghapusan">Penghapusan</option>
+                <option value="Penjualan">Penjualan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Tanggal Efektif *</label>
+              <input id="f-date" type="date" required class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]" />
+            </div>
           </div>
-          <div><label class="block text-xs font-semibold text-[#374151] mb-1.5">Alasan *</label><textarea id="f-reason" required rows="3" placeholder="Jelaskan alasan pengajuan" class="w-full px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></textarea></div>
-          <p class="text-[11px] text-[#9aa3bf] leading-relaxed">Pengajuan diteruskan ke Manager. Setelah disetujui, unit kerja / kategori kendaraan diperbarui otomatis.</p>
+
+          <!-- Triggered when Jenis = Mutasi Unit -->
+          <div id="fields-mutasi-unit" class="rounded-xl border border-blue-200 bg-blue-50/50 p-3.5 space-y-3">
+            <div class="flex items-center gap-2 text-[11.5px] font-bold text-[#2563eb]">
+              <i data-lucide="arrow-left-right" class="size-3.5"></i>
+              <span>Perpindahan Unit Kerja (Dari Unit → Ke Unit)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Dari Unit Kerja *</label>
+                <select id="f-unit-from" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Ke Unit Kerja *</label>
+                <select id="f-unit-to" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Triggered when Jenis = Penarikan / Penghapusan / Penjualan -->
+          <div id="fields-disposal" class="hidden rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Unit Kerja Saat Ini</label>
+                <input id="f-disp-from" placeholder="Unit asal" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Tujuan / Tindak Lanjut *</label>
+                <input id="f-disp-to" placeholder="Gudang aset / Lelang aset / Hapus buku" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#374151] mb-1.5">Alasan *</label>
+            <textarea id="f-reason" required rows="3" placeholder="Jelaskan alasan pengajuan" class="w-full px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></textarea>
+          </div>
+          <div class="flex items-start gap-2 rounded-lg bg-[#f8f9fc] border border-[#e4e8f0] px-3 py-2.5 text-[11.5px] text-[#52607a] leading-relaxed">
+            <i data-lucide="shield-check" class="size-4 text-[#2563eb] shrink-0 mt-0.5"></i>
+            <span>Pengajuan diteruskan ke <strong>Executive</strong> untuk persetujuan. Setelah disetujui Executive, unit kerja / status aset diperbarui otomatis.</span>
+          </div>
         </div>
         <div class="mt-6 flex justify-end gap-2.5 pt-4 border-t border-gray-100">
           <button type="button" onclick="closeFormModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Batal</button>
-          <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Simpan</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Kirim ke Executive</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Detail -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/50" onclick="closeDetailModal()"></div>
+    <div class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10">
+      <div class="flex items-start justify-between pb-3 border-b border-gray-100 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-[#111827]" id="d-plate">-</h3>
+          <p class="text-xs text-[#52607a]"><span id="d-model">-</span> · <span class="font-mono" id="d-id">-</span></p>
+        </div>
+        <button onclick="closeDetailModal()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="size-5"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="flex items-center justify-between py-1.5 border-b border-gray-100"><span class="text-[#52607a]">Jenis Pengajuan</span><span class="font-semibold text-[#111827]" id="d-type">-</span></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-gray-100"><span class="text-[#52607a]">Tanggal Efektif</span><span class="tabular-nums text-[#111827]" id="d-date">-</span></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-gray-100 gap-3"><span class="text-[#52607a]">Perubahan</span><span class="font-semibold text-[#111827] text-right" id="d-route">-</span></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-gray-100"><span class="text-[#52607a]">Status Persetujuan</span><span id="d-status">-</span></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-gray-100"><span class="text-[#52607a]">Approver</span><span class="font-semibold text-[#111827]" id="d-approver">Executive</span></div>
+        <div class="pt-1"><p class="text-[#52607a] mb-1">Alasan Pengajuan</p><p class="text-[12.5px] text-[#4b5675] bg-[#f8f9fc] border border-[#e4e8f0] rounded-lg p-3" id="d-reason">-</p></div>
+      </div>
+      <div class="mt-6 flex justify-end pt-4 border-t border-gray-100">
+        <button onclick="closeDetailModal()" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] rounded-lg">Tutup</button>
+      </div>
     </div>
   </div>
 
   <!-- Modal Hapus -->
   <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="fixed inset-0 bg-black/50" onclick="closeDeleteModal()"></div>
-    <div class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center">
+    <div class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center">
       <div class="size-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3.5"><i data-lucide="alert-triangle" class="size-6"></i></div>
       <h3 class="text-base font-bold text-[#111827]">Batalkan Pengajuan?</h3>
       <p id="delete-text" class="text-xs text-gray-500 mt-1.5 leading-relaxed"></p>
@@ -360,63 +450,186 @@
       setTimeout(() => el.remove(), 2600);
     }
 
+    const WORK_UNITS = [
+      'Pool Kantor Pusat',
+      'Pool Operasional Regional 1',
+      'Pool Operasional Regional 2',
+      'Pool Transportasi VIP',
+      'Pool Bus Antar-Jemput',
+    ];
+    const VEHICLES = {
+      'B 7720 SDA': { model: 'Mercedes-Benz OH 1626', unit: 'Pool Bus Antar-Jemput', cat: 'Pool', holder: '-' },
+      'B 1190 HJK': { model: 'Toyota Hiace Commuter', unit: 'Pool Operasional Regional 1', cat: 'Pool', holder: '-' },
+      'B 6602 TRE': { model: 'Toyota Innova Zenix', unit: 'Pool Transportasi VIP', cat: 'Melekat', holder: 'Kepala Biro Umum' },
+      'B 1234 XY': { model: 'Mercedes-Benz OH 1626', unit: 'Pool Kantor Pusat', cat: 'Pool', holder: '-' },
+      'B 3307 KLM': { model: 'Toyota Camry', unit: 'Pool Transportasi VIP', cat: 'Melekat', holder: 'Sekretaris Daerah' },
+      'B 9014 PQR': { model: 'Honda CR-V', unit: 'Pool Kantor Pusat', cat: 'Pool', holder: '-' },
+      'B 2290 PLM': { model: 'Toyota Innova Zenix', unit: 'Pool Transportasi VIP', cat: 'Melekat', holder: 'Asisten Pemerintahan' },
+      'B 6614 RRA': { model: 'Mitsubishi Pajero Sport', unit: 'Pool Operasional Regional 1', cat: 'Pool', holder: '-' },
+      'B 3381 OPA': { model: 'Toyota Avanza', unit: 'Pool Operasional Regional 2', cat: 'Pool', holder: '-' },
+    };
+
     const STATUS = {
-      Diajukan: 'bg-amber-50 text-amber-700 border-amber-200',
+      Menunggu: 'bg-amber-50 text-amber-700 border-amber-200',
       Disetujui: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       Ditolak: 'bg-rose-50 text-rose-700 border-rose-200',
     };
+    // Status: titik + teks
+    const STATUS_TONE = { Menunggu: ["#f59e0b", "#b45309"], Disetujui: ["#16a34a", "#111827"], Ditolak: ["#dc2626", "#dc2626"] };
+    const statusText = (s) => `<span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium" style="color:${STATUS_TONE[s][1]}"><span class="size-1.5 rounded-full shrink-0" style="background:${STATUS_TONE[s][0]}"></span>${STATUS_LABEL[s]}</span>`;
+    const STATUS_LABEL = {
+      Menunggu: 'Menunggu',
+      Disetujui: 'Disetujui',
+      Ditolak: 'Ditolak',
+    };
     let items = [
-      { id: 1, date: '2026-11-20', plate: 'B 1190 HJK', model: 'Toyota Hiace Commuter', type: 'Penghapusan', from: 'Pool Operasional Regional 1', to: 'Lelang aset', reason: 'Umur 5 tahun, biaya perawatan tinggi', status: 'Diajukan' },
-      { id: 2, date: '2026-11-10', plate: 'B 2290 PLM', model: 'Toyota Innova Zenix', type: 'Perubahan Kategori', from: 'Pool', to: 'Melekat · Asisten Pemerintahan', reason: 'Penetapan kendaraan jabatan', status: 'Disetujui' },
-      { id: 3, date: '2026-10-02', plate: 'B 6614 RRA', model: 'Mitsubishi Pajero Sport', type: 'Mutasi Unit', from: 'Pool Kantor Pusat', to: 'Pool Operasional Regional 1', reason: 'Kebutuhan operasional lapangan', status: 'Disetujui' },
-      { id: 4, date: '2026-09-15', plate: 'B 3381 OPA', model: 'Toyota Avanza', type: 'Penarikan', from: 'Pool Operasional Regional 2', to: 'Gudang aset', reason: 'Menunggu perbaikan besar', status: 'Ditolak' },
+      { id: 1, code: 'MUT-004', date: '2026-11-20', plate: 'B 1190 HJK', model: 'Toyota Hiace Commuter', type: 'Penghapusan', from: 'Pool Operasional Regional 1', to: 'Lelang aset', reason: 'Umur 5 tahun, biaya perawatan tinggi', status: 'Menunggu', approver: 'Menunggu Executive' },
+      { id: 2, code: 'MUT-003', date: '2026-11-10', plate: 'B 2290 PLM', model: 'Toyota Innova Zenix', type: 'Mutasi Unit', from: 'Pool Transportasi VIP', to: 'Pool Kantor Pusat', reason: 'Penyesuaian distribusi unit kerja operasional', status: 'Disetujui', approver: 'Direktur Utama (Executive)' },
+      { id: 3, code: 'MUT-002', date: '2026-10-02', plate: 'B 6614 RRA', model: 'Mitsubishi Pajero Sport', type: 'Mutasi Unit', from: 'Pool Kantor Pusat', to: 'Pool Operasional Regional 1', reason: 'Kebutuhan operasional lapangan', status: 'Disetujui', approver: 'Direktur Utama (Executive)' },
+      { id: 4, code: 'MUT-001', date: '2026-09-15', plate: 'B 3381 OPA', model: 'Toyota Avanza', type: 'Penarikan', from: 'Pool Operasional Regional 2', to: 'Gudang aset', reason: 'Menunggu perbaikan besar', status: 'Ditolak', approver: 'Direktur Utama (Executive)' },
     ];
-    let deletingId = null, query = '';
+    let deletingId = null, query = '', filterType = '', filterStatus = '';
     const el = (id) => document.getElementById(id);
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
 
+    function populateVehicleSelect() {
+      const sel = el('f-vehicle');
+      sel.innerHTML = '<option value="">Pilih mobil dinas...</option>' + Object.entries(VEHICLES).map(([plate, v]) =>
+        `<option value="${esc(plate)}">${esc(plate)} · ${esc(v.model)} (${esc(v.unit)})</option>`).join('');
+    }
+
+    function syncContextualFields() {
+      const plate = el('f-vehicle').value;
+      const v = VEHICLES[plate];
+      const type = el('f-type').value;
+
+      const meta = el('f-vehicle-meta');
+      if (v) {
+        meta.textContent = `${v.model} · Unit saat ini: ${v.unit}`;
+        meta.classList.remove('hidden');
+      } else {
+        meta.classList.add('hidden');
+      }
+
+      const isMutasi = type === 'Mutasi Unit';
+      const isDisp = !isMutasi;
+
+      el('fields-mutasi-unit').classList.toggle('hidden', !isMutasi);
+      el('fields-disposal').classList.toggle('hidden', !isDisp);
+
+      el('f-unit-from').required = isMutasi;
+      el('f-unit-to').required = isMutasi;
+      el('f-disp-to').required = isDisp;
+
+      if (isMutasi) {
+        const origin = v ? v.unit : WORK_UNITS[0];
+        el('f-unit-from').innerHTML = WORK_UNITS.map(u => `<option value="${esc(u)}" ${u === origin ? 'selected' : ''}>${esc(u)}</option>`).join('');
+        const refreshTarget = () => {
+          const fromVal = el('f-unit-from').value;
+          const targets = WORK_UNITS.filter(u => u !== fromVal);
+          const prev = el('f-unit-to').value;
+          el('f-unit-to').innerHTML = '<option value="">Pilih unit kerja tujuan...</option>' +
+            targets.map(u => `<option value="${esc(u)}" ${u === prev ? 'selected' : ''}>${esc(u)}</option>`).join('');
+        };
+        el('f-unit-from').onchange = refreshTarget;
+        refreshTarget();
+      } else {
+        el('f-disp-from').value = v ? v.unit : '';
+        el('f-disp-to').placeholder = type === 'Penarikan' ? 'Gudang aset / Pool Pusat' : type === 'Penjualan' ? 'Lelang / Pembeli langsung' : 'Lelang aset / Hapus buku';
+      }
+      lucide.createIcons();
+    }
+
     function render() {
       const q = query.toLowerCase();
-      const rows = items.filter(u => (u.plate + u.type + u.from + u.to).toLowerCase().includes(q));
+      const rows = items.filter(u => {
+        const matchQ = !q || (u.plate + u.model + u.type + u.from + u.to + u.reason).toLowerCase().includes(q);
+        const matchT = !filterType || u.type === filterType;
+        const matchS = !filterStatus || u.status === filterStatus;
+        return matchQ && matchT && matchS;
+      });
       el('table-body').innerHTML = rows.map((u, i) => `
-        <tr class="hover:bg-[#f8f9fc] transition-colors">
-          <td class="py-3 pl-5 pr-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+        <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" onclick="openDetailModal(${u.id})">
+          <td class="py-3 pl-5 pr-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
           <td class="py-3 px-4 whitespace-nowrap text-[#52607a]">${fmtDate(u.date)}</td>
-          <td class="py-3 px-4"><p class="font-mono text-[12.5px] font-bold text-[#1a1f36]">${esc(u.plate)}</p><p class="text-[11.5px] text-[#9aa3bf]">${esc(u.model)}</p></td>
-          <td class="py-3 px-4"><span class="font-mono text-[12px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${esc(u.type)}</span></td>
-          <td class="py-3 px-4 text-[12.5px] text-[#52607a]">${esc(u.from)} <span class="text-[#9aa3bf]">→</span> <span class="font-semibold text-[#1a1f36]">${esc(u.to)}</span><p class="text-[11.5px] text-[#9aa3bf]">${esc(u.reason)}</p></td>
-          <td class="py-3 px-4"><span class="inline-block whitespace-nowrap text-[10.5px] font-bold px-2 py-1 rounded-md border ${STATUS[u.status]}">${u.status === 'Diajukan' ? 'Menunggu Persetujuan Manager' : u.status}</span></td>
-          <td class="py-3 pr-5 pl-3 text-right">
-            ${u.status === 'Diajukan' ? `<div class="relative inline-block text-left">
-              <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)"><i data-lucide="more-vertical" class="size-4"></i></button>
+          <td class="py-3 px-4"><p class="tabular-nums text-[12.5px] font-bold text-[#1a1f36]">${esc(u.plate)}</p><p class="text-[11.5px] text-[#52607a]">${esc(u.model)}</p></td>
+          <td class="py-3 px-4 text-[12.5px] text-[#111827]">${esc(u.type)}</td>
+          <td class="py-3 px-4 text-[12.5px] text-[#52607a]">${esc(u.from)} <span class="text-[#52607a]">→</span> <span class="font-semibold text-[#1a1f36]">${esc(u.to)}</span><p class="text-[11.5px] text-[#52607a]">${esc(u.reason)}</p></td>
+          <td class="py-3 px-4">${statusText(u.status)}</td>
+          <td class="py-3 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
+            <div class="relative inline-block text-left">
+              <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#52607a] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)"><i data-lucide="more-vertical" class="size-4"></i></button>
               <div class="hidden row-menu absolute right-0 mt-1 w-40 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
-                <button onclick="openDeleteModal(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"><i data-lucide="x-circle" class="size-3.5"></i> Batalkan</button>
+                <button onclick="openDetailModal(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"><i data-lucide="eye" class="size-3.5"></i> Detail</button>
+                ${u.status === 'Menunggu' ? `<button onclick="openDeleteModal(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"><i data-lucide="x-circle" class="size-3.5"></i> Batalkan</button>` : ''}
               </div>
-            </div>` : ''}
+            </div>
           </td>
         </tr>`).join('');
       el('empty-state').classList.toggle('hidden', rows.length > 0);
       el('table-footer').innerHTML = `Menampilkan <span class="font-semibold text-[#1a1f36]">${rows.length}</span> dari <span class="font-semibold text-[#1a1f36]">${items.length}</span> pengajuan`;
       el('kpi-pool').textContent = items.filter(u => u.type === 'Mutasi Unit').length;
-      el('kpi-fleet').textContent = items.filter(u => u.type === 'Perubahan Kategori').length;
-      el('kpi-driver').textContent = items.filter(u => !['Mutasi Unit', 'Perubahan Kategori'].includes(u.type)).length;
+      el('kpi-driver').textContent = items.filter(u => u.type !== 'Mutasi Unit').length;
+      el('kpi-fleet').textContent = items.filter(u => u.status === 'Menunggu').length;
       lucide.createIcons();
     }
 
     function openAddModal() {
-      el('modal-title').textContent = 'Ajukan Mutasi';
-      ['f-vehicle', 'f-from', 'f-to', 'f-reason'].forEach(i => el(i).value = '');
+      el('modal-title').textContent = 'Ajukan Mutasi / Penghapusan';
+      el('f-vehicle').value = '';
+      el('f-type').value = 'Mutasi Unit';
+      el('f-disp-to').value = '';
+      el('f-reason').value = '';
       el('f-date').valueAsDate = new Date();
+      syncContextualFields();
       el('form-modal').classList.remove('hidden');
     }
     function closeFormModal() { el('form-modal').classList.add('hidden'); }
     function handleFormSubmit(e) {
       e.preventDefault();
-      items.unshift({ id: Date.now(), date: el('f-date').value, plate: el('f-vehicle').value, model: '-', type: el('f-type').value,
-        from: el('f-from').value || '-', to: el('f-to').value, reason: el('f-reason').value, status: 'Diajukan' });
-      closeFormModal(); render(); toast('Pengajuan dikirim ke Manager');
+      const plate = el('f-vehicle').value;
+      const v = VEHICLES[plate] || { model: '-' };
+      const type = el('f-type').value;
+      let from = '-', to = '-';
+      if (type === 'Mutasi Unit') {
+        from = el('f-unit-from').value;
+        to = el('f-unit-to').value;
+      } else {
+        from = el('f-disp-from').value.trim() || '-';
+        to = el('f-disp-to').value.trim();
+      }
+      items.unshift({
+        id: Date.now(),
+        code: 'MUT-' + String(items.length + 1).padStart(3, '0'),
+        date: el('f-date').value,
+        plate,
+        model: v.model,
+        type,
+        from,
+        to,
+        reason: el('f-reason').value.trim(),
+        status: 'Menunggu',
+        approver: 'Menunggu Executive',
+      });
+      closeFormModal(); render(); toast('Pengajuan dikirim ke Executive');
     }
+    function openDetailModal(id) {
+      const u = items.find(x => x.id === id);
+      if (!u) return;
+      el('d-id').textContent = u.code || '-';
+      el('d-plate').textContent = u.plate;
+      el('d-model').textContent = u.model;
+      el('d-type').textContent = u.type;
+      el('d-date').textContent = fmtDate(u.date);
+      el('d-route').textContent = `${u.from} → ${u.to}`;
+      el('d-status').innerHTML = statusText(u.status);
+      el('d-approver').textContent = u.approver || 'Executive';
+      el('d-reason').textContent = u.reason;
+      el('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeDetailModal() { el('detail-modal').classList.add('hidden'); }
     function openDeleteModal(id) {
       deletingId = id;
       el('delete-text').textContent = `Pengajuan untuk ${items.find(x => x.id === id).plate} akan dibatalkan.`;
@@ -425,6 +638,9 @@
     function closeDeleteModal() { el('delete-modal').classList.add('hidden'); }
     function confirmDelete() { items = items.filter(x => x.id !== deletingId); closeDeleteModal(); render(); toast('Pengajuan dibatalkan'); }
     el('search-input').addEventListener('input', (e) => { query = e.target.value; render(); });
+    el('filter-type').addEventListener('change', (e) => { filterType = e.target.value; render(); });
+    el('filter-status').addEventListener('change', (e) => { filterStatus = e.target.value; render(); });
+    populateVehicleSelect();
     render();
   </script>
 </body>

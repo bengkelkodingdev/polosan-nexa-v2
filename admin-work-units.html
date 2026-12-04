@@ -26,6 +26,18 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
   </style>
 <link rel="stylesheet" href="assets/sidebar.css">
 <script src="assets/sidebar.js"></script>
@@ -62,10 +74,6 @@
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Master Data</p>
           <div class="space-y-1.5">
-            <a href="admin-fleet-type.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="layers" class="size-4 shrink-0"></i>
-              <span>Tipe Mobil Dinas</span>
-            </a>
             <a href="admin-fleet.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="truck" class="size-4 shrink-0"></i>
               <span>Data Mobil Dinas</span>
@@ -78,7 +86,7 @@
               <i data-lucide="cpu" class="size-4 shrink-0"></i>
               <span>Data Device</span>
             </a>
-            <a href="admin-work-units.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin-work-units.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="building-2" class="size-4 shrink-0 text-white"></i>
               <span>Unit Kerja</span>
             </a>
@@ -89,15 +97,23 @@
           </div>
         </div>
         <div>
-          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety & Perawatan</p>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety &amp; Perawatan</p>
           <div class="space-y-1.5">
-            <a href="admin-templates.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="clipboard-check" class="size-4 shrink-0"></i>
-              <span>Template Checklist</span>
+            <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="hammer" class="size-4 shrink-0"></i>
+              <span>Perbaikan</span>
             </a>
-            <a href="admin-maintenance.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="wrench" class="size-4 shrink-0"></i>
-              <span>Perawatan</span>
+            <a href="admin-service.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="calendar-clock" class="size-4 shrink-0"></i>
+              <span>Servis Berkala</span>
+            </a>
+            <a href="admin-maintenance-history.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="history" class="size-4 shrink-0"></i>
+              <span>Riwayat Perawatan</span>
+            </a>
+            <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
+              <span>Mutasi &amp; Penghapusan</span>
             </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
@@ -143,9 +159,9 @@
 
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden">
-          <a href="index.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">FleetTrack</a>
+          <a href="index.html" class="text-[#52607a] hover:text-[#2563eb] transition-colors">FleetTrack</a>
           <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
-          <a href="admin.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">Admin</a>
+          <a href="admin.html" class="text-[#52607a] hover:text-[#2563eb] transition-colors">Admin</a>
           <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
           <span class="font-bold text-[#111827]">Unit Kerja</span>
         </nav>
@@ -167,23 +183,23 @@
         <!-- Profile Dropdown -->
         <div class="relative">
           <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
-            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#16a34a] text-[11px] font-black text-white">
+            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
               AD
             </div>
             <div class="hidden sm:flex flex-col text-left leading-tight">
               <span class="text-[12.5px] font-bold text-[#111827]">Administrator</span>
-              <span class="text-[10.5px] text-[#9aa3bf]">Admin</span>
+              <span class="text-[10.5px] text-[#52607a]">Admin</span>
             </div>
             <i data-lucide="chevron-down" class="size-3.5 text-[#9aa3bf] ml-0.5"></i>
           </button>
 
           <!-- Dropdown Popover -->
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
             <div class="px-4 py-2 border-b border-gray-100">
               <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
               <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
             </div>
-            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+            <div class="px-3 py-2 text-[12px] font-semibold text-[#52607a]">
               Beralih Tampilan Role:
             </div>
             <a href="superadmin.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50">
@@ -221,22 +237,13 @@
 
 
       <!-- KPI -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 flex items-center gap-3.5">
-          <div class="size-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="building-2" class="size-5"></i></div>
-          <div><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Total Unit Kerja</p><p id="kpi-pool" class="text-xl font-bold text-[#1a1f36]">0</p></div>
-        </div>
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 flex items-center gap-3.5">
-          <div class="size-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center"><i data-lucide="truck" class="size-5"></i></div>
-          <div><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Total Unit Armada</p><p id="kpi-fleet" class="text-xl font-bold text-[#1a1f36]">0</p></div>
-        </div>
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 flex items-center gap-3.5">
-          <div class="size-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="users" class="size-5"></i></div>
-          <div><p class="text-[11px] font-semibold text-[#9aa3bf] uppercase tracking-wide">Total Driver</p><p id="kpi-driver" class="text-xl font-bold text-[#1a1f36]">0</p></div>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-xl border border-[#e4e8f0] bg-[#e4e8f0] mb-5">
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Total Unit Kerja</p><p id="kpi-pool" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Total Unit Armada</p><p id="kpi-fleet" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Total Driver</p><p id="kpi-driver" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
       </div>
 
-      <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+      <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-sm">
             <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9aa3bf]"></i>
@@ -252,18 +259,18 @@
           <table class="w-full border-collapse text-left">
             <thead>
               <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
-                <th class="py-3 pl-5 pr-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] w-14">No</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Nama Pool</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Kode</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Penanggung Jawab</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-center">Jumlah Unit Armada</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-center">Jumlah Driver</th>
-                <th class="py-3 pr-5 pl-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right w-20">Aksi</th>
+                <th class="py-3 pl-5 pr-3 text-[12px] font-semibold text-[#52607a] w-14">No</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Nama Pool</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Kode</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Penanggung Jawab</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a] text-center">Jumlah Unit Armada</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a] text-center">Jumlah Driver</th>
+                <th class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-20">Aksi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#f1f3f9] text-[13px]" id="table-body"></tbody>
           </table>
-          <p id="empty-state" class="hidden py-10 text-center text-sm text-[#9aa3bf]">Tidak ada unit kerja yang cocok.</p>
+          <p id="empty-state" class="hidden py-10 text-center text-sm text-[#52607a]">Tidak ada unit kerja yang cocok.</p>
         </div>
 
         <div class="px-5 py-3.5 border-t border-[#e4e8f0] text-xs text-[#52607a]" id="table-footer"></div>
@@ -276,7 +283,7 @@
   <!-- Modal Tambah / Edit -->
   <div id="form-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="fixed inset-0 bg-black/50" onclick="closeFormModal()"></div>
-    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10">
+    <div class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10">
       <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
         <h3 id="modal-title" class="text-base font-bold text-[#111827]">Tambah Unit Kerja</h3>
         <button onclick="closeFormModal()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="size-5"></i></button>
@@ -304,7 +311,7 @@
   <!-- Modal Hapus -->
   <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="fixed inset-0 bg-black/50" onclick="closeDeleteModal()"></div>
-    <div class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center">
+    <div class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center">
       <div class="size-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3.5"><i data-lucide="alert-triangle" class="size-6"></i></div>
       <h3 class="text-base font-bold text-[#111827]">Hapus Unit Kerja?</h3>
       <p id="delete-text" class="text-xs text-gray-500 mt-1.5 leading-relaxed"></p>
@@ -369,7 +376,7 @@
       const rows = units.filter(u => (u.name + u.code + u.pic).toLowerCase().includes(q));
       el('table-body').innerHTML = rows.map((u, i) => `
         <tr class="hover:bg-[#f8f9fc] transition-colors">
-          <td class="py-3 pl-5 pr-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+          <td class="py-3 pl-5 pr-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
           <td class="py-3 px-4 font-semibold text-[#1a1f36]">${esc(u.name)}</td>
           <td class="py-3 px-4"><span class="font-mono text-[12px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${esc(u.code)}</span></td>
           <td class="py-3 px-4 text-[#52607a]">${esc(u.pic)}</td>
@@ -377,7 +384,7 @@
           <td class="py-3 px-4 text-center font-semibold text-[#1a1f36]">${u.driver}</td>
           <td class="py-3 pr-5 pl-3 text-right">
             <div class="relative inline-block text-left">
-              <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)"><i data-lucide="more-vertical" class="size-4"></i></button>
+              <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#52607a] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)"><i data-lucide="more-vertical" class="size-4"></i></button>
               <div class="hidden row-menu absolute right-0 mt-1 w-32 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
                 <button onclick="openEditModal(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left"><i data-lucide="pencil" class="size-3.5"></i> Edit</button>
                 <button onclick="openDeleteModal(${u.id})" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#dc2626] hover:bg-[#fef2f2] text-left"><i data-lucide="trash-2" class="size-3.5"></i> Hapus</button>

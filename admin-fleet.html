@@ -26,6 +26,18 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+      ::selection {
+        background: #ff8a0d33;
+        color: #111827;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      #sidebar :focus-visible {
+        outline-color: #ff8a0d;
+        outline-offset: -2px;
+      }
   </style>
 <link rel="stylesheet" href="assets/sidebar.css">
 <script src="assets/sidebar.js"></script>
@@ -62,11 +74,7 @@
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Master Data</p>
           <div class="space-y-1.5">
-            <a href="admin-fleet-type.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="layers" class="size-4 shrink-0"></i>
-              <span>Tipe Mobil Dinas</span>
-            </a>
-            <a href="admin-fleet.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20">
+            <a href="admin-fleet.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="truck" class="size-4 shrink-0 text-white"></i>
               <span>Data Mobil Dinas</span>
             </a>
@@ -89,15 +97,19 @@
           </div>
         </div>
         <div>
-          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety & Perawatan</p>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Safety &amp; Perawatan</p>
           <div class="space-y-1.5">
-            <a href="admin-templates.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="clipboard-check" class="size-4 shrink-0"></i>
-              <span>Template Checklist</span>
+            <a href="admin-repair.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="hammer" class="size-4 shrink-0"></i>
+              <span>Perbaikan</span>
             </a>
-            <a href="admin-maintenance.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="wrench" class="size-4 shrink-0"></i>
-              <span>Perawatan</span>
+            <a href="admin-service.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="calendar-clock" class="size-4 shrink-0"></i>
+              <span>Servis Berkala</span>
+            </a>
+            <a href="admin-maintenance-history.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="history" class="size-4 shrink-0"></i>
+              <span>Riwayat Perawatan</span>
             </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
@@ -142,9 +154,9 @@
         <div class="w-px h-5 bg-[#e4e8f0] mr-3.5 shrink-0"></div>
 
         <nav class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden">
-          <a href="index.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">FleetTrack</a>
+          <a href="index.html" class="text-[#52607a] hover:text-[#2563eb] transition-colors">FleetTrack</a>
           <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
-          <a href="admin.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">Admin</a>
+          <a href="admin.html" class="text-[#52607a] hover:text-[#2563eb] transition-colors">Admin</a>
           <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
           <span id="crumb-fleet" class="font-bold text-[#111827]">Mobil Dinas</span>
           <span id="crumb-sep" class="hidden text-[#d0d6e8]">›</span>
@@ -168,23 +180,23 @@
         <!-- Profile Dropdown -->
         <div class="relative">
           <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
-            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#16a34a] text-[11px] font-black text-white">
+            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
               AD
             </div>
             <div class="hidden sm:flex flex-col text-left leading-tight">
               <span class="text-[12.5px] font-bold text-[#111827]">Administrator</span>
-              <span class="text-[10.5px] text-[#9aa3bf]">Admin</span>
+              <span class="text-[10.5px] text-[#52607a]">Admin</span>
             </div>
             <i data-lucide="chevron-down" class="size-3.5 text-[#9aa3bf] ml-0.5"></i>
           </button>
 
           <!-- Dropdown Popover -->
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
             <div class="px-4 py-2 border-b border-gray-100">
               <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
               <p class="font-bold text-[#111827] truncate">admin@nexa.id</p>
             </div>
-            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+            <div class="px-3 py-2 text-[12px] font-semibold text-[#52607a]">
               Beralih Tampilan Role:
             </div>
             <a href="superadmin.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50">
@@ -224,7 +236,7 @@
       </div>
 
       <!-- Data Table Card Container -->
-      <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+      <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
         
         <!-- Table Toolbar -->
         <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
@@ -273,6 +285,7 @@
               <option value="SIAP JALAN">Siap Jalan</option>
               <option value="SIAP DENGAN CATATAN">Siap dengan Catatan</option>
               <option value="TIDAK SIAP JALAN">Tidak Siap Jalan</option>
+              <option value="MAINTENANCE">Maintenance</option>
               <option value="BELUM DINILAI">Belum Dinilai</option>
             </select>
           </div>
@@ -301,20 +314,21 @@
 
         <!-- Table -->
         <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-left min-w-[1080px]" id="main-table">
+          <table class="w-full border-collapse text-left min-w-[1160px]" id="main-table">
             <thead>
               <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
                 <th class="py-3 pl-5 pr-2 w-10">
                   <input type="checkbox" id="check-all" class="rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
                 </th>
-                <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] w-12">No</th>
-                <th class="py-3 px-4 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Kendaraan</th>
-                <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Kategori</th>
-                <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Unit Kerja / Pemegang</th>
-                <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Odometer</th>
-                <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Status Kesiapan</th>
-                <th class="py-3 px-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">Catatan</th>
-                <th class="py-3 pr-5 pl-3 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] text-right w-20">Aksi</th>
+                <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a] w-12">No</th>
+                <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Kendaraan</th>
+                <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Kategori</th>
+                <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Unit Kerja / Pemegang</th>
+                <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Driver Terplot</th>
+                <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Odometer</th>
+                <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Status</th>
+                <th class="py-3 px-3 text-[12px] font-semibold text-[#52607a]">Catatan</th>
+                <th class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-20">Aksi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#f1f3f9] text-[13px]" id="table-body"></tbody>
@@ -323,7 +337,7 @@
 
         <!-- Table Pagination Footer -->
         <div class="px-5 py-3.5 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]">
-          <div>
+          <div id="fleet-count-info">
             Menampilkan <span class="font-semibold text-[#1a1f36]">16</span> dari <span class="font-semibold text-[#1a1f36]">42</span> mobil dinas
           </div>
           <div class="flex items-center gap-1.5">
@@ -342,176 +356,327 @@
       <div id="detail-view" class="hidden">
         <button type="button" onclick="closeDetailModal()" class="inline-flex items-center gap-1.5 mb-3 text-xs font-semibold text-[#52607a] hover:text-[#2563eb]"><i data-lucide="arrow-left" class="size-3.5"></i>Kembali ke daftar</button>
 
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs p-5 mb-5">
+        <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs p-5 mb-5">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b border-[#e4e8f0]">
             <div>
-              <h1 class="text-2xl font-bold text-[#1a1f36] font-mono" id="detail-plate">-</h1>
+              <h1 class="text-2xl font-bold text-[#1a1f36] tabular-nums" id="detail-plate">-</h1>
               <p class="text-sm text-[#52607a] mt-0.5" id="detail-subtitle">-</p>
               <div class="mt-3" id="detail-badge"></div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openPlotModal(currentDetail)" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg border border-[#e4e8f0] bg-white text-xs font-semibold text-[#374151] hover:bg-[#f5f6fa]"><i data-lucide="user-plus" class="size-3.5"></i>Plot Driver</button>
               <button type="button" onclick="editFromDetail()" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg border border-[#e4e8f0] bg-white text-xs font-semibold text-[#374151] hover:bg-[#f5f6fa]"><i data-lucide="pencil" class="size-3.5"></i>Edit</button>
-              <button type="button" onclick="openDeleteModal(currentDetail)" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#dc2626] hover:bg-[#b91c1c] text-xs font-semibold text-white"><i data-lucide="trash-2" class="size-3.5"></i>Hapus</button>
+              <button type="button" onclick="openDeleteModal(currentDetail)" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg border border-[#e4e8f0] bg-white text-xs font-semibold text-[#dc2626] hover:bg-[#fef2f2]"><i data-lucide="trash-2" class="size-3.5"></i>Hapus</button>
             </div>
           </div>
           <div class="pt-5 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Unit Kerja</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-unit">-</p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Odometer</p><p class="mt-1 text-[13px] font-semibold text-[#111827] font-mono" id="detail-odo">-</p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tipe / Tahun</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-type">-</p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Sensor GPS</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-gps">-</p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Kategori</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-cat">-</p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Pemegang</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-holder">-</p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">No. Rangka</p><p class="mt-1 text-[13px] font-semibold text-[#111827] font-mono break-all" id="detail-vin">-</p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Mesin / BBM</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-engine">-</p></div>
+              <div><p class="text-[12px] font-semibold text-[#52607a]">Unit Kerja</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-unit">-</p></div>
+              <div><p class="text-[12px] font-semibold text-[#52607a]">Odometer</p><p class="mt-1 text-[13px] font-semibold text-[#111827] tabular-nums" id="detail-odo">-</p></div>
+              <div><p class="text-[12px] font-semibold text-[#52607a]">Tipe / Tahun</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-type">-</p></div>
+              <div><p class="text-[12px] font-semibold text-[#52607a]">Sensor GPS</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-gps">-</p></div>
+              <div><p class="text-[12px] font-semibold text-[#52607a]">Kategori</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-cat">-</p></div>
+              <div><p class="text-[12px] font-semibold text-[#52607a]">Pemegang</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-holder">-</p></div>
+              <div><p class="text-[12px] font-semibold text-[#52607a]">No. Rangka</p><p class="mt-1 text-[13px] font-semibold text-[#111827] font-mono break-all" id="detail-vin">-</p></div>
+              <div><p class="text-[12px] font-semibold text-[#52607a]">Mesin / BBM</p><p class="mt-1 text-[13px] font-semibold text-[#111827]" id="detail-engine">-</p></div>
+              <div class="col-span-2 lg:col-span-4 pt-2 border-t border-[#f1f3f9] flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="text-[12px] font-semibold text-[#52607a]">Driver Terplot</p>
+                  <div class="mt-1.5 flex flex-wrap gap-1.5" id="detail-drivers">-</div>
+                </div>
+                <button type="button" onclick="openPlotModal(currentDetail)" class="text-xs font-semibold text-[#2563eb] hover:underline">Atur Plotting Driver</button>
+              </div>
           </div>
         </div>
 
         <div id="detail-reason-box">
-          <p id="detail-reason-title">Alasan status</p>
+          <p id="detail-reason-title">Alasan status &amp; catatan</p>
           <p class="mt-1 text-[12.5px] text-[#4b5675] leading-relaxed" id="detail-reason">-</p>
         </div>
 
-        <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+        <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
           <div role="tablist" class="flex gap-2 px-3 border-b border-[#e4e8f0] overflow-x-auto">
               <button type="button" role="tab" id="dtab-docs" onclick="showDetailTab('docs')" class="flex items-center gap-2 px-3 py-3.5 -mb-px border-b-2 border-transparent text-[13px] font-semibold whitespace-nowrap text-[#52607a] hover:text-[#2563eb]">Dokumen<span id="dcount-docs" class="rounded-full bg-[#f1f3f9] px-1.5 py-0.5 text-[10.5px] font-bold text-[#52607a]">0</span></button>
               <button type="button" role="tab" id="dtab-usage" onclick="showDetailTab('usage')" class="flex items-center gap-2 px-3 py-3.5 -mb-px border-b-2 border-transparent text-[13px] font-semibold whitespace-nowrap text-[#52607a] hover:text-[#2563eb]">Riwayat Pemakaian<span id="dcount-usage" class="rounded-full bg-[#f1f3f9] px-1.5 py-0.5 text-[10.5px] font-bold text-[#52607a]">0</span></button>
               <button type="button" role="tab" id="dtab-service" onclick="showDetailTab('service')" class="flex items-center gap-2 px-3 py-3.5 -mb-px border-b-2 border-transparent text-[13px] font-semibold whitespace-nowrap text-[#52607a] hover:text-[#2563eb]">Riwayat Perawatan<span id="dcount-service" class="rounded-full bg-[#f1f3f9] px-1.5 py-0.5 text-[10.5px] font-bold text-[#52607a]">0</span></button>
+              <button type="button" role="tab" id="dtab-plotting" onclick="showDetailTab('plotting')" class="flex items-center gap-2 px-3 py-3.5 -mb-px border-b-2 border-transparent text-[13px] font-semibold whitespace-nowrap text-[#52607a] hover:text-[#2563eb]">Plotting Driver<span id="dcount-plotting" class="rounded-full bg-[#f1f3f9] px-1.5 py-0.5 text-[10.5px] font-bold text-[#52607a]">0</span></button>
           </div>
             <div id="dpanel-docs" role="tabpanel" class="hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-[12.5px]">
-                  <thead class="bg-[#f8f9fc]"><tr><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Dokumen</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Berlaku Sampai</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf] text-right">Status</th></tr></thead>
+                  <thead class="bg-[#f8f9fc]"><tr><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Dokumen</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Berlaku Sampai</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a] text-right">Status</th></tr></thead>
                   <tbody id="detail-docs" class="divide-y divide-[#f1f3f9]"></tbody>
                 </table>
               </div>
-              <div class="px-4 py-3 border-t border-[#e4e8f0] text-[11.5px] text-[#9aa3bf]">Batas peringatan 60 hari sebelum kedaluwarsa.</div>
+              <div class="px-4 py-3 border-t border-[#e4e8f0] text-[11.5px] text-[#52607a]">Batas peringatan 60 hari sebelum kedaluwarsa.</div>
             </div>
             <div id="dpanel-usage" role="tabpanel" class="hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-[12.5px] min-w-[560px]">
-                  <thead class="bg-[#f8f9fc]"><tr><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tanggal / Driver</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tujuan / Km</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Pra / Pasca</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Temuan</th></tr></thead>
+                  <thead class="bg-[#f8f9fc]"><tr><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Tanggal / Driver</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Tujuan / KM</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Pra / Pasca (Status Kesiapan)</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Temuan (Catatan)</th></tr></thead>
                   <tbody id="detail-usage" class="divide-y divide-[#f1f3f9]"></tbody>
                 </table>
               </div>
-              <div id="dpager-usage" class="px-4 py-3 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]"></div><div class="px-4 py-3 border-t border-[#e4e8f0] text-[11.5px] text-[#9aa3bf]">Dari checklist pra/pasca-trip driver · read-only</div>
+              <div id="dpager-usage" class="px-4 py-3 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]"></div><div class="px-4 py-3 border-t border-[#e4e8f0] text-[11.5px] text-[#52607a]">Dari checklist pra/pasca-trip driver · read-only</div>
             </div>
             <div id="dpanel-service" role="tabpanel" class="hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-[12.5px] min-w-[480px]">
-                  <thead class="bg-[#f8f9fc]"><tr><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Tanggal</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Servis</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf]">Odometer</th><th class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-[#9aa3bf] text-right">Biaya</th></tr></thead>
+                  <thead class="bg-[#f8f9fc]"><tr><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Tanggal</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Servis</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Odometer</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a] text-right">Biaya</th></tr></thead>
                   <tbody id="detail-service" class="divide-y divide-[#f1f3f9]"></tbody>
                 </table>
               </div>
-              <div id="dpager-service" class="px-4 py-3 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]"></div><div class="px-4 py-3 border-t border-[#e4e8f0] text-[11.5px] text-[#9aa3bf]">Verifikasi perawatan dilakukan oleh Manager. <a href="admin-maintenance.html" class="font-semibold text-[#2563eb] hover:underline">Buka Perawatan</a></div>
+              <div id="dpager-service" class="px-4 py-3 border-t border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52607a]"></div><div class="px-4 py-3 border-t border-[#e4e8f0] text-[11.5px] text-[#52607a]">Verifikasi perawatan dikelola di menu Perbaikan, Servis Berkala &amp; Riwayat. <a href="admin-maintenance-history.html" class="font-semibold text-[#2563eb] hover:underline">Buka Riwayat Perawatan</a></div>
+            </div>
+            <div id="dpanel-plotting" role="tabpanel" class="hidden">
+              <div class="p-4 border-b border-[#e4e8f0] flex items-center justify-between bg-[#f8f9fc]">
+                <p class="text-xs text-[#52607a]">Daftar driver yang di-plot ke armada ini beserta kesesuaian SIM &amp; kesehatan Pra-Trip.</p>
+                <button type="button" onclick="openPlotModal(currentDetail)" class="h-8 px-3 rounded-lg bg-[#2563eb] text-white text-xs font-semibold hover:bg-[#1d4ed8] flex items-center gap-1.5 shrink-0"><i data-lucide="user-plus" class="size-3.5"></i>Atur Plotting</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-[12.5px]">
+                  <thead class="bg-[#f8f9fc]"><tr><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Driver</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">SIM &amp; Masa Berlaku</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a]">Kesehatan Pra-Trip</th><th class="px-4 py-2.5 text-[12px] font-semibold text-[#52607a] text-right">Peran</th></tr></thead>
+                  <tbody id="detail-plotting" class="divide-y divide-[#f1f3f9]"></tbody>
+                </table>
+              </div>
             </div>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- ─── MODAL: TAMBAH / EDIT ARMADA ─── -->
+  <!-- ─── MODAL: WIZARD TAMBAH / EDIT ARMADA ─── -->
   <div id="form-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closeFormModal()"></div>
-    <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 animate-fade-in max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
-        <h3 id="modal-title" class="text-base font-bold text-[#111827]">Tambah Mobil Dinas</h3>
+    <div class="relative w-full max-w-xl bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 animate-fade-in max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100 shrink-0">
+        <div>
+          <h3 id="modal-title" class="text-base font-bold text-[#111827]">Tambah Mobil Dinas</h3>
+          <p id="modal-subtitle" class="text-xs text-[#52607a] mt-0.5">Lengkapi data mobil dinas secara bertahap</p>
+        </div>
         <button onclick="closeFormModal()" class="text-gray-400 hover:text-gray-600 p-1">
           <i data-lucide="x" class="size-5"></i>
         </button>
       </div>
-      <form onsubmit="handleFormSubmit(event)">
-        <div class="space-y-3.5">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Plat Nomor *</label>
-              <input type="text" id="input-plate" required placeholder="B 1234 ABC" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+
+      <!-- Stepper Bar -->
+      <div class="px-6 py-3.5 bg-[#f8f9fc] border-b border-[#e4e8f0] shrink-0">
+        <ol class="grid grid-cols-3 gap-2 text-xs">
+          <li>
+            <button type="button" onclick="goWizardStep(1)" class="w-full flex items-center gap-2 text-left group">
+              <span id="step-dot-1" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
+              <span class="min-w-0">
+                <span id="step-lbl-1" class="block font-bold truncate">Identitas</span>
+                <span class="block text-[10px] text-[#52607a] truncate">Plat &amp; Model</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="goWizardStep(2)" class="w-full flex items-center gap-2 text-left group">
+              <span id="step-dot-2" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+              <span class="min-w-0">
+                <span id="step-lbl-2" class="block font-bold truncate">Penempatan</span>
+                <span class="block text-[10px] text-[#52607a] truncate">Unit &amp; Teknis</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="goWizardStep(3)" class="w-full flex items-center gap-2 text-left group">
+              <span id="step-dot-3" class="size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+              <span class="min-w-0">
+                <span id="step-lbl-3" class="block font-bold truncate">Dokumen &amp; Plot</span>
+                <span class="block text-[10px] text-[#52607a] truncate">Legal &amp; Driver</span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </div>
+
+      <form onsubmit="handleFormSubmit(event)" class="flex flex-col min-h-0 flex-1">
+        <div class="flex-1 overflow-y-auto px-6 py-5">
+          <!-- Step 1: Identitas Armada -->
+          <div id="wizard-step-1" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Plat Nomor *</label>
+                <input type="text" id="input-plate" required placeholder="B 1234 ABC" class="w-full h-10 px-3 text-[13px] tabular-nums uppercase border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Tipe Mobil Dinas *</label>
+                <div id="type-dropdown-wrap" class="relative" onclick="event.stopPropagation()">
+                  <input type="hidden" id="input-type" value="Bus" />
+                  <button type="button" id="type-dropdown-btn" onclick="toggleTypeDropdown(event)"
+                    class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white hover:border-[#9aa3bf] focus:outline-none focus:border-[#2563eb] flex items-center justify-between gap-2 transition-colors">
+                    <span id="type-dropdown-label" class="truncate text-left">Bus</span>
+                    <i data-lucide="chevron-down" id="type-dropdown-chevron" class="size-4 text-[#6b7280] shrink-0 transition-transform duration-150"></i>
+                  </button>
+                </div>
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Tipe Mobil Dinas *</label>
-              <select id="input-type" required class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
-                <option value="Bus">Bus</option>
-                <option value="Hiace">Hiace</option>
-                <option value="Mobil Dinas">Mobil Dinas</option>
-              </select>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Brand *</label>
+                <input type="text" id="input-brand" required placeholder="Toyota, Mercedes-Benz, Hino..." class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Model *</label>
+                <input type="text" id="input-model" required placeholder="Hiace Commuter, OH 1626..." class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Tahun Kendaraan *</label>
+                <input type="number" id="input-year" required min="1990" max="2030" value="2023" class="w-full h-10 px-3 text-[13px] tabular-nums border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Odometer (km)</label>
+                <input type="number" id="input-odo" min="0" value="0" class="w-full h-10 px-3 text-[13px] tabular-nums border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+              </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Brand *</label>
-              <input type="text" id="input-brand" required placeholder="Toyota, Mercedes-Benz, Hino..." class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+          <!-- Step 2: Penempatan & Spesifikasi Teknis -->
+          <div id="wizard-step-2" class="hidden space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Kategori *</label>
+                <select id="input-cat" onchange="toggleHolderRequired()" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                  <option value="Pool">Pool (dilacak GPS, bergantian)</option>
+                  <option value="Melekat">Melekat (ditugaskan tetap ke pejabat)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Unit Kerja *</label>
+                <select id="input-unit" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                  <option>Pool Kantor Pusat</option>
+                  <option>Pool Operasional Regional 1</option>
+                  <option>Pool Operasional Regional 2</option>
+                  <option>Pool Transportasi VIP</option>
+                  <option>Pool Bus Antar-Jemput</option>
+                </select>
+              </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Model *</label>
-              <input type="text" id="input-model" required placeholder="Hiace Commuter, OH 1626..." class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Tahun *</label>
-              <input type="number" id="input-year" required value="2023" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Odometer (km)</label>
-              <input type="number" id="input-odo" value="45000" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Unit Kerja *</label>
-              <select id="input-unit" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
-                <option>Pool Kantor Pusat</option>
-                <option>Pool Operasional Regional 1</option>
-                <option>Pool Operasional Regional 2</option>
-                <option>Pool Transportasi VIP</option>
-                <option>Pool Bus Antar-Jemput</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Kategori *</label>
-              <select id="input-cat" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
-                <option value="Pool">Pool (dilacak GPS, dipakai bergantian)</option>
-                <option value="Melekat">Melekat (ditugaskan tetap ke pejabat)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Pemegang</label>
+              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Pemegang <span id="holder-hint" class="text-[#52607a] font-normal">(opsional untuk Pool)</span></label>
               <input type="text" id="input-holder" placeholder="Khusus Melekat, mis. Kepala Biro Umum" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">No. Rangka (VIN)</label>
+                <input type="text" id="input-vin" placeholder="MHFAB8GS0P0..." class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] font-mono focus:outline-none focus:border-[#2563eb]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">No. Mesin</label>
+                <input type="text" id="input-engine" placeholder="1GD-FTV..." class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] font-mono focus:outline-none focus:border-[#2563eb]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#374151] mb-1.5">Jenis BBM</label>
+                <select id="input-fuel" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
+                  <option>Solar</option><option>Bensin</option><option>Listrik</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Catatan Kondisi / Administrasi</label>
+              <textarea id="input-note" rows="2" placeholder="Catatan awal kendaraan..." class="w-full px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]"></textarea>
+            </div>
+            <p class="text-[11px] text-[#52607a] leading-relaxed">Status kesiapan (Siap Jalan / Catatan / Tidak Siap Jalan / Maintenance) dihitung otomatis dari dokumen, checklist, dan perawatan.</p>
           </div>
 
-          <div class="grid grid-cols-3 gap-3">
+          <!-- Step 3: Dokumen Legal & Plotting Driver -->
+          <div id="wizard-step-3" class="hidden space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">No. Rangka (VIN)</label>
-              <input type="text" id="input-vin" placeholder="MHFAB8GS0P0..." class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] font-mono focus:outline-none focus:border-[#2563eb]" />
+              <p class="text-xs font-semibold text-[#52607a] mb-2">Masa Berlaku Dokumen Legal</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#374151] mb-1">KIR (Berlaku Sampai)</label>
+                  <input type="date" id="input-doc-kir" class="w-full h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#374151] mb-1">STNK (Berlaku Sampai)</label>
+                  <input type="date" id="input-doc-stnk" class="w-full h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#374151] mb-1">Pajak Tahunan (Berlaku Sampai)</label>
+                  <input type="date" id="input-doc-pajak" class="w-full h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#374151] mb-1">Asuransi (Berlaku Sampai)</label>
+                  <input type="date" id="input-doc-asuransi" class="w-full h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-lg text-[#111827] focus:outline-none focus:border-[#2563eb]" />
+                </div>
+              </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">No. Mesin</label>
-              <input type="text" id="input-engine" placeholder="1GD-FTV..." class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] font-mono focus:outline-none focus:border-[#2563eb]" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#374151] mb-1.5">Jenis BBM</label>
-              <select id="input-fuel" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
-                <option>Solar</option><option>Bensin</option><option>Listrik</option>
-              </select>
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-xs font-semibold text-[#52607a]">Plotting Driver ke Armada</p>
+                <span class="text-[11px] text-[#52607a]">Pilih driver yang ditugaskan</span>
+              </div>
+              <div id="wizard-driver-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto p-2.5 rounded-xl border border-[#e4e8f0] bg-[#f8f9fc]"></div>
             </div>
           </div>
-          <p class="text-[11px] text-[#9aa3bf] leading-relaxed">Status kesiapan dihitung sistem dari dokumen, checklist, perawatan, dan telemetri. Admin tidak dapat mengubah status secara manual.</p>
+          <p id="wizard-error" class="hidden mt-3 text-xs font-semibold text-rose-600"></p>
         </div>
 
-        <div class="mt-6 flex justify-end gap-2.5 pt-4 border-t border-gray-100">
-          <button type="button" onclick="closeFormModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Batal</button>
-          <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Simpan Data</button>
+        <div class="px-6 py-4 flex items-center justify-between gap-2.5 border-t border-gray-100 bg-white shrink-0">
+          <button type="button" onclick="closeFormModal()" class="px-3.5 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Batal</button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-wiz-prev" onclick="prevWizardStep()" class="hidden px-4 py-2 text-xs font-semibold border border-[#d0d6e8] text-[#374151] hover:bg-[#f5f7fb] rounded-lg">Kembali</button>
+            <button type="button" id="btn-wiz-next" onclick="nextWizardStep()" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Lanjut</button>
+            <button type="submit" id="btn-wiz-save" class="hidden px-4 py-2 text-xs font-semibold text-white bg-[#16a34a] hover:bg-[#15803d] rounded-lg shadow-xs">Simpan Data</button>
+          </div>
         </div>
       </form>
+    </div>
+
+    <!-- Floating Type Dropdown Menu (outside overflow-hidden card so card never scrolls) -->
+    <div id="type-dropdown-menu" onclick="event.stopPropagation()" class="hidden fixed bg-white border border-[#d0d6e8] rounded-xl shadow-2xl z-[70] overflow-hidden">
+      <div id="type-dropdown-options" class="max-h-36 overflow-y-auto py-1"></div>
+
+      <!-- Inline + Tambah Tipe langsung di dalam dropdown -->
+      <button type="button" id="type-add-trigger" onclick="openInlineAddType(event)"
+        class="w-full px-3 py-2 text-left text-[12.5px] font-semibold text-[#2563eb] hover:bg-blue-50/70 flex items-center gap-1.5 border-t border-[#e4e8f0] bg-[#f8f9fc] transition-colors">
+        <i data-lucide="plus" class="size-3.5 shrink-0"></i>
+        <span>Tambah Tipe</span>
+      </button>
+
+      <div id="type-add-form" class="hidden border-t border-[#e4e8f0] bg-[#f8f9fc] p-2.5 space-y-1.5">
+        <label for="new-type-name" class="block text-[12px] font-semibold text-[#52607a]">Nama Tipe Baru</label>
+        <div class="flex items-center gap-1.5">
+          <input type="text" id="new-type-name" placeholder="Misal: Sedan VIP" onkeydown="handleNewTypeKey(event)"
+            class="flex-1 min-w-0 h-8 px-2.5 text-[12.5px] border border-[#d0d6e8] rounded-md bg-white text-[#111827] placeholder-[#9aa3bf] focus:outline-none focus:border-[#2563eb]" />
+          <button type="button" onclick="saveInlineNewType()" class="h-8 px-2.5 text-[11.5px] font-semibold rounded-md bg-[#2563eb] text-white hover:bg-[#1d4ed8] shrink-0">Simpan</button>
+          <button type="button" onclick="cancelInlineAddType()" class="h-8 px-2 text-[11.5px] font-semibold rounded-md border border-[#d0d6e8] bg-white text-[#52607a] hover:bg-gray-50 shrink-0" title="Batal"><i data-lucide="x" class="size-3.5"></i></button>
+        </div>
+        <p id="new-type-error" class="hidden text-[11px] font-semibold text-rose-600"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: PLOTTING DRIVER KE ARMADA ─── -->
+  <div id="plot-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closePlotModal()"></div>
+    <div class="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 overflow-hidden">
+      <div class="flex items-start justify-between p-5 border-b border-[#e4e8f0]">
+        <div>
+          <h3 class="text-base font-bold text-[#111827]">Plotting Driver ke Armada</h3>
+          <p id="plot-sub" class="text-xs text-[#52607a] mt-0.5">-</p>
+        </div>
+        <button onclick="closePlotModal()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="size-5"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div id="plot-hint" class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-[11.5px] text-blue-800"></div>
+        <div id="plot-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      </div>
+      <div class="px-5 py-4 border-t border-[#e4e8f0] flex justify-end gap-2.5 bg-[#f8f9fc]">
+        <button type="button" onclick="closePlotModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Batal</button>
+        <button type="button" onclick="savePlotDrivers()" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Simpan Plotting</button>
+      </div>
     </div>
   </div>
 
   <!-- ─── MODAL: DELETE CONFIRMATION ─── -->
   <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="fixed inset-0 bg-black/50 backdrop-blur-2xs" onclick="closeDeleteModal()"></div>
-    <div class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center animate-fade-in">
+    <div class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 text-center animate-fade-in">
       <div class="size-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3.5">
         <i data-lucide="alert-triangle" class="size-6"></i>
       </div>
@@ -561,6 +726,7 @@
     document.addEventListener('click', () => {
       userDropdown?.classList.add('hidden');
       document.querySelectorAll('.row-menu').forEach(m => m.classList.add('hidden'));
+      closeTypeDropdown();
     });
 
     // Row Menu Dropdown
@@ -573,6 +739,193 @@
       menu.classList.toggle('hidden');
     }
 
+    // ─── Tipe Mobil Dinas (Dropdown + Inline Tambah Tipe) ───
+    let FLEET_TYPES = ["Bus", "Hiace", "Mobil Dinas"];
+    const escAttr = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function syncFilterTypeOptions() {
+      const sel = document.getElementById("filter-type");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">Semua Tipe</option>' + FLEET_TYPES.map(t => `<option value="${escAttr(t)}">${escAttr(t)}</option>`).join("");
+      sel.value = FLEET_TYPES.includes(prev) ? prev : "";
+    }
+
+    function countUnitsByType(typeName) {
+      return (typeof VEHICLES !== "undefined" ? VEHICLES : []).filter(v => v.type === typeName).length;
+    }
+
+    function renderTypeDropdownOptions() {
+      const container = document.getElementById("type-dropdown-options");
+      const current = document.getElementById("input-type")?.value || FLEET_TYPES[0];
+      if (!container) return;
+      container.innerHTML = FLEET_TYPES.map(t => {
+        const active = t === current;
+        const unitCount = countUnitsByType(t);
+        const canDelete = unitCount === 0 && FLEET_TYPES.length > 1;
+        const rightAction = canDelete
+          ? `<button type="button" data-type="${escAttr(t)}" onclick="event.stopPropagation(); deleteFleetType(this.dataset.type)" title="Hapus tipe (belum dipakai armada)"
+              class="size-6 rounded-md flex items-center justify-center text-[#52607a] hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0">
+              <i data-lucide="trash-2" class="size-3.5"></i>
+            </button>`
+          : `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-[#52607a] shrink-0" title="Tidak dapat dihapus karena dipakai oleh ${unitCount} armada">${unitCount > 0 ? unitCount + ' unit' : 'Utama'}</span>`;
+        return `<div class="flex items-center justify-between gap-1.5 px-2.5 py-1.5 transition-colors ${active ? 'bg-[#eff6ff]' : 'hover:bg-[#f5f7fb]'}">
+          <button type="button" data-type="${escAttr(t)}" onclick="selectFleetType(this.dataset.type)"
+            class="flex-1 min-w-0 flex items-center justify-between gap-2 text-left text-[13px] py-0.5 ${active ? 'text-[#2563eb] font-semibold' : 'text-[#111827]'}">
+            <span class="truncate">${escAttr(t)}</span>
+            ${active ? '<i data-lucide="check" class="size-3.5 text-[#2563eb] shrink-0"></i>' : ''}
+          </button>
+          ${rightAction}
+        </div>`;
+      }).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function deleteFleetType(typeName) {
+      const unitCount = countUnitsByType(typeName);
+      if (unitCount > 0) {
+        toast(`Tipe "${typeName}" tidak dapat dihapus karena masih dipakai oleh ${unitCount} armada.`);
+        return;
+      }
+      if (FLEET_TYPES.length <= 1) {
+        toast("Minimal harus tersedia 1 tipe mobil dinas.");
+        return;
+      }
+      FLEET_TYPES = FLEET_TYPES.filter(t => t !== typeName);
+      if (el("input-type").value === typeName) {
+        el("input-type").value = FLEET_TYPES[0];
+        el("type-dropdown-label").textContent = FLEET_TYPES[0];
+      }
+      syncFilterTypeOptions();
+      renderTypeDropdownOptions();
+      positionTypeDropdown();
+      toast(`Tipe "${typeName}" dihapus.`);
+    }
+
+    function selectFleetType(val) {
+      if (val && !FLEET_TYPES.includes(val)) {
+        FLEET_TYPES.push(val);
+        syncFilterTypeOptions();
+      }
+      const chosen = val || FLEET_TYPES[0];
+      el("input-type").value = chosen;
+      el("type-dropdown-label").textContent = chosen;
+      renderTypeDropdownOptions();
+      closeTypeDropdown();
+    }
+
+    function positionTypeDropdown() {
+      const btn = el("type-dropdown-btn");
+      const menu = el("type-dropdown-menu");
+      const opts = el("type-dropdown-options");
+      if (!btn || !menu || menu.classList.contains("hidden") || !btn.getBoundingClientRect) return;
+      const r = btn.getBoundingClientRect();
+      menu.style.left = r.left + "px";
+      menu.style.width = r.width + "px";
+      const vh = window.innerHeight || 800;
+      const spaceBelow = vh - r.bottom - 12;
+      const spaceAbove = r.top - 12;
+      const adding = !el("type-add-form")?.classList.contains("hidden");
+      const footerH = adding ? 96 : 44;
+      if (spaceBelow < 160 && spaceAbove > spaceBelow) {
+        menu.style.top = "auto";
+        menu.style.bottom = (vh - r.top + 6) + "px";
+        if (opts) opts.style.maxHeight = Math.max(88, Math.min(144, spaceAbove - footerH)) + "px";
+      } else {
+        menu.style.bottom = "auto";
+        menu.style.top = (r.bottom + 6) + "px";
+        if (opts) opts.style.maxHeight = Math.max(88, Math.min(144, spaceBelow - footerH)) + "px";
+      }
+    }
+
+    window.addEventListener("resize", positionTypeDropdown);
+
+    function closeTypeDropdown() {
+      const menu = document.getElementById("type-dropdown-menu");
+      const chev = document.getElementById("type-dropdown-chevron");
+      if (menu) menu.classList.add("hidden");
+      if (chev) chev.classList.remove("rotate-180");
+      cancelInlineAddType();
+    }
+
+    function toggleTypeDropdown(e) {
+      if (e) e.stopPropagation();
+      const menu = el("type-dropdown-menu");
+      const opening = menu.classList.contains("hidden");
+      if (opening) {
+        renderTypeDropdownOptions();
+        menu.classList.remove("hidden");
+        positionTypeDropdown();
+        el("type-dropdown-chevron")?.classList.add("rotate-180");
+      } else {
+        closeTypeDropdown();
+      }
+    }
+
+    function openInlineAddType(e) {
+      if (e) e.stopPropagation();
+      el("type-add-trigger").classList.add("hidden");
+      el("type-add-form").classList.remove("hidden");
+      el("new-type-error").classList.add("hidden");
+      el("new-type-name").value = "";
+      positionTypeDropdown();
+      setTimeout(() => el("new-type-name")?.focus(), 20);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function cancelInlineAddType() {
+      const trig = document.getElementById("type-add-trigger");
+      const form = document.getElementById("type-add-form");
+      const err = document.getElementById("new-type-error");
+      if (trig) trig.classList.remove("hidden");
+      if (form) form.classList.add("hidden");
+      if (err) err.classList.add("hidden");
+      positionTypeDropdown();
+    }
+
+    function handleNewTypeKey(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        saveInlineNewType();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        cancelInlineAddType();
+      }
+    }
+
+    function saveInlineNewType() {
+      const raw = (el("new-type-name").value || "").trim();
+      const err = el("new-type-error");
+      if (!raw) {
+        err.textContent = "Nama tipe tidak boleh kosong.";
+        err.classList.remove("hidden");
+        el("new-type-name").focus();
+        return;
+      }
+      const existing = FLEET_TYPES.find(t => t.toLowerCase() === raw.toLowerCase());
+      if (existing) {
+        selectFleetType(existing);
+        toast(`Tipe "${existing}" sudah tersedia dan dipilih.`);
+        return;
+      }
+      FLEET_TYPES.push(raw);
+      syncFilterTypeOptions();
+      selectFleetType(raw);
+      toast(`Tipe "${raw}" berhasil ditambahkan.`);
+    }
+
+    // ─── Master Driver untuk Plotting ───
+    const DRIVERS_MASTER = [
+      { id: "DRV-001", name: "Supardi Ardiansyah", sims: ["SIM B2", "SIM A"], simState: "BERLAKU", health: "SEHAT", unit: "Pool Kantor Pusat" },
+      { id: "DRV-002", name: "Budi Setiadi", sims: ["SIM B1"], simState: "KEDALUWARSA", health: "TIDAK SEHAT", unit: "Pool Operasional Regional 1" },
+      { id: "DRV-003", name: "Ahmad Fauzi", sims: ["SIM B2"], simState: "≤60 HARI", health: "IZIN", unit: "Pool Kantor Pusat" },
+      { id: "DRV-004", name: "Dedi Wahyu", sims: ["SIM B2"], simState: "KEDALUWARSA", health: "SEHAT", unit: "Pool Bus Antar-Jemput" },
+      { id: "DRV-005", name: "Gita Rahayu", sims: ["SIM A", "SIM C"], simState: "BERLAKU", health: "SEHAT", unit: "Pool Transportasi VIP" },
+    ];
+    const REQUIRED_SIM = { Bus: "SIM B2", Hiace: "SIM B1 / B2", "Mobil Dinas": "SIM A" };
+
     // ─── Data mobil dinas (contoh 16 dari 42 unit) ───
     const TODAY = new Date("2026-11-25T00:00:00+07:00");
     const DEFAULT_DOCS = [
@@ -583,38 +936,49 @@
     ];
 
     const VEHICLES = [
-      { plate: "B 7720 SDA", brand: "Mercedes-Benz", model: "OH 1626", type: "Bus", year: 2022, unit: "Pool Bus Antar-Jemput", odo: 68420, status: "TIDAK SIAP JALAN", reason: "Item kritis gagal: rem utama (checklist 06:12). Diblokir dari penugasan." },
-      { plate: "B 1190 HJK", brand: "Toyota", model: "Hiace Commuter", type: "Hiace", year: 2021, unit: "Pool Operasional Regional 1", odo: 91250, status: "TIDAK SIAP JALAN", reason: "Dokumen kedaluwarsa: KIR habis sejak 18 Nov 2026." },
-      { plate: "B 6602 TRE", brand: "Toyota", model: "Innova Zenix", type: "Mobil Dinas", year: 2023, unit: "Pool Transportasi VIP", odo: 34880, status: "TIDAK SIAP JALAN", reason: "Perawatan terlambat 23 hari dari jadwal servis berkala." },
-      { plate: "B 1234 XY", brand: "Mercedes-Benz", model: "OH 1626", type: "Bus", year: 2020, unit: "Pool Kantor Pusat", odo: 105600, status: "SIAP DENGAN CATATAN", reason: "Lampu kabut mati (minor) dan KIR habis dalam 45 hari. Boleh jalan, jadwalkan perbaikan." },
-      { plate: "B 8812 FAD", brand: "Toyota", model: "Hiace Premio", type: "Hiace", year: 2022, unit: "Pool Operasional Regional 2", odo: 61240, status: "SIAP DENGAN CATATAN", reason: "Servis berkala jatuh tempo dalam 9 hari." },
-      { plate: "B 3307 KLM", brand: "Toyota", model: "Camry", type: "Mobil Dinas", year: 2023, unit: "Pool Transportasi VIP", odo: 27510, status: "SIAP DENGAN CATATAN", reason: "Asuransi habis dalam 38 hari." },
-      { plate: "B 5521 NNO", brand: "Toyota", model: "Hiace Commuter", type: "Hiace", year: 2021, unit: "Pool Operasional Regional 1", odo: 88300, status: "SIAP DENGAN CATATAN", reason: "Telemetri tidak mengirim data lebih dari 15 menit." },
-      { plate: "B 9014 PQR", brand: "Honda", model: "CR-V", type: "Mobil Dinas", year: 2022, unit: "Pool Kantor Pusat", odo: 44120, status: "SIAP DENGAN CATATAN", reason: "Kerusakan ringan: spion kiri retak." },
-      { plate: "B 4470 UVW", brand: "Hino", model: "RK8", type: "Bus", year: 2019, unit: "Pool Bus Antar-Jemput", odo: 132400, status: "SIAP DENGAN CATATAN", reason: "Pajak tahunan habis dalam 21 hari." },
-      { plate: "B 3381 OPA", brand: "Toyota", model: "Avanza", type: "Mobil Dinas", year: 2021, unit: "Pool Operasional Regional 2", odo: 57430, status: "BELUM DINILAI", reason: "Belum ada checklist hari ini dan telemetri tidak mengirim data." },
-      { plate: "B 2045 WSX", brand: "Toyota", model: "Hiace Premio", type: "Hiace", year: 2022, unit: "Pool Operasional Regional 1", odo: 72180, status: "BELUM DINILAI", reason: "Belum ada checklist pra-trip hari ini." },
-      { plate: "B 1023 KJA", brand: "Toyota", model: "Hiace Commuter", type: "Hiace", year: 2023, unit: "Pool Operasional Regional 2", odo: 39860, status: "SIAP JALAN", reason: "Semua dimensi normal." },
-      { plate: "B 7781 TQS", brand: "Mercedes-Benz", model: "OH 1626", type: "Bus", year: 2021, unit: "Pool Kantor Pusat", odo: 98750, status: "SIAP JALAN", reason: "Semua dimensi normal." },
-      { plate: "B 2290 PLM", brand: "Toyota", model: "Innova Zenix", type: "Mobil Dinas", year: 2023, unit: "Pool Transportasi VIP", odo: 22470, status: "SIAP JALAN", reason: "Semua dimensi normal." },
-      { plate: "B 6614 RRA", brand: "Mitsubishi", model: "Pajero Sport", type: "Mobil Dinas", year: 2022, unit: "Pool Operasional Regional 1", odo: 51690, status: "SIAP JALAN", reason: "Semua dimensi normal." },
-      { plate: "B 5108 GTA", brand: "Hino", model: "RK8", type: "Bus", year: 2020, unit: "Pool Bus Antar-Jemput", odo: 118320, status: "SIAP JALAN", reason: "Semua dimensi normal." },
+      { plate: "B 7720 SDA", brand: "Mercedes-Benz", model: "OH 1626", type: "Bus", year: 2022, unit: "Pool Bus Antar-Jemput", odo: 68420, status: "TIDAK SIAP JALAN", maintenance: true, drivers: ["Dedi Wahyu", "Supardi Ardiansyah"], reason: "Maintenance / Perbaikan: Item kritis rem utama gagal (checklist 06:12). Diblokir dari penugasan." },
+      { plate: "B 1190 HJK", brand: "Toyota", model: "Hiace Commuter", type: "Hiace", year: 2021, unit: "Pool Operasional Regional 1", odo: 91250, status: "TIDAK SIAP JALAN", maintenance: false, drivers: ["Budi Setiadi"], reason: "Dokumen kedaluwarsa: KIR habis sejak 18 Nov 2026." },
+      { plate: "B 6602 TRE", brand: "Toyota", model: "Innova Zenix", type: "Mobil Dinas", year: 2023, unit: "Pool Transportasi VIP", odo: 34880, status: "TIDAK SIAP JALAN", maintenance: true, drivers: [], reason: "Maintenance: Perawatan berkala terlambat 23 hari dari jadwal." },
+      { plate: "B 1234 XY", brand: "Mercedes-Benz", model: "OH 1626", type: "Bus", year: 2020, unit: "Pool Kantor Pusat", odo: 105600, status: "SIAP DENGAN CATATAN", maintenance: true, drivers: ["Supardi Ardiansyah"], reason: "Dalam servis berkala (menunggu accept Admin) & lampu kabut mati." },
+      { plate: "B 8812 FAD", brand: "Toyota", model: "Hiace Premio", type: "Hiace", year: 2022, unit: "Pool Operasional Regional 2", odo: 61240, status: "SIAP DENGAN CATATAN", maintenance: false, drivers: ["Ahmad Fauzi"], reason: "Servis berkala jatuh tempo dalam 9 hari." },
+      { plate: "B 3307 KLM", brand: "Toyota", model: "Camry", type: "Mobil Dinas", year: 2023, unit: "Pool Transportasi VIP", odo: 27510, status: "SIAP DENGAN CATATAN", maintenance: false, drivers: ["Gita Rahayu"], reason: "Asuransi habis dalam 38 hari." },
+      { plate: "B 5521 NNO", brand: "Toyota", model: "Hiace Commuter", type: "Hiace", year: 2021, unit: "Pool Operasional Regional 1", odo: 88300, status: "SIAP DENGAN CATATAN", maintenance: false, drivers: ["Budi Setiadi"], reason: "Telemetri tidak mengirim data lebih dari 15 menit." },
+      { plate: "B 9014 PQR", brand: "Honda", model: "CR-V", type: "Mobil Dinas", year: 2022, unit: "Pool Kantor Pusat", odo: 44120, status: "SIAP DENGAN CATATAN", maintenance: false, drivers: ["Gita Rahayu", "Ahmad Fauzi"], reason: "Kerusakan ringan: spion kiri retak." },
+      { plate: "B 4470 UVW", brand: "Hino", model: "RK8", type: "Bus", year: 2019, unit: "Pool Bus Antar-Jemput", odo: 132400, status: "SIAP DENGAN CATATAN", maintenance: false, drivers: ["Dedi Wahyu"], reason: "Pajak tahunan habis dalam 21 hari." },
+      { plate: "B 3381 OPA", brand: "Toyota", model: "Avanza", type: "Mobil Dinas", year: 2021, unit: "Pool Operasional Regional 2", odo: 57430, status: "BELUM DINILAI", maintenance: false, drivers: [], reason: "Belum ada checklist hari ini dan telemetri tidak mengirim data." },
+      { plate: "B 2045 WSX", brand: "Toyota", model: "Hiace Premio", type: "Hiace", year: 2022, unit: "Pool Operasional Regional 1", odo: 72180, status: "BELUM DINILAI", maintenance: false, drivers: [], reason: "Belum ada checklist pra-trip hari ini." },
+      { plate: "B 1023 KJA", brand: "Toyota", model: "Hiace Commuter", type: "Hiace", year: 2023, unit: "Pool Operasional Regional 2", odo: 39860, status: "SIAP JALAN", maintenance: false, drivers: ["Ahmad Fauzi"], reason: "Semua dimensi normal." },
+      { plate: "B 7781 TQS", brand: "Mercedes-Benz", model: "OH 1626", type: "Bus", year: 2021, unit: "Pool Kantor Pusat", odo: 98750, status: "SIAP JALAN", maintenance: false, drivers: ["Supardi Ardiansyah"], reason: "Semua dimensi normal." },
+      { plate: "B 2290 PLM", brand: "Toyota", model: "Innova Zenix", type: "Mobil Dinas", year: 2023, unit: "Pool Transportasi VIP", odo: 22470, status: "SIAP JALAN", maintenance: false, drivers: ["Gita Rahayu"], reason: "Semua dimensi normal." },
+      { plate: "B 6614 RRA", brand: "Mitsubishi", model: "Pajero Sport", type: "Mobil Dinas", year: 2022, unit: "Pool Operasional Regional 1", odo: 51690, status: "SIAP JALAN", maintenance: false, drivers: ["Ahmad Fauzi"], reason: "Semua dimensi normal." },
+      { plate: "B 5108 GTA", brand: "Hino", model: "RK8", type: "Bus", year: 2020, unit: "Pool Bus Antar-Jemput", odo: 118320, status: "SIAP JALAN", maintenance: false, drivers: ["Dedi Wahyu"], reason: "Semua dimensi normal." },
     ];
 
     // Kategori Pool / Melekat + identitas teknis
     const MELEKAT = { "B 6602 TRE": "Kepala Biro Umum", "B 3307 KLM": "Sekretaris Daerah" };
     const ENGINE = { Bus: ["OM 906 LA", "Solar"], Hiace: ["1GD-FTV", "Solar"], "Mobil Dinas": ["2.0L Bensin", "Bensin"] };
+    const DOC_OVERRIDES = {
+      "B 1190 HJK": { KIR: "2026-11-18" },
+      "B 1234 XY": { KIR: "2027-01-09" },
+      "B 3307 KLM": { Asuransi: "2027-01-02" },
+      "B 4470 UVW": { "Pajak Tahunan": "2026-12-16" },
+    };
     VEHICLES.forEach((v, i) => {
       v.cat = MELEKAT[v.plate] ? "Melekat" : "Pool";
       v.holder = MELEKAT[v.plate] || "Bergantian (Pool)";
       v.vin = "MHF" + (["AB8GS", "SS22P", "HX02P", "BZ1FB"][i % 4]) + String(1203456 + i * 48271).slice(-7) + "P0";
-      v.engine = ENGINE[v.type][0];
-      v.fuel = ENGINE[v.type][1];
+      v.engine = (ENGINE[v.type] || ["2.0L", "Bensin"])[0];
+      v.fuel = (ENGINE[v.type] || ["2.0L", "Bensin"])[1];
+      const over = DOC_OVERRIDES[v.plate] || {};
+      v.docs = Object.fromEntries(DEFAULT_DOCS.map(([name, iso]) => [name, over[name] || iso]));
     });
-    function catBadge(cat) {
-      return cat === "Melekat"
-        ? '<span class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#fff7ed] text-[#c2410c] border border-[#fed7aa]">Melekat</span>'
-        : '<span class="inline-flex text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#eff6ff] text-[#2563eb] border border-[#bfdbfe]">Pool</span>';
+
+    function toast(msg) {
+      const t = document.createElement("div");
+      t.className = "fixed bottom-5 right-5 z-[70] flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1a1f36] text-white text-xs font-semibold shadow-lg";
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2600);
     }
 
     // Riwayat pemakaian (masukan Sindu 1.1) — sumber: checklist pra/pasca-trip + penugasan Manager
@@ -643,21 +1007,11 @@
       "B 2290 PLM": [["2026-10-09", "Servis Berkala", 35980, 1250000]],
       "B 5521 NNO": [["2026-11-05", "Perbaikan Rem", 61200, 1780000]],
     };
-    const CHECK = { LOLOS: "bg-emerald-50 text-emerald-700 border-emerald-200", CATATAN: "bg-amber-50 text-amber-700 border-amber-200", GAGAL: "bg-rose-50 text-rose-700 border-rose-200" };
-    const chk = (s) => s === "-" ? '<span class="text-[#9aa3bf]">—</span>' : `<span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold border ${CHECK[s]}">${s}</span>`;
+    const chk = (s) => s === "-" ? '<span class="text-[#52607a]">—</span>' : quiet(s);
     const fmtD = (iso) => new Date(iso + "T00:00:00+07:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
 
-    // Dokumen khusus yang mendekati/melewati kedaluwarsa
-    const DOC_OVERRIDES = {
-      "B 1190 HJK": { KIR: "2026-11-18" },
-      "B 1234 XY": { KIR: "2027-01-09" },
-      "B 3307 KLM": { Asuransi: "2027-01-02" },
-      "B 4470 UVW": { "Pajak Tahunan": "2026-12-16" },
-    };
-
     function docsOf(v) {
-      const over = DOC_OVERRIDES[v.plate] || {};
-      return DEFAULT_DOCS.map(([name, iso]) => [name, over[name] || iso]);
+      return DEFAULT_DOCS.map(([name, defIso]) => [name, (v.docs && v.docs[name]) || defIso]);
     }
 
     function docInfo(iso) {
@@ -667,48 +1021,60 @@
       return { days, cls: "bg-emerald-50 text-emerald-700 border-emerald-200", label: "LENGKAP" };
     }
 
-    const READINESS = {
-      "SIAP JALAN": "bg-emerald-50 text-emerald-700 border-emerald-200",
-      "SIAP DENGAN CATATAN": "bg-amber-50 text-amber-700 border-amber-200",
-      "TIDAK SIAP JALAN": "bg-rose-50 text-rose-700 border-rose-200",
-      "BELUM DINILAI": "bg-slate-100 text-slate-600 border-slate-200",
-    };
-
-    function readinessBadge(status) {
-      return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border ' + READINESS[status] + ' whitespace-nowrap">' + status + "</span>";
+    // Status di tabel: titik + teks, warna hanya untuk kondisi yang perlu perhatian
+    const TONE = { ok: ["#16a34a", "#111827"], warn: ["#f59e0b", "#b45309"], bad: ["#dc2626", "#dc2626"], idle: ["#94a3b8", "#52607a"] };
+    const statusText = (tone, label) => `<span class="inline-flex items-center gap-1.5 text-[12.5px] font-medium whitespace-nowrap" style="color:${TONE[tone][1]}"><span class="size-1.5 rounded-full shrink-0" style="background:${TONE[tone][0]}"></span>${label}</span>`;
+    const READY_TONE = { "SIAP JALAN": ["ok", "Siap Jalan"], "SIAP DENGAN CATATAN": ["warn", "Siap dengan Catatan"], "TIDAK SIAP JALAN": ["bad", "Tidak Siap Jalan"], "BELUM DINILAI": ["idle", "Belum Dinilai"] };
+    function readinessText(status, maintenance) {
+      const [tone, label] = READY_TONE[status] || ["idle", status];
+      const maint = maintenance ? '<div class="mt-0.5 inline-flex items-center gap-1 text-[11.5px] text-[#52607a]"><i data-lucide="wrench" class="size-3"></i>Maintenance</div>' : "";
+      return statusText(tone, label) + (maint ? "<br>" + maint : "");
     }
 
-    function fmtKm(n) { return n.toLocaleString("id-ID") + " km"; }
+    const QUIET = { KEDALUWARSA: ["bad", "Kedaluwarsa"], "≤60 HARI": ["warn", "≤60 hari"], LENGKAP: ["ok", "Lengkap"], BERLAKU: ["ok", "Berlaku"], SEHAT: ["ok", "Sehat"], "TIDAK SEHAT": ["bad", "Tidak sehat"], IZIN: ["warn", "Izin"], LOLOS: ["ok", "Lolos"], CATATAN: ["warn", "Catatan"], GAGAL: ["bad", "Gagal"] };
+    const quiet = (label) => { const [tone, text] = QUIET[label] || ["idle", label]; return statusText(tone, text); };
+
+    function fmtKm(n) { return Number(n || 0).toLocaleString("id-ID") + " km"; }
 
     let selectedPlate = null;
+
+    function driverCell(v) {
+      if (!v.drivers || !v.drivers.length) {
+        return `<button type="button" onclick="event.stopPropagation(); openPlotModal('${v.plate}')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="user-plus" class="size-3"></i>Plot Driver</button>`;
+      }
+      return v.drivers.map(d => `<div class="text-[12.5px] text-[#111827] whitespace-nowrap leading-relaxed">${d}</div>`).join("");
+    }
 
     function renderFleet() {
       const body = document.getElementById("table-body");
       body.innerHTML = VEHICLES.map((v, i) => {
-        const reasonCls = v.status === "TIDAK SIAP JALAN" ? "text-rose-700" : v.status === "SIAP DENGAN CATATAN" ? "text-amber-700" : "text-[#52607a]";
         return `
-          <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" data-type="${v.type}" data-unit="${v.unit}" data-status="${v.status}" data-cat="${v.cat}" onclick="openDetailModal('${v.plate}')">
+          <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" data-type="${v.type}" data-unit="${v.unit}" data-status="${v.status}" data-maint="${v.maintenance ? '1' : '0'}" data-cat="${v.cat}" onclick="openDetailModal('${v.plate}')">
             <td class="py-3.5 pl-5 pr-2" onclick="event.stopPropagation()">
               <input type="checkbox" class="row-checkbox rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0 cursor-pointer" />
             </td>
-            <td class="py-3.5 px-3 font-mono text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
+            <td class="py-3.5 px-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
             <td class="py-3.5 px-4">
-              <div class="font-mono text-[12.5px] font-bold text-[#1a1f36]">${v.plate}</div>
-              <div class="text-[11.5px] text-[#9aa3bf]">${v.brand} ${v.model}</div>
+              <div class="tabular-nums text-[13px] font-semibold text-[#111827] whitespace-nowrap">${v.plate}</div>
+              <div class="text-[11.5px] text-[#52607a]">${v.brand} ${v.model} · ${v.year}</div>
             </td>
-            <td class="py-3.5 px-3">${catBadge(v.cat)}</td>
-            <td class="py-3.5 px-3 text-[12px] text-[#52607a]">${v.unit}${v.cat === "Melekat" ? `<div class="text-[11.5px] font-semibold text-[#c2410c]">${v.holder}</div>` : ""}</td>
-            <td class="py-3.5 px-3 font-mono text-[12px] text-[#52607a]">${fmtKm(v.odo)}</td>
-            <td class="py-3.5 px-3">${readinessBadge(v.status)}</td>
-            <td class="py-3.5 px-3 text-[11.5px] max-w-[220px] ${reasonCls}">${v.reason}</td>
+            <td class="py-3.5 px-3 text-[12.5px] text-[#4b5675]">${v.cat}</td>
+            <td class="py-3.5 px-3 text-[12px] text-[#52607a]">${v.unit}${v.cat === "Melekat" ? `<div class="text-[11.5px] font-medium text-[#111827]">${v.holder}</div>` : ""}</td>
+            <td class="py-3.5 px-3" onclick="event.stopPropagation()">${driverCell(v)}</td>
+            <td class="py-3.5 px-3 tabular-nums text-[12.5px] text-[#4b5675] whitespace-nowrap">${fmtKm(v.odo)}</td>
+            <td class="py-3.5 px-3">${readinessText(v.status, v.maintenance)}</td>
+            <td class="py-3.5 px-3 text-[12px] leading-snug text-[#4b5675] min-w-[200px] max-w-[260px]">${v.reason}</td>
             <td class="py-3.5 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
               <div class="relative inline-block text-left dropdown-parent">
-                <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
+                <button class="w-8 h-8 flex items-center justify-center rounded-md text-[#52607a] hover:bg-[#f5f6fa] hover:text-[#1a1f36] transition-colors" onclick="toggleRowMenu(event, this)">
                   <i data-lucide="more-vertical" class="size-4"></i>
                 </button>
-                <div class="hidden row-menu absolute right-0 mt-1 w-36 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
+                <div class="hidden row-menu absolute right-0 mt-1 w-40 rounded-xl bg-white border border-[#e4e8f0] shadow-lg py-1 z-20 text-xs">
                   <button onclick="openDetailModal('${v.plate}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left">
                     <i data-lucide="eye" class="size-3.5"></i> Lihat Detail
+                  </button>
+                  <button onclick="openPlotModal('${v.plate}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#2563eb] hover:bg-[#eff6ff] text-left">
+                    <i data-lucide="user-plus" class="size-3.5"></i> Plot Driver
                   </button>
                   <button onclick="openEditModal('${v.plate}')" class="w-full flex items-center gap-2 px-3 py-1.75 text-[#4b5675] hover:bg-[#f5f6fa] text-left">
                     <i data-lucide="pencil" class="size-3.5"></i> Edit
@@ -723,6 +1089,7 @@
           </tr>`;
       }).join("");
       bindCheckboxes();
+      applyFilters();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -734,6 +1101,7 @@
     function bindCheckboxes() {
       rowCheckboxes = Array.from(document.querySelectorAll(".row-checkbox"));
       rowCheckboxes.forEach(cb => cb.addEventListener("change", updateDeleteButton));
+      if (checkAll) checkAll.checked = false;
       updateDeleteButton();
     }
 
@@ -747,59 +1115,216 @@
       btnDeleteBulk.disabled = !rowCheckboxes.some(cb => cb.checked);
     }
 
-    // Modal Add / Edit
-    const formModal = document.getElementById("form-modal");
-    const modalTitle = document.getElementById("modal-title");
-    const inputPlate = document.getElementById("input-plate");
-    const inputBrand = document.getElementById("input-brand");
-    const inputModel = document.getElementById("input-model");
-    const inputType = document.getElementById("input-type");
-    const inputYear = document.getElementById("input-year");
-    const inputOdo = document.getElementById("input-odo");
-    const inputUnit = document.getElementById("input-unit");
+    // ─── Wizard Modal Add / Edit ───
+    const el = (id) => document.getElementById(id);
+    const formModal = el("form-modal");
+    const modalTitle = el("modal-title");
+    let wizardStep = 1;
+
+    function toggleHolderRequired() {
+      const isMelekat = el("input-cat").value === "Melekat";
+      el("holder-hint").textContent = isMelekat ? "(wajib untuk Melekat)" : "(opsional untuk Pool)";
+    }
+
+    function renderWizardDrivers(selectedList = []) {
+      const set = new Set(selectedList);
+      el("wizard-driver-list").innerHTML = DRIVERS_MASTER.map(d => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-white border border-[#e4e8f0] hover:border-[#2563eb] cursor-pointer text-xs">
+          <input type="checkbox" name="wiz-driver" value="${d.name}" ${set.has(d.name) ? "checked" : ""} class="mt-0.5 rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0" />
+          <span class="min-w-0">
+            <span class="block font-semibold text-[#111827] truncate">${d.name}</span>
+            <span class="block text-[10.5px] text-[#52607a]">${d.sims.join(", ")} · ${d.simState}</span>
+          </span>
+        </label>`).join("");
+    }
+
+    function goWizardStep(step) {
+      if (step > wizardStep && !validateWizardStep(wizardStep)) return;
+      closeTypeDropdown();
+      wizardStep = step;
+      el("wizard-error").classList.add("hidden");
+      [1, 2, 3].forEach(s => {
+        el("wizard-step-" + s).classList.toggle("hidden", s !== step);
+        const dot = el("step-dot-" + s);
+        const lbl = el("step-lbl-" + s);
+        const active = s === step;
+        const done = s < step;
+        dot.className = "size-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 " +
+          (active ? "bg-[#2563eb] text-white" : done ? "bg-emerald-600 text-white" : "bg-[#e4e8f0] text-[#52607a]");
+        dot.innerHTML = done ? '<i data-lucide="check" class="size-3.5"></i>' : String(s);
+        lbl.className = "block font-bold truncate " + (active ? "text-[#2563eb]" : done ? "text-emerald-700" : "text-[#52607a]");
+      });
+      el("btn-wiz-prev").classList.toggle("hidden", step === 1);
+      el("btn-wiz-next").classList.toggle("hidden", step === 3);
+      el("btn-wiz-save").classList.toggle("hidden", step !== 3);
+      lucide.createIcons();
+    }
+
+    function validateWizardStep(step) {
+      const err = el("wizard-error");
+      if (step === 1) {
+        if (!el("input-plate").value.trim() || !el("input-type").value.trim() || !el("input-brand").value.trim() || !el("input-model").value.trim() || !el("input-year").value) {
+          err.textContent = "Lengkapi Plat Nomor, Tipe Mobil Dinas, Brand, Model, dan Tahun Kendaraan terlebih dahulu.";
+          err.classList.remove("hidden");
+          return false;
+        }
+      }
+      if (step === 2 && el("input-cat").value === "Melekat" && !el("input-holder").value.trim()) {
+        err.textContent = "Untuk kategori Melekat, isi nama Pemegang jabatan terlebih dahulu.";
+        err.classList.remove("hidden");
+        return false;
+      }
+      err.classList.add("hidden");
+      return true;
+    }
+
+    function nextWizardStep() { if (validateWizardStep(wizardStep)) goWizardStep(Math.min(3, wizardStep + 1)); }
+    function prevWizardStep() { goWizardStep(Math.max(1, wizardStep - 1)); }
 
     function openAddModal() {
       modalTitle.innerText = "Tambah Mobil Dinas";
+      el("modal-subtitle").innerText = "Wizard pendaftaran armada baru (3 langkah)";
       selectedPlate = null;
-      inputPlate.value = "";
-      inputBrand.value = "";
-      inputModel.value = "";
-      inputType.value = "Bus";
-      inputYear.value = "2023";
-      inputOdo.value = "0";
-      inputUnit.value = "Pool Kantor Pusat";
+      el("input-plate").value = "";
+      selectFleetType(FLEET_TYPES[0]);
+      el("input-brand").value = "";
+      el("input-model").value = "";
+      el("input-year").value = "2024";
+      el("input-odo").value = "0";
+      el("input-cat").value = "Pool";
+      el("input-unit").value = "Pool Kantor Pusat";
+      el("input-holder").value = "";
+      el("input-vin").value = "";
+      el("input-engine").value = "";
+      el("input-fuel").value = "Solar";
+      el("input-note").value = "";
+      el("input-doc-kir").value = "2027-06-30";
+      el("input-doc-stnk").value = "2027-09-01";
+      el("input-doc-pajak").value = "2027-03-20";
+      el("input-doc-asuransi").value = "2027-07-15";
+      toggleHolderRequired();
+      renderWizardDrivers([]);
+      wizardStep = 1;
+      goWizardStep(1);
       formModal.classList.remove("hidden");
-      if (window.lucide) lucide.createIcons();
     }
 
     function openEditModal(plate) {
       const v = VEHICLES.find(x => x.plate === plate);
       if (!v) return;
       modalTitle.innerText = "Edit Data Mobil Dinas";
+      el("modal-subtitle").innerText = "Perbarui identitas, teknis, dokumen, dan plotting armada " + v.plate;
       selectedPlate = plate;
-      inputPlate.value = v.plate;
-      inputBrand.value = v.brand;
-      inputModel.value = v.model;
-      inputType.value = v.type;
-      inputYear.value = v.year;
-      inputOdo.value = v.odo;
-      inputUnit.value = v.unit;
+      el("input-plate").value = v.plate;
+      selectFleetType(v.type);
+      el("input-brand").value = v.brand;
+      el("input-model").value = v.model;
+      el("input-year").value = v.year;
+      el("input-odo").value = v.odo;
+      el("input-cat").value = v.cat;
+      el("input-unit").value = v.unit;
+      el("input-holder").value = v.cat === "Melekat" ? v.holder : "";
+      el("input-vin").value = v.vin;
+      el("input-engine").value = v.engine;
+      el("input-fuel").value = v.fuel;
+      el("input-note").value = v.reason;
+      el("input-doc-kir").value = v.docs?.KIR || "2027-05-10";
+      el("input-doc-stnk").value = v.docs?.STNK || "2027-09-01";
+      el("input-doc-pajak").value = v.docs?.["Pajak Tahunan"] || "2027-03-20";
+      el("input-doc-asuransi").value = v.docs?.Asuransi || "2027-07-15";
+      toggleHolderRequired();
+      renderWizardDrivers(v.drivers || []);
+      wizardStep = 1;
+      goWizardStep(1);
       formModal.classList.remove("hidden");
     }
 
     function closeFormModal() {
+      closeTypeDropdown();
       formModal.classList.add("hidden");
     }
 
     function handleFormSubmit(e) {
       e.preventDefault();
-      alert('Data mobil dinas "' + inputPlate.value + '" berhasil disimpan.');
+      const plate = el("input-plate").value.trim().toUpperCase();
+      const cat = el("input-cat").value;
+      const drivers = Array.from(document.querySelectorAll('input[name="wiz-driver"]:checked')).map(c => c.value);
+      const docs = {
+        KIR: el("input-doc-kir").value || "2027-05-10",
+        STNK: el("input-doc-stnk").value || "2027-09-01",
+        "Pajak Tahunan": el("input-doc-pajak").value || "2027-03-20",
+        Asuransi: el("input-doc-asuransi").value || "2027-07-15",
+      };
+      const payload = {
+        plate,
+        type: el("input-type").value,
+        brand: el("input-brand").value.trim(),
+        model: el("input-model").value.trim(),
+        year: Number(el("input-year").value) || 2024,
+        odo: Number(el("input-odo").value) || 0,
+        cat,
+        unit: el("input-unit").value,
+        holder: cat === "Melekat" ? (el("input-holder").value.trim() || "Pejabat") : "Bergantian (Pool)",
+        vin: el("input-vin").value.trim() || "MHF000NEW000001",
+        engine: el("input-engine").value.trim() || "-",
+        fuel: el("input-fuel").value,
+        reason: el("input-note").value.trim() || "Semua dimensi normal.",
+        docs,
+        drivers,
+      };
+      if (selectedPlate) {
+        const idx = VEHICLES.findIndex(x => x.plate === selectedPlate);
+        if (idx > -1) Object.assign(VEHICLES[idx], payload);
+        toast('Data mobil dinas "' + plate + '" berhasil diperbarui.');
+        if (currentDetail === selectedPlate) openDetailModal(plate);
+      } else {
+        VEHICLES.unshift({ ...payload, status: "BELUM DINILAI", maintenance: false });
+        toast('Mobil dinas "' + plate + '" berhasil ditambahkan.');
+      }
       closeFormModal();
+      renderFleet();
+    }
+
+    // ─── Modal Plotting Driver ke Armada ───
+    let plottingPlate = null;
+    function openPlotModal(plate) {
+      const v = VEHICLES.find(x => x.plate === plate);
+      if (!v) return;
+      plottingPlate = plate;
+      el("plot-sub").textContent = `${v.plate} · ${v.brand} ${v.model} (${v.cat} · ${v.unit})`;
+      el("plot-hint").innerHTML = `Tipe <strong>${v.type}</strong> disarankan menggunakan <strong>${REQUIRED_SIM[v.type] || "SIM A"}</strong>. ${v.cat === "Melekat" ? "Kategori Melekat disarankan 1 driver tetap." : "Kategori Pool dapat di-plot lebih dari 1 driver bergantian."}`;
+      const selected = new Set(v.drivers || []);
+      el("plot-list").innerHTML = DRIVERS_MASTER.map(d => {
+        return `
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-[#e4e8f0] hover:border-[#2563eb] cursor-pointer">
+          <span class="flex items-center gap-3 min-w-0">
+            <input type="checkbox" name="plot-driver" value="${d.name}" ${selected.has(d.name) ? "checked" : ""} class="rounded border-[#d0d6e8] text-[#2563eb] focus:ring-0" />
+            <span class="min-w-0">
+              <span class="block text-[13px] font-semibold text-[#111827] truncate">${d.name}</span>
+              <span class="block text-[11px] text-[#52607a]">${d.sims.join(", ")} · ${d.unit}</span>
+            </span>
+          </span>
+          <span class="shrink-0">${quiet(d.simState)}</span>
+        </label>`;
+      }).join("");
+      el("plot-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+    function closePlotModal() { el("plot-modal").classList.add("hidden"); }
+    function savePlotDrivers() {
+      const v = VEHICLES.find(x => x.plate === plottingPlate);
+      if (!v) return;
+      v.drivers = Array.from(document.querySelectorAll('input[name="plot-driver"]:checked')).map(c => c.value);
+      closePlotModal();
+      renderFleet();
+      if (!el("detail-view").classList.contains("hidden") && currentDetail === v.plate) {
+        openDetailModal(v.plate);
+      }
+      toast(`Plotting driver untuk ${v.plate} disimpan (${v.drivers.length} driver).`);
     }
 
     // ─── Detail (halaman) ───
     const PAGE_SIZE = 10;
-    const el = (id) => document.getElementById(id);
     const listView = el("list-view");
     const detailView = el("detail-view");
     const crumbFleet = el("crumb-fleet");
@@ -821,23 +1346,26 @@
       const set = (id, text) => (el(id).innerText = text);
       set("detail-plate", v.plate);
       set("detail-subtitle", v.brand + " " + v.model);
-      el("detail-badge").innerHTML = readinessBadge(v.status);
+      el("detail-badge").innerHTML = readinessText(v.status, v.maintenance);
       set("detail-unit", v.unit);
       set("detail-odo", fmtKm(v.odo));
       set("detail-type", v.type + " · " + v.year);
       set("detail-reason", v.reason);
-      el("detail-reason-box").className = "rounded-[10px] border px-4 py-3 mb-5 " + REASON_TONE[v.status][0];
-      el("detail-reason-title").className = "text-[10.5px] font-bold uppercase tracking-wide " + REASON_TONE[v.status][1];
-      el("detail-cat").innerHTML = catBadge(v.cat);
+      el("detail-reason-box").className = "rounded-xl border px-4 py-3 mb-5 " + REASON_TONE[v.status][0];
+      el("detail-reason-title").className = "text-[12.5px] font-semibold " + REASON_TONE[v.status][1];
+      el("detail-cat").textContent = v.cat;
       set("detail-holder", v.holder);
       set("detail-vin", v.vin);
       set("detail-engine", v.engine + " · " + v.fuel);
+      el("detail-drivers").innerHTML = (v.drivers && v.drivers.length)
+        ? v.drivers.map(d => `<span class="text-[13px] font-medium text-[#111827]">${d}</span>`).join('<span class="text-[#9aa3bf]">·</span>')
+        : '<span class="text-xs text-[#52607a]">Belum ada driver terplot</span>';
       const gps = el("detail-gps");
       gps.innerText = v.cat === "Melekat" ? "Tidak dilacak" : "Online";
       gps.className = "mt-1 text-[13px] font-semibold " + (v.cat === "Melekat" ? "text-[#9aa3bf]" : "text-[#16a34a]");
 
       page.usage = page.service = 1;
-      renderDocs(v); renderUsage(); renderService();
+      renderDocs(v); renderUsage(); renderService(); renderPlotting(v);
       showDetailTab("docs");
 
       listView.classList.add("hidden");
@@ -865,7 +1393,7 @@
 
     function showDetailTab(name) {
       detailTab = name;
-      ["docs", "usage", "service"].forEach(t => {
+      ["docs", "usage", "service", "plotting"].forEach(t => {
         const active = t === name;
         el("dpanel-" + t).classList.toggle("hidden", !active);
         const b = el("dtab-" + t);
@@ -884,10 +1412,23 @@
         const info = docInfo(iso);
         return `<tr>
           <td class="px-4 py-3 font-semibold text-[#1a1f36]">${name}</td>
-          <td class="px-4 py-3 font-mono text-[#52607a]">${fmtD(iso)}</td>
-          <td class="px-4 py-3 text-right"><span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold border ${info.cls}">${info.label}</span></td>
+          <td class="px-4 py-3 tabular-nums text-[#52607a]">${fmtD(iso)}</td>
+          <td class="px-4 py-3 text-right">${quiet(info.label)}</td>
         </tr>`;
       }).join("");
+    }
+
+    function renderPlotting(v) {
+      const list = (v.drivers || []).map(name => DRIVERS_MASTER.find(d => d.name === name) || { name, sims: ["-"], simState: "BERLAKU", health: "SEHAT" });
+      el("dcount-plotting").innerText = list.length;
+      el("detail-plotting").innerHTML = list.length ? list.map((d, idx) => {
+        return `<tr>
+          <td class="px-4 py-3 font-semibold text-[#1a1f36]">${d.name}<div class="text-[11px] font-mono text-[#52607a]">${d.id || "DRV"}</div></td>
+          <td class="px-4 py-3"><span class="font-semibold text-[#1a1f36]">${d.sims.join(", ")}</span> <span class="ml-2">${quiet(d.simState)}</span></td>
+          <td class="px-4 py-3">${quiet(d.health)}</td>
+          <td class="px-4 py-3 text-right text-xs text-[#52607a]">${v.cat === "Melekat" ? "Driver Tetap" : idx === 0 ? "Driver Utama (Pool)" : "Driver Cadangan"}</td>
+        </tr>`;
+      }).join("") : '<tr><td colspan="4" class="px-4 py-8 text-center text-[#52607a]">Belum ada driver yang di-plot ke armada ini.</td></tr>';
     }
 
     // Potong daftar per halaman dan gambar tombol Sebelumnya / Selanjutnya
@@ -912,21 +1453,21 @@
       const v = VEHICLES.find(x => x.plate === currentDetail);
       const rows = paginate("usage", USAGE[v.plate] || []);
       el("detail-usage").innerHTML = rows.length ? rows.map(([d, drv, dest, ks, ke, pre, post, find]) => `<tr>
-          <td class="px-4 py-3"><div class="font-mono text-[#52607a]">${fmtD(d)}</div><div class="font-semibold text-[#1a1f36]">${drv}</div></td>
-          <td class="px-4 py-3"><div class="text-[#52607a]">${dest}</div><div class="font-mono text-[11px] text-[#9aa3bf]">${ks.toLocaleString("id-ID")} – ${ke.toLocaleString("id-ID")} km</div></td>
+          <td class="px-4 py-3"><div class="tabular-nums text-[#52607a]">${fmtD(d)}</div><div class="font-semibold text-[#1a1f36]">${drv}</div></td>
+          <td class="px-4 py-3"><div class="text-[#52607a]">${dest}</div><div class="tabular-nums text-[11px] text-[#52607a]">${ks.toLocaleString("id-ID")} – ${ke.toLocaleString("id-ID")} km</div></td>
           <td class="px-4 py-3 whitespace-nowrap">${chk(pre)} ${chk(post)}</td>
-          <td class="px-4 py-3 ${find === "-" ? "text-[#9aa3bf]" : "font-semibold text-amber-700"}">${find === "-" ? "—" : find}</td>
-        </tr>`).join("") : `<tr><td colspan="4" class="px-4 py-8 text-center text-[#9aa3bf]">${v.cat === "Melekat" ? "Kendaraan Melekat tidak masuk alur pra/pasca-trip. Riwayat dari inspeksi aset berkala." : "Belum ada perjalanan tercatat."}</td></tr>`;
+          <td class="px-4 py-3 ${find === "-" ? "text-[#52607a]" : "font-semibold text-amber-700"}">${find === "-" ? "—" : find}</td>
+        </tr>`).join("") : `<tr><td colspan="4" class="px-4 py-8 text-center text-[#52607a]">${v.cat === "Melekat" ? "Kendaraan Melekat tidak masuk alur pra/pasca-trip. Riwayat dari inspeksi aset berkala." : "Belum ada perjalanan tercatat."}</td></tr>`;
     }
 
     function renderService() {
       const rows = paginate("service", SERVICE_LOG[currentDetail] || []);
       el("detail-service").innerHTML = rows.length ? rows.map(([d, t, odo, cost]) => `<tr>
-          <td class="px-4 py-3 font-mono text-[#52607a]">${fmtD(d)}</td>
+          <td class="px-4 py-3 tabular-nums text-[#52607a]">${fmtD(d)}</td>
           <td class="px-4 py-3 font-semibold text-[#1a1f36]">${t}</td>
-          <td class="px-4 py-3 font-mono text-[#52607a]">${fmtKm(odo)}</td>
-          <td class="px-4 py-3 text-right font-mono text-[#1a1f36]">Rp ${cost.toLocaleString("id-ID")}</td>
-        </tr>`).join("") : '<tr><td colspan="4" class="px-4 py-8 text-center text-[#9aa3bf]">Belum ada catatan perawatan.</td></tr>';
+          <td class="px-4 py-3 tabular-nums text-[#52607a]">${fmtKm(odo)}</td>
+          <td class="px-4 py-3 text-right tabular-nums text-[#1a1f36]">Rp ${cost.toLocaleString("id-ID")}</td>
+        </tr>`).join("") : '<tr><td colspan="4" class="px-4 py-8 text-center text-[#52607a]">Belum ada catatan perawatan.</td></tr>';
     }
 
 // Delete Modal
@@ -939,8 +1480,14 @@
       deleteModal.classList.add("hidden");
     }
     function confirmDelete() {
-      alert("Data mobil dinas berhasil dihapus. Catatan historis tetap tersimpan untuk audit.");
+      if (selectedPlate) {
+        const idx = VEHICLES.findIndex(v => v.plate === selectedPlate);
+        if (idx > -1) VEHICLES.splice(idx, 1);
+        if (currentDetail === selectedPlate) closeDetailModal();
+      }
       closeDeleteModal();
+      renderFleet();
+      toast("Data mobil dinas berhasil dihapus. Catatan historis tetap tersimpan untuk audit.");
     }
 
     // Search & Filter
@@ -956,14 +1503,19 @@
       const u = filterUnit.value;
       const st = filterStatus.value;
       const c = filterCat.value;
+      let visible = 0;
       document.querySelectorAll("#table-body tr").forEach(r => {
         const matchSearch = !q || r.innerText.toLowerCase().includes(q);
         const matchType = !t || r.dataset.type === t;
         const matchUnit = !u || r.dataset.unit === u;
-        const matchStatus = !st || r.dataset.status === st;
+        const matchStatus = !st || (st === "MAINTENANCE" ? r.dataset.maint === "1" : r.dataset.status === st);
         const matchCat = !c || r.dataset.cat === c;
-        r.style.display = (matchSearch && matchType && matchUnit && matchStatus && matchCat) ? "" : "none";
+        const ok = matchSearch && matchType && matchUnit && matchStatus && matchCat;
+        r.style.display = ok ? "" : "none";
+        if (ok) visible++;
       });
+      const info = el("fleet-count-info");
+      if (info) info.innerHTML = `Menampilkan <span class="font-semibold text-[#1a1f36]">${visible}</span> dari <span class="font-semibold text-[#1a1f36]">${VEHICLES.length}</span> mobil dinas`;
     }
 
     searchInput?.addEventListener("input", applyFilters);
@@ -972,6 +1524,8 @@
     filterStatus?.addEventListener("change", applyFilters);
     filterCat?.addEventListener("change", applyFilters);
 
+    syncFilterTypeOptions();
+    renderTypeDropdownOptions();
     renderFleet();
   </script>
 </body>

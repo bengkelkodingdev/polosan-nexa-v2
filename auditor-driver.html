@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Driver - Auditor FleetTrack Nexa v2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: { spacing: { '1.25': '0.3125rem', '1.75': '0.4375rem', '3.25': '0.8125rem', '4.5': '1.125rem', '5.5': '1.375rem', '7.5': '1.875rem', '8.5': '2.125rem' },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+  </style>
+</head>
+<body class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans">
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden transition-opacity duration-300"></div>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#222845] text-slate-300 flex flex-col transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+      <!-- Logo -->
+      <div class="h-14 px-4 flex items-center gap-2.5">
+        <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+          <img src="assets/nexa-logo.png" alt="Nexa" class="h-9 object-contain" onerror="this.src='https://placehold.co/72x22/222845/ffffff?text=NEXA'">
+          <span class="text-[9px] font-bold uppercase tracking-[2px] text-white/40 whitespace-nowrap">Fleet Management</span>
+        </a>
+        <button id="sidebar-close-btn" class="ml-auto lg:hidden text-white/50 hover:text-white p-1">
+          <i data-lucide="x" class="size-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Menu (Auditor structure) -->
+      <div class="flex-1 overflow-y-auto pl-0 pr-3 py-3 space-y-3 text-xs font-medium">
+        <div>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Ringkasan</p>
+          <div class="space-y-1.5">
+            <a href="auditor.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="layout-grid" class="size-4 shrink-0"></i>
+              <span>Dashboard</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Audit Operasional</p>
+          <div class="space-y-1.5">
+            <a href="auditor-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20" aria-current="page">
+              <i data-lucide="user-round-x" class="size-4 shrink-0 text-white"></i>
+              <span>Audit Driver</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-white text-[#FF8A0D]">7</span>
+            </a>
+            <a href="auditor-vehicle.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="car-front" class="size-4 shrink-0"></i>
+              <span>Audit Kendaraan</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Aturan &amp; Laporan</p>
+          <div class="space-y-1.5">
+            <a href="auditor-rules.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="sliders-horizontal" class="size-4 shrink-0"></i>
+              <span>Aturan Risiko</span>
+            </a>
+            <a href="auditor-reports.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="file-text" class="size-4 shrink-0"></i>
+              <span>Laporan</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar User Footer -->
+      <div class="p-2.5 pt-0 border-t border-white/5">
+        <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/8">
+          <div class="flex size-8 shrink-0 items-center justify-center rounded-full bg-rose-600 font-bold text-white text-xs select-none shadow-xs">AU</div>
+          <div class="flex flex-col leading-tight min-w-0 flex-1">
+            <span class="text-sm font-bold text-white/90 truncate">Auditor Internal</span>
+            <span class="text-[11px] text-white/50 truncate">auditor@nexa.id</span>
+          </div>
+          <a href="index.html" title="Kembali ke Beranda" class="size-7 flex items-center justify-center text-white/40 hover:bg-red-500 hover:text-white rounded-md transition-colors">
+            <i data-lucide="log-out" class="size-4"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+  <!-- ─── MAIN CONTENT WRAPPER ─── -->
+  <div class="flex-1 flex flex-col min-w-0 lg:pl-64 transition-all duration-300">
+    
+    <!-- Top Site Header -->
+    <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center px-4 lg:px-7 bg-white border-b border-[#e4e8f0] justify-between">
+      <!-- Left: Toggle & Breadcrumb -->
+      <div class="flex items-center gap-0 min-w-0 flex-1">
+        <button id="sidebar-toggle-btn" class="size-8.5 rounded-md border border-[#e4e8f0] bg-white flex items-center justify-center text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-colors mr-3.5 shrink-0">
+          <i data-lucide="panel-left" class="size-4"></i>
+        </button>
+
+        <div class="w-px h-5 bg-[#e4e8f0] mr-3.5 shrink-0"></div>
+
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden">
+          <a href="index.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">FleetTrack</a>
+          <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
+          <span class="text-[#9aa3bf]">Auditor</span>
+          <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
+          <span class="font-bold text-[#111827]">Audit Driver</span>
+        </nav>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 shrink-0 pl-2">
+        <button class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
+          <i data-lucide="bell" class="size-4"></i>
+          <span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
+        </button>
+
+        <button title="Pengaturan" class="flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
+          <i data-lucide="settings" class="size-4"></i>
+        </button>
+
+        <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
+
+        <!-- Role Switcher & Profile Dropdown -->
+        <div class="relative">
+          <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
+            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#1e2340] to-[#dc2626] text-[11px] font-black text-white">
+              AU
+            </div>
+            <div class="hidden sm:flex flex-col text-left leading-tight">
+              <span class="text-[12.5px] font-bold text-[#111827]">Auditor Internal</span>
+              <span class="text-[10.5px] text-[#9aa3bf]">Auditor</span>
+            </div>
+            <i data-lucide="chevron-down" class="size-3.5 text-[#9aa3bf] ml-0.5"></i>
+          </button>
+
+          <!-- Dropdown Popover -->
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+            <div class="px-4 py-2 border-b border-gray-100">
+              <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
+              <p class="font-bold text-[#111827] truncate">auditor@nexa.id</p>
+            </div>
+            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+              Beralih Tampilan Role:
+            </div>
+            <a href="superadmin.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50">
+              <span>Super Admin</span>
+            </a>
+            <a href="executive.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50">
+              <span>Executive</span>
+            </a>
+            <a href="admin.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50">
+              <span>Admin</span>
+            </a>
+            <a href="manager.html" class="flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-gray-50">
+              <span>Manager</span>
+            </a>
+            <a href="auditor.html" class="flex items-center justify-between px-4 py-2 text-blue-600 font-bold bg-blue-50/60">
+              <span>Auditor</span>
+              <i data-lucide="check" class="size-3.5 text-blue-600"></i>
+            </a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="index.html" class="flex items-center gap-2 px-4 py-2 text-gray-600 hover:bg-gray-50">
+              <i data-lucide="home" class="size-3.5"></i>
+              <span>Kembali ke Beranda</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
+
+      <div id="view-list">
+      <div class="flex items-start justify-between gap-3 mb-5.5">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Audit Driver</h1>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">Pelanggaran perilaku mengemudi selama perjalanan. Kasus dibuat otomatis oleh aturan risiko — Auditor membuktikan dan memutuskan.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
+        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Kebut-kebutan</p>
+              <i data-lucide="gauge" class="size-4 text-[#dc2626]"></i>
+            </div>
+            <div class="mt-3 flex items-end gap-2">
+              <p class="text-4xl font-extrabold tracking-tight text-[#111827]">3</p>
+            </div>
+            <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">18</b> kejadian 30 hari</p>
+          </div>
+        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Idle Tidak Wajar</p>
+              <i data-lucide="timer" class="size-4 text-[#f97316]"></i>
+            </div>
+            <div class="mt-3 flex items-end gap-2">
+              <p class="text-4xl font-extrabold tracking-tight text-[#111827]">1</p>
+            </div>
+            <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">11</b> kejadian 30 hari</p>
+          </div>
+        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Jam Mengemudi</p>
+              <i data-lucide="clock-alert" class="size-4 text-[#7c3aed]"></i>
+            </div>
+            <div class="mt-3 flex items-end gap-2">
+              <p class="text-4xl font-extrabold tracking-tight text-[#111827]">1</p>
+            </div>
+            <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">4</b> kejadian 30 hari</p>
+          </div>
+        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Tanpa Fit-to-Drive</p>
+              <i data-lucide="user-round-x" class="size-4 text-[#111827]"></i>
+            </div>
+            <div class="mt-3 flex items-end gap-2">
+              <p class="text-4xl font-extrabold tracking-tight text-[#111827]">1</p>
+            </div>
+            <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">1</b> kejadian 30 hari</p>
+          </div>
+      </div>
+      <div class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs">
+        <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-wrap items-center gap-2.5"><div class="relative flex-1 min-w-[240px] max-w-sm"><i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9aa3bf]"></i><input type="text" placeholder="Cari nama driver, plat, atau nomor kasus..." class="w-full h-9 pl-9 pr-3 text-[13px] bg-white border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] placeholder-[#9aa3bf] focus:outline-none focus:border-[#2563eb] transition-colors"></div><select class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]"><option>Semua Jenis</option></select><select class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]"><option>Semua Status</option></select><select class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]"><option>Semua Pool</option></select></div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead><tr><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">No. Kasus</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Driver / Kendaraan</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Jenis Pelanggaran</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Bukti Utama</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Severity</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Waktu</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Status</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Aksi</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0142</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Rudi Hartono</div><div class="text-[11px] text-[#9aa3bf]">B 1234 XY · Bus</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Kebut-kebutan</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">92 km/jam di zona sekolah (batas 40)</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">HIGH</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">30/11 07.48</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-blue-50 text-blue-700 border-blue-200">Baru</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openDetail()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="search" class="size-3.5"></i>Audit</button></td></tr>
+              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0141</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Dedi Wahyu</div><div class="text-[11px] text-[#9aa3bf]">B 9014 PQR · Mobil</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Tanpa fit-to-drive</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">Kendaraan bergerak, driver "Tidak Siap Bertugas"</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-600 text-white border-rose-600">CRITICAL</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">30/11 06.55</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-blue-50 text-blue-700 border-blue-200">Baru</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openDetail()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="search" class="size-3.5"></i>Audit</button></td></tr>
+              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0140</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Slamet Riyadi</div><div class="text-[11px] text-[#9aa3bf]">B 4470 UVW · Bus</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Melebihi jam mengemudi</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">5j 20m tanpa istirahat (batas 4j)</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">HIGH</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">29/11 16.05</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-violet-50 text-violet-700 border-violet-200">Investigasi</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openDetail()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="search" class="size-3.5"></i>Audit</button></td></tr>
+              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0139</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Agus Setiawan</div><div class="text-[11px] text-[#9aa3bf]">B 8812 FAD · Hiace</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Idle tidak wajar</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">Idle 48 mnt di luar titik tugas</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">MEDIUM</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">29/11 13.22</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-blue-50 text-blue-700 border-blue-200">Baru</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openDetail()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="search" class="size-3.5"></i>Audit</button></td></tr>
+              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0138</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Wahyu Saputra</div><div class="text-[11px] text-[#9aa3bf]">B 5521 NNO · Hiace</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Rem mendadak berulang</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">6× &gt; 0,45 g dalam 1 trip</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">MEDIUM</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">29/11 10.31</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">Klarifikasi</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openDetail()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="search" class="size-3.5"></i>Audit</button></td></tr>
+              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0137</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Rudi Hartono</div><div class="text-[11px] text-[#9aa3bf]">B 1234 XY · Bus</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Kebut-kebutan</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">108 km/jam di tol (batas 80)</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">HIGH</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">28/11 15.10</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-violet-50 text-violet-700 border-violet-200">Investigasi</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openDetail()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="search" class="size-3.5"></i>Audit</button></td></tr>
+              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0136</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Fajar Nugroho</div><div class="text-[11px] text-[#9aa3bf]">B 3307 KLM · Mobil</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Pemakaian di luar penugasan</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">Bergerak 19.40–21.05 tanpa jadwal</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">MEDIUM</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">27/11 19.40</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-blue-50 text-blue-700 border-blue-200">Baru</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openDetail()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="search" class="size-3.5"></i>Audit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4.5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center justify-between text-[11.5px] text-[#9aa3bf]">
+          <span>Menampilkan 7 kasus terbuka</span>
+          <div class="flex items-center gap-1">
+            <button class="h-8 px-3 rounded-[7px] border border-[#e4e8f0] bg-white text-[12.5px] text-[#4b5675] opacity-40" disabled>Prev</button>
+            <button class="h-8 min-w-8 px-3 rounded-[7px] bg-[#2563eb] text-white text-[12.5px] font-semibold">1</button>
+            <button class="h-8 px-3 rounded-[7px] border border-[#e4e8f0] bg-white text-[12.5px] text-[#4b5675]">Next</button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- DETAIL KASUS DRIVER -->
+      <div id="view-detail" class="hidden">
+        <button onclick="closeDetail()" class="mb-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="arrow-left" class="size-3.5"></i>Kembali ke Audit Driver</button><div class="mb-3.5 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[12px] text-amber-800"><i data-lucide="info" class="size-4 shrink-0 mt-px"></i><span>Prototype: semua tombol Audit membuka contoh kasus yang sama (DRV-2026-0142).</span></div>
+      <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[.5px] text-[#9aa3bf]">DRV-2026-0142 · Audit Driver</p>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#111827] mt-0.5">Kebut-kebutan di Zona Sekolah</h1>
+            <p class="text-[13px] text-gray-500 mt-1">Rudi Hartono · Bus B 1234 XY · Pool Bus Antar-Jemput</p>
+          </div>
+          <div class="sm:text-right"><div class="flex gap-1.5 sm:justify-end"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">HIGH</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-blue-50 text-blue-700 border-blue-200">Baru</span></div><p class="text-[12px] text-[#9aa3bf] mt-1.5">Riwayat 30 hari: <b class="text-rose-600">3 pelanggaran kecepatan</b></p></div>
+        </div>
+      </div>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+          <div class="lg:col-span-3 flex flex-col gap-4">
+          <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs ">
+            <h2 class="text-[14px] font-bold text-[#111827]">Bukti Telemetri</h2><p class="text-[12px] text-[#9aa3bf] mt-0.5">Dari GPS dan sensor kecepatan</p>
+            <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5"><div class="rounded-lg border border-rose-200 bg-rose-50 p-3"><p class="text-[10.5px] font-bold uppercase tracking-[.5px] text-[#9aa3bf]">Kecepatan Puncak</p><p class="text-[18px] font-extrabold text-rose-600 mt-0.5">92 km/jam</p><p class="text-[11px] text-[#9aa3bf]">batas zona 40 km/jam</p></div><div class="rounded-lg border border-rose-200 bg-rose-50 p-3"><p class="text-[10.5px] font-bold uppercase tracking-[.5px] text-[#9aa3bf]">Durasi di Atas Batas</p><p class="text-[18px] font-extrabold text-rose-600 mt-0.5">2 mnt 40 dtk</p><p class="text-[11px] text-[#9aa3bf]">toleransi 30 detik</p></div><div class="rounded-lg border border-[#e4e8f0] bg-white p-3"><p class="text-[10.5px] font-bold uppercase tracking-[.5px] text-[#9aa3bf]">Zona</p><p class="text-[18px] font-extrabold text-[#111827] mt-0.5">Zona Sekolah</p><p class="text-[11px] text-[#9aa3bf]">Jl. Imam Bonjol · jam masuk</p></div></div><div class="mt-3 h-36 rounded-lg border border-dashed border-[#d0d6e8] bg-[#f8f9fc] flex items-center justify-center text-center text-[11.5px] text-[#9aa3bf] px-3">Grafik kecepatan vs batas zona (07.44–07.52)</div>
+          </div>
+          <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs ">
+            <h2 class="text-[14px] font-bold text-[#111827]">Lokasi &amp; Rute</h2>
+            <div class="mt-3 h-48 rounded-lg border border-dashed border-[#d0d6e8] bg-[#f8f9fc] flex items-center justify-center text-center text-[11.5px] text-[#9aa3bf] px-3">Peta rute — segmen merah = di atas batas kecepatan</div>
+          </div>
+          </div>
+          <div class="lg:col-span-2 flex flex-col gap-4">
+          <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs ">
+            <h2 class="text-[14px] font-bold text-[#111827]">Konteks Perjalanan</h2>
+            <div class="mt-3 divide-y divide-[#f1f3f9]"><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Penugasan</span><span class="font-semibold text-[#111827] text-right">Antar-jemput pegawai, Rute B</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Fit-to-drive hari ini</span><span class="font-semibold text-[#111827] text-right"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">SIAP BERTUGAS</span></span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Jam mengemudi saat kejadian</span><span class="font-semibold text-[#111827] text-right">1j 05m</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Skor risiko driver (30 hari)</span><span class="font-semibold text-[#111827] text-right"><span class="text-rose-600">68 · Berisiko</span></span></div></div>
+          </div>
+          <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs ">
+            <h2 class="text-[14px] font-bold text-[#111827]">Riwayat Kasus</h2>
+            <div class="mt-3 border-l-2 border-[#e4e8f0] ml-1 pl-4 space-y-2.5"><div class="relative text-[12.5px] text-[#4b5675]"><span class="absolute -left-[22px] top-1.5 size-2.5 rounded-full ring-2 ring-white" style="background:#2563eb"></span>Kasus dibuat oleh aturan <b>Kebut-kebutan</b> · 07.52</div></div>
+          </div>
+          <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs ">
+            <h2 class="text-[14px] font-bold text-[#111827]">Keputusan Auditor</h2>
+            <textarea class="mt-3 w-full h-20 px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-[7px] placeholder:text-[#9aa3bf] focus:outline-none focus:border-[#2563eb]" placeholder="Catatan investigasi..."></textarea>
+            <div class="mt-2.5 flex flex-wrap gap-2"><button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100">Minta Klarifikasi Driver</button><button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-white border-[#d0d6e8] text-[#111827] hover:border-[#2563eb]">Tandai Positif Palsu</button><button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-rose-600 border-rose-600 text-white hover:bg-rose-700">Konfirmasi Pelanggaran</button></div><p class="text-[11px] text-[#9aa3bf] mt-2">Pelanggaran terkonfirmasi menambah skor risiko driver dan diteruskan ke Manajer Operasional untuk pembinaan (alur tindak lanjut belum final).</p>
+          </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Sidebar Mobile Toggle
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    const toggleBtn = document.getElementById('sidebar-toggle-btn');
+    const closeBtn = document.getElementById('sidebar-close-btn');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      sidebarBackdrop.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      sidebarBackdrop.classList.add('hidden');
+    }
+
+    toggleBtn?.addEventListener('click', () => {
+      if (sidebar.classList.contains('-translate-x-full')) {
+        openSidebar();
+      } else {
+        closeSidebar();
+      }
+    });
+
+    closeBtn?.addEventListener('click', closeSidebar);
+    sidebarBackdrop?.addEventListener('click', closeSidebar);
+
+    // User Dropdown Toggle
+    const userMenuBtn = document.getElementById('user-menu-btn');
+    const userDropdown = document.getElementById('user-dropdown');
+
+    userMenuBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userDropdown.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      userDropdown?.classList.add('hidden');
+    });
+
+
+
+    // ── List ↔ Detail (prototype) ──
+    function openDetail() {
+      document.getElementById('view-list').classList.add('hidden');
+      document.getElementById('view-detail').classList.remove('hidden');
+      document.querySelector('main').scrollTo(0, 0);
+    }
+    function closeDetail() {
+      document.getElementById('view-detail').classList.add('hidden');
+      document.getElementById('view-list').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
