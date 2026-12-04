@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesiapan &amp; Safety - Manager FleetTrack Nexa v2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: { spacing: { '1.25': '0.3125rem', '1.75': '0.4375rem', '3.25': '0.8125rem', '4.5': '1.125rem', '5.5': '1.375rem', '7.5': '1.875rem', '8.5': '2.125rem' },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+  </style>
+  <link rel="stylesheet" href="assets/sidebar.css">
+  <script src="assets/sidebar.js"></script>
+</head>
+<body data-page="kesiapan" class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans">
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden transition-opacity duration-300"></div>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#222845] text-slate-300 flex flex-col transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+    <div class="h-14 px-4 flex items-center gap-2.5">
+      <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+        <img src="assets/nexa-logo.png" alt="Nexa" class="h-9 object-contain" onerror="this.src='https://placehold.co/72x22/222845/ffffff?text=NEXA'">
+        <span class="text-[9px] font-bold uppercase tracking-[2px] text-white/40 whitespace-nowrap">Fleet Management</span>
+      </a>
+      <button id="sidebar-close-btn" class="ml-auto lg:hidden text-white/50 hover:text-white p-1">
+        <i data-lucide="x" class="size-5"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto pl-0 pr-3 py-3 space-y-3 text-xs font-medium">
+      <div>
+        <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Ringkasan</p>
+        <div class="space-y-1.5">
+          <a href="manager.html" data-nav="dashboard"><i data-lucide="layout-grid" class="size-4 shrink-0"></i><span>Dashboard</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Operasional</p>
+        <div class="space-y-1.5">
+          <a href="manager-penugasan.html" data-nav="penugasan"><i data-lucide="calendar-check" class="size-4 shrink-0"></i><span>Penugasan &amp; Jadwal</span></a>
+          <a href="manager-kesiapan.html" data-nav="kesiapan"><i data-lucide="shield-check" class="size-4 shrink-0"></i><span>Kesiapan &amp; Safety</span></a>
+          <a href="manager-template.html" data-nav="template"><i data-lucide="clipboard-check" class="size-4 shrink-0"></i><span>Template Checklist</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Armada</p>
+        <div class="space-y-1.5">
+          <a href="manager-perawatan.html" data-nav="perawatan"><i data-lucide="wrench" class="size-4 shrink-0"></i><span>Perawatan</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Laporan</p>
+        <div class="space-y-1.5">
+          <a href="manager-laporan.html" data-nav="laporan"><i data-lucide="file-chart-column" class="size-4 shrink-0"></i><span>Laporan Operasional</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-2.5 pt-0 border-t border-white/5">
+      <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/8">
+        <div class="flex size-8 shrink-0 items-center justify-center rounded-full bg-amber-500 font-bold text-white text-xs select-none shadow-xs">MN</div>
+        <div class="flex flex-col leading-tight min-w-0 flex-1">
+          <span class="text-sm font-bold text-white/90 truncate">Manajer Armada</span>
+          <span class="text-[11px] text-white/50 truncate">manager@nexa.id</span>
+        </div>
+        <a href="index.html" title="Kembali ke Beranda" class="size-7 flex items-center justify-center text-white/40 hover:bg-red-500 hover:text-white rounded-md transition-colors">
+          <i data-lucide="log-out" class="size-4"></i>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT WRAPPER ─── -->
+  <div class="flex-1 flex flex-col min-w-0 lg:pl-64 transition-all duration-300">
+
+    <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center px-4 lg:px-7 bg-white border-b border-[#e4e8f0] justify-between">
+      <div class="flex items-center gap-0 min-w-0 flex-1">
+        <button id="sidebar-toggle-btn" class="size-8.5 rounded-md border border-[#e4e8f0] bg-white flex items-center justify-center text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-colors mr-3.5 shrink-0">
+          <i data-lucide="panel-left" class="size-4"></i>
+        </button>
+        <div class="w-px h-5 bg-[#e4e8f0] mr-3.5 shrink-0"></div>
+        <nav class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden">
+          <a href="index.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">FleetTrack</a>
+          <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
+          <a href="manager.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">Manager</a>
+          <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
+          <span id="crumb" class="font-bold text-[#111827]">Kesiapan &amp; Safety</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0 pl-2">
+        <span class="hidden md:inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-700">DATA SIMULASI</span>
+        <a href="manager-kesiapan.html#safety" title="Peringatan aktif" class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
+          <i data-lucide="bell" class="size-4"></i>
+          <span id="bell-dot" class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
+        </a>
+        <button title="Reset data demo" onclick="resetDemo()" class="flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
+          <i data-lucide="rotate-ccw" class="size-4"></i>
+        </button>
+        <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
+        <div class="relative">
+          <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
+            <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e2340] to-[#f59e0b] text-[11px] font-black text-white">MN</div>
+            <div class="hidden sm:flex flex-col text-left leading-tight">
+              <span class="text-[12.5px] font-bold text-[#111827]">Manajer Armada</span>
+              <span class="text-[10.5px] text-[#9aa3bf]">Manager</span>
+            </div>
+            <i data-lucide="chevron-down" class="size-3.5 text-[#9aa3bf] ml-0.5"></i>
+          </button>
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+            <div class="px-4 py-2 border-b border-gray-100">
+              <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
+              <p class="font-bold text-[#111827] truncate">manager@nexa.id</p>
+            </div>
+            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">Beralih Tampilan Role:</div>
+            <a href="superadmin.html" class="flex px-4 py-2 text-gray-700 hover:bg-gray-50">Super Admin</a>
+            <a href="executive.html" class="flex px-4 py-2 text-gray-700 hover:bg-gray-50">Executive</a>
+            <a href="admin.html" class="flex px-4 py-2 text-gray-700 hover:bg-gray-50">Admin</a>
+            <a href="manager.html" class="flex items-center justify-between px-4 py-2 text-blue-600 font-bold bg-blue-50/60"><span>Manager</span><i data-lucide="check" class="size-3.5 text-blue-600"></i></a>
+            <a href="auditor.html" class="flex px-4 py-2 text-gray-700 hover:bg-gray-50">Auditor</a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="index.html" class="flex items-center gap-2 px-4 py-2 text-gray-600 hover:bg-gray-50"><i data-lucide="home" class="size-3.5"></i><span>Kembali ke Beranda</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="page" class="flex-1 p-4 sm:p-6 lg:p-7 w-full max-w-[1600px] mx-auto"></main>
+  </div>
+
+  <div id="modal-root"></div>
+
+<script src="assets/manager.js"></script>
+</body>
+</html>
