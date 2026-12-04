@@ -1860,7 +1860,15 @@ function driverPerf(d) {
   const onTime = done.length ? Math.round((done.filter((x) => !x.late).length / done.length) * 100) : 100;
   // Skor sederhana: mulai 100, dikurangi pelanggaran, keterlambatan, dan cek yang tidak teliti.
   const score = Math.max(0, Math.min(100, Math.round(100 - speeding * 6 - offroute * 5 - (100 - onTime) * 0.4 - a.fast * 3 - a.rejected * 5 - a.missed * 6)));
-  return { list, trips: done.length, km: done.reduce((s, x) => s + x.km, 0), hours: done.reduce((s, x) => s + x.hours, 0), speeding, offroute, onTime, score, acc: a };
+  // Rincian pelanggaran: peringatan yang tercatat (hari ini) + yang terekam di riwayat perjalanan.
+  const violations = [
+    ...mine.map((x) => ({ date: TODAY, v: x.v || (x.trip && T(x.trip) ? T(x.trip).v : ''), kind: /kecepatan/i.test(x.title) ? 'speed' : 'route', title: x.title, detail: x.detail, dest: x.trip && T(x.trip) ? tripTitle(T(x.trip)) : '' })),
+    ...done.flatMap((x) => [
+      ...(x.speeding ? [{ date: x.date, v: x.v, kind: 'speed', title: 'Melebihi batas kecepatan', detail: (85 + (hashOf(x.id + 's') % 20)) + ' km/jam (batas 80 km/jam)', dest: x.dest }] : []),
+      ...(x.offroute ? [{ date: x.date, v: x.v, kind: 'route', title: 'Keluar dari rute', detail: (1 + (hashOf(x.id + 'r') % 40) / 10).toFixed(1).replace('.', ',') + ' km dari rute', dest: x.dest }] : []),
+    ]),
+  ];
+  return { list, trips: done.length, km: done.reduce((s, x) => s + x.km, 0), hours: done.reduce((s, x) => s + x.hours, 0), speeding, offroute, onTime, score, acc: a, violations };
 }
 const scoreTone = (n) => (n >= 85 ? ['Baik', 'g'] : n >= 70 ? ['Cukup', 'y'] : ['Kurang', 'r']);
 // 4 minggu terakhir, dari yang terlama.
@@ -1893,7 +1901,7 @@ const checkBadge = (s) => (s === '-' ? '<span class="text-[#9aa3bf]">–</span>'
 // ─── Detail armada ───
 // Alamat: #armada/B-7781-TQS/<tab> dan #driver/DRV-010/<tab>.
 const VEH_TABS = [['data', 'Data Armada'], ['docs', 'Dokumen'], ['history', 'Riwayat Pemakaian'], ['usage', 'Pemakaian']];
-const DRV_TABS = [['profile', 'Data Driver'], ['sim', 'SIM'], ['health', 'Kesehatan'], ['perf', 'Performa']];
+const DRV_TABS = [['profile', 'Data Driver'], ['sim', 'SIM'], ['history', 'Riwayat Berkendara'], ['perf', 'Performa']];
 const plateSlug = (p) => p.replace(/\s+/g, '-');
 const plateFromSlug = (slug) => (db.vehicles.find((v) => plateSlug(v.plate) === slug) || {}).plate;
 function openVehicle(plate, tab) { closeModal(); go('#armada/' + plateSlug(plate) + (tab && tab !== 'data' ? '/' + tab : '')); }
@@ -1939,24 +1947,29 @@ function driverPage(tab, id) {
   const header = `<div class="flex items-start gap-4">${driverAvatar(d)}<div class="min-w-0"><p class="text-[17px] font-bold text-[#111827]">${esc(d.name)}</p><p class="text-[12.5px] text-[#9aa3bf]">${plate ? teamRole(plate, id) + ' · ' + plate : 'Belum masuk tim'} · @${p.user} · ${d.id}</p><div class="mt-2 flex flex-wrap gap-1.5">${badge(s[0])}${restBadge(d)}</div><p class="mt-1.5 text-[12px] text-[#52607a]">${esc(s[1])}</p></div></div>`;
   let body;
   if (tab === 'profile') {
-    body = `${sectionTitle('Data Driver')}${dl([['Nama lengkap', esc(d.name)], ['Username', '@' + p.user], ['Password', '<span class="tracking-widest">••••••••</span> <span class="text-[11px] font-normal text-[#9aa3bf]">dikelola Admin</span>'], ['Foto', d.photo ? 'Ada' : '<span class="font-normal text-[#9aa3bf]">Belum diunggah (memakai inisial)</span>'], ['Nomor telepon', p.phone], ['Email', p.email], ['Alamat domisili', esc(p.address)], ['Tanggal bergabung', fmtDate(p.joined)], ['Status akun', badge(p.account[0], p.account[1])], ['Kompetensi kendaraan', d.types.join(', ')]])}`;
+    body = `${sectionTitle('Data Driver')}${dl([['Nama lengkap', esc(d.name)], ['Nomor telepon', p.phone], ['Alamat', esc(p.address)], ['Status akun', badge(p.account[0], p.account[1])], ['Kompetensi kendaraan', d.types.join(', ')]])}`;
   } else if (tab === 'sim') {
     body = `${sectionTitle('SIM · ' + p.sims.length + ' terdaftar')}<div class="rounded-xl border border-[#e4e8f0] overflow-hidden">${table(['Tipe SIM', 'Nomor SIM', 'Masa berlaku', 'Status'], p.sims.map((x) => { const st = docState(x.exp); return [`<b class="text-[#111827]">SIM ${x.type}</b>`, `<span class="font-mono text-[12px]">${x.no}</span>`, fmtDate(x.exp), badge(st[0], st[1])]; }))}</div>
       <p class="mt-3 text-[11.5px] text-[#9aa3bf]">SIM utama (${d.sim}) menentukan tipe kendaraan yang boleh dibawa. SIM yang kedaluwarsa membuat Driver Tidak Siap Bertugas.</p>`;
-  } else if (tab === 'health') {
-    const checks = perf.list.slice(0, 8);
-    body = `${sectionTitle('Kesehatan dari cek sebelum berangkat')}${note('Kondisi kesehatan diambil dari pernyataan Driver saat <b>cek sebelum berangkat</b>. Rincian medis tidak ditampilkan pada role Manager.', 'b')}
-      <div class="mt-3 rounded-xl border border-[#e4e8f0] overflow-hidden">${table(['Tanggal', 'Kendaraan', 'Kondisi badan', 'Tidur semalam'], [
-        ...(d.decl ? [[fmtDate(TODAY) + ' <span class="text-[11px] text-[#9aa3bf]">hari ini</span>', plate || '–', badge(d.decl === 'fit' ? 'Fit' : d.decl === 'izin' ? 'Izin' : 'Tidak fit', d.decl === 'fit' ? 'g' : 'r'), '–']] : []),
-        ...checks.map((x) => [fmtDate(x.date), `<span class="font-mono text-[12px]">${x.v}</span>`, badge('Fit', 'g'), (6 + (hashOf(x.id) % 3)) + ' jam']),
-      ], 'Belum ada cek kesehatan.')}</div>`;
+  } else if (tab === 'history') {
+    // Riwayat berkendara: armada mana saja yang pernah dibawa Driver ini.
+    const trips = perf.list.filter((x) => x.pre !== 'Gagal');
+    const byVeh = {};
+    trips.forEach((x) => { const r = byVeh[x.v] || (byVeh[x.v] = { plate: x.v, trips: 0, km: 0, last: x.date }); r.trips++; r.km += x.km; if (x.date > r.last) r.last = x.date; });
+    const vehRows = Object.values(byVeh).sort((a, b) => b.trips - a.trips || b.km - a.km);
+    const vehLink = (pl) => `<button type="button" onclick="openVehicle('${pl}','history')" class="font-mono font-semibold text-[#111827] hover:text-[#2563eb] whitespace-nowrap">${pl}</button>`;
+    const vehDesc = (pl) => { const v = V(pl); return v ? `<span class="text-[12px] text-[#52607a]">${esc(v.model)} · ${v.type}</span>` : '–'; };
+    const ps = pageSlice('dhist', trips);
+    body = `${sectionTitle('Armada yang pernah dibawa · ' + HISTORY_DAYS + ' hari terakhir')}<div class="rounded-xl border border-[#e4e8f0] overflow-hidden">${table(['Armada', 'Kendaraan', 'Perjalanan', 'Jarak', 'Terakhir dipakai'], vehRows.map((r) => [vehLink(r.plate), vehDesc(r.plate), r.trips + 'x', num(r.km) + ' km', fmtDate(r.last)]), 'Belum pernah membawa armada.')}</div>
+      <div class="mt-5">${sectionTitle('Riwayat perjalanan')}<div class="rounded-xl border border-[#e4e8f0] overflow-hidden">${table(['Tanggal', 'Armada', 'Kendaraan', 'Tujuan', 'KM'], ps.rows.map((x) => [fmtDate(x.date), vehLink(x.v), vehDesc(x.v), esc(x.dest), x.km ? num(x.km) : '–']), 'Belum ada riwayat berkendara.')}${pager('dhist', ps, 'render()')}</div></div>`;
   } else {
     // Tanpa skor gabungan: performa dibaca langsung dari angka-angka di bawah.
-    const a = perf.acc;
+    const a = perf.acc, vs = pageSlice('dviol', perf.violations);
     body = `${sectionTitle('Performa Kinerja · ' + HISTORY_DAYS + ' hari terakhir')}
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">${statBox('Perjalanan', perf.trips, num(perf.km) + ' km')}${statBox('Jam mengemudi', fmtH(perf.hours).replace(' 00 m', ''), 'total ' + HISTORY_DAYS + ' hari')}${statBox('Tepat waktu', perf.onTime + '%', 'kembali sesuai jadwal')}${statBox('Pelanggaran', perf.speeding + perf.offroute, perf.speeding + ' ngebut · ' + perf.offroute + ' keluar rute')}</div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">${weekBars(weekly(perf.list.filter((x) => x.pre !== 'Gagal'), () => 1), 'perjalanan', 'Perjalanan per minggu')}
-        <div><p class="text-[12px] font-semibold text-[#374151] mb-2">Ketelitian cek</p><div class="rounded-xl border border-[#e4e8f0] divide-y divide-[#f1f3f9] text-[12.5px]">${[['Cek dikirim', a.checks], ['Rata-rata durasi', fmtDur(a.avg)], ['Cek terlalu cepat', a.fast + '×'], ['Cek ditolak Manager', a.rejected + '×'], ['Kerusakan terlewat', a.missed + '×']].map(([k, val]) => `<div class="flex justify-between px-3.5 py-2"><span class="text-[#4b5675]">${k}</span><b class="text-[#111827]">${val}</b></div>`).join('')}</div></div></div>`;
+        <div><p class="text-[12px] font-semibold text-[#374151] mb-2">Ketelitian cek</p><div class="rounded-xl border border-[#e4e8f0] divide-y divide-[#f1f3f9] text-[12.5px]">${[['Cek dikirim', a.checks], ['Rata-rata durasi', fmtDur(a.avg)], ['Cek terlalu cepat', a.fast + '×'], ['Cek ditolak Manager', a.rejected + '×'], ['Kerusakan terlewat', a.missed + '×']].map(([k, val]) => `<div class="flex justify-between px-3.5 py-2"><span class="text-[#4b5675]">${k}</span><b class="text-[#111827]">${val}</b></div>`).join('')}</div></div></div>
+      <div class="mt-6">${sectionTitle('Rincian Pelanggaran · ' + perf.violations.length + ' kejadian')}<div class="rounded-xl border border-[#e4e8f0] overflow-hidden">${table(['Tanggal', 'Jenis', 'Keterangan', 'Armada', 'Perjalanan'], vs.rows.map((x) => [fmtDate(x.date) + (x.date === TODAY ? ' <span class="text-[11px] text-[#9aa3bf]">hari ini</span>' : ''), badge(x.title, x.kind === 'speed' ? 'r' : 'y'), `<span class="text-[12px] text-[#4b5675]">${esc(x.detail)}</span>`, x.v ? `<button type="button" onclick="openVehicle('${x.v}')" class="font-mono font-semibold text-[#111827] hover:text-[#2563eb] whitespace-nowrap">${x.v}</button>` : '–', esc(x.dest || '–')]), 'Tidak ada pelanggaran. 👍')}${pager('dviol', vs, 'render()')}</div></div>`;
   }
   const tabsHtml = innerTabs(DRV_TABS, tab, (k) => `openDriver('${id}','${k}')`);
   const actions = s[0] === 'TIDAK SIAP BERTUGAS' ? '' : btn('Tugaskan', `openAssign('','','${id}')`, 'primary', { icon: 'plus' });
@@ -2165,7 +2178,7 @@ const PAGES = {
   laporan: { title: 'Laporan Operasional', render: pageLaporan, tabs: [''] },
   // Halaman detail: bagian kedua alamat adalah plat / ID, bagian ketiga tab. Menu yang menyala: Kesiapan & Safety.
   armada: { title: 'Detail Armada', render: vehiclePage, tabs: ['data', 'docs', 'history', 'usage'], param: true, nav: 'kesiapan' },
-  driver: { title: 'Detail Driver', render: driverPage, tabs: ['profile', 'sim', 'health', 'perf'], param: true, nav: 'kesiapan' },
+  driver: { title: 'Detail Driver', render: driverPage, tabs: ['profile', 'sim', 'history', 'perf'], param: true, nav: 'kesiapan' },
 };
 const NAV_BASE = 'flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] transition-colors';
 const NAV_ON = 'bg-[#FF8A0D] text-white font-semibold shadow-md shadow-orange-500/20';
