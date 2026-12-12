@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsep Role Auditor - FleetTrack Nexa v2</title>
+<style>
+  body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:#f5f7fb;color:#111827;margin:0}
+  header{background:#222845;color:#fff;padding:20px 32px}
+  header h1{margin:0 0 4px;font-size:20px}
+  header p{margin:0;font-size:13px;color:#cbd2e6}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #e4e8f0;padding:10px 32px;display:flex;gap:16px;flex-wrap:wrap;z-index:5;font-size:13px}
+  nav a{color:#2563eb;text-decoration:none;font-weight:600}
+  main{max-width:1280px;margin:0 auto;padding:24px 32px 64px}
+  h2{font-size:20px;margin:40px 0 4px;padding-top:8px;border-top:2px solid #222845}
+  h2 small{font-weight:400;color:#52607a;font-size:13px;display:block;margin-top:4px}
+  .card{background:#fff;border:1px solid #e4e8f0;border-radius:10px;padding:16px 20px;margin:16px 0}
+  .card h3{font-size:15px;margin:0 0 4px}
+  .card > p{font-size:12.5px;color:#52607a;margin:0 0 12px}
+  .scroll{overflow-x:auto}
+  .legend{background:#fff;border:1px solid #e4e8f0;border-radius:10px;padding:12px 20px;font-size:13px;margin:16px 0;line-height:1.9}
+  .k{display:inline-block;padding:1px 10px;border-radius:12px;border:1.2px solid #222;background:#fff;margin:0 4px}
+  .kn{border:2px dashed #d97706}
+  .note{font-size:12.5px;color:#52607a;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;margin:12px 0}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;font-weight:600;margin:8px 0 4px}
+  .flow span{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:5px 10px}
+  .flow i{font-style:normal;color:#64748b}
+  .flow span.hl{background:#fff7ed;border-color:#fdba74}
+
+  /* ---------- Board menu per role ---------- */
+  .board{background:#fdf3d7;border:1px solid #f0dca0;border-radius:10px;padding:20px;display:grid;grid-template-columns:230px 1fr;gap:20px;overflow-x:auto}
+  .tag{display:inline-block;background:#ffc107;border:1px solid #d39e00;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:700;margin-bottom:12px}
+  .sticky{background:#fff;border:1px solid #bbb;padding:12px;font-size:11px;line-height:1.5;margin-bottom:16px}
+  .sticky b{display:block;margin-bottom:4px;font-size:11.5px}
+  .sticky ul{margin:0;padding-left:16px}
+  .side{background:#1c2240;border-radius:6px;padding:12px 0;color:#cbd2e6;font-size:11.5px;margin-bottom:16px}
+  .side .logo{color:#fff;font-weight:800;padding:0 14px 10px;font-size:13px}
+  .side .logo em{color:#ff8a0d;font-style:normal}
+  .side .grp{font-size:9px;letter-spacing:.08em;color:#7d87a8;padding:8px 14px 3px;text-transform:uppercase}
+  .side .it{padding:6px 14px;margin-right:10px;border-radius:0 14px 14px 0}
+  .side .it.on{background:#ff8a0d;color:#fff;font-weight:700}
+  .side .it.new{color:#fdba74}
+  .side .it small{color:#7d87a8;display:block;font-size:9.5px}
+  .side-cap{font-size:13px;font-weight:600;margin:0 0 6px}
+  .role{background:#fff;border:1px solid #999;padding:16px 18px}
+  .role > h2{border:0;margin:0 0 14px;padding:0;font-size:24px;font-weight:500}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(270px,1fr));gap:18px}
+  .sec{font-size:15px;font-weight:600;margin:6px 0 10px}
+  .mc{border:1px solid #888;background:#fff;padding:12px 14px;margin-bottom:14px}
+  .mc.new{border:2px dashed #d97706}
+  .mc h4{margin:0 0 4px;font-size:15px;font-weight:600}
+  .mc .d{font-size:11px;color:#52607a;margin:0 0 6px}
+  .mc ul{margin:0;padding-left:16px;font-size:11px;line-height:1.55}
+  .mc li b{font-weight:700}
+  .mc .badge{font-size:9.5px;font-weight:700;color:#b45309;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:0 6px;margin-left:6px;vertical-align:middle}
+
+  /* ---------- tabel ---------- */
+  table{border-collapse:collapse;width:100%;font-size:12px}
+  th,td{border:1px solid #e4e8f0;padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f1f4fa;font-weight:700;white-space:nowrap}
+  td code{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;background:#f1f4fa;padding:1px 4px;border-radius:3px}
+  .st{font-size:10.5px;font-weight:700;border-radius:10px;padding:1px 8px;white-space:nowrap}
+  .st.ada{background:#dcfce7;color:#166534}
+  .st.ubah{background:#fef9c3;color:#854d0e}
+  .st.baru{background:#ffedd5;color:#9a3412}
+  .st.tunggu{background:#e0e7ff;color:#3730a3}
+
+  /* ---------- wireframe ---------- */
+  .wfgrid{display:grid;grid-template-columns:repeat(2,minmax(420px,1fr));gap:18px}
+  .wf{background:#fff;border:1px solid #cfd6e4;border-radius:10px;overflow:hidden;font-size:11.5px}
+  .wf .bar{background:#222845;color:#fff;padding:8px 12px;font-weight:700;font-size:12px;display:flex;justify-content:space-between}
+  .wf .bar span{font-weight:400;color:#cbd2e6}
+  .wf .body{padding:12px}
+  .wf .row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .wf .box{border:1px solid #d6dbe6;border-radius:6px;padding:7px 9px;background:#fafbfd;flex:1;min-width:80px}
+  .wf .box b{display:block;font-size:11px}
+  .wf .box small{color:#64748b}
+  .wf .ph{border:1px dashed #b8c0d0;border-radius:6px;background:repeating-linear-gradient(45deg,#f6f7fa,#f6f7fa 6px,#eef1f6 6px,#eef1f6 12px);color:#64748b;display:flex;align-items:center;justify-content:center;min-height:64px;flex:1}
+  .wf .steps{display:flex;gap:4px;margin-bottom:10px}
+  .wf .steps div{flex:1;text-align:center;padding:5px;border-radius:4px;background:#eef1f6;color:#64748b;font-weight:600}
+  .wf .steps div.on{background:#ff8a0d;color:#fff}
+  .wf .steps div.ok{background:#dcfce7;color:#166534}
+  .wf .field{border:1px solid #d6dbe6;border-radius:5px;padding:5px 8px;background:#fff;color:#64748b;margin-top:3px}
+  .wf .btn{display:inline-block;border-radius:5px;padding:5px 10px;font-weight:700;border:1px solid #d6dbe6;background:#fff}
+  .wf .btn.p{background:#ff8a0d;border-color:#ff8a0d;color:#fff}
+  .wf .btn.b{background:#2563eb;border-color:#2563eb;color:#fff}
+  .wf .chip{display:inline-block;border-radius:10px;padding:1px 8px;font-size:10px;font-weight:700;background:#eef1f6;margin:1px 2px 1px 0}
+  .wf .chip.r{background:#fee2e2;color:#991b1b}.wf .chip.y{background:#fef9c3;color:#854d0e}.wf .chip.g{background:#dcfce7;color:#166534}
+  .wf .mini td,.wf .mini th{padding:4px 6px;font-size:10.5px}
+  .wf .cap{font-size:11px;color:#52607a;padding:8px 12px;border-top:1px solid #eef1f6;background:#fbfcfe}
+  @media print{nav{display:none}.card,.wf{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Konsep Role Auditor: Audit Driver Berbasis Parameter</h1>
+  <p>FleetTrack Nexa v2 · lanjutan dari activity diagram per role (revisi 2026-12-09) · draf 2026-12-10, angka ambang dan bobot masih usulan</p>
+</header>
+<nav>
+  <a href="#prinsip">Prinsip</a><a href="#menu">Menu Per Role: Auditor</a><a href="#parameter">Parameter &amp; Aturan</a>
+  <a href="#diagram">Activity Diagram</a><a href="#ui">Pemetaan UI</a><a href="#wireframe">Wireframe</a><a href="#keputusan">Belum Diputuskan</a>
+</nav>
+<main>
+
+<!-- ================= PRINSIP ================= -->
+<h2 id="prinsip">Prinsip dasar<small>Audit driver dimulai dari parameter, bukan dari anomali</small></h2>
+<div class="card">
+  <div class="flow">
+    <span>Parameter</span><i>→</i><span>Aturan</span><i>→</i><span class="hl">Verifikasi aturan</span><i>→</i>
+    <span>Anomali (kandidat)</span><i>→</i><span>Keputusan Auditor</span><i>→</i><span>Temuan</span><i>→</i><span class="hl">Nilai Driver</span>
+  </div>
+  <div class="note">
+    <b>Anomali ≠ Temuan.</b> Anomali adalah sinyal dari aturan: perlu dicek, belum tentu salah. Temuan adalah hasil keputusan Auditor setelah dicek.
+    <b>Hanya Temuan yang mengurangi nilai driver.</b> Data rusak (data terputus, koordinat loncat) tidak pernah dihitung sebagai kesalahan driver; kasus itu diteruskan ke Admin.
+  </div>
+  <ul style="font-size:12.5px;line-height:1.7;margin:0;padding-left:18px">
+    <li><b>Parameter</b> berasal dari device IoT, sistem (trip, penugasan), dan data Admin (SIM, checklist). Nama parameter distandarkan di <b>Katalog Parameter</b> supaya beda merk device tetap bisa dipakai aturan yang sama.</li>
+    <li><b>Aturan</b> = parameter + kondisi + ambang + durasi + cakupan + kategori risiko + severity.</li>
+    <li><b>Verifikasi aturan</b> sebelum aktif: validasi teknis → simulasi ke data lama → uji coba lapangan. Status aturan: <b>Draf → Uji Coba → Aktif → Nonaktif</b>.</li>
+    <li><b>Nilai driver</b> turun dari tiga sumber: Temuan audit perjalanan, kejanggalan dari audit lapangan, dan pelanggaran administratif.</li>
+  </ul>
+</div>
+
+<!-- ================= BOARD ================= -->
+<h2 id="menu">Menu Per Role: Auditor<small>Format sama dengan papan Menu Per Role. Kotak putus-putus oranye = baru atau berubah dari prototipe sekarang.</small></h2>
+<div class="board">
+  <div>
+    <div class="tag">Menu Per Role</div>
+    <div class="sticky">
+      <b>REVISI ROLE AUDITOR</b>
+      <ul>
+        <li>Audit driver berbasis aturan yang dibuat dari parameter device.</li>
+        <li>Aturan wajib lewat simulasi dan uji coba lapangan sebelum aktif.</li>
+        <li>Nilai driver hanya turun dari Temuan, bukan dari anomali mentah.</li>
+        <li>Audit lapangan bisa mengurangi nilai bila ada kejanggalan.</li>
+        <li>Kategori risiko sama untuk audit driver dan kendaraan.</li>
+        <li>Masalah data device diteruskan ke Admin.</li>
+        <li>IoT hanya mengirim 7 parameter: speed, coordinate, fuel_level, avg_fuel_consumption, battery_voltage, engine_temperature, check_engine.</li>
+      </ul>
+    </div>
+    <p class="side-cap">Sebelum</p>
+    <div class="side">
+      <div class="logo">ne<em>x</em>a <small style="font-weight:400;color:#7d87a8">Auditor</small></div>
+      <div class="it on">Dashboard</div>
+      <div class="it">Audit Driver</div>
+      <div class="it">Audit Kendaraan</div>
+      <div class="it">Aturan Risiko</div>
+      <div class="it">Laporan</div>
+    </div>
+    <p class="side-cap">Usulan</p>
+    <div class="side">
+      <div class="logo">ne<em>x</em>a <small style="font-weight:400;color:#7d87a8">Auditor</small></div>
+      <div class="grp">Ringkasan</div>
+      <div class="it on">Dashboard</div>
+      <div class="grp">Aturan</div>
+      <div class="it new">Aturan Risiko<small>Katalog Parameter · Daftar Aturan · Uji Coba</small></div>
+      <div class="grp">Audit</div>
+      <div class="it new">Audit Perjalanan<small>Daftar trip · Keputusan · Klarifikasi</small></div>
+      <div class="it new">Audit Driver<small>Nilai · Profil · Kejanggalan Lapangan</small></div>
+      <div class="it">Audit Kendaraan</div>
+      <div class="grp">Laporan</div>
+      <div class="it">Laporan</div>
+    </div>
+  </div>
+
+  <div class="role">
+    <h2>Auditor</h2>
+    <div class="cols">
+      <!-- kolom 1 -->
+      <div>
+        <div class="sec">Ringkasan</div>
+        <div class="mc new">
+          <h4>Dashboard</h4>
+          <ul>
+            <li><b>KPI:</b> Kasus Belum Diaudit, Menunggu Klarifikasi, Temuan Bulan Ini, Rata-rata Nilai Driver.</li>
+            <li><b>Donat kasus</b> per kategori risiko (Perilaku Mengemudi, Keselamatan Unit, Dokumen, Penggunaan Tidak Sah).</li>
+            <li><b>Tren insiden</b> (Hari Ini, Kemarin, 7 Hari).</li>
+            <li><b>Kasus Terbaru</b> (No. Kasus, Driver, Armada, Aturan, Severity, Status) → klik ke Audit Perjalanan.</li>
+            <li><b>Driver Nilai Terendah</b> (5 teratas) → klik ke profil driver. <span class="badge">BARU</span></li>
+            <li><b>Aturan dalam Uji Coba</b> (nama, sampel dicek / target, tanda salah %). <span class="badge">BARU</span></li>
+          </ul>
+        </div>
+
+        <div class="sec">Aturan Risiko</div>
+        <div class="mc new">
+          <h4>Katalog Parameter <span class="badge">BARU</span></h4>
+          <p class="d">Daftar parameter standar yang bisa dipakai aturan. Diisi bersama Admin saat pairing device.</p>
+          <ul>
+            <li>Kode Parameter (mis. <code>speed</code>), Nama, Satuan, Kelompok (Gerak &amp; Posisi, BBM, Kondisi Mesin, Sistem, Administratif).</li>
+            <li>Sumber (IoT / Turunan / Sistem / Admin); parameter Turunan menampilkan rumusnya.</li>
+            <li>Dukungan per merk device (Didukung / Tidak / Belum Dicek), jumlah armada yang mendukung.</li>
+            <li>Status (Tersedia, Belum Tersedia).</li>
+          </ul>
+        </div>
+        <div class="mc new">
+          <h4>Daftar Aturan</h4>
+          <ul>
+            <li>Kode, Nama Aturan, Parameter, Kondisi (mis. <code>&gt; 100 km/jam ≥ 30 dtk</code>).</li>
+            <li>Sasaran (Driver / Kendaraan / Keduanya), Cakupan (Pusat / Cabang, Jenis Armada), Kategori Risiko, Severity (Rendah, Sedang, Tinggi).</li>
+            <li>Status (Draf, Uji Coba, Aktif, Nonaktif), Versi, Berlaku Mulai.</li>
+            <li>Aksi (Detail, Ubah → versi baru berstatus Draf, Nonaktifkan).</li>
+          </ul>
+        </div>
+        <div class="mc new">
+          <h4>Form Aturan (wizard 4 langkah)</h4>
+          <ul>
+            <li><b>1. Parameter:</b> pilih dari Katalog; hanya parameter yang didukung device di cakupan bisa dipilih.</li>
+            <li><b>2. Kondisi &amp; Ambang:</b> jenis (ambang instan, rata-rata per trip, jumlah kejadian, durasi, waktu/lokasi, konsistensi data), operator, ambang, durasi minimal, pengecualian.</li>
+            <li><b>3. Risiko:</b> kategori risiko, severity, potongan nilai (default dari severity).</li>
+            <li><b>4. Simulasi:</b> periode data lama, hasil jumlah dan % trip tertandai → Simpan Draf / Mulai Uji Coba.</li>
+          </ul>
+        </div>
+        <div class="mc new">
+          <h4>Uji Coba Aturan</h4>
+          <ul>
+            <li>Kasus uji (tidak menyalakan lonceng, tidak memotong nilai).</li>
+            <li>Sampel lapangan: Trip, Driver, Tanggal Cek, Hasil (Benar / Tanda Salah), Catatan, Foto.</li>
+            <li>Ringkasan: sampel dicek / target, tingkat tanda salah, batas yang diizinkan.</li>
+            <li>Aksi: Aktifkan, Kembalikan ke Draf.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- kolom 2 -->
+      <div>
+        <div class="sec">Audit</div>
+        <div class="mc new">
+          <h4>Audit Perjalanan</h4>
+          <ul>
+            <li>No. Trip, Tanggal, Driver, Armada, Cabang, Aturan Terpicu, Severity.</li>
+            <li>Sumber kasus (Aturan / Sampel Rutin).</li>
+            <li>Status (Belum Diaudit, Menunggu Klarifikasi, Jawaban Diterima, Terjelaskan, Temuan).</li>
+            <li>Filter: tanggal, cabang, kategori risiko, severity, status, sumber.</li>
+          </ul>
+        </div>
+        <div class="mc new">
+          <h4>Detail Trip &amp; Keputusan Audit</h4>
+          <ul>
+            <li><b>Ringkasan trip:</b> penugasan, tujuan, jam, jarak, driver, armada.</li>
+            <li><b>Bukti:</b> peta rute, grafik kecepatan dengan titik pelanggaran, daftar kejadian, foto checklist.</li>
+            <li><b>Aturan terpicu:</b> nama, versi aturan, nilai aktual vs ambang.</li>
+            <li><b>Riwayat audit</b> dan riwayat klarifikasi.</li>
+            <li><b>Keputusan:</b> Terjelaskan (alasan, bukti; trip normal opsional) · Klarifikasi (penerima, pertanyaan, batas waktu) · Temuan (kategori risiko, dasar temuan, bukti, tindak lanjut, potongan nilai tampil otomatis).</li>
+          </ul>
+        </div>
+        <div class="mc">
+          <h4>Klarifikasi</h4>
+          <ul>
+            <li>Penerima (Driver, Koordinator, Admin, Manager), Pertanyaan, Batas Waktu.</li>
+            <li>Jawaban, Lampiran, Tanggal Jawab, Status (Menunggu, Jawaban Diterima).</li>
+            <li>Bisa berulang sampai Auditor memutuskan Terjelaskan atau Temuan.</li>
+          </ul>
+        </div>
+        <div class="mc new">
+          <h4>Masalah Data <span class="badge">BARU</span></h4>
+          <p class="d">Tab baca-saja di Audit Perjalanan. Ditangani Admin di Data Device.</p>
+          <ul>
+            <li>No. Trip, Armada, Device, Jenis Masalah (Data Terputus, Koordinat Loncat, Nilai Tidak Wajar mis. suhu atau tegangan di luar rentang sensor), Waktu.</li>
+            <li>Status tindak lanjut Admin. Trip ini tidak diaudit dan tidak mempengaruhi nilai.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- kolom 3 -->
+      <div>
+        <div class="sec">Driver &amp; Kendaraan</div>
+        <div class="mc new">
+          <h4>Audit Driver (Nilai Driver)</h4>
+          <ul>
+            <li>Foto, Nama Driver, Cabang, Armada Melekat, Status SIM.</li>
+            <li>Nilai Periode Ini (0–100), Label (Baik, Perlu Pembinaan, Kritis), Tren vs periode lalu.</li>
+            <li>Jumlah Temuan per kategori risiko, Kasus Terbuka.</li>
+            <li>Filter: periode, cabang, label.</li>
+          </ul>
+        </div>
+        <div class="mc new">
+          <h4>Profil Driver</h4>
+          <ul>
+            <li><b>Kartu nilai:</b> nilai, label, grafik nilai 6 periode.</li>
+            <li><b>Rincian potongan:</b> dari Temuan Perjalanan, Kejanggalan Lapangan, Administratif.</li>
+            <li><b>Riwayat Temuan:</b> Tanggal, Sumber, Aturan, Kategori Risiko, Severity, Potongan, Status.</li>
+            <li><b>Pola risiko</b> per kategori.</li>
+            <li>Aksi: Catat Kejanggalan Lapangan, Cetak Profil.</li>
+          </ul>
+        </div>
+        <div class="mc new">
+          <h4>Catat Kejanggalan Lapangan <span class="badge">BARU</span></h4>
+          <ul>
+            <li>Tanggal, Lokasi, Armada, Kategori Risiko, Severity, Uraian, Foto (wajib).</li>
+            <li>Pilihan: Jadikan Temuan (potong nilai) atau Minta Klarifikasi.</li>
+          </ul>
+        </div>
+        <div class="mc new">
+          <h4>Audit Kendaraan</h4>
+          <ul>
+            <li>Data kendaraan: dokumen, checklist driver, telemetri.</li>
+            <li>Kasus kondisi mesin dari IoT: check engine, overheat, aki lemah (R-09 sampai R-11). <span class="badge">BARU</span></li>
+            <li>Pemeriksaan lapangan per item (Sesuai / Tidak Sesuai), foto, catatan.</li>
+            <li>Kategori risiko (checkbox): Perilaku Mengemudi, Keselamatan Unit, Dokumen, Penggunaan Tidak Sah.</li>
+            <li>Pola risiko per kendaraan dan cabang.</li>
+          </ul>
+        </div>
+        <div class="sec">Laporan</div>
+        <div class="mc new">
+          <h4>Laporan Auditor</h4>
+          <ul>
+            <li>No. Kasus, Tanggal, Objek (Driver / Kendaraan), Aturan, Kategori Risiko, Severity, Keputusan, Tindak Lanjut.</li>
+            <li>Rekap Nilai Driver per cabang dan periode. <span class="badge">BARU</span></li>
+            <li>Kinerja aturan: jumlah kasus, % jadi Temuan per aturan. <span class="badge">BARU</span></li>
+            <li>Ekspor PDF / Excel.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PARAMETER ================= -->
+<h2 id="parameter">Parameter &amp; contoh aturan awal<small>Berdasarkan 7 parameter yang kemungkinan dikirim device IoT</small></h2>
+<div class="card">
+  <h3>Parameter mentah dari IoT</h3>
+  <p>Hanya ini yang dikirim device. Semua aturan harus bisa dihitung dari sini, ditambah data sistem dan Admin.</p>
+  <div class="scroll"><table>
+    <tr><th>Kelompok</th><th>Kode</th><th>Isi</th><th>Satuan</th><th>Dipakai untuk</th></tr>
+    <tr><td rowspan="2">Gerak &amp; Posisi</td><td><code>speed</code></td><td>Kecepatan</td><td>km/jam</td><td>Ngebut, rata-rata, durasi mengemudi, berhenti/idle</td></tr>
+    <tr><td><code>coordinate</code></td><td>Posisi</td><td>lat, lng</td><td>Jarak tempuh, area operasional, tujuan, koordinat loncat</td></tr>
+    <tr><td rowspan="2">BBM</td><td><code>fuel_level</code></td><td>Sisa BBM</td><td>% atau liter</td><td>BBM turun tidak wajar, pengisian BBM</td></tr>
+    <tr><td><code>avg_fuel_consumption</code></td><td>Rata-rata konsumsi BBM</td><td>km/L atau L/100 km</td><td>Pemakaian boros dibanding tipe armada yang sama</td></tr>
+    <tr><td rowspan="3">Kondisi Mesin</td><td><code>battery_voltage</code></td><td>Tegangan aki</td><td>volt</td><td>Perkiraan mesin hidup (≥ ~13,2 V saat alternator mengisi), aki lemah</td></tr>
+    <tr><td><code>engine_temperature</code></td><td>Suhu mesin</td><td>°C</td><td>Overheat, kendaraan dipaksa jalan saat panas</td></tr>
+    <tr><td><code>check_engine</code></td><td>Lampu check engine</td><td>on/off</td><td>Kendaraan tetap dipakai saat ada kerusakan</td></tr>
+  </table></div>
+</div>
+<div class="card">
+  <h3>Parameter turunan (dihitung sistem)</h3>
+  <p>Tidak dikirim device, dihitung dari parameter mentah dan waktu kirim data. Masuk Katalog Parameter dengan sumber "Turunan".</p>
+  <div class="scroll"><table>
+    <tr><th>Kode</th><th>Isi</th><th>Rumus</th><th>Catatan</th></tr>
+    <tr><td><code>distance_km</code></td><td>Jarak tempuh</td><td>jumlah jarak antar <code>coordinate</code></td><td>Pengganti odometer</td></tr>
+    <tr><td><code>moving_duration</code></td><td>Durasi bergerak tanpa jeda</td><td><code>speed</code> &gt; 5 berturut-turut</td><td>Untuk aturan istirahat</td></tr>
+    <tr><td><code>engine_on_est</code></td><td>Perkiraan mesin hidup</td><td><code>battery_voltage</code> ≥ ~13,2 V</td><td><b>Perkiraan</b>, karena tidak ada data kunci kontak. Wajib diuji coba dulu.</td></tr>
+    <tr><td><code>decel_rate</code></td><td>Perlambatan</td><td>selisih <code>speed</code> ÷ selisih waktu</td><td>Hanya akurat bila data dikirim tiap 1–2 detik</td></tr>
+    <tr><td><code>data_gap</code></td><td>Data terputus</td><td>jeda antar data &gt; N menit</td><td>Untuk Masalah Data</td></tr>
+    <tr><td><code>coord_jump</code></td><td>Koordinat loncat</td><td>jarak ÷ waktu antar titik &gt; 200 km/jam</td><td>Untuk Masalah Data</td></tr>
+  </table></div>
+  <div class="note"><b>Tidak bisa dideteksi dengan 7 parameter ini:</b> rem/gas mendadak dan belok tajam sebagai kejadian langsung (tidak ada akselerometer), status kunci kontak, odometer asli, dan pencabutan daya device. Rem mendadak hanya bisa diperkirakan lewat <code>decel_rate</code> kalau interval kirim data cukup rapat.</div>
+</div>
+<div class="card">
+  <h3>Contoh aturan awal (usulan)</h3>
+  <p>Kolom <b>Sasaran</b> penting: aturan kondisi mesin menunjuk kendaraan, bukan driver. Hasilnya masuk Audit Kendaraan dan perawatan Admin, dan baru memotong nilai driver kalau driver terbukti mengabaikan. Potongan default: Rendah −2, Sedang −5, Tinggi −10.</p>
+  <div class="scroll"><table>
+    <tr><th>Kode</th><th>Aturan</th><th>Parameter</th><th>Kondisi</th><th>Sasaran</th><th>Kategori Risiko</th><th>Severity</th></tr>
+    <tr><td>R-01</td><td>Kecepatan puncak</td><td><code>speed</code></td><td>&gt; 100 km/jam selama ≥ 30 dtk</td><td>Driver</td><td>Perilaku Mengemudi</td><td>Tinggi</td></tr>
+    <tr><td>R-02</td><td>Rata-rata kecepatan trip</td><td><code>speed</code></td><td>rata-rata saat bergerak &gt; 80 km/jam</td><td>Driver</td><td>Perilaku Mengemudi</td><td>Sedang</td></tr>
+    <tr><td>R-03</td><td>Mengemudi tanpa istirahat</td><td><code>moving_duration</code></td><td>&gt; 4 jam tanpa berhenti ≥ 30 mnt</td><td>Driver</td><td>Keselamatan Unit</td><td>Sedang</td></tr>
+    <tr><td>R-04</td><td>Idle berlebih</td><td><code>speed</code>, <code>engine_on_est</code></td><td><code>speed</code> = 0 dan mesin diperkirakan hidup &gt; 15 mnt</td><td>Driver</td><td>Perilaku Mengemudi</td><td>Rendah</td></tr>
+    <tr><td>R-05</td><td>Pemakaian tanpa penugasan</td><td><code>speed</code>, <code>coordinate</code></td><td>bergerak &gt; 1 km tanpa penugasan disetujui</td><td>Driver</td><td>Penggunaan Tidak Sah</td><td>Tinggi</td></tr>
+    <tr><td>R-06</td><td>Keluar area operasional</td><td><code>coordinate</code></td><td>di luar geofence cabang tanpa izin</td><td>Driver</td><td>Penggunaan Tidak Sah</td><td>Tinggi</td></tr>
+    <tr><td>R-07</td><td>BBM turun tidak wajar</td><td><code>fuel_level</code>, <code>distance_km</code></td><td>turun &gt; 20% saat jarak &lt; 10 km</td><td>Driver</td><td>Penggunaan Tidak Sah</td><td>Tinggi</td></tr>
+    <tr><td>R-08</td><td>Konsumsi BBM boros</td><td><code>avg_fuel_consumption</code></td><td>lebih boros &gt; 25% dari rata-rata tipe armada yang sama</td><td>Driver</td><td>Perilaku Mengemudi</td><td>Rendah</td></tr>
+    <tr><td>R-09</td><td>Tetap jalan saat check engine</td><td><code>check_engine</code>, <code>distance_km</code></td><td>on dan tetap dipakai &gt; 20 km tanpa lapor</td><td>Driver + Kendaraan</td><td>Keselamatan Unit</td><td>Sedang</td></tr>
+    <tr><td>R-10</td><td>Dipaksa jalan saat overheat</td><td><code>engine_temperature</code>, <code>speed</code></td><td>&gt; 105 °C dan tetap bergerak &gt; 5 mnt</td><td>Driver + Kendaraan</td><td>Keselamatan Unit</td><td>Tinggi</td></tr>
+    <tr><td>R-11</td><td>Aki lemah</td><td><code>battery_voltage</code></td><td>&lt; 11,8 V saat mesin mati</td><td>Kendaraan</td><td>Keselamatan Unit</td><td>Rendah</td></tr>
+    <tr><td>R-12</td><td>Checklist tidak diisi</td><td><code>speed</code> + checklist</td><td>bergerak sebelum checklist pra-jalan selesai</td><td>Driver</td><td>Keselamatan Unit</td><td>Sedang</td></tr>
+    <tr><td>R-13</td><td>SIM tidak berlaku saat trip</td><td>data SIM (Admin)</td><td>SIM kedaluwarsa atau tidak sesuai jenis armada</td><td>Driver</td><td>Dokumen</td><td>Tinggi</td></tr>
+  </table></div>
+  <div class="note">
+    R-06 butuh tabel <code>geofences</code> (temuan HIGH di review-auditor-driver.md); sampai itu ada, R-06 tetap Draf.
+    R-04 dan R-11 bergantung pada ambang tegangan aki yang beda per kendaraan, jadi wajib lewat uji coba lapangan.
+    R-11 bisa dipakai untuk interval ganti aki yang masih terbuka di catatan diagram per role.
+  </div>
+</div>
+
+<!-- ================= DIAGRAM ================= -->
+<h2 id="diagram">Activity diagram<small>Melengkapi U1–U6 di activity-diagram-per-role.html</small></h2>
+<div class="legend">
+  <b>Cara membaca.</b> Tiap kolom adalah satu aktor (swimlane). Lingkaran hitam = mulai, lingkaran ganda = selesai,
+  <span class="k">kotak oval</span> = aktivitas, belah ketupat = keputusan. Panah ke atas = kembali ke langkah sebelumnya.
+</div>
+<div id="diagrams"></div>
+
+<!-- ================= PEMETAAN UI ================= -->
+<h2 id="ui">Pemetaan ke UI<small>Setiap layar, isinya, diagram terkait, dan file prototipe di polosan-nexa-v2</small></h2>
+<div class="card">
+  <p><span class="st ada">Ada</span> sudah sesuai · <span class="st ubah">Ubah</span> sudah ada, perlu disesuaikan · <span class="st baru">Baru</span> belum ada</p>
+  <div class="scroll"><table>
+    <tr><th>Menu</th><th>Layar</th><th>Komponen UI</th><th>Aksi utama</th><th>Diagram</th><th>Prototipe</th><th>Status</th></tr>
+    <tr><td rowspan="1">Dashboard</td><td>Dashboard Auditor</td><td>4 KPI card, donat kategori risiko, line chart tren (tab), tabel Kasus Terbaru, list Driver Nilai Terendah, kartu Aturan dalam Uji Coba</td><td>Buka kasus, buka profil driver, buka uji coba</td><td>U1</td><td><code>auditor.html</code></td><td><span class="st ubah">Ubah</span></td></tr>
+    <tr><td rowspan="4">Aturan Risiko</td><td>Tab Katalog Parameter</td><td>Tabel parameter, filter kelompok dan merk, badge dukungan</td><td>Lihat armada pendukung</td><td>D1</td><td>-</td><td><span class="st baru">Baru</span></td></tr>
+    <tr><td>Tab Daftar Aturan</td><td>Tabel aturan, badge status (Draf/Uji Coba/Aktif/Nonaktif), filter kategori dan status, tombol + Buat Aturan</td><td>Buat, ubah (versi baru), nonaktifkan</td><td>D2, U2</td><td><code>auditor-rules.html</code> (sekarang form ambang tetap per grup)</td><td><span class="st ubah">Ubah besar</span></td></tr>
+    <tr><td>Form Aturan</td><td>Halaman wizard 4 langkah (stepper), panel ringkasan aturan di kanan, hasil simulasi (angka + bar per cabang)</td><td>Simpan Draf, Mulai Uji Coba</td><td>D2</td><td>-</td><td><span class="st baru">Baru</span></td></tr>
+    <tr><td>Detail Aturan → tab Uji Coba</td><td>Progress sampel, tabel sampel lapangan, modal Catat Hasil Uji (Benar / Tanda Salah, foto)</td><td>Aktifkan, Kembalikan ke Draf</td><td>D2</td><td>-</td><td><span class="st baru">Baru</span></td></tr>
+    <tr><td rowspan="4">Audit Perjalanan</td><td>Daftar Trip</td><td>Tab status, tabel trip, chip sumber (Aturan / Sampel Rutin), filter</td><td>Buka detail</td><td>D3, U4</td><td>bagian dari <code>auditor-driver.html</code> (sekarang per lingkup)</td><td><span class="st ubah">Ubah: dipisah</span></td></tr>
+    <tr><td>Detail Trip</td><td>Peta rute, grafik kecepatan, kartu aturan terpicu (aktual vs ambang), timeline riwayat, panel Keputusan Audit (3 pilihan, isian dinamis)</td><td>Terjelaskan, Klarifikasi, Temuan</td><td>U4, D4</td><td><code>auditor-driver.html</code></td><td><span class="st ubah">Ubah</span></td></tr>
+    <tr><td>Klarifikasi</td><td>Thread tanya-jawab di Detail Trip, lampiran, batas waktu</td><td>Kirim, tinjau ulang</td><td>U5</td><td><code>auditor-driver.html</code></td><td><span class="st ada">Ada</span></td></tr>
+    <tr><td>Tab Masalah Data</td><td>Tabel baca-saja, status tindak lanjut Admin</td><td>-</td><td>D3</td><td>-</td><td><span class="st baru">Baru</span></td></tr>
+    <tr><td rowspan="3">Audit Driver</td><td>Daftar Nilai Driver</td><td>Tabel driver dengan nilai, badge label, panah tren, filter periode / cabang / label</td><td>Buka profil</td><td>D4</td><td>data <code>riskScore</code> di <code>auditor-driver.html</code></td><td><span class="st ubah">Ubah</span></td></tr>
+    <tr><td>Profil Driver</td><td>Kartu nilai + grafik 6 periode, rincian potongan 3 sumber, tabel riwayat temuan, pola risiko</td><td>Catat Kejanggalan, Cetak</td><td>D4</td><td><code>../auditor-driver-v2/driver-profile.js</code> (versi lama)</td><td><span class="st ubah">Ubah</span></td></tr>
+    <tr><td>Modal Catat Kejanggalan Lapangan</td><td>Form: tanggal, lokasi, armada, kategori, severity, uraian, foto wajib; pilihan Jadikan Temuan / Minta Klarifikasi</td><td>Simpan</td><td>D5</td><td>-</td><td><span class="st baru">Baru</span></td></tr>
+    <tr><td>Audit Kendaraan</td><td>Daftar &amp; Pemeriksaan</td><td>Sudah ada; tambah checkbox kategori risiko yang sama dengan audit driver</td><td>Simpan hasil audit</td><td>U6</td><td><code>auditor-vehicle.html</code></td><td><span class="st ubah">Ubah kecil</span></td></tr>
+    <tr><td>Laporan</td><td>Laporan Audit</td><td>Tabel kasus + kolom kategori risiko, tab Rekap Nilai Driver, tab Kinerja Aturan, ekspor</td><td>Ekspor PDF / Excel</td><td>-</td><td><code>auditor-reports.html</code></td><td><span class="st ubah">Ubah</span></td></tr>
+  </table></div>
+</div>
+
+<!-- ================= WIREFRAME ================= -->
+<h2 id="wireframe">Wireframe layar baru<small>Low-fi, hanya tata letak dan isi. Gaya visual mengikuti DESIGN.md.</small></h2>
+<div class="wfgrid">
+
+  <div class="wf">
+    <div class="bar">Aturan Risiko › Buat Aturan <span>Form Aturan, langkah 2</span></div>
+    <div class="body">
+      <div class="steps"><div class="ok">1 Parameter</div><div class="on">2 Kondisi</div><div>3 Risiko</div><div>4 Simulasi</div></div>
+      <div class="row">
+        <div style="flex:2">
+          <div class="row"><div style="flex:1">Parameter<div class="field">speed · Kecepatan (km/jam)</div></div></div>
+          <div class="row"><div style="flex:1">Jenis aturan<div class="field">Ambang instan ▾</div></div><div style="flex:1">Operator<div class="field">lebih dari ▾</div></div></div>
+          <div class="row"><div style="flex:1">Ambang<div class="field">100 km/jam</div></div><div style="flex:1">Durasi minimal<div class="field">30 detik</div></div></div>
+          <div class="row"><div style="flex:1">Cakupan<div class="field">Semua cabang · Bus, Hiace ▾</div></div></div>
+          <div class="row"><div style="flex:1">Pengecualian<div class="field">Ruas tol (batas 110) · opsional</div></div></div>
+        </div>
+        <div class="box" style="flex:1">
+          <b>Ringkasan</b>
+          <small>Tandai trip bila kecepatan &gt; 100 km/jam selama ≥ 30 dtk, untuk Bus dan Hiace di semua cabang.</small><br><br>
+          <small>Device mendukung: 42 dari 45 armada</small>
+        </div>
+      </div>
+      <div style="text-align:right"><span class="btn">Kembali</span> <span class="btn p">Lanjut</span></div>
+    </div>
+    <div class="cap">Diagram D2. Parameter yang tidak didukung device di cakupan tidak muncul di langkah 1.</div>
+  </div>
+
+  <div class="wf">
+    <div class="bar">Aturan Risiko › R-01 Kecepatan puncak <span>tab Uji Coba</span></div>
+    <div class="body">
+      <div class="row">
+        <div class="box"><small>Status</small><b><span class="chip y">Uji Coba</span></b></div>
+        <div class="box"><small>Hasil simulasi 30 hari</small><b>38 dari 1.240 trip (3,1%)</b></div>
+        <div class="box"><small>Sampel dicek</small><b>14 / 20</b></div>
+        <div class="box"><small>Tanda salah</small><b>2 (14%) · batas 20%</b></div>
+      </div>
+      <table class="mini">
+        <tr><th>Trip</th><th>Driver</th><th>Nilai aktual</th><th>Hasil cek lapangan</th><th>Catatan</th></tr>
+        <tr><td>TRP-0912</td><td>Budi S.</td><td>112 km/jam · 48 dtk</td><td><span class="chip g">Benar</span></td><td>Dashcam cocok</td></tr>
+        <tr><td>TRP-0917</td><td>Rahmat</td><td>104 km/jam · 31 dtk</td><td><span class="chip r">Tanda Salah</span></td><td>Koordinat loncat di tol</td></tr>
+        <tr><td>TRP-0921</td><td>Joko P.</td><td>-</td><td><span class="chip">Belum dicek</span></td><td><span class="btn" style="padding:1px 6px">Catat Hasil</span></td></tr>
+      </table>
+      <div style="text-align:right;margin-top:8px"><span class="btn">Kembalikan ke Draf</span> <span class="btn p">Aktifkan Aturan</span></div>
+    </div>
+    <div class="cap">Diagram D2. Kasus uji tidak menyalakan lonceng dan tidak memotong nilai. Tombol Aktifkan hanya bisa diklik setelah target sampel terpenuhi.</div>
+  </div>
+
+  <div class="wf">
+    <div class="bar">Audit Perjalanan › TRP-0912 <span>Detail Trip</span></div>
+    <div class="body">
+      <div class="row">
+        <div class="box"><small>Driver · Armada</small><b>Budi S. · B 1234 KX</b></div>
+        <div class="box"><small>Penugasan</small><b>Pool Bekasi → Cikarang</b></div>
+        <div class="box"><small>Sumber</small><b><span class="chip r">Aturan R-01</span></b></div>
+      </div>
+      <div class="row"><div class="ph">Peta rute + titik pelanggaran</div><div class="ph">Grafik kecepatan, garis ambang 100</div></div>
+      <div class="row">
+        <div class="box" style="flex:1.2"><b>Aturan terpicu</b><small>R-01 v2 · aktual 112 km/jam selama 48 dtk · ambang 100 / 30 dtk</small><br><small>Riwayat: dibuat sistem 08:42 · dibuka Auditor 10:15</small></div>
+        <div class="box" style="flex:1"><b>Keputusan Audit</b>
+          <span class="chip">Terjelaskan</span><span class="chip">Klarifikasi</span><span class="chip r">Temuan</span>
+          <div class="field">Kategori: Perilaku Mengemudi</div>
+          <div class="field">Dasar temuan, bukti, tindak lanjut</div>
+          <small>Potongan nilai: −10 (Tinggi)</small><br>
+          <span class="btn b" style="margin-top:4px">Simpan Keputusan</span>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Diagram U4, U5, D4. Isian panel keputusan berubah sesuai pilihan; potongan tampil otomatis supaya Auditor sadar dampaknya.</div>
+  </div>
+
+  <div class="wf">
+    <div class="bar">Audit Driver › Budi Santoso <span>Profil Driver</span></div>
+    <div class="body">
+      <div class="row">
+        <div class="box"><small>Nilai Desember</small><b style="font-size:18px">78</b><span class="chip y">Perlu Pembinaan</span></div>
+        <div class="ph" style="flex:2;min-height:54px">Grafik nilai 6 periode</div>
+      </div>
+      <div class="row">
+        <div class="box"><small>Temuan perjalanan</small><b>−15</b></div>
+        <div class="box"><small>Kejanggalan lapangan</small><b>−5</b></div>
+        <div class="box"><small>Administratif</small><b>−2</b></div>
+      </div>
+      <table class="mini">
+        <tr><th>Tanggal</th><th>Sumber</th><th>Aturan / uraian</th><th>Kategori</th><th>Potongan</th></tr>
+        <tr><td>08 Des</td><td>Perjalanan</td><td>R-01 Kecepatan puncak</td><td>Perilaku</td><td>−10</td></tr>
+        <tr><td>05 Des</td><td>Lapangan</td><td>Ban cadangan tidak ada</td><td>Keselamatan</td><td>−5</td></tr>
+        <tr><td>02 Des</td><td>Perjalanan</td><td>R-12 Checklist tidak diisi</td><td>Keselamatan</td><td>−5</td></tr>
+      </table>
+      <div style="text-align:right;margin-top:8px"><span class="btn">Cetak Profil</span> <span class="btn p">+ Catat Kejanggalan Lapangan</span></div>
+    </div>
+    <div class="cap">Diagram D4 dan D5. Setiap potongan bisa diklik untuk membuka kasus sumbernya.</div>
+  </div>
+</div>
+
+<!-- ================= KEPUTUSAN ================= -->
+<h2 id="keputusan">Belum diputuskan<small>Perlu dibahas bersama tim sebelum masuk prototipe</small></h2>
+<div class="card">
+  <ol style="font-size:12.5px;line-height:1.8;margin:0;padding-left:18px">
+    <li>Konfirmasi 7 parameter IoT ke Sindu dan Sufyan: interval kirim data (detik), satuan <code>fuel_level</code> dan <code>avg_fuel_consumption</code>, apakah ada timestamp per data, dan apakah status kunci kontak benar-benar tidak tersedia. Interval menentukan apakah rem mendadak bisa diperkirakan.</li>
+    <li>Ambang tegangan aki untuk perkiraan mesin hidup dan aki lemah (usulan 13,2 V dan 11,8 V), perlu dicek per tipe armada.</li>
+    <li>Aturan kondisi mesin (check engine, overheat, aki) dikirim ke siapa: hanya Audit Kendaraan, atau langsung jadi pengajuan perbaikan di Admin.</li>
+    <li>Besar potongan per severity (usulan −2 / −5 / −10) dan batas label (usulan ≥ 85 Baik, 70–84 Perlu Pembinaan, &lt; 70 Kritis).</li>
+    <li>Periode nilai: bulanan atau triwulan, dan apakah nilai kembali ke 100 tiap periode.</li>
+    <li>Target sampel dan batas tanda salah saat uji coba (usulan 20 sampel, batas 20%).</li>
+    <li>Siapa yang menyetujui aturan naik dari Uji Coba ke Aktif: Auditor sendiri atau perlu persetujuan Manager.</li>
+    <li>Apakah driver boleh banding atas Temuan, atau cukup lewat Klarifikasi. Jika Temuan dibatalkan, potongan dikembalikan.</li>
+    <li>Menu Audit Driver sekarang digabung dengan audit perjalanan. Usulan ini memisahkannya menjadi Audit Perjalanan (per trip) dan Audit Driver (nilai dan profil).</li>
+  </ol>
+</div>
+</main>
+
+<script>
+/* Renderer swimlane sederhana: setiap node punya lane dan row. */
+const DIAGRAMS = [
+  {
+    id:'D1', title:'D1. Alur besar audit driver', desc:'Dari parameter sampai nilai driver. Detail tiap bagian ada di D2–D5.',
+    lanes:['Perangkat IoT / Admin','Sistem','Auditor'],
+    nodes:[
+      ['s','start',0,0],
+      ['a1','act',0,1,'Daftarkan device, petakan parameter merk ke Katalog'],
+      ['a2','act',2,2,'Pilih parameter, susun aturan (Draf)'],
+      ['a3','act',1,3,'Validasi teknis dan simulasi ke data lama'],
+      ['a4','act',2,4,'Uji coba lapangan, lalu aktifkan aturan'],
+      ['a5','act',0,5,'Kirim data selama trip'],
+      ['a6','act',1,6,'Trip selesai: cek kualitas data, jalankan aturan Aktif'],
+      ['d1','dec',1,7,'Aturan terpicu?'],
+      ['a7','act',1,8,'Buat kasus Belum Diaudit'],
+      ['a8','act',0,9,'Trip normal; sebagian dipilih acak sebagai sampel rutin'],
+      ['a9','act',2,10,'Audit perjalanan: Terjelaskan, Klarifikasi, atau Temuan'],
+      ['d2','dec',2,11,'Hasilnya Temuan?'],
+      ['a10','act',1,12,'Kurangi nilai driver, perbarui label'],
+      ['e1','end',1,13],['e2','end',2,12]
+    ],
+    edges:[['s','a1'],['a1','a2'],['a2','a3'],['a3','a4'],['a4','a5'],['a5','a6'],['a6','d1'],
+      ['d1','a7','Ya'],['d1','a8','Tidak'],['a7','a9'],['a8','a9'],['a9','d2'],['d2','a10','Ya'],['d2','e2','Tidak'],['a10','e1']]
+  },
+  {
+    id:'D2', title:'D2. Siklus hidup aturan (Draf → Uji Coba → Aktif)', desc:'Verifikasi aturan sebelum dipakai: validasi teknis, simulasi data lama, uji coba lapangan.',
+    lanes:['Auditor','Sistem'],
+    nodes:[
+      ['s','start',0,0],
+      ['b1','act',0,1,'Buka Aturan Risiko, pilih parameter dari Katalog'],
+      ['b2','act',1,2,'Tampilkan hanya parameter yang didukung device di cakupan'],
+      ['b3','act',0,3,'Isi kondisi, ambang, durasi, cakupan, kategori risiko, severity'],
+      ['dv','dec',1,4,'Valid secara teknis?'],
+      ['b4','act',1,5,'Simpan Draf, simulasi ke data 30 hari terakhir'],
+      ['b5','act',1,6,'Tampilkan jumlah dan % trip yang akan tertandai'],
+      ['dw','dec',0,7,'Hasilnya wajar?'],
+      ['b6','act',0,8,'Mulai Uji Coba: tanpa lonceng, tanpa potong nilai'],
+      ['b7','act',1,9,'Kumpulkan kasus uji, pilih sampel'],
+      ['b8','act',0,10,'Cek sampel ke lapangan, tandai Benar atau Tanda Salah'],
+      ['b9','act',1,11,'Hitung tingkat tanda salah'],
+      ['dx','dec',0,12,'Tanda salah di bawah batas?'],
+      ['b10','act',0,13,'Aktifkan aturan'],
+      ['b11','act',1,14,'Aturan Aktif untuk trip berikutnya; versi lama diarsipkan'],
+      ['e','end',1,15]
+    ],
+    edges:[['s','b1'],['b1','b2'],['b2','b3'],['b3','dv'],['dv','b3','Tidak'],['dv','b4','Ya'],['b4','b5'],['b5','dw'],
+      ['dw','b3','Tidak'],['dw','b6','Ya'],['b6','b7'],['b7','b8'],['b8','b9'],['b9','dx'],['dx','b3','Tidak'],['dx','b10','Ya'],['b10','b11'],['b11','e']]
+  },
+  {
+    id:'D3', title:'D3. Deteksi anomali dan penyaringan data', desc:'Masalah data dipisahkan dulu supaya driver tidak disalahkan karena device error.',
+    lanes:['Perangkat IoT','Sistem','Admin','Auditor'],
+    nodes:[
+      ['s','start',0,0],
+      ['c1','act',0,1,'Kirim telemetri selama trip'],
+      ['c2','act',1,2,'Trip selesai, gabungkan data trip'],
+      ['dq','dec',1,3,'Data lengkap dan wajar?'],
+      ['c3','act',2,4,'Masalah Data: cek device (data terputus, koordinat loncat, nilai tidak wajar)'],
+      ['e0','end',2,5],
+      ['c4','act',1,4,'Jalankan aturan Aktif; aturan Uji Coba dicatat terpisah'],
+      ['dr','dec',1,5,'Aturan Aktif terpicu?'],
+      ['c5','act',1,6,'Tandai Peringatan, Belum Diaudit; lonceng menyala'],
+      ['ds','dec',0,6,'Terpilih sampel acak?'],
+      ['c8','act',1,7,'Trip normal'],
+      ['e3','end',1,8],
+      ['c6','act',0,9,'Tandai Sampel Rutin'],
+      ['c7','act',3,10,'Kasus muncul di daftar Audit Perjalanan'],
+      ['e','end',3,11]
+    ],
+    edges:[['s','c1'],['c1','c2'],['c2','dq'],['dq','c3','Tidak'],['c3','e0'],['dq','c4','Ya'],['c4','dr'],['dr','c5','Ya'],
+      ['dr','ds','Tidak'],['ds','c8','Tidak'],['c8','e3'],['ds','c6','Ya'],['c5','c7'],['c6','c7'],['c7','e']]
+  },
+  {
+    id:'D4', title:'D4. Perhitungan nilai driver', desc:'Nilai awal 100 per periode. Hanya Temuan dan kejanggalan lapangan yang memotong nilai.',
+    lanes:['Auditor','Sistem','Manager Operasional'],
+    nodes:[
+      ['s','start',0,0],
+      ['f1','act',0,1,'Putuskan Temuan di audit perjalanan, atau catat kejanggalan lapangan'],
+      ['f2','act',0,2,'Pilih kategori risiko dan severity, lampirkan bukti'],
+      ['f3','act',1,3,'Hitung potongan dari severity (Rendah 2, Sedang 5, Tinggi 10)'],
+      ['f4','act',1,4,'Kurangi nilai driver di periode berjalan'],
+      ['dn','dec',1,5,'Nilai di bawah 70?'],
+      ['f5','act',2,6,'Terima notifikasi Kritis, jadwalkan pembinaan'],
+      ['f6','act',1,6,'Perbarui label: Baik atau Perlu Pembinaan'],
+      ['e1','end',2,7],['e2','end',1,7]
+    ],
+    edges:[['s','f1'],['f1','f2'],['f2','f3'],['f3','f4'],['f4','dn'],['dn','f5','Ya'],['dn','f6','Tidak'],['f5','e1'],['f6','e2']]
+  },
+  {
+    id:'D5', title:'D5. Catat kejanggalan lapangan', desc:'Dari catatan Notion: audit lapangan bisa mengurangi nilai bila menemukan kejanggalan.',
+    lanes:['Auditor','Sistem'],
+    nodes:[
+      ['s','start',0,0],
+      ['g1','act',0,1,'Buka Audit Driver, pilih driver'],
+      ['g2','act',0,2,'Klik Catat Kejanggalan Lapangan'],
+      ['g3','act',0,3,'Isi tanggal, lokasi, armada, kategori risiko, uraian, foto'],
+      ['dg','dec',1,4,'Isian wajib lengkap?'],
+      ['dh','dec',0,5,'Bukti sudah cukup?'],
+      ['g4','act',1,6,'Simpan sebagai Temuan, potong nilai (alur D4)'],
+      ['g5','act',0,6,'Minta klarifikasi (alur U5), status Menunggu Klarifikasi'],
+      ['e1','end',1,7],['e2','end',0,7]
+    ],
+    edges:[['s','g1'],['g1','g2'],['g2','g3'],['g3','dg'],['dg','g3','Tidak'],['dg','dh','Ya'],['dh','g4','Ya'],['dh','g5','Tidak'],['g4','e1'],['g5','e2']]
+  }
+];
+
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function wrap(t, max){
+  const w = t.split(' '), out=[]; let line='';
+  for(const x of w){ if((line+' '+x).trim().length>max && line){ out.push(line); line=x; } else line=(line+' '+x).trim(); }
+  if(line) out.push(line); return out;
+}
+
+function render(spec, idx){
+  const W=250, RH=82, HEAD=36, NW=196, mid='ar-'+idx;
+  const N={};
+  let maxRow=0;
+  spec.nodes.forEach(([id,type,lane,row,text])=>{
+    const n={id,type,lane,row,text:text||''};
+    n.cx=lane*W+W/2; n.cy=HEAD+row*RH+RH/2+8;
+    if(type==='start'||type==='end'){ n.w=24; n.h=24; }
+    else if(type==='dec'){ n.lines=wrap(n.text,20); n.w=NW; n.h=Math.max(54,22+n.lines.length*14); }
+    else { n.lines=wrap(n.text,27); n.w=NW; n.h=16+n.lines.length*15; }
+    N[id]=n; maxRow=Math.max(maxRow,row);
+  });
+  const H=HEAD+(maxRow+1)*RH+24, TW=spec.lanes.length*W;
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${TW}" height="${H}" viewBox="0 0 ${TW} ${H}" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" role="img" aria-label="${esc(spec.title)}">`;
+  svg+=`<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>`;
+  spec.lanes.forEach((l,i)=>{
+    svg+=`<rect x="${i*W}" y="0" width="${W}" height="${HEAD}" fill="#e9edf5" stroke="#222"/><text x="${i*W+W/2}" y="23" text-anchor="middle" font-size="13" font-weight="700">${esc(l)}</text>`;
+    svg+=`<rect x="${i*W}" y="${HEAD}" width="${W}" height="${H-HEAD}" fill="#fff" stroke="#222"/>`;
+  });
+  const top=n=>n.cy-n.h/2, bot=n=>n.cy+n.h/2, lft=n=>n.cx-n.w/2, rgt=n=>n.cx+n.w/2;
+  const between=(lane,r1,r2)=>Object.values(N).some(m=>m.lane===lane&&m.row>Math.min(r1,r2)&&m.row<Math.max(r1,r2));
+  let loopK={}, edgesSvg='', labels='';
+  spec.edges.forEach(([a,b,label])=>{
+    const s=N[a], t=N[b]; let pts, lp;
+    if(t.row<=s.row && !(t.row===s.row && t.lane!==s.lane)){
+      // kembali ke atas lewat gutter kanan lane paling kanan
+      const L=Math.max(s.lane,t.lane); loopK[L]=(loopK[L]||0)+1;
+      const gx=L*W+W-8-(loopK[L]-1)*7;
+      pts=[[rgt(s),s.cy],[gx,s.cy],[gx,t.cy],[rgt(t),t.cy]];
+      lp=[rgt(s)+4,s.cy-5];
+    } else if(t.row===s.row){
+      const dir=t.lane>s.lane?1:-1;
+      pts=[[dir>0?rgt(s):lft(s),s.cy],[dir>0?lft(t):rgt(t),t.cy]];
+      lp=[pts[0][0]+(dir>0?4:-30),s.cy-5];
+    } else if(t.lane===s.lane){
+      if(!between(s.lane,s.row,t.row)){ pts=[[s.cx,bot(s)],[t.cx,top(t)]]; lp=[s.cx+6,bot(s)+13]; }
+      else { const gx=s.lane*W+W-10; pts=[[rgt(s),s.cy],[gx,s.cy],[gx,t.cy],[rgt(t),t.cy]]; lp=[rgt(s)+4,s.cy-5]; }
+    } else {
+      const dir=t.lane>s.lane?1:-1, sx=dir>0?rgt(s):lft(s);
+      if(between(t.lane,s.row,t.row) && !between(s.lane,s.row,t.row)){
+        pts=[[s.cx,bot(s)],[s.cx,t.cy],[dir>0?lft(t):rgt(t),t.cy]]; lp=[s.cx+6,bot(s)+13];
+      } else {
+        pts=[[sx,s.cy],[t.cx,s.cy],[t.cx,top(t)]]; lp=[sx+(dir>0?4:-34),s.cy-5];
+      }
+    }
+    edgesSvg+=`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="#222" stroke-width="1.2" marker-end="url(#${mid})"/>`;
+    if(label) labels+=`<text x="${lp[0]}" y="${lp[1]}" font-size="11" fill="#333" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(label)}</text>`;
+  });
+  svg+=edgesSvg;
+  Object.values(N).forEach(n=>{
+    if(n.type==='start') svg+=`<circle cx="${n.cx}" cy="${n.cy}" r="10" fill="#111"/>`;
+    else if(n.type==='end') svg+=`<circle cx="${n.cx}" cy="${n.cy}" r="12" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="${n.cx}" cy="${n.cy}" r="7" fill="#111"/>`;
+    else {
+      if(n.type==='dec') svg+=`<polygon points="${n.cx},${top(n)} ${rgt(n)},${n.cy} ${n.cx},${bot(n)} ${lft(n)},${n.cy}" fill="#fff" stroke="#222" stroke-width="1.2"/>`;
+      else svg+=`<rect x="${lft(n)}" y="${top(n)}" width="${n.w}" height="${n.h}" rx="14" fill="#fff" stroke="#222" stroke-width="1.2"/>`;
+      const lh=n.type==='dec'?14:15, fs=n.type==='dec'?11:12, y0=n.cy-(n.lines.length-1)*lh/2+4;
+      svg+=`<text text-anchor="middle" font-size="${fs}" fill="#111">`+n.lines.map((l,i)=>`<tspan x="${n.cx}" y="${y0+i*lh}">${esc(l)}</tspan>`).join('')+`</text>`;
+    }
+  });
+  svg+=labels+'</svg>';
+  return `<div class="card" id="${spec.id}"><h3>${esc(spec.title)}</h3><p>${esc(spec.desc)}</p><div class="scroll">${svg}</div></div>`;
+}
+document.getElementById('diagrams').innerHTML = DIAGRAMS.map(render).join('');
+</script>
+</body>
+</html>
