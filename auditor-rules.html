@@ -4,29 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aturan Risiko - Auditor FleetTrack Nexa v2</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: { spacing: { '1.25': '0.3125rem', '1.75': '0.4375rem', '3.25': '0.8125rem', '4.5': '1.125rem', '5.5': '1.375rem', '7.5': '1.875rem', '8.5': '2.125rem' },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="assets/auditor/tailwind.css">
+  <link rel="stylesheet" href="assets/auditor/shell.css">
+  <script defer src="assets/auditor/lucide.min.js" onload="lucide.createIcons()"></script>
   <style>
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+    #groups button, #rules button { padding: 0 14px; min-height: 36px; border-radius: 6px; }
+    #groups button { color: #4b5675; }
+    #groups button:hover { background: #f5f7fb; }
+    #groups [aria-pressed=true] { background: #eff6ff; color: #1d4ed8; }
+    #rules details { border-bottom: 1px solid #e4e8f0; scroll-margin: 72px; }
+    #rules details:last-of-type { border: 0; }
+    #rules summary { display: flex; align-items: center; list-style: none; gap: 16px; min-height: 54px; padding: 10px 18px; font-size: 13px; }
+    #rules summary::-webkit-details-marker { display: none; }
+    #rules summary:hover { background: #f8f9fc; }
+    #rules details[open] summary { color: #1d4ed8; background: #eff6ff; }
+    #rules details[open] svg { transform: rotate(180deg); }
+    #rules .level { font-size: 11px; font-weight: 700; color: #475569; border-radius: 6px; background: #f1f5f9; min-width: 64px; padding: 3px 8px; text-align: center; }
+    #rules [data-level=HIGH], #rules [data-level=CRITICAL] { color: #b91c1c; background: #fef2f2; }
+    #rules [data-level=MEDIUM] { color: #92400e; background: #fffbeb; }
+    .rule-active { color: #047857; font-size: 12px; font-weight: 600; }
+    #rules form { padding: 16px 18px; font-size: 13px; }
+    #rules label, #rules button { font-weight: 600; }
+    #rules input, #rules select { display: block; width: 100%; margin-top: 6px; padding: 8px; font-weight: 500; border-radius: 7px; border: 1px solid #c1c9dc; background: white; }
+    @media (max-width: 640px) {
+      #rules summary { gap: 8px; padding: 12px 10px; font-size: 12px; }
+      #rules .level { min-width: 0; }
+      .rule-active { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+      #rules input, #rules select, #groups button, #rules button { min-height: 44px; }
+    }
   </style>
 </head>
 <body class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans">
@@ -39,7 +44,7 @@
       <!-- Logo -->
       <div class="h-14 px-4 flex items-center gap-2.5">
         <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
-          <img src="assets/nexa-logo.png" alt="Nexa" class="h-9 object-contain" onerror="this.src='https://placehold.co/72x22/222845/ffffff?text=NEXA'">
+          <img src="assets/nexa-logo.png" alt="Nexa" width="72" height="36" class="h-9 object-contain">
           <span class="text-[9px] font-bold uppercase tracking-[2px] text-white/40 whitespace-nowrap">Fleet Management</span>
         </a>
         <button id="sidebar-close-btn" class="ml-auto lg:hidden text-white/50 hover:text-white p-1">
@@ -63,11 +68,11 @@
           <div class="space-y-1.5">
             <a href="auditor-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="user-round-x" class="size-4 shrink-0"></i>
-              <span>Audit Driver</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
+              <span>Audit Driver</span>
             </a>
             <a href="auditor-vehicle.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="car-front" class="size-4 shrink-0"></i>
-              <span>Audit Kendaraan</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
+              <span>Audit Kendaraan</span>
             </a>
           </div>
         </div>
@@ -102,7 +107,7 @@
     </aside>
 
   <!-- ─── MAIN CONTENT WRAPPER ─── -->
-  <div class="flex-1 flex flex-col min-w-0 lg:pl-64 transition-all duration-300">
+  <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
     
     <!-- Top Site Header -->
     <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center px-4 lg:px-7 bg-white border-b border-[#e4e8f0] justify-between">
@@ -126,17 +131,6 @@
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2 shrink-0 pl-2">
-        <button class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
-          <i data-lucide="bell" class="size-4"></i>
-          <span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
-        </button>
-
-        <button title="Pengaturan" class="flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
-          <i data-lucide="settings" class="size-4"></i>
-        </button>
-
-        <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
-
         <!-- Role Switcher & Profile Dropdown -->
         <div class="relative">
           <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
@@ -151,7 +145,7 @@
           </button>
 
           <!-- Dropdown Popover -->
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+          <div id="user-dropdown" hidden class="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
             <div class="px-4 py-2 border-b border-gray-100">
               <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
               <p class="font-bold text-[#111827] truncate">auditor@nexa.id</p>
@@ -187,164 +181,205 @@
 
     <!-- Page Body -->
     <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
-
-      <div class="flex items-start justify-between gap-3 mb-5.5">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Aturan Risiko</h1>
-          <p class="text-xs sm:text-sm text-gray-500 mt-1">Ambang batas yang membuat sistem membuka kasus audit. Klik <b>Konfigurasi</b> untuk melihat atau mengubah parameter.</p>
-        </div>
-        <button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-[#2563eb] border-[#2563eb] text-white hover:bg-[#1d4ed8]">Simpan Perubahan</button>
+      <h1 class="text-xl sm:text-2xl font-bold mb-5">Aturan Risiko</h1>
+      <div id="groups" class="inline-flex bg-white rounded-lg border border-[#d0d6e8] p-1 mb-4 text-[13px] font-semibold" role="group" aria-label="Kelompok aturan">
+        <button type="button" data-group="driver" aria-pressed="true">Driver</button>
+        <button type="button" data-group="vehicle" aria-pressed="false">Kendaraan &amp; uji petik</button>
       </div>
-      <div class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs mb-4">
-        <div class="px-4.5 py-3.5 border-b border-[#e4e8f0]"><h2 class="text-[14px] font-bold text-[#111827]">Aturan Driver</h2><p class="text-[12px] text-[#9aa3bf] mt-0.5">12 aturan dari 7 parameter IoT dan data aplikasi. Temuan Valid memotong Nilai Driver: Tinggi −10, Sedang −5, Rendah −2.</p></div>
-          <details id="R-01" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-01</span>Kecepatan Puncak</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">speed &gt; 100 km/jam selama ≥ 30 detik. Parameter: <code class="text-[11px] text-[#4b5675]">speed</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Tinggi</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 100 km/jam · ≥ 30 dtk</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Ambang kecepatan</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="100 km/jam"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Durasi minimal</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="30 detik"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option selected>Tinggi</option><option>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-02" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-02</span>Rata-rata Kecepatan Trip</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Rata-rata speed saat bergerak dalam satu trip. Parameter: <code class="text-[11px] text-[#4b5675]">speed</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">Sedang</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 80 km/jam per trip</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Ambang rata-rata</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="80 km/jam"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option>Tinggi</option><option selected>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-03" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-03</span>Mengemudi Tanpa Istirahat</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Bergerak terus tanpa jeda istirahat. Parameter: <code class="text-[11px] text-[#4b5675]">moving_duration (dari speed)</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">Sedang</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 4 jam · istirahat ≥ 30 mnt</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Maks mengemudi terus-menerus</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="4 jam"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Istirahat minimal</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="30 menit"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option>Tinggi</option><option selected>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-04" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-04</span>Idle Berlebih</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Kendaraan diam, mesin diperkirakan hidup. Wajib uji coba lapangan. Parameter: <code class="text-[11px] text-[#4b5675]">speed + battery_voltage</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-600 border-slate-200">Rendah</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 15 menit · aki ≥ 13,2 V</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Batas idle</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="15 menit"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Tegangan mesin hidup</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="≥ 13,2 V"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option>Tinggi</option><option>Sedang</option><option selected>Rendah</option></select></div></div>
-          </details>
-          <details id="R-05" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-05</span>Pemakaian Tanpa Penugasan</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Unit bergerak tanpa penugasan yang disetujui. Parameter: <code class="text-[11px] text-[#4b5675]">speed + coordinate + penugasan</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Tinggi</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 1 km</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Jarak minimal</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="1 km"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option selected>Tinggi</option><option>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-06" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-06</span>Keluar Area Operasional</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Di luar area operasional tanpa izin. Menunggu tabel geofence. Parameter: <code class="text-[11px] text-[#4b5675]">coordinate</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Tinggi</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 0 km di luar area</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Toleransi jarak</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="0 km"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option selected>Tinggi</option><option>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-07" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-07</span>BBM Turun Tidak Wajar</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">fuel_level turun jauh lebih banyak dari jarak tempuh. Parameter: <code class="text-[11px] text-[#4b5675]">fuel_level + distance_km</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Tinggi</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 20% saat jarak &lt; 10 km</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Penurunan BBM</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="20%"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Jarak maksimal</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="10 km"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option selected>Tinggi</option><option>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-08" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-08</span>Konsumsi BBM Boros</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Lebih boros dari rata-rata tipe armada yang sama. Parameter: <code class="text-[11px] text-[#4b5675]">avg_fuel_consumption</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-600 border-slate-200">Rendah</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 25% dari rata-rata tipe</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Selisih dari rata-rata</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="25%"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option>Tinggi</option><option>Sedang</option><option selected>Rendah</option></select></div></div>
-          </details>
-          <details id="R-09" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-09</span>Tetap Jalan saat Check Engine</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Unit tetap dipakai saat check engine menyala tanpa lapor. Parameter: <code class="text-[11px] text-[#4b5675]">check_engine + distance_km</code> · Sasaran: Driver + Kendaraan</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">Sedang</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 20 km</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Jarak maksimal</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="20 km"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option>Tinggi</option><option selected>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-10" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-10</span>Dipaksa Jalan saat Overheat</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Mesin terlalu panas tetapi unit tetap bergerak. Parameter: <code class="text-[11px] text-[#4b5675]">engine_temperature + speed</code> · Sasaran: Driver + Kendaraan</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Tinggi</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">&gt; 105 °C · &gt; 5 mnt</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Suhu maksimal</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="105 °C"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Durasi bergerak</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="5 menit"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option selected>Tinggi</option><option>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-12" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-12</span>Checklist Tidak Diisi</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Unit bergerak sebelum checklist pra-jalan selesai. Parameter: <code class="text-[11px] text-[#4b5675]">speed + checklist aplikasi</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">Sedang</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">Langsung, tanpa toleransi</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Toleransi jarak</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="0 km"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option>Tinggi</option><option selected>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-          <details id="R-13" class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]"><span class="font-mono text-[11.5px] text-[#64748b] mr-1.5">R-13</span>SIM Tidak Berlaku saat Trip</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">SIM kedaluwarsa atau tidak sesuai jenis armada. Parameter: <code class="text-[11px] text-[#4b5675]">data SIM (Admin)</code> · Sasaran: Driver</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Tinggi</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">Saat trip dimulai</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Sisa masa berlaku minimal</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="0 hari"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Severity</label><select class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]"><option selected>Tinggi</option><option>Sedang</option><option>Rendah</option></select></div></div>
-          </details>
-      </div>
-      <div class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs mb-4">
-        <div class="px-4.5 py-3.5 border-b border-[#e4e8f0]"><h2 class="text-[14px] font-bold text-[#111827]">Aturan Kendaraan &amp; Uji Petik</h2><p class="text-[12px] text-[#9aa3bf] mt-0.5">Kepatuhan proses dan kejujuran data kendaraan</p></div>
-          <details class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]">Blokir dilanggar</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Kendaraan Tidak Siap Jalan terdeteksi bergerak.</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-600 text-white border-rose-600">CRITICAL</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">Bergerak &gt; 200 m</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Jarak minimal</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="200 meter"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Kecuali</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="Menuju bengkel (WO aktif)"></div></div>
-          </details>
-          <details class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]">Pra/pasca-trip tidak cocok</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Item "Baik" di pra-trip menjadi "Bermasalah" di pasca-trip.</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">MEDIUM</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">Item kritis (Hard Fail) saja</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Cakupan item</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="Item kritis (Hard Fail)"></div></div>
-          </details>
-          <details class="group border-b border-[#f1f3f9] last:border-none">
-            <summary class="list-none cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 px-4.5 py-3.5 hover:bg-[#f8f9fc] transition-colors">
-              <div class="flex-1 min-w-0"><p class="text-[13px] font-semibold text-[#111827]">Parameter uji petik</p><p class="text-[11.5px] text-[#9aa3bf] mt-0.5">Batas cek silang checklist dengan foto, GPS, dan telemetri.</p></div>
-              <div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-600 border-slate-200">LOW</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Aktif</span></div>
-              <div class="sm:w-56 text-[12px] text-[#4b5675]">Sampel 10% · radius garasi 150 m</div>
-              <span class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors group-open:bg-[#2563eb] group-open:text-white"><i data-lucide="settings-2" class="size-3.5"></i>Konfigurasi</span>
-            </summary>
-            <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Persentase sampel</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="10%"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Radius area garasi</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="150 meter"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Selisih odometer foto vs telemetri</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="≤ 50 km"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Checklist sebelum mesin jalan</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="Wajib"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Mesin menyala saat cek rem/lampu</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="Wajib"></div></div>
-          </details>
-      </div>
+      <p id="rules-error" role="alert" class="text-sm text-rose-800 mb-3" hidden></p>
+      <section id="rules" aria-label="Daftar aturan" class="rounded-[10px] bg-white border border-[#e4e8f0]">
+        <p class="p-4 text-sm" role="status">Memuat aturan…</p>
+      </section>
     </main>
   </div>
 
   <script>
-    lucide.createIcons();
-
-    // Buka aturan dari tautan Audit Driver (mis. auditor-rules.html#R-01)
-    const ruleFromHash = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    if (ruleFromHash && ruleFromHash.tagName === 'DETAILS') { ruleFromHash.open = true; ruleFromHash.scrollIntoView({ block: 'center' }); }
+    const storageKey = 'nexa_audit_rule_settings_v1';
+    const levels = { CRITICAL: 'Kritis', HIGH: 'Tinggi', MEDIUM: 'Sedang', LOW: 'Rendah' };
+    const field = (label, value, unit, min = 0, max = null) => ({ label, value, unit, min, max });
+    const gap = field('Jeda normal antar kejadian', null, 'detik', 1);
+    const gapText = seconds => seconds == null ? '' : ` · jeda normal ${seconds} detik`;
+    const rules = [
+      ['R-01', 'Kecepatan Puncak', 'HIGH', 'Kecepatan IoT harus melewati ambang selama durasi berturut-turut.',
+        [field('Batas kecepatan', 100, 'km/jam', 1), field('Durasi minimal', 30, 'detik', 1), gap],
+        ([speed, duration, normal]) => `> ${speed} km/jam selama ≥ ${duration} detik berturut-turut${gapText(normal)}`],
+      ['R-02', 'Rata-rata Kecepatan Trip', 'MEDIUM', 'Gunakan kecepatan rata-rata ketika kendaraan bergerak dalam satu trip.',
+        [field('Batas rata-rata', 80, 'km/jam', 1)], ([speed]) => `Rata-rata > ${speed} km/jam per trip`],
+      ['R-03', 'Mengemudi Tanpa Istirahat', 'MEDIUM', 'Bandingkan waktu bergerak dari IoT dengan jeda istirahat.',
+        [field('Batas mengemudi', 4, 'jam', 0.1), field('Istirahat minimal', 30, 'menit', 1)],
+        ([drive, rest]) => `> ${drive} jam tanpa istirahat ≥ ${rest} menit`],
+      ['R-04', 'Idle Berlebih', 'LOW', 'Saat kendaraan diam, tegangan aki membantu memperkirakan apakah mesin menyala. Periksa ambang di lapangan.',
+        [field('Batas idle', 15, 'menit', 1), field('Tegangan minimal', 13.2, 'V', 0.1)],
+        ([time, voltage]) => `Idle > ${time} menit dengan tegangan ≥ ${voltage} V`],
+      ['R-05', 'Pemakaian Tanpa Penugasan', 'HIGH', 'Cocokkan jarak tempuh dari GPS dengan penugasan yang disetujui.',
+        [field('Jarak tanpa penugasan', 1, 'km')], ([dist]) => `> ${dist} km tanpa penugasan`],
+      ['R-06', 'Keluar Area Operasional', 'HIGH', 'Bandingkan koordinat kendaraan dengan batas area yang diizinkan jika tersedia.',
+        [field('Toleransi jarak', 0, 'km')], ([dist]) => `> ${dist} km di luar area`],
+      ['R-07', 'BBM Turun Tidak Wajar', 'HIGH', 'Bandingkan penurunan isi tangki dengan jarak tempuh pada interval yang sama.',
+        [field('Penurunan BBM', 20, '%', 0.1, 100), field('Jarak maksimal', 10, 'km', 0.1)],
+        ([drop, dist]) => `BBM turun > ${drop}% saat jarak < ${dist} km`],
+      ['R-08', 'Konsumsi BBM Boros', 'LOW', 'Bandingkan konsumsi BBM dengan rata-rata tipe kendaraan yang sama.',
+        [field('Selisih dari rata-rata', 25, '%', 0.1)], ([dev]) => `Konsumsi > ${dev}% di atas rata-rata`],
+      ['R-09', 'Tetap Jalan saat Check Engine', 'MEDIUM', 'Hitung jarak setelah indikator mesin menyala, sebelum ada laporan.',
+        [field('Jarak maksimal', 20, 'km')], ([dist]) => `> ${dist} km setelah indikator menyala`],
+      ['R-10', 'Tetap Jalan saat Overheat', 'HIGH', 'Periksa suhu mesin dan durasi kendaraan tetap bergerak.',
+        [field('Batas suhu', 105, '°C', 1), field('Durasi bergerak', 5, 'menit', 1), gap],
+        ([temp, time, normal]) => `Suhu > ${temp} °C selama > ${time} menit${gapText(normal)}`],
+      ['R-12', 'Checklist Tidak Diisi', 'MEDIUM', 'Periksa checklist sebelum dan sesudah setiap trip. Toleransi pasca-trip dimulai saat trip selesai. Waktu eskalasi dimulai setelah toleransi habis.',
+        [field('Toleransi jarak pra-trip', 0, 'km'), field('Toleransi pasca-trip', null, 'menit'), field('Durasi eskalasi', null, 'menit', 1)],
+        ([dist, grace, delay]) => `> ${dist} km tanpa checklist pra-trip` + (grace == null ? '' : ` · pasca-trip ${grace} menit, eskalasi ${delay} menit kemudian`)],
+      ['R-13', 'SIM Tidak Berlaku saat Trip', 'HIGH', 'Cocokkan golongan dan masa berlaku SIM dari Admin dengan waktu mulai trip.',
+        [field('Sisa masa berlaku minimal', 0, 'hari')], ([days]) => `Sisa masa berlaku ≤ ${days} hari saat trip dimulai`],
+      ['blokir', 'Pelanggaran Blokir Kendaraan', 'CRITICAL', 'Bandingkan pergerakan GPS dengan status Tidak Siap Jalan.',
+        [field('Jarak minimal', 200, 'm'), field('Pengecualian', 'Menuju bengkel (WO aktif)')],
+        ([dist, exception]) => `Bergerak > ${dist} m. Pengecualian: ${exception}`],
+      ['checklist', 'Perbedaan Checklist Pra-trip dan Pasca-trip', 'MEDIUM', 'Bandingkan item yang berubah dari Baik menjadi Bermasalah dalam trip yang sama.',
+        [field('Cakupan item', 'Item kritis (Hard Fail)')], ([items]) => items],
+      ['uji-petik', 'Parameter Uji Petik', 'LOW', 'Prioritaskan Nilai Driver di bawah 85. Pilih sisa sampel secara acak. Cocokkan checklist dengan foto, lokasi garasi dan telemetri.',
+        [field('Sampel', 10, '%', 0, 100), field('Radius garasi', 150, 'm'), field('Selisih odometer maksimal', 50, 'km'),
+          field('Checklist sebelum mesin menyala', 'Wajib'), field('Mesin menyala saat cek rem dan lampu', 'Wajib')],
+        ([sample, radius, distance]) => `Sampel ${sample}%, radius ${radius} m, selisih ≤ ${distance} km`]
+    ];
+    const list = document.getElementById('rules');
+    const error = document.getElementById('rules-error');
+    function loadRules() {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      if (!saved || Array.isArray(saved) || typeof saved !== 'object') throw new Error('Format tidak dikenal');
+      return saved;
+    }
+    let settings = {};
+    try { settings = loadRules(); }
+    catch {
+      error.hidden = false;
+      error.textContent = 'Pengaturan tersimpan tidak terbaca. Halaman menampilkan nilai awal.';
+    }
+    list.replaceChildren();
+    const groupOf = id => id.startsWith('R-') ? 'driver' : 'vehicle';
+    for (const [id, name, severity, description, fields, summarize] of rules) {
+      const saved = settings[id];
+      const panel = document.createElement('details');
+      panel.id = id;
+      panel.name = 'risk-rule';
+      panel.dataset.scope = groupOf(id);
+      panel.innerHTML = `
+        <summary>
+          ${id.startsWith('R-') ? '<span class="font-mono text-xs text-[#4b5675]">' + id + '</span>' : ''}
+          <span class="flex-1 font-semibold">${name}</span>
+          <span class="level"></span>
+          <span class="rule-active">Aktif</span>
+          <i data-lucide="chevron-down" class="size-4 shrink-0 text-[#4b5675]"></i>
+        </summary>
+        <form>
+          <p class="text-[13px] text-[#4b5675] mb-4">${description}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+            ${fields.map(({label, unit, min, max}, index) => `
+              <label>${label}${unit ? ' (' + unit + ')' : ''}
+                <input name="f${index}" ${fields[index].value === null ? 'placeholder="Belum diatur"' : 'required'} ${unit
+                  ? 'type="number" min="' + min + '" step="' + (['hari', 'detik'].includes(unit) ? '1' : '0.1') + '"' + (max === null ? '' : ' max="' + max + '"')
+                  : 'type="text" maxlength="100"'}>
+              </label>`).join('')}
+            ${id.startsWith('R-') ? `<label>Tingkat risiko<select name="level">
+              ${['HIGH','MEDIUM','LOW'].map(level => '<option value="' + level + '">' + levels[level] + '</option>').join('')}
+            </select></label>` : ''}
+          </div>
+          <div class="flex items-center flex-wrap justify-end gap-3 mt-4">
+            <span class="mr-auto text-xs text-[#4b5675]" role="status"></span>
+            <button type="reset" class="text-[#4b5675] hover:text-[#111827]">Batal</button>
+            <button type="submit" class="bg-[#2563eb] hover:bg-[#1d4ed8] text-white">Simpan perubahan</button>
+          </div>
+        </form>`;
+      list.append(panel);
+      const form = panel.querySelector('form');
+      const feedback = form.querySelector('[role=status]');
+      const badge = panel.querySelector('.level');
+      const inputs = Array.from(form.querySelectorAll('input'));
+      const select = form.querySelector('select');
+      function show(rule) {
+        const risk = select && ['HIGH', 'MEDIUM', 'LOW'].includes(rule?.severity) ? rule.severity : severity;
+        badge.dataset.level = risk;
+        badge.textContent = levels[risk];
+        if (select) select.value = risk;
+        inputs.forEach((input, i) => {
+          const value = rule?.fields?.[i];
+          const fallback = fields[i].value;
+          input.value = typeof value === (fields[i].unit ? 'number' : 'string') ? value : fallback ?? '';
+          input.setCustomValidity('');
+          if (!input.validity.valid) input.value = fallback ?? '';
+        });
+        feedback.textContent = rule?.version ? 'Versi ' + rule.version + ' · Tersimpan di browser ini' : '';
+      }
+      show(saved);
+      form.oninput = event => {
+        const input = event.target;
+        if (id === 'R-12') inputs[1].required = inputs[2].required = Boolean(inputs[1].value || inputs[2].value);
+        input.setCustomValidity(input.type === 'text' && !input.value.trim() ? 'Isi kolom ini.' : '');
+        feedback.textContent = 'Perubahan belum disimpan';
+      };
+      form.onreset = event => {
+        event.preventDefault();
+        if (id === 'R-12') inputs[1].required = inputs[2].required = false;
+        show(settings[id]);
+        panel.open = false;
+        panel.querySelector('summary').focus();
+      };
+      form.onsubmit = event => {
+        event.preventDefault();
+        const values = inputs.map(input => input.type === 'number' ? (input.value === '' ? null : input.valueAsNumber) : input.value.trim());
+        const risk = select?.value || severity;
+        const current = settings[id];
+        if (risk === (current?.severity || severity) && fields.every((item, i) => values[i] === (current?.fields?.[i] ?? item.value))) {
+          feedback.textContent = 'Tidak ada perubahan.';
+          return;
+        }
+        try {
+          const all = loadRules();
+          if (all[id]?.updatedAt !== current?.updatedAt) {
+            feedback.textContent = 'Aturan berubah di tab lain. Muat ulang sebelum menyimpan.';
+            return;
+          }
+          const previous = current || { version: 1, severity, fields: fields.map(item => item.value) };
+          const { history = [], ...last } = previous;
+          const rule = {
+            summary: summarize(values), fields: values, severity: risk,
+            updatedAt: new Date().toISOString(), version: last.version + 1, history: [...history, last]
+          };
+          all[id] = rule;
+          localStorage.setItem(storageKey, JSON.stringify(all));
+          settings[id] = rule;
+          show(rule);
+          feedback.textContent = 'Versi ' + rule.version + ' tersimpan di browser ini untuk temuan baru.';
+        } catch {
+          feedback.textContent = 'Gagal menyimpan. Periksa izin atau ruang penyimpanan browser.';
+        }
+      };
+      panel.ontoggle = () => {
+        if (panel.open) {
+          list.querySelectorAll('details[open]').forEach(other => { if (other !== panel) other.open = false; });
+          history.replaceState(null, '', '#' + id);
+        } else if (location.hash === '#' + id) {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      };
+    }
+    function selectGroup(group) {
+      for (const panel of list.children) {
+        panel.hidden = panel.dataset.scope !== group;
+        if (panel.hidden) panel.open = false;
+      }
+      document.querySelectorAll('[data-group]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.group === group)));
+    }
+    function openFromLink() {
+      const panel = document.getElementById(location.hash.slice(1));
+      selectGroup(panel?.dataset.scope || 'driver');
+      if (panel?.parentElement === list) {
+        panel.open = true;
+        requestAnimationFrame(() => panel.scrollIntoView({ block: 'center' }));
+      }
+    }
+    document.querySelectorAll('[data-group]').forEach(btn => btn.onclick = () => selectGroup(btn.dataset.group));
+    window.addEventListener('hashchange', openFromLink);
+    window.addEventListener('load', openFromLink, { once: true });
+    selectGroup('driver');
 
     // Sidebar Mobile Toggle
     const sidebar = document.getElementById('sidebar');
@@ -352,41 +387,48 @@
     const toggleBtn = document.getElementById('sidebar-toggle-btn');
     const closeBtn = document.getElementById('sidebar-close-btn');
 
-    function openSidebar() {
-      sidebar.classList.remove('-translate-x-full');
-      sidebarBackdrop.classList.remove('hidden');
-    }
-
-    function closeSidebar() {
-      sidebar.classList.add('-translate-x-full');
-      sidebarBackdrop.classList.add('hidden');
-    }
-
-    toggleBtn?.addEventListener('click', () => {
-      if (sidebar.classList.contains('-translate-x-full')) {
-        openSidebar();
-      } else {
-        closeSidebar();
-      }
-    });
-
-    closeBtn?.addEventListener('click', closeSidebar);
-    sidebarBackdrop?.addEventListener('click', closeSidebar);
-
-    // User Dropdown Toggle
     const userMenuBtn = document.getElementById('user-menu-btn');
     const userDropdown = document.getElementById('user-dropdown');
+    const desktop = matchMedia('(min-width: 1024px)');
+    toggleBtn.setAttribute('aria-controls', 'sidebar');
+    toggleBtn.setAttribute('aria-label', 'Menu navigasi');
+    closeBtn.setAttribute('aria-label', 'Tutup menu navigasi');
+    userMenuBtn.setAttribute('aria-label', 'Menu akun dan peran');
+    userMenuBtn.setAttribute('aria-controls', 'user-dropdown');
+    userMenuBtn.setAttribute('aria-expanded', 'false');
 
-    userMenuBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      userDropdown.classList.toggle('hidden');
+    function setSidebar(open) {
+      document.body.classList.toggle('nav-collapsed', desktop.matches && !open);
+      sidebar.classList.toggle('-translate-x-full', !open || desktop.matches);
+      sidebarBackdrop.classList.toggle('hidden', !open || desktop.matches);
+      sidebar.inert = !open;
+      sidebar.nextElementSibling.inert = open && !desktop.matches;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (!desktop.matches && open) closeBtn.focus();
+    }
+    function closeSidebar() {
+      setSidebar(false);
+      toggleBtn.focus();
+    }
+    function setAccount(open) {
+      userDropdown.hidden = !open;
+      userMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+    setSidebar(desktop.matches);
+    desktop.addEventListener('change', () => setSidebar(desktop.matches));
+    toggleBtn.onclick = () => setSidebar(sidebar.inert);
+    closeBtn.onclick = sidebarBackdrop.onclick = closeSidebar;
+    userMenuBtn.onclick = () => setAccount(userDropdown.hidden);
+    document.addEventListener('click', e => {
+      if (!userMenuBtn.contains(e.target)) setAccount(false);
     });
-
-    document.addEventListener('click', () => {
-      userDropdown?.classList.add('hidden');
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (!userDropdown.hidden) {
+        setAccount(false);
+        userMenuBtn.focus();
+      } else if (!desktop.matches && !sidebar.inert) closeSidebar();
     });
-
-
   </script>
 </body>
 </html>
