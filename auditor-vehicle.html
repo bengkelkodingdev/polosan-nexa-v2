@@ -8,6 +8,13 @@
   <link rel="stylesheet" href="assets/auditor/shell.css">
   <script defer src="assets/auditor/lucide.min.js" onload="lucide.createIcons()"></script>
   <style>
+    .hist-table th, .hist-table td { padding:10px 12px; vertical-align:top; }
+    .hist-table :is(th,td):first-child { padding-left:20px; }
+    .hist-table :is(th,td):last-child { padding-right:20px; }
+    .hist-table thead tr, .hist-table tfoot tr { background:#f8f9fc; }
+    .sum-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:16px 20px; }
+    .sum-card { border:1px solid #e4e8f0; border-radius:10px; background:#f8f9fc; padding:12px 16px; }
+    .hist-note { min-width:200px; }
     .unit-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
     .unit-filters button, .unit-card { background:#fff; border:1px solid #e4e8f0; border-radius:10px; box-shadow:0 1px 2px #1118270c; }
     .unit-filters button { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#4b5675; }
@@ -753,7 +760,7 @@
     const asideCnt = (names, extra) => { const s = stat(names); return `<span class="text-[12px] text-[#4b5675]">${extra ? extra + ' · ' : ''}Diaudit <b class="text-[#111827]">${s.done}/${names.length}</b>${s.bad ? ` · <b class="text-rose-600">${s.bad} tidak sesuai</b>` : ''}</span>`; };
     // Tab kategori: tiap tab menampilkan satu daftar; angka merah = audit terbuka di kategori itu
     let kTab = 'dokumen';
-    const KTABS = [['dokumen', 'Dokumen', ['kir']], ['pemakaian', 'Pemakaian', ['blokir']], ['perawatan', 'Perawatan', ['servis', 'nota']], ['checklist', 'Checklist', ['fisik', 'precheck']], ['penjualan', 'Penjualan', []]];
+    const KTABS = [['dokumen', 'Dokumen', ['kir']], ['pemakaian', 'Pemakaian', ['blokir']], ['perawatan', 'Perawatan', ['servis', 'nota']], ['checklist', 'Checklist', ['fisik', 'precheck']], ['penjualan', 'Kelayakan', []]];
     function setKTab(t, focusTab) {
       kTab = t;
       renderSections();
@@ -771,6 +778,54 @@
       }
     }
     const panel = (aside, body) => `${aside ? `<div class="mb-2">${aside}</div>` : ''}<div id="k-tabpanel" role="tabpanel" aria-labelledby="ktab-${kTab}" class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs divide-y divide-[#f1f3f9]">${body}</div>`;
+
+    // ── Riwayat perjalanan & servis (Pemakaian dan Perawatan) ──
+    // Pemakaian: sama dengan Riwayat Pemakaian di admin-fleet.html (checklist pra/pasca-trip + penugasan Manager). Hanya unit contoh yang terisi.
+    const USAGE = {
+      'B 7720 SDA': [
+        ['2026-11-25', 'Dedi Wahyu', 'Antar-jemput Rute A', 68380, 68420, 'GAGAL', '-', 'Rem utama gagal uji pra-trip, perjalanan dibatalkan'],
+        ['2026-11-24', 'Supardi Ardiansyah', 'Antar-jemput Rute B', 68236, 68380, 'LOLOS', 'CATATAN', 'Pedal rem terasa dalam di akhir rute'],
+        ['2026-11-22', 'Dedi Wahyu', 'Kunjungan kerja Kab. Kendal', 67994, 68236, 'LOLOS', 'LOLOS', '-'],
+      ],
+      'B 9014 PQR': [
+        ['2026-11-24', 'Gita Rahayu', 'Rapat koordinasi Provinsi', 44040, 44120, 'LOLOS', 'CATATAN', 'Spion kiri retak (terserempet di parkiran)'],
+        ['2026-11-21', 'Ahmad Fauzi', 'Antar dokumen ke Bappeda', 43988, 44040, 'LOLOS', 'LOLOS', '-'],
+        ['2026-11-19', 'Budi Setiadi', 'Monitoring lapangan Kec. Mijen', 43790, 43988, 'LOLOS', 'CATATAN', 'Ban kanan depan aus, perlu dicek'],
+      ],
+      'B 1234 XY': [
+        ['2026-11-24', 'Supardi Ardiansyah', 'Study tour pegawai', 105310, 105600, 'CATATAN', 'CATATAN', 'Lampu kabut kiri mati'],
+        ['2026-11-20', 'Supardi Ardiansyah', 'Antar-jemput Rute C', 105170, 105310, 'LOLOS', 'LOLOS', '-'],
+      ],
+      'B 2290 PLM': [
+        ['2026-11-24', 'Gita Rahayu', 'Antar tamu dinas ke bandara', 22410, 22470, 'LOLOS', 'LOLOS', '-'],
+      ],
+    };
+    const CHK_ST = { LOLOS: 'bg-emerald-50 text-emerald-700 border-emerald-200', CATATAN: 'bg-amber-50 text-amber-700 border-amber-200', GAGAL: 'bg-rose-50 text-rose-700 border-rose-200' };
+    const chk = t => t === '-' ? '<span class="text-[#64748b]">-</span>' : pill(t, CHK_ST[t]);
+    const kmFmt = n => Number(n).toLocaleString('id-ID');
+    const histCard = (title, sub, body) => `<section class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-[#f1f3f9]"><h2 class="text-[14px] font-bold text-[#111827]">${title}</h2>${sub ? `<p class="text-[12px] text-[#4b5675] mt-0.5">${sub}</p>` : ''}</div>${body}</section>`;
+    const th = (t, cls = '') => `<th scope="col" class="${cls}">${t}</th>`;
+    const thead = cols => `<thead><tr class="text-[11px] font-bold uppercase tracking-wide text-[#64748b]">${cols.join('')}</tr></thead>`;
+    const td = (t, cls = '') => `<td class="${cls}">${t}</td>`;
+    function usageCard() {
+      const trips = USAGE[cur.plate] || [];
+      const sub = `${trips.length} perjalanan terakhir · dari checklist pra/pasca-trip Driver`;
+      if (!trips.length) return histCard('Riwayat perjalanan', sub, '<p class="px-4 sm:px-5 py-5 text-[12.5px] text-[#4b5675]">Belum ada rincian perjalanan untuk unit ini.</p>');
+      const rows = trips.map(t => `<tr>${td(fmtD(t[0]), 'whitespace-nowrap text-[#4b5675] tabular-nums')}${td(esc(t[1]), 'text-[#111827] font-medium whitespace-nowrap')}${td(esc(t[2]), 'text-[#4b5675]')}${td(`${kmFmt(t[3])} → ${kmFmt(t[4])}`, 'whitespace-nowrap tabular-nums text-[#4b5675]')}${td((t[4] - t[3]) + ' km', 'whitespace-nowrap tabular-nums font-semibold text-[#111827] text-right')}${td(chk(t[5]))}${td(chk(t[6]))}${td(t[7] === '-' ? '<span class="text-[#64748b]">-</span>' : esc(t[7]), 'text-[#4b5675] hist-note')}</tr>`).join('');
+      return histCard('Riwayat perjalanan', sub, `<div class="overflow-x-auto"><table class="hist-table w-full text-left text-[12.5px]">${thead([th('Tanggal'), th('Driver'), th('Keperluan'), th('Odometer (km)'), th('Jarak', 'text-right'), th('Pra-trip'), th('Pasca-trip'), th('Catatan')])}<tbody class="divide-y divide-[#f1f3f9]">${rows}</tbody></table></div>`);
+    }
+    function serviceCard() {
+      const hist = FleetMaster.service(cur.plate), st = FleetMaster.serviceStats(cur.plate);
+      const stat = (l, v) => `<div class="sum-card"><p class="text-[11px] font-bold uppercase tracking-wide text-[#64748b]">${l}</p><p class="mt-1 text-[20px] font-extrabold tabular-nums text-[#111827]">${v}</p></div>`;
+      const summary = `<div class="sum-grid">${stat('Total servis', st.count + ' kali')}${stat('Total biaya', FleetMaster.fmtRp(st.cost))}</div>`;
+      if (!hist.length) return histCard('Riwayat servis', '', summary + '<p class="px-4 sm:px-5 pb-5 text-[12.5px] text-[#4b5675]">Tidak ada servis dalam 12 bulan terakhir.</p>');
+      const rows = hist.map(r => `<tr>${td(fmtD(r.date), 'whitespace-nowrap text-[#4b5675] tabular-nums')}${td(esc(r.kind), 'text-[#111827] font-medium')}${td(FleetMaster.fmtKm(r.odo), 'whitespace-nowrap tabular-nums text-[#4b5675]')}${td(FleetMaster.fmtRp(r.cost), 'whitespace-nowrap tabular-nums text-right text-[#111827]')}</tr>`).join('');
+      return histCard('Riwayat servis', '', summary + `<div class="overflow-x-auto border-t border-[#f1f3f9]"><table class="hist-table w-full text-left text-[12.5px]">${thead([th('Tanggal'), th('Servis'), th('Odometer'), th('Biaya', 'text-right')])}<tbody class="divide-y divide-[#f1f3f9]">${rows}</tbody></table></div>`);
+    }
+
+    // Baris temuan hanya muncul jika ada temuan terbuka atau selesai; tanpa temuan, riwayat langsung tampil.
+    const historyPanel = (findings, card) => `<div id="k-tabpanel" role="tabpanel" aria-labelledby="ktab-${kTab}" style="display:flex;flex-direction:column;gap:16px">${findings ? `<div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs divide-y divide-[#f1f3f9]">${findings}</div>` : ''}${card}</div>`;
     function renderSections() {
       const indexedAudits = cur.audits.map((a, idx) => ({ a, idx }));
       const docBody = DOCS.map(n => {
@@ -779,9 +834,9 @@
         // Dokumen berlaku tanpa temuan: cukup info. Cek fisik dilakukan saat inspeksi lapangan.
         return row(n, '<span class="text-[12px] font-medium text-[#4b5675]">Berlaku</span>', subOf(n), '', infoBox('Sumber: master dokumen Admin. Dokumen fisik dicocokkan saat inspeksi lapangan.'));
       }).join('');
-      const autoRows = items => items.map(([key, label, ok]) => {
+      const autoRows = (items, onlyFindings) => items.map(([key, label, ok]) => {
         const list = indexedAudits.filter(({ a }) => ITEM_OF(a) === key);
-        return list.length ? list.map(({ a, idx }) => auditRow(label, a, idx)).join('') : row(label, '<span class="text-[12px] font-medium text-emerald-700">Sesuai</span>', `<p class="mt-0.5 text-[12px] text-[#4b5675]">${ok(cur)}</p>`, '', infoBox(AUTO_INFO[key]));
+        return list.length ? list.map(({ a, idx }) => auditRow(label, a, idx)).join('') : onlyFindings ? '' : row(label, '<span class="text-[12px] font-medium text-emerald-700">Sesuai</span>', `<p class="mt-0.5 text-[12px] text-[#4b5675]">${ok(cur)}</p>`, '', infoBox(AUTO_INFO[key]));
       }).join('');
 
       // Wajib diaudit: odometer + item kritis. Item minor (AC, body, lampu kabut) opsional.
@@ -796,8 +851,8 @@
 
       const panels = {
         dokumen: panel('', docBody),
-        pemakaian: panel('', autoRows(CATS[0][2])),
-        perawatan: panel('', autoRows(CATS[1][2])),
+        pemakaian: historyPanel(autoRows(CATS[0][2], true), usageCard()),
+        perawatan: historyPanel(autoRows(CATS[1][2], true), serviceCard()),
         checklist: panel(asideCnt(reqNames), body),
         penjualan: `<div id="k-tabpanel" role="tabpanel" aria-labelledby="ktab-penjualan">${saleBody()}</div>`,
       };
@@ -809,18 +864,8 @@
 
     // ── Tab Penjualan: saran penjualan kendaraan ke Admin (alur: Auditor -> Admin -> Executive) ──
     const esc = SaleFlow.esc;
-    const kv = (l, v, sub) => `<div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">${l}</p><p class="mt-1 text-[14px] font-semibold text-[#111827] tabular-nums">${v}</p>${sub ? `<p class="text-[11.5px] text-[#9aa3bf]">${sub}</p>` : ''}</div>`;
     const saleCard = (title, sub, body, cls) => `<section class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs ${cls || ''}">
       <div class="px-5 py-3.5 border-b border-[#f1f3f9]"><h2 class="text-[14px] font-bold text-[#111827]">${title}</h2>${sub ? `<p class="text-[12px] text-[#9aa3bf] mt-0.5">${sub}</p>` : ''}</div>${body}</section>`;
-    function saleBasisCard() {
-      const m = FleetMaster.get(cur.plate), st = FleetMaster.serviceStats(cur.plate), hist = FleetMaster.service(cur.plate);
-      const rows = hist.map(r => `<tr><td class="px-5 py-2.5 text-[#4b5675] whitespace-nowrap">${fmtD(r.date)}</td><td class="px-3 py-2.5 text-[#111827] font-medium">${esc(r.kind)}</td><td class="px-3 py-2.5 tabular-nums text-[#4b5675] whitespace-nowrap">${FleetMaster.fmtKm(r.odo)}</td><td class="px-5 py-2.5 tabular-nums text-right text-[#111827] whitespace-nowrap">${FleetMaster.fmtRp(r.cost)}</td></tr>`).join('');
-      const table = hist.length
-        ? `<div class="border-t border-[#f1f3f9] overflow-x-auto"><table class="w-full text-left text-[12.5px]"><thead><tr class="bg-[#f8f9fc] text-[11px] font-bold uppercase tracking-wide text-[#9aa3bf]"><th class="px-5 py-2">Tanggal</th><th class="px-3 py-2">Servis</th><th class="px-3 py-2">Odometer</th><th class="px-5 py-2 text-right">Biaya</th></tr></thead><tbody class="divide-y divide-[#f1f3f9]">${rows}</tbody></table></div>`
-        : `<p class="border-t border-[#f1f3f9] px-5 py-4 text-[12.5px] text-[#9aa3bf]">Tidak ada servis dalam 12 bulan terakhir.</p>`;
-      return saleCard('Dasar saran', 'Dari master Admin. Hanya baca.',
-        `<div class="px-5 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4">${kv('Odometer', FleetMaster.fmtKm(m.odo))}${kv('Tahun', m.year, FleetMaster.age(cur.plate) + ' tahun')}${kv('Servis 12 bulan', st.count + ' kali', st.last ? 'terakhir ' + fmtD(st.last) : '')}${kv('Biaya servis 12 bulan', FleetMaster.fmtRp(st.cost))}</div>${table}`);
-    }
     function saleStatusCard(s) {
       const dot = c => `<span class="relative mt-1.5 size-2.5 rounded-full border-2 ${c}"></span>`;
       const step = (when, who, body, c, last) => `<li class="relative grid grid-cols-[96px_16px_1fr] gap-x-3 ${last ? '' : 'pb-4'}"><span class="pt-px text-[12.5px] font-semibold tabular-nums text-[#111827]">${when ? fmtD(when) : ''}</span><span class="relative flex justify-center">${last ? '' : '<span class="absolute top-4 -bottom-0 w-px bg-[#e4e8f0]"></span>'}${dot(c)}</span><div><p class="text-[13px] leading-snug text-[#4b5675]">${body}</p><p class="mt-0.5 text-[11.5px] text-[#9aa3bf]">${who}</p></div></li>`;
@@ -851,7 +896,7 @@
     }
     function saleBody() {
       const last = SaleFlow.latestFor(cur.plate);
-      return `<div class="space-y-4">${saleBasisCard()}<div>${last ? saleStatusCard(last) : ''}${SaleFlow.isLocked(cur.plate) ? '' : saleFormCard()}</div></div>`;
+      return `<div class="space-y-4"><div>${last ? saleStatusCard(last) : ''}${SaleFlow.isLocked(cur.plate) ? '' : saleFormCard()}</div></div>`;
     }
     function submitSale() {
       const reasons = [...document.querySelectorAll('input[name="sale-reason"]:checked')].map(i => i.value);
