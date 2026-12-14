@@ -877,6 +877,11 @@
   padding-top: 8px;
   border-top: 1px solid var(--ad-border);
 }
+.ad-card-score { flex-shrink: 0; margin-left: auto; line-height: 1.1; }
+.ad-card-score b { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 800; }
+.ad-card-score.is-good { color: #047857; }
+.ad-card-score.is-mid { color: #b45309; }
+.ad-card-score.is-bad { color: #b91c1c; }
 .ad-card-stats { font-size: 11.5px; font-weight: 600; color: var(--ad-body); min-width: 0; }
 .ad-card-action { flex-shrink: 0; min-height: 34px; padding: 0 12px; }
 
@@ -2742,6 +2747,18 @@ window.__nexaPhoto = function(p) {
     return parseTimestamp(b) - parseTimestamp(a);
   }
 
+  // Nilai Driver di kartu: semua temuan driver, bukan hanya yang lolos filter daftar.
+  const SCORE_BANDS = [
+    { min: 85, label: 'Baik', cls: 'is-good' },
+    { min: 70, label: 'Perlu Pembinaan', cls: 'is-mid' },
+    { min: 0, label: 'Kritis', cls: 'is-bad' }
+  ];
+  function scoreBadge(driverId) {
+    const { score } = gov.computeDriverScore(getAllDriverFindings().filter(x => x.driverId === driverId));
+    const band = SCORE_BANDS.find(b => score >= b.min);
+    return `<span class="ad-card-score ${band.cls}" title="Nilai Driver: ${esc(band.label)}" aria-label="Nilai Driver ${esc(score)}, ${esc(band.label)}"><b>${esc(score)}</b></span>`;
+  }
+
   function renderDriverCard(group, perSignal) {
     const f = group[0];
     const count = group.filter(inQueue).length;
@@ -2757,6 +2774,7 @@ window.__nexaPhoto = function(p) {
             <h2><a href="${esc(buildDriverTabUrl(f.driverId, 'overview'))}" class="hover:underline hover:text-[#1d4ed8]">${esc(driver)}</a></h2>
             <small title="${esc(where)}">${esc(where || f.driverId)}</small>
           </div>
+          ${perSignal ? '' : scoreBadge(f.driverId)}
         </div>
         <div class="ad-card-body">
           <strong class="ad-driver-headline">${esc(title)}</strong>

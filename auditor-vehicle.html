@@ -23,7 +23,7 @@
     .unit-filters button[aria-pressed=true] { background:#eff6ff; border-color:#2563eb; color:#1e40af; box-shadow:0 0 0 1px #2563eb; }
     .unit-filters [aria-pressed=true] strong { color:#1e40af; }
     .unit-card { overflow:hidden; text-align:left; }
-    .unit-photo { height:116px; background:#f1f3f9; }
+    .unit-photo { position:relative; height:116px; background:#f1f3f9; }
     #k-more dd { font-weight:600; color:#111827; }
     #blocking-proof[hidden] { display:none; }
     #modal-upload [role=dialog] { max-height:94dvh; overflow-y:auto; }
@@ -430,7 +430,7 @@
     }
     const SALE_ST = { 'Terkirim': 'bg-blue-50 text-blue-700 border-blue-200', 'Diajukan': 'bg-violet-50 text-violet-700 border-violet-200', 'Ditolak Admin': 'bg-rose-50 text-rose-700 border-rose-200', 'Disetujui': 'bg-emerald-50 text-emerald-700 border-emerald-200', 'Ditolak Executive': 'bg-rose-50 text-rose-700 border-rose-200' };
     const pill = (t, c) => `<span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${c}">${t}</span>`;
-    const salePill = v => { const s = SaleFlow.latestFor(v.plate); return s ? `<span class="absolute top-2 right-2">${pill('Jual · ' + s.status, SALE_ST[s.status])}</span>` : ''; };
+    const salePill = v => { const s = SaleFlow.latestFor(v.plate); return s ? `<span style="position:absolute;top:8px;right:8px">${pill('Jual · ' + s.status, SALE_ST[s.status])}</span>` : ''; };
     const photo = v => `<img src="${IMG[v.type]}" width="320" height="160" decoding="async" alt="" class="w-full h-full object-cover"
       onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span hidden class="text-xs text-[#4b5675]">Foto tidak tersedia</span>`;
 
