@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flow Tombol Audit - Audit Kendaraan FleetTrack Nexa v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f5f7fb; color: #111827; margin: 0; line-height: 1.5; }
+  header { background: #222845; color: #fff; padding: 18px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  header h1 { margin: 0 0 2px; font-size: 19px; font-weight: 700; }
+  header p { margin: 0; font-size: 12.5px; color: #cbd2e6; }
+  header a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; background: #2563eb; color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600; }
+  header a:hover { background: #1d4ed8; }
+  main { max-width: 1020px; margin: 0 auto; padding: 24px 20px 56px; }
+  .legend { background: #fff; border: 1px solid #e4e8f0; border-radius: 12px; padding: 12px 18px; font-size: 12.5px; color: #4b5675; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1.5px solid #222845; background: #fff; color: #111827; }
+  .pill.blue { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+  .pill.green { border-color: #059669; background: #ecfdf5; color: #047857; }
+  .pill.amber { border-color: #d97706; background: #fffbeb; color: #b45309; }
+  .card { background: #fff; border: 1px solid #e4e8f0; border-radius: 14px; padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(17,24,39,.04); }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .card > p { margin: 0 0 14px; font-size: 13px; color: #64748b; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e4e8f0; padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: #334155; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .t-sys { background: #eff6ff; color: #1d4ed8; }
+  .t-aud { background: #fef2f2; color: #b91c1c; }
+  .t-ok { background: #ecfdf5; color: #047857; }
+  @media print { header a { display: none; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Flow Klik Tombol "Audit" — Audit Kendaraan</h1>
+    <p>FleetTrack Nexa v2 · Alur Audit Lapangan &amp; Penggabungan dengan Temuan Sistem</p>
+  </div>
+  <a href="../auditor-vehicle.html">← Buka Prototipe UI</a>
+</header>
+
+<main>
+  <div class="legend">
+    <strong>Cara membaca:</strong>
+    <span>Kiri = aksi <b>Auditor</b>, Kanan = proses <b>Sistem</b>.</span>
+    <span class="pill blue">Aksi utama</span>
+    <span class="pill amber">Gabung / Masalah baru</span>
+    <span class="pill green">Selesai / Aman</span>
+  </div>
+
+  <div class="card">
+    <h2>1. Diagram Alur Lengkap</h2>
+    <p>Mulai dari klik tombol <b>Audit</b> di card mobil sampai hasil audit &amp; tindak lanjut masalah selesai.</p>
+    <div class="scroll">
+      <svg xmlns="http://www.w3.org/2000/svg" width="930" height="1115" viewBox="0 0 930 1115" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#334155"/>
+          </marker>
+        </defs>
+
+        <!-- Swimlanes -->
+        <rect x="0" y="0" width="430" height="38" fill="#e9edf5" stroke="#cbd5e1"/>
+        <text x="215" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Auditor Kendaraan</text>
+        <rect x="0" y="38" width="430" height="1076" fill="#ffffff" stroke="#cbd5e1"/>
+
+        <rect x="430" y="0" width="500" height="38" fill="#e9edf5" stroke="#cbd5e1"/>
+        <text x="680" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Sistem</text>
+        <rect x="430" y="38" width="500" height="1076" fill="#fafbfd" stroke="#cbd5e1"/>
+
+        <!-- Arrows -->
+        <g fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)">
+          <path d="M115 75 L115 96"/>
+          <path d="M205 118 L460 118"/>
+          <path d="M565 144 L565 174"/>
+          <path d="M565 228 L565 244 L115 244 L115 258"/>
+          <path d="M115 306 L115 332"/>
+          <path d="M210 362 L235 362"/>
+          <path d="M115 392 L115 424"/>
+          <path d="M115 464 L115 496"/>
+          <path d="M322 386 L322 480 L155 480 L155 496"/>
+          <path d="M205 518 L460 518"/>
+          <path d="M670 518 L705 518"/>
+          <path d="M565 550 L565 582"/>
+          <path d="M675 616 L705 616"/>
+          <path d="M565 650 L565 684"/>
+          <path d="M565 736 L565 772"/>
+          <path d="M802 642 L802 792 L670 792"/>
+          <path d="M900 518 L914 518 L914 810 L670 810"/>
+          <path d="M460 798 L220 798"/>
+          <path d="M122.5 822 L122.5 852"/>
+          <path d="M215 882 L240 882"/>
+          <path d="M405 882 L460 882"/>
+          <path d="M670 882 L728 882"/>
+          <path d="M122.5 912 L122.5 946"/>
+          <path d="M220 970 L460 970"/>
+          <path d="M565 994 L565 1012 L122.5 1012 L122.5 1030"/>
+          <path d="M220 1054 L460 1054"/>
+          <path d="M670 1054 L728 1054"/>
+        </g>
+
+        <!-- Start -->
+        <circle cx="115" cy="66" r="9" fill="#111827"/>
+
+        <!-- A1 -->
+        <rect x="25" y="96" width="180" height="44" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+        <text text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">
+          <tspan x="115" y="114">Klik tombol "Audit"</tspan>
+          <tspan x="115" y="130">di card mobil</tspan>
+        </text>
+
+        <!-- S1 -->
+        <rect x="460" y="92" width="210" height="52" rx="12" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11.5" fill="#111827">
+          <tspan x="565" y="114">Buka halaman Audit Lapangan</tspan>
+          <tspan x="565" y="130">&amp; simpan sesi otomatis</tspan>
+        </text>
+
+        <!-- S2 -->
+        <rect x="460" y="174" width="210" height="54" rx="12" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11.5" fill="#111827">
+          <tspan x="565" y="196">Tampilkan temuan sistem aktif</tspan>
+          <tspan x="565" y="212">+ form checklist &amp; surat fisik</tspan>
+        </text>
+
+        <!-- A2 -->
+        <rect x="25" y="258" width="180" height="48" rx="12" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11.5" fill="#111827">
+          <tspan x="115" y="278">Cek tiap item fisik</tspan>
+          <tspan x="115" y="294">&amp; surat fisik mobil</tspan>
+        </text>
+
+        <!-- D1 -->
+        <polygon points="115,332 210,362 115,392 20,362" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text x="115" y="366" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">Item sesuai?</text>
+
+        <!-- A3 -->
+        <rect x="235" y="338" width="175" height="48" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text text-anchor="middle" font-size="11" fill="#92400e">
+          <tspan x="322.5" y="358">Tidak Sesuai / Tambah Bukti</tspan>
+          <tspan x="322.5" y="374">(wajib Foto + Catatan)</tspan>
+        </text>
+
+        <!-- A4 -->
+        <rect x="25" y="424" width="180" height="40" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+        <text x="115" y="448" text-anchor="middle" font-size="12" font-weight="600" fill="#065f46">Klik Sesuai</text>
+
+        <!-- A5 -->
+        <rect x="25" y="496" width="180" height="44" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+        <text text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">
+          <tspan x="115" y="514">Semua item wajib terisi</tspan>
+          <tspan x="115" y="530">→ Klik "Selesai"</tspan>
+        </text>
+
+        <!-- D2 -->
+        <polygon points="565,486 670,518 565,550 460,518" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">
+          <tspan x="565" y="515">Ada item</tspan>
+          <tspan x="565" y="530">Tidak Sesuai?</tspan>
+        </text>
+
+        <!-- S_ok -->
+        <rect x="705" y="494" width="195" height="48" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+        <text text-anchor="middle" font-size="11" fill="#065f46">
+          <tspan x="802.5" y="514">Simpan hasil audit terakhir</tspan>
+          <tspan x="802.5" y="530">(0 masalah baru)</tspan>
+        </text>
+
+        <!-- D3 -->
+        <polygon points="565,582 675,616 565,650 455,616" fill="#fff" stroke="#d97706" stroke-width="1.5"/>
+        <text text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">
+          <tspan x="565" y="613">Sudah ada masalah</tspan>
+          <tspan x="565" y="628">aktif di sistem?</tspan>
+        </text>
+
+        <!-- S_merge -->
+        <rect x="705" y="590" width="195" height="52" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text text-anchor="middle" font-size="11" fill="#92400e">
+          <tspan x="802.5" y="612">Gabung foto &amp; catatan ke</tspan>
+          <tspan x="802.5" y="628">masalah itu (Sistem + Auditor)</tspan>
+        </text>
+
+        <!-- S_new -->
+        <rect x="460" y="684" width="210" height="52" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text text-anchor="middle" font-size="11" fill="#92400e">
+          <tspan x="565" y="706">Buat Masalah baru</tspan>
+          <tspan x="565" y="722">(status: Periksa · sumber: Auditor)</tspan>
+        </text>
+
+        <!-- S_hasil -->
+        <rect x="460" y="772" width="210" height="52" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+        <text text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">
+          <tspan x="565" y="794">Pindah ke Hasil Audit mobil</tspan>
+          <tspan x="565" y="810">(Masalah terbuka + Checklist)</tspan>
+        </text>
+
+        <!-- A6 -->
+        <rect x="25" y="774" width="195" height="48" rx="12" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11.5" fill="#111827">
+          <tspan x="122.5" y="794">Buka masalah di Hasil Audit</tspan>
+          <tspan x="122.5" y="810">(temuan Sistem / Auditor)</tspan>
+        </text>
+
+        <!-- D4 -->
+        <polygon points="122.5,852 215,882 122.5,912 30,882" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text x="122.5" y="886" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">Benar masalah?</text>
+
+        <!-- A_aman -->
+        <rect x="240" y="860" width="165" height="44" rx="12" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11.5" fill="#111827">
+          <tspan x="322.5" y="878">Pilih "Aman"</tspan>
+          <tspan x="322.5" y="894">+ tulis alasan</tspan>
+        </text>
+
+        <!-- S_aman -->
+        <rect x="460" y="860" width="210" height="44" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+        <text x="565" y="886" text-anchor="middle" font-size="12" font-weight="600" fill="#065f46">Status Selesai: Aman</text>
+
+        <!-- End 1 -->
+        <circle cx="740" cy="882" r="11" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+        <circle cx="740" cy="882" r="6.5" fill="#111827"/>
+
+        <!-- A_ajukan -->
+        <rect x="25" y="946" width="195" height="48" rx="12" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11.5" fill="#111827">
+          <tspan x="122.5" y="966">Pilih "Ajukan" ke Admin</tspan>
+          <tspan x="122.5" y="982">(risiko, kategori, PJ, saran)</tspan>
+        </text>
+
+        <!-- S_admin -->
+        <rect x="460" y="946" width="210" height="48" rx="12" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11" fill="#111827">
+          <tspan x="565" y="966">Persetujuan Admin → Perbaikan</tspan>
+          <tspan x="565" y="982">→ Bukti perbaikan masuk</tspan>
+        </text>
+
+        <!-- A_verif -->
+        <rect x="25" y="1030" width="195" height="48" rx="12" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+        <text text-anchor="middle" font-size="11.5" fill="#111827">
+          <tspan x="122.5" y="1050">Verifikasi hasil perbaikan</tspan>
+          <tspan x="122.5" y="1066">(Selesai / Kembalikan)</tspan>
+        </text>
+
+        <!-- S_beres -->
+        <rect x="460" y="1030" width="210" height="48" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+        <text text-anchor="middle" font-size="11.5" font-weight="600" fill="#065f46">
+          <tspan x="565" y="1050">Status Selesai: Beres</tspan>
+          <tspan x="565" y="1066">(atau kembali ke Perbaikan)</tspan>
+        </text>
+
+        <!-- End 2 -->
+        <circle cx="740" cy="1054" r="11" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+        <circle cx="740" cy="1054" r="6.5" fill="#111827"/>
+
+        <!-- Branch labels -->
+        <g font-size="11" font-weight="600" fill="#334155" stroke="#fff" stroke-width="3" paint-order="stroke">
+          <text x="212" y="355">Tidak</text>
+          <text x="122" y="410">Ya</text>
+          <text x="674" y="511">Tidak</text>
+          <text x="572" y="569">Ya</text>
+          <text x="678" y="609">Ya</text>
+          <text x="572" y="670">Belum</text>
+          <text x="216" y="875">Tidak</text>
+          <text x="130" y="932">Ya</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Ringkasan Aturan Gabung (Merge) Sistem + Auditor</h2>
+    <p>Bagaimana temuan sistem dan temuan lapangan disatukan supaya tidak dobel di halaman Hasil Audit.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Kondisi di Sistem</th>
+            <th>Hasil Audit Lapangan</th>
+            <th>Yang Terjadi Setelah Klik "Selesai"</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sudah ada masalah aktif — status <b>Periksa</b> (misal Spion rusak)</td>
+            <td>Auditor tandai <b>Tambah Bukti</b> (Foto + Catatan)</td>
+            <td><span class="tag t-sys">Sistem + Auditor</span> Foto &amp; catatan masuk ke bukti masalah yang sama. Tidak buat masalah baru.</td>
+          </tr>
+          <tr>
+            <td>Sudah ada masalah — status <b>Verifikasi</b> (misal APAR kedaluwarsa)</td>
+            <td>Auditor tandai <b>Sesuai</b></td>
+            <td><span class="tag t-ok">Otomatis Beres</span> Masalah langsung ditutup sebagai <b>Beres</b> (audit fisik langsung).</td>
+          </tr>
+          <tr>
+            <td>Sudah ada masalah — status <b>Verifikasi</b></td>
+            <td>Auditor tandai <b>Kembalikan</b> (Foto + Catatan)</td>
+            <td><span class="tag t-aud">Kembali ke Perbaikan</span> Bukti lapangan dilampirkan dan status kembali ke <b>Perbaikan</b>.</td>
+          </tr>
+          <tr>
+            <td>Tidak ada masalah di sistem</td>
+            <td>Auditor tandai <b>Tidak Sesuai</b> (misal APAR habis)</td>
+            <td><span class="tag t-aud">Auditor</span> Dibuatkan 1 masalah baru di daftar Masalah terbuka mobil tersebut.</td>
+          </tr>
+          <tr>
+            <td>Tidak ada masalah di sistem</td>
+            <td>Semua item <b>Sesuai</b></td>
+            <td><span class="tag t-ok">Aman</span> Tidak buat masalah baru; hasil tersimpan dan tampil di tab Checklist pada Hasil Audit.</td>
+          </tr>
+          <tr>
+            <td>Ada temuan non-fisik (misal Jalan saat diblokir)</td>
+            <td>— (tidak perlu cek fisik)</td>
+            <td><span class="tag t-sys">Sistem</span> Tetap tampil di atas halaman Audit &amp; Hasil Audit, bisa langsung diklik untuk Aman / Ajukan.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>
