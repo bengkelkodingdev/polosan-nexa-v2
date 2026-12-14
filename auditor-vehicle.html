@@ -879,7 +879,7 @@
       else {
         out += step(s.adminAt, 'Administrator · Admin', `Diajukan ke Executive${req ? ' sebagai ' + esc(req.code) : ''}.${note(s.adminNote, 'Catatan Admin')}`, OK, false);
         if (s.status === 'Diajukan') out += step('', 'Executive', 'Menunggu keputusan Executive.', WAIT, true);
-        else out += step(s.execAt, 'Direktur Utama · Executive', `<b class="font-semibold ${s.status === 'Disetujui' ? 'text-emerald-700' : 'text-rose-700'}">${s.status === 'Disetujui' ? 'Disetujui dijual.' : 'Ditolak Executive.'}</b>${note(s.execNote, 'Catatan')}`, s.status === 'Disetujui' ? OK : BAD, true);
+        else out += step(s.execAt, 'Direktur Utama · Executive', `<b class="font-semibold ${s.status === 'Disetujui' ? 'text-emerald-700' : 'text-rose-700'}">${s.status === 'Disetujui' ? (req && req.type === 'Penghapusan' ? 'Disetujui dihapuskan.' : 'Disetujui dijual.') : 'Ditolak Executive.'}</b>${note(s.execNote, 'Catatan')}`, s.status === 'Disetujui' ? OK : BAD, true);
       }
       return saleCard(`Saran ${esc(s.id)}`, 'Status saran penjualan kendaraan ini', `<ol class="px-5 py-4">${out}</ol>`, 'mb-4');
     }

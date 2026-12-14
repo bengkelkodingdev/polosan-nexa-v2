@@ -7,6 +7,8 @@
   var APPROVER = "Direktur Utama (Executive)";
   var WAITING = "Menunggu Executive";
   var REASONS = { km: "Kilometer tinggi", usia: "Usia kendaraan", servis: "Servis terlalu sering", lain: "Lainnya" };
+  // Saran Auditor berujung pada pelepasan aset, jadi hanya dua jenis pengajuan ini yang masuk akal.
+  var SUG_TYPES = ["Penjualan", "Penghapusan"];
   var subs = [];
 
   function pad(n, w) { return String(n).padStart(w || 2, "0"); }
@@ -102,7 +104,9 @@
   var api = {
     KEY: KEY,
     REASONS: REASONS,
+    SUG_TYPES: SUG_TYPES,
     APPROVER: APPROVER,
+    reasonText: reasonText,
     esc: esc,
     fmtDate: fmtDate,
     state: function () {
@@ -141,10 +145,13 @@
       var s = read(), sug = findSug(s, sugId);
       if (!sug) return fail("Saran tidak ditemukan.");
       if (sug.status !== "Terkirim") return fail("Saran ini sudah diproses.");
-      if (blank(o.to)) return fail("Pilih tujuan penjualan.");
+      var type = o.type || "Penjualan";
+      if (SUG_TYPES.indexOf(type) < 0) return fail("Saran Auditor hanya bisa diajukan sebagai Penjualan atau Penghapusan.");
+      if (blank(o.to)) return fail("Isi tujuan atau tindak lanjut.");
       var id = maxNum(s.requests, function (x) { return x.id; }) + 1;
-      var r = { id: id, code: "MUT-" + pad(id, 3), date: today(), plate: sug.plate, model: modelOf(sug.plate), type: "Penjualan",
-        from: FM.get(sug.plate).unit, to: String(o.to).trim(), reason: reasonText(sug), status: "Menunggu", approver: WAITING, suggestionId: sug.id };
+      var r = { id: id, code: "MUT-" + pad(id, 3), date: o.date || today(), plate: sug.plate, model: modelOf(sug.plate), type: type,
+        from: FM.get(sug.plate).unit, to: String(o.to).trim(), reason: blank(o.reason) ? reasonText(sug) : String(o.reason).trim(),
+        status: "Menunggu", approver: WAITING, suggestionId: sug.id };
       s.requests.push(r);
       sug.status = "Diajukan";
       sug.adminNote = blank(o.note) ? "" : String(o.note).trim();

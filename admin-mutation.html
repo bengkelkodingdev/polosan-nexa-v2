@@ -113,13 +113,9 @@
               <i data-lucide="history" class="size-4 shrink-0"></i>
               <span>Riwayat Perawatan</span>
             </a>
-            <a href="admin-sale-suggestions.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
-              <i data-lucide="lightbulb" class="size-4 shrink-0"></i>
-              <span>Saran Auditor</span><span data-sale-badge="admin" class="hidden ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white"></span>
-            </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0 text-white"></i>
-              <span>Mutasi &amp; Penghapusan</span>
+              <span>Mutasi &amp; Penghapusan</span><span data-sale-badge="admin" class="hidden ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white" title="Saran Auditor perlu ditinjau"></span>
             </a>
             <a href="driver-mobile.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="smartphone" class="size-4 shrink-0"></i>
@@ -234,18 +230,26 @@
     <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
       <div class="mb-5.5">
         <h1 class="text-2xl font-bold text-[#1a1f36]">Mutasi &amp; Penghapusan</h1>
-        <p class="text-sm text-[#52607a] mt-1">Ajukan perpindahan unit kerja, penarikan, dan penghapusan mobil dinas. Persetujuan oleh Executive.</p>
+        <p class="text-sm text-[#52607a] mt-1">Ajukan perpindahan unit kerja, penarikan, penghapusan, dan penjualan mobil dinas, termasuk tindak lanjut saran dari Auditor. Persetujuan oleh Executive.</p>
       </div>
 
 
       <!-- KPI -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-xl border border-[#e4e8f0] bg-[#e4e8f0] mb-5">
-        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Mutasi Unit</p><p id="kpi-pool" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
-        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Penarikan &amp; Penghapusan</p><p id="kpi-driver" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
-        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Menunggu</p><p id="kpi-fleet" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-[#e4e8f0] bg-[#e4e8f0] mb-5">
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Saran perlu ditinjau</p><p id="kpi-sar" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Menunggu Executive</p><p id="kpi-wait" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Mutasi Unit</p><p id="kpi-mut" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
+        <div class="bg-white px-4 sm:px-5 py-4"><p class="text-[13px] font-medium text-[#4b5675]">Penarikan &amp; Pelepasan</p><p id="kpi-disp" class="mt-1.5 text-[24px] leading-none font-bold tracking-[-0.02em] text-[#111827] tabular-nums">0</p></div>
       </div>
 
       <div class="bg-white border border-[#e4e8f0] rounded-xl shadow-xs overflow-hidden">
+        <div role="tablist" aria-label="Mutasi dan saran" class="flex gap-2 px-3 border-b border-[#e4e8f0] overflow-x-auto">
+          <button type="button" role="tab" id="tab-pengajuan" aria-controls="panel-pengajuan" onclick="showTab('pengajuan')" class="flex items-center gap-2 px-3 py-3.5 -mb-px border-b-2 border-transparent text-[13px] font-semibold whitespace-nowrap text-[#52607a] hover:text-[#2563eb]">Pengajuan<span id="count-pengajuan" class="rounded-full bg-[#f1f3f9] px-1.5 py-0.5 text-[10.5px] font-bold text-[#52607a] tabular-nums">0</span></button>
+          <button type="button" role="tab" id="tab-saran" aria-controls="panel-saran" onclick="showTab('saran')" class="flex items-center gap-2 px-3 py-3.5 -mb-px border-b-2 border-transparent text-[13px] font-semibold whitespace-nowrap text-[#52607a] hover:text-[#2563eb]">Saran Auditor<span id="count-saran" class="hidden rounded-full bg-red-500 px-1.5 py-0.5 text-[10.5px] font-bold text-white tabular-nums" title="Saran yang perlu ditinjau">0</span></button>
+        </div>
+
+        <!-- Panel: Pengajuan -->
+        <div id="panel-pengajuan" role="tabpanel" aria-labelledby="tab-pengajuan">
         <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5 flex-1">
             <div class="relative flex-1 min-w-[220px] max-w-sm">
@@ -265,6 +269,11 @@
               <option value="Menunggu">Menunggu</option>
               <option value="Disetujui">Disetujui</option>
               <option value="Ditolak">Ditolak</option>
+            </select>
+            <select id="filter-source" class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]">
+              <option value="">Semua Sumber</option>
+              <option value="manual">Diajukan Admin</option>
+              <option value="saran">Dari Saran Auditor</option>
             </select>
           </div>
           <button onclick="openAddModal()" class="h-9 px-3.5 text-[12.5px] font-semibold rounded-[7px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer self-end lg:self-auto">
@@ -291,6 +300,46 @@
         </div>
 
         <div class="px-5 py-3.5 border-t border-[#e4e8f0] text-xs text-[#52607a]" id="table-footer"></div>
+        </div>
+
+        <!-- Panel: Saran Auditor -->
+        <div id="panel-saran" role="tabpanel" aria-labelledby="tab-saran" class="hidden">
+          <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 min-w-[220px] max-w-sm">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9aa3bf]"></i>
+              <input type="text" id="sar-search" placeholder="Cari plat nomor atau model..."
+                class="w-full h-9 pl-9 pr-3 text-[13px] bg-white border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] placeholder-[#9aa3bf] focus:outline-none focus:border-[#2563eb] transition-colors" />
+            </div>
+            <select id="sar-filter" class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]">
+              <option value="">Semua Saran</option>
+              <option value="Terkirim">Menunggu</option>
+              <option value="Ditolak Admin">Ditolak</option>
+            </select>
+            <p class="w-full lg:w-auto lg:ml-auto text-[12px] text-[#52607a]">Saran yang sudah diajukan pindah ke tab Pengajuan.</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
+                  <th class="py-3 pl-5 pr-3 text-[12px] font-semibold text-[#52607a]">Kendaraan</th>
+                  <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Alasan</th>
+                  <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Dasar</th>
+                  <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Auditor</th>
+                  <th class="py-3 px-4 text-[12px] font-semibold text-[#52607a]">Status</th>
+                  <th class="py-3 pr-5 pl-3 text-[12px] font-semibold text-[#52607a] text-right w-24">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#f1f3f9] text-[13px]" id="sar-body"></tbody>
+            </table>
+            <p id="sar-empty" class="hidden py-10 text-center text-sm text-[#52607a]">Tidak ada saran yang perlu ditindaklanjuti.</p>
+          </div>
+
+          <div class="px-5 py-3.5 border-t border-[#e4e8f0] text-xs text-[#52607a] flex flex-wrap items-center justify-between gap-2">
+            <span id="sar-footer"></span>
+            <button type="button" onclick="resetDemo()" class="text-[#2563eb] hover:underline">Setel ulang contoh</button>
+          </div>
+        </div>
       </div>
 
     </main>
@@ -307,6 +356,15 @@
       </div>
       <form onsubmit="handleFormSubmit(event)">
         <div class="space-y-3.5">
+          <!-- Ringkasan saran, tampil bila pengajuan dibuat dari Saran Auditor -->
+          <div id="f-sug" class="hidden rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-2">
+            <div class="flex items-center gap-2 text-[11.5px] font-bold text-[#b45309]">
+              <i data-lucide="lightbulb" class="size-3.5"></i>
+              <span id="f-sug-title">Dari Saran Auditor</span>
+            </div>
+            <div id="f-sug-chips" class="flex flex-wrap gap-1"></div>
+            <p id="f-sug-basis" class="text-[12px] text-[#4b5675] tabular-nums"></p>
+          </div>
           <div>
             <label class="block text-xs font-semibold text-[#374151] mb-1.5">Mobil Dinas *</label>
             <select id="f-vehicle" required onchange="syncContextualFields()" class="w-full h-10 px-3 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]">
@@ -366,6 +424,11 @@
             <label class="block text-xs font-semibold text-[#374151] mb-1.5">Alasan *</label>
             <textarea id="f-reason" required rows="3" placeholder="Jelaskan alasan pengajuan" class="w-full px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></textarea>
           </div>
+          <div id="f-note-wrap" class="hidden">
+            <label for="f-note" class="block text-xs font-semibold text-[#374151] mb-1.5">Catatan Admin <span class="font-normal text-[#52607a]">(opsional, terlihat oleh Auditor dan Executive)</span></label>
+            <textarea id="f-note" rows="2" placeholder="Misalnya: masuk rencana peremajaan 2027" class="w-full px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></textarea>
+          </div>
+          <p id="f-err" role="alert" class="hidden text-[12.5px] font-medium text-rose-600"></p>
           <div class="flex items-start gap-2 rounded-lg bg-[#f8f9fc] border border-[#e4e8f0] px-3 py-2.5 text-[11.5px] text-[#52607a] leading-relaxed">
             <i data-lucide="shield-check" class="size-4 text-[#2563eb] shrink-0 mt-0.5"></i>
             <span>Pengajuan diteruskan ke <strong>Executive</strong> untuk persetujuan. Setelah disetujui Executive, unit kerja / status aset diperbarui otomatis.</span>
@@ -382,7 +445,7 @@
   <!-- Modal Detail -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="fixed inset-0 bg-black/50" onclick="closeDetailModal()"></div>
-    <div class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10">
+    <div class="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between pb-3 border-b border-gray-100 mb-4">
         <div>
           <h3 class="text-base font-bold text-[#111827]" id="d-plate">-</h3>
@@ -396,8 +459,9 @@
         <div class="flex items-center justify-between py-1.5 border-b border-gray-100 gap-3"><span class="text-[#52607a]">Perubahan</span><span class="font-semibold text-[#111827] text-right" id="d-route">-</span></div>
         <div class="flex items-center justify-between py-1.5 border-b border-gray-100"><span class="text-[#52607a]">Status Persetujuan</span><span id="d-status">-</span></div>
         <div class="flex items-center justify-between py-1.5 border-b border-gray-100"><span class="text-[#52607a]">Approver</span><span class="font-semibold text-[#111827]" id="d-approver">Executive</span></div>
-        <div id="d-sug-row" class="hidden flex items-center justify-between py-1.5 border-b border-gray-100"><span class="text-[#52607a]">Sumber</span><a id="d-sug" href="admin-sale-suggestions.html" class="font-semibold text-[#2563eb] hover:underline"></a></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-gray-100 gap-3"><span class="text-[#52607a]">Sumber</span><span class="font-semibold text-[#111827] text-right" id="d-source">Diajukan Admin</span></div>
         <div class="pt-1"><p class="text-[#52607a] mb-1">Alasan Pengajuan</p><p class="text-[12.5px] text-[#4b5675] bg-[#f8f9fc] border border-[#e4e8f0] rounded-lg p-3" id="d-reason">-</p></div>
+        <div id="d-sug-box" class="hidden space-y-3"></div>
         <div id="d-exec-row" class="hidden pt-1"><p class="text-[#52607a] mb-1">Catatan Executive</p><p class="text-[12.5px] text-[#4b5675] bg-[#f8f9fc] border border-[#e4e8f0] rounded-lg p-3" id="d-exec"></p></div>
       </div>
       <div class="mt-6 flex justify-end pt-4 border-t border-gray-100">
@@ -418,6 +482,41 @@
         <button onclick="confirmDelete()" class="px-4 py-2 text-xs font-semibold text-white bg-[#dc2626] hover:bg-[#b91c1c] rounded-lg shadow-xs">Batalkan Pengajuan</button>
       </div>
     </div>
+  </div>
+
+  <!-- Modal Detail Saran Auditor -->
+  <div id="sar-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/50" onclick="closeSarModal()"></div>
+    <div class="relative w-full max-w-xl bg-white rounded-xl shadow-2xl border border-[#e4e8f0] z-10 max-h-[92vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="s-plate">
+      <div class="flex items-start justify-between p-6 pb-3 border-b border-gray-100">
+        <div>
+          <h3 class="text-base font-bold text-[#111827]" id="s-plate">-</h3>
+          <p class="text-xs text-[#52607a]"><span id="s-model">-</span> · <span class="font-mono" id="s-id">-</span></p>
+        </div>
+        <button type="button" onclick="closeSarModal()" aria-label="Tutup" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="size-5"></i></button>
+      </div>
+      <div id="s-body" class="p-6 pt-4 space-y-4 text-xs"></div>
+      <div id="s-actions" class="hidden flex justify-end gap-2.5 px-6 py-4 border-t border-gray-100">
+        <button type="button" onclick="openRejectModal()" class="px-4 py-2 text-xs font-semibold text-rose-700 border border-rose-300 hover:bg-rose-50 rounded-lg">Tolak Saran</button>
+        <button type="button" onclick="openForwardModal()" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Buat Pengajuan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tolak Saran -->
+  <div id="reject-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/50" onclick="closeRejectModal()"></div>
+    <form onsubmit="confirmReject(event)" class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl border border-[#e4e8f0] p-6 z-10" role="dialog" aria-modal="true" aria-labelledby="r-title">
+      <h3 id="r-title" class="text-base font-bold text-[#111827]">Tolak Saran <span id="r-plate" class="font-mono"></span>?</h3>
+      <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">Alasan penolakan tercatat dan terlihat oleh Auditor dan Executive.</p>
+      <label for="r-reason" class="block text-xs font-semibold text-[#374151] mt-4 mb-1.5">Alasan penolakan *</label>
+      <textarea id="r-reason" rows="3" required placeholder="Misalnya: unit masih dibutuhkan sampai pengganti tersedia" class="w-full px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-lg text-[#111827] bg-white focus:outline-none focus:border-[#2563eb]"></textarea>
+      <p id="r-err" role="alert" class="hidden mt-1.5 text-[12.5px] font-medium text-rose-600"></p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button type="button" onclick="closeRejectModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Batal</button>
+        <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-[#dc2626] hover:bg-[#b91c1c] rounded-lg shadow-xs">Tolak Saran</button>
+      </div>
+    </form>
   </div>
 
   <script>
@@ -498,10 +597,22 @@
       const o = VEHICLES[u.plate] || {};
       VEHICLES[u.plate] = { model: u.brand + ' ' + u.model, unit: u.unit, cat: o.cat || 'Pool', holder: o.holder || '-' };
     });
-    let deletingId = null, query = '', filterType = '', filterStatus = '';
+    let deletingId = null, query = '', filterType = '', filterStatus = '', filterSource = '';
+    // Saran Auditor: tab kedua. forwardingSug terisi saat form pengajuan dibuka dari sebuah saran.
+    let sarQuery = '', sarFilter = '', openSarId = null, forwardingSug = null;
+    const ALL_TYPES = ['Mutasi Unit', 'Penarikan', 'Penghapusan', 'Penjualan'];
     const el = (id) => document.getElementById(id);
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    const SAR_TONE = { 'Terkirim': ['#2563eb', '#1d4ed8', 'Menunggu'], 'Ditolak Admin': ['#dc2626', '#dc2626', 'Ditolak'] };
+    const sarStatus = (s) => { const t = SAR_TONE[s] || ['#9aa3bf', '#52607a', s]; return `<span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium" style="color:${t[1]}"><span class="size-1.5 rounded-full shrink-0" style="background:${t[0]}"></span>${esc(t[2])}</span>`; };
+    const chip = (k) => `<span class="inline-flex text-[10.5px] font-bold px-2 py-0.5 rounded-full border bg-[#f1f3f9] text-[#4b5675] border-[#e4e8f0] whitespace-nowrap">${esc(SaleFlow.REASONS[k])}</span>`;
+    const basisText = (b) => `${FleetMaster.fmtKm(b.odo)} · ${b.age} th · ${b.serviceCount}× servis`;
+    const sarChip = '<span class="inline-flex items-center gap-1 mt-1 text-[10.5px] font-bold px-1.5 py-0.5 rounded border bg-amber-50 text-[#b45309] border-amber-200 whitespace-nowrap"><i data-lucide="lightbulb" class="size-3"></i>Saran Auditor</span>';
+    const box = (title, body) => `<div><p class="text-[#52607a] mb-1">${title}</p><div class="text-[12.5px] text-[#4b5675] bg-[#f8f9fc] border border-[#e4e8f0] rounded-lg p-3">${body}</div></div>`;
+    const stat = (label, value) => `<div class="rounded-lg border border-[#e4e8f0] p-3"><p class="text-[11px] text-[#52607a]">${label}</p><p class="mt-0.5 text-[13px] font-semibold text-[#111827] tabular-nums">${value}</p></div>`;
+    const findSug = (id) => SaleFlow.state().suggestions.find(s => s.id === id);
+    const modelOf = (plate) => { const u = FleetMaster.get(plate); return u ? u.brand + ' ' + u.model : '-'; };
 
     function populateVehicleSelect() {
       const sel = el('f-vehicle');
@@ -558,14 +669,15 @@
         const matchQ = !q || (u.plate + u.model + u.type + u.from + u.to + u.reason).toLowerCase().includes(q);
         const matchT = !filterType || u.type === filterType;
         const matchS = !filterStatus || u.status === filterStatus;
-        return matchQ && matchT && matchS;
+        const matchSrc = !filterSource || (filterSource === 'saran') === !!u.suggestionId;
+        return matchQ && matchT && matchS && matchSrc;
       });
       el('table-body').innerHTML = rows.map((u, i) => `
         <tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" onclick="openDetailModal(${u.id})">
           <td class="py-3 pl-5 pr-3 tabular-nums text-[12.5px] font-semibold text-[#1a1f36]">${i + 1}</td>
           <td class="py-3 px-4 whitespace-nowrap text-[#52607a]">${fmtDate(u.date)}</td>
           <td class="py-3 px-4"><p class="tabular-nums text-[12.5px] font-bold text-[#1a1f36]">${esc(u.plate)}</p><p class="text-[11.5px] text-[#52607a]">${esc(u.model)}</p></td>
-          <td class="py-3 px-4 text-[12.5px] text-[#111827]">${esc(u.type)}</td>
+          <td class="py-3 px-4 text-[12.5px] text-[#111827]">${esc(u.type)}${u.suggestionId ? '<br>' + sarChip : ''}</td>
           <td class="py-3 px-4 text-[12.5px] text-[#52607a]">${esc(u.from)} <span class="text-[#52607a]">→</span> <span class="font-semibold text-[#1a1f36]">${esc(u.to)}</span><p class="text-[11.5px] text-[#52607a]">${esc(u.reason)}</p></td>
           <td class="py-3 px-4">${statusText(u.status)}</td>
           <td class="py-3 pr-5 pl-3 text-right" onclick="event.stopPropagation()">
@@ -580,25 +692,143 @@
         </tr>`).join('');
       el('empty-state').classList.toggle('hidden', rows.length > 0);
       el('table-footer').innerHTML = `Menampilkan <span class="font-semibold text-[#1a1f36]">${rows.length}</span> dari <span class="font-semibold text-[#1a1f36]">${items.length}</span> pengajuan`;
-      el('kpi-pool').textContent = items.filter(u => u.type === 'Mutasi Unit').length;
-      el('kpi-driver').textContent = items.filter(u => u.type !== 'Mutasi Unit').length;
-      el('kpi-fleet').textContent = items.filter(u => u.status === 'Menunggu').length;
+      const pendingSar = SaleFlow.state().suggestions.filter(s => s.status === 'Terkirim').length;
+      el('kpi-sar').textContent = pendingSar;
+      el('kpi-wait').textContent = items.filter(u => u.status === 'Menunggu').length;
+      el('kpi-mut').textContent = items.filter(u => u.type === 'Mutasi Unit').length;
+      el('kpi-disp').textContent = items.filter(u => u.type !== 'Mutasi Unit').length;
+      el('count-pengajuan').textContent = items.length;
+      el('count-saran').textContent = pendingSar;
+      el('count-saran').classList.toggle('hidden', !pendingSar);
+      renderSaran();
       lucide.createIcons();
     }
 
+    // ── Tab Saran Auditor: hanya saran yang belum jadi pengajuan (perlu ditinjau atau ditolak Admin) ──
+    function renderSaran() {
+      const all = SaleFlow.state().suggestions.filter(s => s.status === 'Terkirim' || s.status === 'Ditolak Admin');
+      const q = sarQuery.toLowerCase();
+      const rows = all.filter(s => (!sarFilter || s.status === sarFilter) && (!q || (s.plate + ' ' + modelOf(s.plate)).toLowerCase().includes(q)))
+        .sort((a, b) => (a.status === 'Terkirim' ? 0 : 1) - (b.status === 'Terkirim' ? 0 : 1) || (a.id < b.id ? 1 : -1));
+      el('sar-body').innerHTML = rows.map(s => `<tr class="hover:bg-[#f8f9fc] transition-colors cursor-pointer" onclick="openSarModal('${esc(s.id)}')">
+          <td class="py-3 pl-5 pr-3"><p class="font-mono text-[12.5px] font-bold text-[#1a1f36] whitespace-nowrap">${esc(s.plate)}</p><p class="text-[11.5px] text-[#52607a]">${esc(modelOf(s.plate))}</p></td>
+          <td class="py-3 px-4"><div class="flex flex-wrap gap-1">${s.reasons.map(chip).join('')}</div></td>
+          <td class="py-3 px-4 text-[12.5px] text-[#4b5675] whitespace-nowrap tabular-nums">${basisText(s.basis)}</td>
+          <td class="py-3 px-4 text-[12.5px] text-[#4b5675] whitespace-nowrap">${esc(s.auditor)}<p class="text-[11.5px] text-[#52607a]">${SaleFlow.fmtDate(s.sentAt)}</p></td>
+          <td class="py-3 px-4">${sarStatus(s.status)}</td>
+          <td class="py-3 pr-5 pl-3 text-right" onclick="event.stopPropagation()"><button type="button" onclick="openSarModal('${esc(s.id)}')" class="h-8 px-3 text-[12px] font-semibold rounded-[6px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors">${s.status === 'Terkirim' ? 'Tinjau' : 'Lihat'}</button></td>
+        </tr>`).join('');
+      el('sar-empty').classList.toggle('hidden', rows.length > 0);
+      el('sar-footer').textContent = `Menampilkan ${rows.length} dari ${all.length} saran`;
+      if (openSarId) renderSarModal();
+    }
+
+    function showTab(name, keepHash) {
+      ['pengajuan', 'saran'].forEach(t => {
+        const active = t === name;
+        el('panel-' + t).classList.toggle('hidden', !active);
+        const b = el('tab-' + t);
+        b.setAttribute('aria-selected', active);
+        b.tabIndex = active ? 0 : -1;
+        b.classList.toggle('border-[#2563eb]', active);
+        b.classList.toggle('text-[#2563eb]', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('text-[#52607a]', !active);
+      });
+      if (!keepHash) history.replaceState(null, '', name === 'saran' ? '#saran' : location.pathname);
+    }
+
+    function sugBlocks(s) {
+      const b = s.basis;
+      let h = `<div><p class="text-[#52607a] mb-1.5">Dasar saat saran dikirim</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">${stat('Odometer', FleetMaster.fmtKm(b.odo))}${stat('Tahun', b.year + ' · ' + b.age + ' th')}${stat('Servis 12 bulan', b.serviceCount + '× · ' + FleetMaster.fmtRp(b.serviceCost))}</div></div>`;
+      h += `<div><p class="text-[#52607a] mb-1.5">Alasan Auditor</p><div class="flex flex-wrap gap-1">${s.reasons.map(chip).join('')}</div></div>`;
+      h += box(`Catatan Auditor <span class="text-[#9aa3bf]">· ${esc(s.auditor)} · ${SaleFlow.fmtDate(s.sentAt)}</span>`, esc(s.note));
+      if (s.adminAt) h += box(`${s.status === 'Ditolak Admin' ? 'Alasan penolakan Admin' : 'Catatan Admin'} <span class="text-[#9aa3bf]">· ${SaleFlow.fmtDate(s.adminAt)}</span>`, s.adminNote ? esc(s.adminNote) : '<span class="text-[#9aa3bf]">Tanpa catatan</span>');
+      return h;
+    }
+    function renderSarModal() {
+      const s = findSug(openSarId);
+      // Saran sudah diajukan (misalnya dari tab lain): tutup, karena sekarang ada di tab Pengajuan.
+      if (!s || (s.status !== 'Terkirim' && s.status !== 'Ditolak Admin')) { closeSarModal(); return; }
+      el('s-plate').textContent = s.plate;
+      el('s-model').textContent = modelOf(s.plate);
+      el('s-id').textContent = s.id;
+      el('s-body').innerHTML = `<div class="flex items-center justify-between py-1.5 border-b border-gray-100"><span class="text-[#52607a]">Status</span>${sarStatus(s.status)}</div>` + sugBlocks(s);
+      el('s-actions').classList.toggle('hidden', s.status !== 'Terkirim');
+      lucide.createIcons();
+    }
+    function openSarModal(id) { openSarId = id; el('sar-modal').classList.remove('hidden'); renderSarModal(); }
+    function closeSarModal() { openSarId = null; el('sar-modal').classList.add('hidden'); }
+
+    function openRejectModal() {
+      const s = findSug(openSarId);
+      if (!s) return;
+      el('r-plate').textContent = s.plate;
+      el('r-reason').value = '';
+      el('r-err').classList.add('hidden');
+      el('reject-modal').classList.remove('hidden');
+      el('r-reason').focus();
+    }
+    function closeRejectModal() { el('reject-modal').classList.add('hidden'); }
+    function confirmReject(e) {
+      e.preventDefault();
+      const r = SaleFlow.rejectByAdmin(openSarId, el('r-reason').value);
+      if (!r.ok) { el('r-err').textContent = r.error; el('r-err').classList.remove('hidden'); return; }
+      closeRejectModal(); render();
+      toast('Saran ditolak. Alasan tercatat dan terlihat oleh Auditor dan Executive');
+    }
+
+    function setTypeOptions(list, value) {
+      el('f-type').innerHTML = list.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+      el('f-type').value = value;
+    }
+    function setFormMode(sug) {
+      forwardingSug = sug;
+      el('f-sug').classList.toggle('hidden', !sug);
+      el('f-note-wrap').classList.toggle('hidden', !sug);
+      el('f-vehicle').disabled = !!sug;
+      el('f-err').classList.add('hidden');
+      el('f-note').value = '';
+    }
     function openAddModal() {
+      setFormMode(null);
       el('modal-title').textContent = 'Ajukan Mutasi / Penghapusan';
       el('f-vehicle').value = '';
-      el('f-type').value = 'Mutasi Unit';
+      setTypeOptions(ALL_TYPES, 'Mutasi Unit');
       el('f-disp-to').value = '';
       el('f-reason').value = '';
       el('f-date').valueAsDate = new Date();
       syncContextualFields();
       el('form-modal').classList.remove('hidden');
     }
-    function closeFormModal() { el('form-modal').classList.add('hidden'); }
+    // Form pengajuan yang sama, terisi dari saran: kendaraan terkunci, jenis Penjualan atau Penghapusan.
+    function openForwardModal() {
+      const s = findSug(openSarId);
+      if (!s || s.status !== 'Terkirim') return;
+      setFormMode(s);
+      el('modal-title').textContent = 'Ajukan dari Saran Auditor';
+      el('f-sug-title').textContent = `Dari Saran Auditor ${s.id} · ${s.auditor}, ${SaleFlow.fmtDate(s.sentAt)}`;
+      el('f-sug-chips').innerHTML = s.reasons.map(chip).join('');
+      el('f-sug-basis').textContent = basisText(s.basis);
+      el('f-vehicle').value = s.plate;
+      setTypeOptions(SaleFlow.SUG_TYPES, 'Penjualan');
+      el('f-disp-to').value = 'Lelang aset';
+      el('f-reason').value = SaleFlow.reasonText(s);
+      el('f-date').valueAsDate = new Date();
+      syncContextualFields();
+      closeSarModal();
+      el('form-modal').classList.remove('hidden');
+    }
+    function closeFormModal() { el('form-modal').classList.add('hidden'); setFormMode(null); }
     function handleFormSubmit(e) {
       e.preventDefault();
+      if (forwardingSug) {
+        const r = SaleFlow.forward(forwardingSug.id, { type: el('f-type').value, to: el('f-disp-to').value, date: el('f-date').value, reason: el('f-reason').value, note: el('f-note').value });
+        if (!r.ok) { el('f-err').textContent = r.error; el('f-err').classList.remove('hidden'); return; }
+        closeFormModal(); render(); showTab('pengajuan');
+        toast('Diajukan ke Executive sebagai ' + r.request.code);
+        return;
+      }
       const plate = el('f-vehicle').value;
       const v = VEHICLES[plate] || { model: '-' };
       const type = el('f-type').value;
@@ -626,8 +856,10 @@
       el('d-status').innerHTML = statusText(u.status);
       el('d-approver').textContent = u.approver || 'Executive';
       el('d-reason').textContent = u.reason;
-      el('d-sug-row').classList.toggle('hidden', !u.suggestionId);
-      el('d-sug').textContent = u.suggestionId ? 'Saran Auditor ' + u.suggestionId : '';
+      const sug = u.suggestionId ? findSug(u.suggestionId) : null;
+      el('d-source').textContent = u.suggestionId ? 'Saran Auditor ' + u.suggestionId : 'Diajukan Admin';
+      el('d-sug-box').classList.toggle('hidden', !sug);
+      el('d-sug-box').innerHTML = sug ? sugBlocks(sug) : '';
       el('d-exec-row').classList.toggle('hidden', !u.execNote);
       el('d-exec').textContent = u.execNote || '';
       el('detail-modal').classList.remove('hidden');
@@ -648,8 +880,27 @@
     el('search-input').addEventListener('input', (e) => { query = e.target.value; render(); });
     el('filter-type').addEventListener('change', (e) => { filterType = e.target.value; render(); });
     el('filter-status').addEventListener('change', (e) => { filterStatus = e.target.value; render(); });
+    el('filter-source').addEventListener('change', (e) => { filterSource = e.target.value; render(); });
+    el('sar-search').addEventListener('input', (e) => { sarQuery = e.target.value; renderSaran(); lucide.createIcons(); });
+    el('sar-filter').addEventListener('change', (e) => { sarFilter = e.target.value; renderSaran(); lucide.createIcons(); });
+    function resetDemo() { SaleFlow.reset(); closeSarModal(); toast('Data contoh dikembalikan'); }
+    // Panah kiri/kanan berpindah tab, sesuai pola tablist.
+    el('tab-pengajuan').parentElement.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const next = el('tab-saran').getAttribute('aria-selected') === 'true' ? 'pengajuan' : 'saran';
+      showTab(next); el('tab-' + next).focus();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!el('reject-modal').classList.contains('hidden')) closeRejectModal();
+      else if (!el('sar-modal').classList.contains('hidden')) closeSarModal();
+      else if (!el('form-modal').classList.contains('hidden')) closeFormModal();
+      else closeDetailModal();
+    });
+    window.addEventListener('hashchange', () => showTab(location.hash === '#saran' ? 'saran' : 'pengajuan', true));
     populateVehicleSelect();
     SaleFlow.subscribe(render);
+    showTab(location.hash === '#saran' ? 'saran' : 'pengajuan', true);
     render();
   </script>
 </body>
