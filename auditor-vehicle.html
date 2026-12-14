@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="assets/fleet-master.js"></script>
+  <script src="assets/sale-flow.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -234,6 +236,7 @@
           <div class="flex items-center gap-1 rounded-[8px] bg-[#f5f7fb] p-1" role="tablist">
             <button type="button" data-f="tindakan" onclick="setFilter('tindakan')" class="fbtn h-7 px-3 rounded-[6px] text-[12.5px] font-semibold">Perlu Tindakan <span id="cnt-tindakan" class="ml-1 text-[10.5px] font-bold">0</span></button>
             <button type="button" data-f="semua" onclick="setFilter('semua')" class="fbtn h-7 px-3 rounded-[6px] text-[12.5px] font-semibold">Semua <span id="cnt-semua" class="ml-1 text-[10.5px] font-bold">0</span></button>
+            <button type="button" data-f="saran" onclick="setFilter('saran')" class="fbtn h-7 px-3 rounded-[6px] text-[12.5px] font-semibold">Saran Penjualan <span id="cnt-saran" class="ml-1 text-[10.5px] font-bold">0</span></button>
           </div>
           <div class="relative flex-1 min-w-[200px] max-w-xs"><i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9aa3bf]"></i>
             <input id="q" oninput="renderGrid()" type="text" placeholder="Cari plat atau Manajer..." class="w-full h-9 pl-9 pr-3 text-[13px] bg-white border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] placeholder-[#9aa3bf] focus:outline-none focus:border-[#2563eb] transition-colors"></div>
@@ -481,7 +484,20 @@
         audits: [], hist: [] },
       { plate: 'B 8812 FAD', type: 'Hiace', model: 'Toyota Hiace Premio', pool: 'Pool Operasional Regional 2', mgr: 'Siti Rahmawati', ready: 'Siap Jalan', odo: '61.240 km', kir: 'Berlaku s.d. 09/2027', rank: 9, audits: [], hist: [] },
       { plate: 'B 2207 GHT', type: 'Sedan', model: 'Toyota Camry', pool: 'Pool Kantor Pusat', mgr: 'Dewi Anggraini', ready: 'Siap Jalan', odo: '19.880 km', kir: 'Berlaku s.d. 12/2027', rank: 10, audits: [], hist: [] },
+      { plate: 'B 5108 GTA', type: 'Bus', model: '', pool: '', mgr: 'Budi Santoso', ready: 'Siap Jalan', odo: '', kir: 'Berlaku s.d. 10/2027', rank: 11, audits: [], hist: [] },
     ];
+    // Model, tipe, unit kerja, dan odometer mengikuti data induk bersama (assets/fleet-master.js), sama dengan Admin.
+    V.forEach(v => {
+      const m = FleetMaster.get(v.plate);
+      if (!m) return;
+      v.model = m.brand + ' ' + m.model;
+      v.type = m.type === 'Mobil Dinas' ? 'Sedan' : m.type;
+      v.pool = m.unit;
+      v.odo = FleetMaster.fmtKm(m.odo);
+    });
+    V.find(v => v.plate === 'B 4470 UVW').mgr = 'Budi Santoso';
+    const SALE_ST = { 'Terkirim': 'bg-blue-50 text-blue-700 border-blue-200', 'Diajukan': 'bg-violet-50 text-violet-700 border-violet-200', 'Ditolak Admin': 'bg-rose-50 text-rose-700 border-rose-200', 'Disetujui': 'bg-emerald-50 text-emerald-700 border-emerald-200', 'Ditolak Executive': 'bg-rose-50 text-rose-700 border-rose-200' };
+    const salePill = v => { const s = SaleFlow.latestFor(v.plate); return s ? `<span class="absolute top-2 right-2">${pill('Jual · ' + s.status, SALE_ST[s.status])}</span>` : ''; };
     const pill = (t, c) => `<span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${c}">${t}</span>`;
     const openOf = v => v.audits.filter(a => a.st !== 'Selesai');
     const photo = (v, cls) => `<img src="${IMG[v.type]}" alt="${v.type} ${v.plate}" class="${cls} w-full h-full object-cover" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'w-full h-full flex items-center justify-center text-[#9aa3bf]',innerHTML:'<i data-lucide=&quot;${ICON[v.type]}&quot; class=&quot;size-10&quot;></i>'}));lucide.createIcons()">`;
@@ -494,12 +510,13 @@
     function renderGrid() {
       document.getElementById('kpi-total').textContent = V.length;
       document.getElementById('cnt-semua').textContent = V.length;
+      document.getElementById('cnt-saran').textContent = V.filter(v => SaleFlow.latestFor(v.plate)).length;
       document.getElementById('cnt-tindakan').textContent = V.filter(v => openOf(v).length).length;
       document.getElementById('kpi-tinjau').textContent = V.filter(v => openOf(v).length).length;
       document.getElementById('kpi-langgar').textContent = V.reduce((n, v) => n + openOf(v).length, 0);
       document.querySelectorAll('.fbtn').forEach(b => b.className = 'fbtn h-7 px-3 rounded-[6px] text-[12.5px] font-semibold ' + (b.dataset.f === filter ? 'bg-white text-[#111827] shadow-xs' : 'text-[#9aa3bf] hover:text-[#111827]'));
       const q = (document.getElementById('q').value || '').toLowerCase(), pool = document.getElementById('pool').value, sub = window._sub;
-      let list = V.filter(v => (filter === 'semua' || openOf(v).length) && (!pool || v.pool === pool) && (!q || (v.plate + v.mgr).toLowerCase().includes(q)));
+      let list = V.filter(v => (filter === 'semua' || (filter === 'saran' ? SaleFlow.latestFor(v.plate) : openOf(v).length)) && (!pool || v.pool === pool) && (!q || (v.plate + v.mgr).toLowerCase().includes(q)));
       if (sub === 'kritis') list = list.filter(v => openOf(v).some(a => a.lv === 'Kritis'));
       if (sub === 'keputusan') list = list.filter(v => openOf(v).some(a => a.st === 'Perlu Keputusan'));
       const names = { kritis: 'Kritis', keputusan: 'Perlu Keputusan' };
@@ -507,7 +524,7 @@
       document.getElementById('grid').innerHTML = list.sort((a, b) => a.rank - b.rank).map(v => {
         const o = openOf(v), top = o[0];
         return `<button type="button" onclick="openVehicle('${v.plate}')" class="text-left bg-white rounded-2xl border border-[#e4e8f0] shadow-xs overflow-hidden hover:shadow-md hover:border-[#c9d3ea] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#2563eb]/30">
-          <div class="relative aspect-[16/9] bg-[#f1f3f9]">${photo(v, '')}
+          <div class="relative aspect-[16/9] bg-[#f1f3f9]">${photo(v, '')}${salePill(v)}
           </div>
           <div class="p-4">
             <div class="flex items-start justify-between gap-2">
@@ -522,7 +539,7 @@
     // Penanggung jawab = Manajer + 2 Driver terakhir (nama Driver dari riwayat pemakaian di admin-fleet.html; sisanya contoh)
     const PJ_DRIVER = { 'B 7720 SDA': ['Dedi Wahyu', 'Supardi Ardiansyah'], 'B 9014 PQR': ['Gita Rahayu', 'Ahmad Fauzi'], 'B 1234 XY': ['Supardi Ardiansyah', 'Dedi Wahyu'], 'B 1190 HJK': ['Budi Setiadi', 'Ahmad Fauzi'], 'B 3307 KLM': ['Gita Rahayu', 'Budi Setiadi'] };
     // Jumlah perjalanan 30 hari terakhir (contoh; riwayat lengkap ada di Riwayat Pemakaian, admin-fleet.html)
-    const TRIPS = { 'B 7720 SDA': 26, 'B 1190 HJK': 19, 'B 3307 KLM': 12, 'B 9014 PQR': 9, 'B 6602 TRE': 14, 'B 1234 XY': 21, 'B 4470 UVW': 11, 'B 5521 NNO': 17, 'B 8812 FAD': 15, 'B 2207 GHT': 8 };
+    const TRIPS = { 'B 7720 SDA': 26, 'B 1190 HJK': 19, 'B 3307 KLM': 12, 'B 9014 PQR': 9, 'B 6602 TRE': 14, 'B 1234 XY': 21, 'B 4470 UVW': 11, 'B 5521 NNO': 17, 'B 8812 FAD': 15, 'B 2207 GHT': 8, 'B 5108 GTA': 16 };
     function openVehicle(plate) {
       cur = V.find(v => v.plate === plate);
       document.getElementById('k-photo').innerHTML = photo(cur, '');
@@ -625,7 +642,7 @@
     const asideCnt = (names, extra) => { const s = stat(names); return `<span class="text-[12px] text-[#9aa3bf]">${extra ? extra + ' · ' : ''}Diaudit <b class="text-[#111827]">${s.done}/${names.length}</b>${s.bad ? ` · <b class="text-rose-600">${s.bad} tidak sesuai</b>` : ''}</span>`; };
     // Tab kategori: tiap tab menampilkan satu daftar; angka merah = audit terbuka di kategori itu
     let kTab = 'dokumen';
-    const KTABS = [['dokumen', 'Dokumen', ['kir']], ['pemakaian', 'Pemakaian', ['blokir']], ['perawatan', 'Perawatan', ['servis', 'nota']], ['checklist', 'Checklist', ['fisik', 'precheck']]];
+    const KTABS = [['dokumen', 'Dokumen', ['kir']], ['pemakaian', 'Pemakaian', ['blokir']], ['perawatan', 'Perawatan', ['servis', 'nota']], ['checklist', 'Checklist', ['fisik', 'precheck']], ['penjualan', 'Penjualan', []]];
     function setKTab(t) { kTab = t; renderSections(); }
     const panel = (aside, body) => `${aside ? `<div class="mb-2.5">${aside}</div>` : ''}<div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs divide-y divide-[#f1f3f9]">${body}</div>`;
     function renderSections() {
@@ -657,11 +674,65 @@
         pemakaian: panel('', autoRows(CATS[0][2])),
         perawatan: panel('', autoRows(CATS[1][2])),
         checklist: panel(asideCnt(reqNames), body),
+        penjualan: saleBody(),
       };
       const open = keys => cur.audits.filter(a => keys.includes(ITEM_OF(a)) && a.st !== 'Selesai').length;
       const bar = `<div class="flex gap-1 border-b border-[#e4e8f0] overflow-x-auto" role="tablist">${KTABS.map(([k, t, keys]) => `<button type="button" role="tab" aria-selected="${k === kTab}" onclick="setKTab('${k}')" class="${k === kTab ? TAB_ON : TAB_OFF} whitespace-nowrap">${t}${open(keys) ? ` <span class="ml-1 text-[10.5px] font-bold rounded-full px-1.5 py-px bg-rose-50 text-rose-700 border border-rose-200">${open(keys)}</span>` : ''}</button>`).join('')}</div>`;
       document.getElementById('k-sections').innerHTML = bar + `<div class="mt-4">${panels[kTab]}</div>`;
       lucide.createIcons();
+    }
+
+    // ── Tab Penjualan: saran penjualan kendaraan ke Admin (alur: Auditor -> Admin -> Executive) ──
+    const esc = SaleFlow.esc;
+    const kv = (l, v, sub) => `<div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">${l}</p><p class="mt-1 text-[14px] font-semibold text-[#111827] tabular-nums">${v}</p>${sub ? `<p class="text-[11.5px] text-[#9aa3bf]">${sub}</p>` : ''}</div>`;
+    const saleCard = (title, sub, body, cls) => `<section class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs ${cls || ''}">
+      <div class="px-5 py-3.5 border-b border-[#f1f3f9]"><h2 class="text-[14px] font-bold text-[#111827]">${title}</h2>${sub ? `<p class="text-[12px] text-[#9aa3bf] mt-0.5">${sub}</p>` : ''}</div>${body}</section>`;
+    function saleBasisCard() {
+      const m = FleetMaster.get(cur.plate), st = FleetMaster.serviceStats(cur.plate), hist = FleetMaster.service(cur.plate);
+      const rows = hist.map(r => `<tr><td class="px-5 py-2.5 text-[#4b5675] whitespace-nowrap">${fmtD(r.date)}</td><td class="px-3 py-2.5 text-[#111827] font-medium">${esc(r.kind)}</td><td class="px-3 py-2.5 tabular-nums text-[#4b5675] whitespace-nowrap">${FleetMaster.fmtKm(r.odo)}</td><td class="px-5 py-2.5 tabular-nums text-right text-[#111827] whitespace-nowrap">${FleetMaster.fmtRp(r.cost)}</td></tr>`).join('');
+      const table = hist.length
+        ? `<div class="border-t border-[#f1f3f9] overflow-x-auto"><table class="w-full text-left text-[12.5px]"><thead><tr class="bg-[#f8f9fc] text-[11px] font-bold uppercase tracking-wide text-[#9aa3bf]"><th class="px-5 py-2">Tanggal</th><th class="px-3 py-2">Servis</th><th class="px-3 py-2">Odometer</th><th class="px-5 py-2 text-right">Biaya</th></tr></thead><tbody class="divide-y divide-[#f1f3f9]">${rows}</tbody></table></div>`
+        : `<p class="border-t border-[#f1f3f9] px-5 py-4 text-[12.5px] text-[#9aa3bf]">Tidak ada servis dalam 12 bulan terakhir.</p>`;
+      return saleCard('Dasar saran', 'Dari master Admin. Hanya baca.',
+        `<div class="px-5 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4">${kv('Odometer', FleetMaster.fmtKm(m.odo))}${kv('Tahun', m.year, FleetMaster.age(cur.plate) + ' tahun')}${kv('Servis 12 bulan', st.count + ' kali', st.last ? 'terakhir ' + fmtD(st.last) : '')}${kv('Biaya servis 12 bulan', FleetMaster.fmtRp(st.cost))}</div>${table}`);
+    }
+    function saleStatusCard(s) {
+      const dot = c => `<span class="relative mt-1.5 size-2.5 rounded-full border-2 ${c}"></span>`;
+      const step = (when, who, body, c, last) => `<li class="relative grid grid-cols-[96px_16px_1fr] gap-x-3 ${last ? '' : 'pb-4'}"><span class="pt-px text-[12.5px] font-semibold tabular-nums text-[#111827]">${when ? fmtD(when) : ''}</span><span class="relative flex justify-center">${last ? '' : '<span class="absolute top-4 -bottom-0 w-px bg-[#e4e8f0]"></span>'}${dot(c)}</span><div><p class="text-[13px] leading-snug text-[#4b5675]">${body}</p><p class="mt-0.5 text-[11.5px] text-[#9aa3bf]">${who}</p></div></li>`;
+      const chips = s.reasons.map(k => `<span class="inline-flex text-[10.5px] font-bold px-2 py-0.5 rounded-full border bg-[#f1f3f9] text-[#4b5675] border-[#e4e8f0]">${esc(SaleFlow.REASONS[k])}</span>`).join(' ');
+      const note = (t, who) => t ? `<span class="block mt-1 text-[12.5px] text-[#111827]">${who}: ${esc(t)}</span>` : '';
+      const OK = 'bg-emerald-500 border-emerald-500', WAIT = 'bg-white border-[#9aa3bf]', BAD = 'bg-rose-600 border-rose-600';
+      const req = s.requestId ? SaleFlow.state().requests.find(r => r.id === s.requestId) : null;
+      let out = step(s.sentAt, esc(s.auditor) + ' · Auditor', `Saran penjualan dikirim ke Admin. ${chips}${note(s.note, 'Catatan')}`, OK, false);
+      if (s.status === 'Terkirim') out += step('', 'Admin', 'Menunggu keputusan Admin.', WAIT, true);
+      else if (s.status === 'Ditolak Admin') out += step(s.adminAt, 'Administrator · Admin', `<b class="font-semibold text-rose-700">Ditolak Admin.</b>${note(s.adminNote, 'Alasan')}`, BAD, true);
+      else {
+        out += step(s.adminAt, 'Administrator · Admin', `Diajukan ke Executive${req ? ' sebagai ' + esc(req.code) : ''}.${note(s.adminNote, 'Catatan Admin')}`, OK, false);
+        if (s.status === 'Diajukan') out += step('', 'Executive', 'Menunggu keputusan Executive.', WAIT, true);
+        else out += step(s.execAt, 'Direktur Utama · Executive', `<b class="font-semibold ${s.status === 'Disetujui' ? 'text-emerald-700' : 'text-rose-700'}">${s.status === 'Disetujui' ? 'Disetujui dijual.' : 'Ditolak Executive.'}</b>${note(s.execNote, 'Catatan')}`, s.status === 'Disetujui' ? OK : BAD, true);
+      }
+      return saleCard(`Saran ${esc(s.id)}`, 'Status saran penjualan kendaraan ini', `<ol class="px-5 py-4">${out}</ol>`, 'mb-4');
+    }
+    function saleFormCard() {
+      const boxes = Object.entries(SaleFlow.REASONS).map(([k, l]) => `<label class="inline-flex items-center gap-2 text-[13px] text-[#111827] cursor-pointer"><input type="checkbox" name="sale-reason" value="${k}" class="size-4 rounded border-[#d0d6e8] text-[#2563eb]">${l}</label>`).join('');
+      return saleCard('Saran penjualan', 'Auditor hanya memberi saran. Admin yang mengajukan ke Executive.',
+        `<div class="px-5 py-4 space-y-3.5">
+          <fieldset><legend class="text-[12px] font-semibold text-[#111827] mb-2">Alasan <span class="text-[#dc2626]">*</span></legend><div class="flex flex-wrap gap-x-5 gap-y-2">${boxes}</div></fieldset>
+          <label class="block"><span class="text-[12px] font-semibold text-[#111827]">Catatan Auditor <span class="text-[#dc2626]">*</span></span>
+            <textarea id="sale-note" class="mt-1 w-full h-24 px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-[7px] placeholder:text-[#9aa3bf] focus:outline-none focus:border-[#2563eb]" placeholder="Jelaskan dasar saran, misalnya kilometer, usia, atau biaya servis yang berulang"></textarea></label>
+          <p id="sale-err" role="alert" class="hidden text-[12.5px] font-medium text-rose-600"></p>
+          <button type="button" onclick="submitSale()" class="inline-flex items-center gap-2 h-9 px-4 rounded-[7px] bg-[#2563eb] text-white text-[13px] font-semibold hover:bg-[#1d4ed8] transition-colors"><i data-lucide="send" class="size-4"></i>Kirim ke Admin</button>
+        </div>`);
+    }
+    function saleBody() {
+      const last = SaleFlow.latestFor(cur.plate);
+      return `<div class="space-y-4">${saleBasisCard()}<div>${last ? saleStatusCard(last) : ''}${SaleFlow.isLocked(cur.plate) ? '' : saleFormCard()}</div></div>`;
+    }
+    function submitSale() {
+      const reasons = [...document.querySelectorAll('input[name="sale-reason"]:checked')].map(i => i.value);
+      const r = SaleFlow.sendSuggestion({ plate: cur.plate, reasons, note: document.getElementById('sale-note').value });
+      if (!r.ok) { const e = document.getElementById('sale-err'); e.textContent = r.error; e.classList.remove('hidden'); return; }
+      showToast('Saran penjualan terkirim ke Admin');
     }
 
     // ── Aksi checklist ──
@@ -726,6 +797,11 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('modal-upload').classList.contains('hidden')) closeUpload(); });
 
     renderGrid();
+    // Status saran berubah (dari halaman Admin atau Executive): segarkan daftar dan tab, kecuali saat Auditor sedang mengetik catatan.
+    SaleFlow.subscribe(() => {
+      renderGrid();
+      if (cur && !(kTab === 'penjualan' && document.activeElement && document.activeElement.id === 'sale-note')) renderSections();
+    });
 
     // ── Temuan dokumen (mis. KIR habis tetap dipakai) ──
     // Trip setelah dokumen habis, dari log penugasan + GPS

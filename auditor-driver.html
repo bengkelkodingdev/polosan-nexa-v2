@@ -6054,11 +6054,11 @@ window.__nexaPhoto = function(p) {
     const tot = rows.reduce((a, r) => ({ total: a.total + r.total, valid: a.valid + r.valid, invalid: a.invalid + r.invalid, closed: a.closed + r.closed, overdue: a.overdue + r.overdue }), { total: 0, valid: 0, invalid: 0, closed: 0, overdue: 0 });
     const docNo = `LAD/${gov.monthKey(gov.DEMO_NOW).replace('-', '/')}/${p.level === 'SPI' ? 'PUSAT' : p.branch}`;
     const html =
-      `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan Audit Driver ${esc(periodLabel(period))}</title>` +
-      `<style>body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#111827;margin:32px;font-size:12px}h1{font-size:18px;margin:0}h2{font-size:13px;margin:18px 0 6px}` +
+      `<!doctype html><` + `html lang="id"><` + `head><meta charset="utf-8"><title>Laporan Audit Driver ${esc(periodLabel(period))}</title>` +
+      `<` + `style>body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#111827;margin:32px;font-size:12px}h1{font-size:18px;margin:0}h2{font-size:13px;margin:18px 0 6px}` +
       `table{width:100%;border-collapse:collapse;margin-top:6px}th,td{border:1px solid #d0d6e8;padding:6px 8px;text-align:left}th{background:#f5f7fb;font-size:11px}td.n,th.n{text-align:right}` +
       `.meta{color:#4b5675;margin:4px 0 0}.sign{display:flex;justify-content:space-between;margin-top:48px}.sign div{width:42%;text-align:center}.line{margin-top:64px;border-top:1px solid #111827;padding-top:4px;font-weight:700}` +
-      `.note{font-size:11px;color:#4b5675;margin-top:8px}</style></head><body>` +
+      `.note{font-size:11px;color:#4b5675;margin-top:8px}<` + `/style><` + `/head><` + `body>` +
       `<h1>Laporan Audit Driver per Cabang</h1>` +
       `<p class="meta">No. ${esc(docNo)} · Periode ${esc(periodLabel(period))} · Cakupan: ${esc(gov.scopeLabel(p))}</p>` +
       `<p class="meta">Dicetak ${esc(gov.DEMO_NOW_LABEL)} · Sumber: FleetTrack Nexa v2</p>` +
@@ -6071,7 +6071,7 @@ window.__nexaPhoto = function(p) {
       `<p class="note">Perbandingan memakai rasio temuan per driver. Cabang dengan penyesuaian aturan memakai ambang berbeda dari pusat. Aturan kritis (SIM, jam mengemudi, fit-to-drive) sama untuk semua cabang.</p>` +
       `<div class="sign"><div>Disusun oleh,<div class="line">${esc(p.name)}</div>${esc(p.title)}</div>` +
       `<div>Diketahui oleh,<div class="line">${p.level === 'SPI' ? 'Kepala SPI Pusat' : 'Rendra Pratama'}</div>${p.level === 'SPI' ? 'Satuan Pengawasan Internal' : 'Auditor SPI Pusat'}</div></div>` +
-      `</body></html>`;
+      `<` + `/body><` + `/html>`;
     const w = window.open('', '_blank');
     if (!w) {
       showToast('Jendela cetak diblokir browser. Izinkan pop-up untuk mencetak laporan.', 'error');
