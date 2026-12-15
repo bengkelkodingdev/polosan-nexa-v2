@@ -1029,7 +1029,31 @@ function focusTrip(id) {
   map.setView(m.getLatLng(), 14);
   m.openPopup();
 }
-function pageDashboard() {
+// Isi tab Live Map: peta + Armada di Peta, lalu keberangkatan + laporan.
+function liveMapView() {
+  const attention = db.trips.filter((t) => t.stage === 'Berjalan' && unitAttention(t).level).length;
+
+  return `<div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">
+            ${card('Live Maps', '<div id="fleet-map" class="w-full z-0" style="height:420px"></div>' + `<div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex flex-wrap items-center gap-4 text-[11.5px] text-[#52607a]">${ATTN.map(([label, color]) => `<span class="flex items-center gap-1.5"><span class="size-2.5 rounded-full" style="background:${color}"></span>${label}</span>`).join('')}<span class="ml-auto text-[#9aa3bf]">Posisi simulasi</span></div>`, { cls: 'lg:col-span-3', sub: 'Posisi kendaraan yang sedang bertugas', actions: attention ? `<button type="button" onclick="focusAttention()" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-rose-200 bg-rose-50 text-[12px] font-bold text-rose-700 hover:bg-rose-100">${icon('triangle-alert', 'size-3.5')}${attention} unit perlu perhatian</button>` : '<span class="text-[12px] font-semibold text-emerald-700">Semua unit normal</span>' })}
+      ${fleetPanel()}
+    </div>
+    <!-- Dua kartu bawah dibuat sama tinggi; footer keduanya sejajar di bawah. -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div id="dispatch-panel" class="min-w-0 scroll-mt-20">${depPanel()}</div>
+      <div class="min-w-0">${reportPanel()}</div>
+    </div>`;
+}
+// Baris tab Dashboard; gayanya sama dengan tabs(), tetapi berupa tombol karena berganti tab tidak mengubah halaman.
+function dashTabs(active) {
+  return `<div role="tablist" class="inline-flex max-w-full overflow-x-auto p-1 rounded-lg bg-white border border-[#e4e8f0] mb-5">${[['', 'Live Map', 'map-pin'], ['jadwal', 'Jadwal Penugasan', 'calendar-check']].map(([key, label, ic]) => `<button type="button" role="tab" aria-selected="${key === active}" onclick="setDashTab('${key}')" class="flex items-center gap-2 px-4 py-2 rounded-md text-[13px] font-semibold whitespace-nowrap ${key === active ? 'bg-[#222845] text-white' : 'text-[#52607a] hover:bg-[#f5f7fb]'}">${icon(ic)}${label}</button>`).join('')}</div>`;
+}
+// Ganti tab tanpa memuat ulang halaman: alamat diganti diam-diam, lalu digambar ulang.
+function setDashTab(key) {
+  history.replaceState(null, '', key ? '#' + key : location.pathname + location.search);
+  if (key === 'jadwal' && !ui.selected) ui.selected = TODAY;
+  render();
+}
+function pageDashboard(tab) {
   const dispatch = readyDepartures(), todayAll = todayDepartures();
   const blocked = db.vehicles.filter((v) => !v.retired && v.status === 'TIDAK SIAP JALAN');
   const active = db.trips.filter((t) => t.stage === 'Berjalan');
@@ -1039,9 +1063,7 @@ function pageDashboard() {
   const resting = onDuty.filter(needsRest);
   const busiest = [...db.drivers].sort((a, b) => b.workToday - a.workToday)[0];
   const alerts = activeAlerts();
-
-  const unitRows = [...active, ...returningTrips].map((t) => [t, unitAttention(t)]).sort((a, b) => b[1].level - a[1].level);
-  const attention = unitRows.filter(([t, at]) => t.stage === 'Berjalan' && at.level).length;
+  const jadwal = tab === 'jadwal';
 
   return `<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5.5">
       <div><h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Dashboard Operasional</h1><p class="text-xs sm:text-sm text-gray-500 mt-1">Pemantauan operasional dan prioritas keselamatan · ${fmtDate(TODAY)}</p></div>
@@ -1052,15 +1074,17 @@ function pageDashboard() {
       ${statCard('Unit Dalam Tugas', active.length, 'unit', `<b class="text-[#111827]">${returning}</b> menunggu pengembalian`, 'route', '#2563eb', '#penugasan')}
       ${statCard('Pengingat Istirahat', resting.length, 'driver', 'Kerja terlama: <b class="text-[#111827]">' + esc(busiest.name) + '</b> · ' + fmtH(busiest.workToday), 'timer', '#d97706', '#kesiapan/driver')}
     </div>
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">
-            ${card('Live Maps', '<div id="fleet-map" class="w-full z-0" style="height:420px"></div>' + `<div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex flex-wrap items-center gap-4 text-[11.5px] text-[#52607a]">${ATTN.map(([label, color]) => `<span class="flex items-center gap-1.5"><span class="size-2.5 rounded-full" style="background:${color}"></span>${label}</span>`).join('')}<span class="ml-auto text-[#9aa3bf]">Posisi simulasi</span></div>`, { cls: 'lg:col-span-3', sub: 'Posisi kendaraan yang sedang bertugas', actions: attention ? `<button type="button" onclick="focusAttention()" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-rose-200 bg-rose-50 text-[12px] font-bold text-rose-700 hover:bg-rose-100">${icon('triangle-alert', 'size-3.5')}${attention} unit perlu perhatian</button>` : '<span class="text-[12px] font-semibold text-emerald-700">Semua unit normal</span>' })}
-      ${fleetPanel()}
-    </div>
-    <!-- Dua kartu bawah dibuat sama tinggi; footer keduanya sejajar di bawah. -->
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-      <div id="dispatch-panel" class="min-w-0 scroll-mt-20">${depPanel()}</div>
-      <div class="min-w-0">${reportPanel()}</div>
-    </div>`;
+    ${dashTabs(jadwal ? 'jadwal' : '')}
+    ${jadwal ? scheduleView() : liveMapView()}`;
+}
+
+// ─── Status device di popup peta ───
+// Data demo: plat → jam terakhir device mengirim data. Plat yang tidak tercantum dianggap terkoneksi.
+// B 2290 PLM sama dengan device berstatus Inactive di halaman Admin (Device).
+const DEVICE_OFFLINE = { 'B 2290 PLM': '09:12' };
+function deviceLine(plate) {
+  const last = DEVICE_OFFLINE[plate];
+  return `<div style="margin-top:4px;display:flex;align-items:center;gap:6px;font-weight:700;color:${last ? '#be123c' : '#15803d'}"><span style="width:8px;height:8px;border-radius:50%;background:${last ? '#dc2626' : '#16a34a'}"></span>${last ? 'Device tidak terkoneksi · terakhir ' + last : 'Device terkoneksi'}</div>`;
 }
 
 let map;
@@ -1087,7 +1111,7 @@ function drawMap() {
     const issues = at.issues.map((i) => `<div style="margin-top:4px;font-weight:700;color:${i.level === 2 ? '#be123c' : '#b45309'}">⚠ ${esc(i.text)}</div>`).join('');
     const firstAlert = (at.issues.find((i) => i.alert) || {}).alert || '';
     const remind = at.level ? `<button onclick="openRemind('${t.id}','${firstAlert}')" style="margin-top:8px;margin-right:10px;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;font-weight:700">Ingatkan Driver</button>` : '';
-    pinByTrip[t.id] = L.marker(t.pos, { icon: pin }).addTo(map).bindPopup(`<div style="min-width:220px;font-family:'Plus Jakarta Sans',sans-serif"><b>${t.v}</b> · ${esc(d.name)}${issues}<div style="margin-top:4px;color:#6b7280">${fmtH(d.hos)} tanpa henti · ${fmtH(d.workToday)} kerja hari ini</div><div style="color:#6b7280">${esc(tripTitle(t))}</div>${remind}<button onclick="openTrip('${t.id}')" style="margin-top:8px;color:#2563eb;font-weight:700">Lihat penugasan</button></div>`);
+    pinByTrip[t.id] = L.marker(t.pos, { icon: pin }).addTo(map).bindPopup(`<div style="min-width:220px;font-family:'Plus Jakarta Sans',sans-serif"><b>${t.v}</b> · ${esc(d.name)}${issues}<div style="margin-top:4px;color:#6b7280">${fmtH(d.hos)} tanpa henti · ${fmtH(d.workToday)} kerja hari ini</div><div style="color:#6b7280">${esc(tripTitle(t))}</div>${deviceLine(t.v)}${remind}<button onclick="openTrip('${t.id}')" style="margin-top:8px;color:#2563eb;font-weight:700">Lihat penugasan</button></div>`);
   });
 }
 
@@ -1153,12 +1177,16 @@ function tripLabel(t) {
 }
 const tripBadge = (t) => { const x = tripLabel(t); return badge(x.label, x.tone); };
 
-function pagePenugasan() {
-  return head('Penugasan &amp; Jadwal', 'Klik tanggal untuk melihat jadwalnya, klik dua kali untuk membuat jadwal baru.') +
-    `<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
+// Kalender + Daftar Jadwal; dipakai halaman Penugasan dan tab Jadwal di Dashboard.
+function scheduleView() {
+  return `<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
       <div class="min-w-0">${viewCalendar()}</div>
       <aside id="agenda-side" aria-label="Daftar jadwal" class="flex flex-col min-w-0 bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden xl:sticky xl:top-[4.5rem] xl:max-h-[calc(100vh-5.5rem)]">${sidePanel()}</aside>
     </div>`;
+}
+
+function pagePenugasan() {
+  return head('Penugasan &amp; Jadwal', 'Klik tanggal untuk melihat jadwalnya, klik dua kali untuk membuat jadwal baru.') + scheduleView();
 }
 
 // ─── Panel kanan: daftar jadwal ───
@@ -2170,7 +2198,7 @@ function saveTemplate() { save(); toast('Template ' + CHECK_TYPES[currentType()]
 
 // ═══════════ ROUTER ═══════════
 const PAGES = {
-  dashboard: { title: 'Dashboard', render: pageDashboard, tabs: ['', 'berangkat'] },
+  dashboard: { title: 'Dashboard', render: pageDashboard, tabs: ['', 'berangkat', 'jadwal'] },
   penugasan: { title: 'Penugasan & Jadwal', render: pagePenugasan, tabs: [''] },
   kesiapan: { title: 'Kesiapan & Safety', render: pageKesiapan, tabs: ['mobil', 'driver', 'safety'] },
   template: { title: 'Template Checklist', render: pageTemplate, tabs: ['bus', 'hiace', 'car', 'motor', 'pickup'] },
@@ -2244,6 +2272,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 // Alamat seperti #kesiapan/driver atau #kesiapan/safety langsung membuka bagian yang dimaksud.
 function openFromHash() {
   ui.selected = null; ui.sideQ = ''; ui.page = {};
+  if (CURRENT === 'dashboard' && route()[1] === 'jadwal') ui.selected = TODAY;
   if (CURRENT === 'penugasan' && location.hash === '#hari-ini') ui.selected = TODAY;
   ui.readyFilter = 'all'; ui.readyQuery = '';
   render();

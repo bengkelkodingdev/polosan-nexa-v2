@@ -4,30 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Manager FleetTrack Nexa v2</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/auditor/tailwind.css">
+  <link rel="stylesheet" href="assets/auditor/shell.css">
+  <script src="assets/auditor/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: { spacing: { '1.25': '0.3125rem', '1.75': '0.4375rem', '3.25': '0.8125rem', '4.5': '1.125rem', '5.5': '1.375rem', '7.5': '1.875rem', '8.5': '2.125rem' },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+    #audit-inbox { margin:auto; width:min(520px, calc(100% - 24px)); max-height:90dvh; overflow-wrap:anywhere; color:#111827; }
+    #audit-inbox::backdrop { background:rgb(15 23 42 / .45); }
+    #audit-inbox :is(input, textarea) { width:100%; padding:10px; border:1px solid #d0d6e8; border-radius:7px; margin-top:6px; font-weight:500; }
+    #audit-inbox button { min-height:44px; }
+    #audit-list button { display:block; width:100%; padding:12px 0; border-bottom:1px solid #e4e8f0; text-align:left; }
+    #audit-list button:hover { color:#1d4ed8; }
+    #audit-list span { display:block; font-size:12px; color:#4b5675; margin-top:3px; }
   </style>
   <link rel="stylesheet" href="assets/sidebar.css">
   <script src="assets/sidebar.js"></script>
@@ -112,6 +101,10 @@
 
       <div class="flex items-center gap-2 shrink-0 pl-2">
         <span class="hidden md:inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-700">DATA SIMULASI</span>
+        <button type="button" id="audit-open" aria-haspopup="dialog" aria-label="Tindak lanjut audit" title="Tindak lanjut audit"
+          class="flex items-center gap-1.5 min-h-9 px-2 border border-[#d0d6e8] rounded-md text-[12px] font-semibold text-[#1d4ed8] hover:bg-blue-50">
+          <i data-lucide="clipboard-check" class="size-4"></i><span class="hidden sm:inline">Tindak lanjut audit</span><b id="audit-count"></b>
+        </button>
         <a href="manager-kesiapan.html#safety" title="Peringatan aktif" class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
           <i data-lucide="bell" class="size-4"></i>
           <span id="bell-dot" class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
@@ -152,6 +145,142 @@
 
   <div id="modal-root"></div>
 
+  <dialog id="audit-inbox" aria-labelledby="audit-title" class="rounded-[10px] p-5 text-[13px] shadow-lg">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="audit-title" class="font-bold text-base">Tindak lanjut audit</h2>
+      <button type="button" aria-label="Tutup" class="w-11 flex justify-center items-center" onclick="this.closest('dialog').close()"><i data-lucide="x" class="size-5"></i></button>
+    </div>
+    <div id="audit-list"></div>
+    <section id="audit-item" hidden>
+      <h3 class="font-bold mt-2"></h3>
+      <p id="audit-meta" class="text-xs text-[#4b5675] mt-1"></p>
+      <p id="audit-detail" class="mt-3"></p>
+      <p id="audit-note" class="mt-1 text-[#4b5675]"></p>
+      <p id="audit-reason" class="mt-3 text-amber-800 bg-amber-50 p-3 rounded-md" hidden></p>
+      <form id="audit-report">
+        <label class="block font-semibold mt-4">Tindakan yang sudah dilakukan
+          <textarea name="note" rows="3" required minlength="5" maxlength="1500"></textarea>
+        </label>
+        <label class="block font-semibold mt-3">Rujukan bukti
+          <input name="evidence" required maxlength="250" placeholder="Nomor berita acara atau nama dokumen">
+        </label>
+        <button type="submit" class="mt-4 px-4 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold rounded-[7px]">Kirim laporan</button>
+      </form>
+      <p id="audit-feedback" class="mt-3" role="status"></p>
+      <div class="mt-3 flex gap-4 flex-wrap items-center justify-between text-[#1d4ed8] font-semibold">
+        <button type="button" id="audit-back">← Daftar temuan</button>
+        <a id="audit-link">Buka sebagai Auditor</a>
+      </div>
+    </section>
+  </dialog>
+<script src="assets/auditor/driver-data.js"></script>
+<script src="assets/auditor/vehicle-data.js"></script>
+<script>
+(() => {
+  const store = window.NEXA_DRIVER_AUDIT_STORE;
+  const gov = window.NEXA_DRIVER_AUDIT_GOV;
+  const vehicles = window.NEXA_VEHICLE_AUDIT;
+  const el = key => document.getElementById('audit-' + key);
+  const dialog = el('inbox'), list = el('list'), form = el('report');
+  let current = '';
+
+  function readInbox() {
+    const state = store.loadState({ readOnly: true });
+    gov.ensureState(state);
+    const drivers = state.findings.filter(f => f.status === 'VALID' && gov.stageOf(f) === 'WITH_MANAGER')
+      .map(f => ({
+        id: f.id, title: f.driverName + ' · ' + f.id, detail: f.cardTitle || f.title,
+        note: f.quickVerification?.note, fu: f.followUp,
+        link: 'auditor-driver.html?finding=' + encodeURIComponent(f.id)
+      }));
+    const units = vehicles.readVehicles().flatMap(v => v.audits.filter(a => a.followUp?.stage === 'WITH_MANAGER')
+      .map(a => ({
+        id: vehicles.auditId(v, a), title: v.plate + ' · ' + a.cat, detail: a.why, note: a.note, fu: a.followUp,
+        link: 'auditor-vehicle.html?' + new URLSearchParams({ plate: v.plate, audit: vehicles.auditId(v, a) })
+      })));
+    return [...drivers, ...units].sort((a, b) => Number(!!b.fu.returnNote) - Number(!!a.fu.returnNote)
+      || gov.parseWib(a.fu.dueAt) - gov.parseWib(b.fu.dueAt));
+  }
+
+  function showItem(item) {
+    current = item.id;
+    list.hidden = false;
+    list.hidden = true;
+    el('item').hidden = false;
+    el('item').querySelector('h3').textContent = item.title;
+    el('meta').textContent = item.fu.assignee + ' · Tenggat ' + item.fu.dueAt;
+    el('detail').textContent = item.detail;
+    el('note').textContent = 'Auditor · ' + (item.note || 'Temuan Valid');
+    el('reason').hidden = !item.fu.returnNote;
+    el('reason').textContent = 'Dikembalikan · ' + item.fu.returnNote;
+    el('link').href = item.link;
+    el('feedback').textContent = '';
+    form.hidden = false;
+    form.elements.note.value = item.fu.managerReport?.note || '';
+    form.elements.evidence.value = item.fu.managerReport?.evidence || '';
+  }
+
+  function refresh(target) {
+    try {
+      const items = readInbox();
+      el('count').textContent = items.length;
+      if (target === undefined && !list.hidden && !dialog.open) return;
+      if (target === undefined && list.hidden) return;
+      el('item').hidden = true;
+      list.hidden = false;
+      list.replaceChildren();
+      if (!items.length) list.textContent = 'Tidak ada temuan yang menunggu laporan.';
+      for (const item of items) {
+        const button = document.createElement('button');
+        const title = document.createElement('strong'), detail = document.createElement('span');
+        title.textContent = item.title;
+        detail.textContent = (item.fu.returnNote ? 'Dikembalikan · ' : '') + item.detail;
+        button.append(title, detail);
+        button.onclick = () => showItem(item);
+        list.append(button);
+      }
+      const selected = items.find(item => item.id === target);
+      if (selected) showItem(selected);
+      else if (target) list.prepend('Temuan ini sudah keluar dari antrean Manager.');
+    } catch {
+      el('count').textContent = '–';
+      list.hidden = false;
+      el('item').hidden = true;
+      list.textContent = 'Antrean audit tidak dapat dibaca. Periksa penyimpanan browser.';
+    }
+  }
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    const payload = { note: form.elements.note.value, evidence: form.elements.evidence.value };
+    try {
+      const state = store.loadState({ readOnly: true });
+      gov.ensureState(state);
+      const res = state.findings.some(f => f.id === current)
+        ? gov.managerReport(store, state, current, payload)
+        : vehicles.updateFollowUp(current, gov.managerReport, payload);
+      if (!res.ok) return el('feedback').textContent = res.error;
+      form.hidden = true;
+      el('reason').hidden = true;
+      el('feedback').textContent = 'Laporan terkirim. Menunggu pemeriksaan auditor.';
+      refresh();
+    } catch { el('feedback').textContent = 'Laporan gagal disimpan. Periksa penyimpanan browser.'; }
+  };
+  el('open').onclick = () => { refresh(''); dialog.showModal(); };
+  el('back').onclick = () => refresh('');
+  window.addEventListener('storage', event => {
+    if ([store.STORAGE_KEY, vehicles.auditKey].includes(event.key)) {
+      refresh(dialog.open && list.hidden && form.hidden ? current : undefined);
+    }
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) refresh(dialog.open && list.hidden ? current : undefined);
+  });
+  const id = new URLSearchParams(location.search).get('finding');
+  refresh(id || undefined);
+  if (id) dialog.showModal();
+})();
+</script>
 <script src="assets/manager.js"></script>
 </body>
 </html>

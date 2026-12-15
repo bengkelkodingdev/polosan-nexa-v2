@@ -3,30 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auditor Dashboard - FleetTrack Nexa v2</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: { spacing: { '1.25': '0.3125rem', '1.75': '0.4375rem', '3.25': '0.8125rem', '4.5': '1.125rem', '5.5': '1.375rem', '7.5': '1.875rem', '8.5': '2.125rem' },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <title>Dashboard Auditor - FleetTrack Nexa v2</title>
+  <link rel="stylesheet" href="assets/auditor/tailwind.css">
+  <link rel="stylesheet" href="assets/auditor/shell.css">
+  <script defer src="assets/auditor/lucide.min.js" onload="lucide.createIcons()"></script>
+  <script defer src="assets/auditor/driver-data.js"></script>
+  <script defer src="assets/auditor/vehicle-data.js"></script>
+  <script defer src="assets/auditor/navigation.js"></script>
   <style>
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+    main { --line:#e4e8f0; --muted:#4b5675; --blue:#2563eb; --soft:#eff6ff; }
+    main [hidden] { display:none; }
+    .summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0; }
+    .summary-grid button, .queue, .audit-chart {
+      background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 1px 2px rgb(0 0 0 / .05);
+    }
+    .summary-grid button {
+      display:flex; justify-content:space-between; align-items:center; gap:8px; min-width:0; padding:14px 16px;
+      color:var(--muted); font-size:11px; font-weight:700; line-height:1.45; text-transform:uppercase;
+      letter-spacing:.04em; text-align:left;
+    }
+    .summary-grid strong { font:800 24px/1.15 "JetBrains Mono",monospace; color:#111827; }
+    .summary-grid button:hover { border-color:#d0d6e8; background:#f8f9fc; }
+    .summary-grid button[aria-pressed=true] {
+      color:#1d4ed8; background:var(--soft); border-color:var(--blue); box-shadow:0 0 0 1px var(--blue);
+    }
+    .summary-grid button[aria-pressed=true] strong { color:#1e40af; }
+    .queue { scroll-margin-top:72px; }
+    .queue-head, .queue-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; }
+    .queue-head h2 { font-size:15px; font-weight:700; }
+    .queue-scope {
+      display:flex; gap:2px; border:1px solid var(--line); background:#f8f9fc; border-radius:6px; padding:3px;
+    }
+    .queue-scope button { color:var(--muted); font-size:12px; font-weight:600; padding:0 12px; min-height:30px; border-radius:4px; }
+    .queue-scope button:hover { color:#111827; }
+    .queue-scope [aria-pressed=true] { color:var(--blue); background:#fff; box-shadow:0 1px 2px rgb(15 23 42 / .1); font-weight:700; }
+    .charts { display:grid; grid-template-columns:minmax(285px,2fr) minmax(0,3fr); gap:16px; margin-bottom:16px; }
+    .audit-chart { padding:16px 18px; font-size:12px; color:var(--muted); min-width:0; }
+    .audit-chart h2 { font-size:15px; font-weight:700; color:#111827; }
+    .chart-top { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .distribution { display:flex; gap:clamp(14px,2vw,36px); align-items:center; margin-top:15px; }
+    #anomaly-donut-chart { display:grid; place-items:center; width:min(46%,146px); aspect-ratio:1; border-radius:50%; }
+    .donut-label { display:grid; align-content:center; justify-items:center; width:72%; aspect-ratio:1; border-radius:50%; background:white; font-size:11px; }
+    .donut-label strong { font:700 23px/1.1 "JetBrains Mono",monospace; color:#111827; }
+    #risk-list { flex:1; }
+    #risk-list div, .trend-key { display:flex; align-items:center; gap:8px; }
+    #risk-list div { padding:7px 0; }
+    #risk-list dd { margin-left:auto; font:700 13px "JetBrains Mono",monospace; color:#111827; }
+    .swatch { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+    .driver-bar { background:var(--blue); }
+    .unit-bar { background:#f97316; }
+    #incident-bar-chart { display:flex; margin-top:14px; height:112px; border-bottom:1px solid var(--line);
+      background:repeating-linear-gradient(to top,transparent 0 27px,#edf0f6 27px 28px); }
+    .bucket { position:relative; flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; font-size:11px; }
+    .bucket b { color:#334155; font:600 11px/18px "JetBrains Mono",monospace; }
+    .bucket small { position:absolute; top:calc(100% + 5px); font-size:11px; }
+    .bars { display:flex; flex-direction:column-reverse; width:min(55%,38px); border-radius:4px 4px 0 0; overflow:hidden; }
+    .trend-key { justify-content:center; gap:20px; margin-top:30px; font-size:11px; }
+    #period button { font-size:11px; padding-inline:8px; }
+    .queue-row {
+      display:grid; grid-template-columns:minmax(155px,1fr) minmax(210px,1.65fr) 86px 116px 90px;
+      align-items:center; gap:14px; padding:14px 18px; border-top:1px solid var(--line);
+      font-size:13px; overflow-wrap:anywhere;
+    }
+    .queue-labels { background:#f8f9fc; color:var(--muted); padding-block:10px; font-size:12px; font-weight:600; }
+    .queue-labels span:last-child { text-align:right; }
+    #findings .queue-row:hover { background:#fafbfe; }
+    .subject { display:flex; align-items:center; gap:10px; }
+    .subject-icon { background:var(--soft); color:#1d4ed8; display:grid; place-items:center; flex:none; width:34px; height:34px; border-radius:8px; }
+    .subject-icon.unit { background:#f1f4fa; color:var(--muted); }
+    .subject-icon svg { width:17px; height:17px; }
+    .queue-row strong { display:block; font-weight:700; }
+    .queue-row small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+    .risk { display:inline-flex; justify-self:start; font-weight:700; font-size:11px; padding:2px 9px; border:1px solid; border-radius:999px; }
+    .critical { color:#fff; background:#be123c; border-color:#be123c; }
+    .high { color:#c2410c; background:#fff7ed; border-color:#fed7aa; }
+    .medium { color:#92400e; background:#fffbeb; border-color:#fde68a; }
+    .low { color:#475569; background:#f1f5f9; border-color:#e2e8f0; }
+    .deadline { font-size:12px; font-weight:600; color:var(--muted); }
+    .deadline.late { color:#b91c1c; }
+    .review, .pager button {
+      display:inline-flex; align-items:center; justify-content:center; border-radius:6px; border:1px solid #d0d6e8;
+      padding:0 12px; font-size:12.5px; min-height:36px; color:var(--muted); font-weight:600;
+    }
+    .review { color:#1d4ed8; border-color:#93b4f6; justify-self:end; white-space:nowrap; }
+    .review:hover, .pager button:not(:disabled):hover { color:#1d4ed8; background:var(--soft); border-color:var(--blue); }
+    .queue-foot { border-top:1px solid var(--line); font-size:12px; color:var(--muted); padding-block:12px; }
+    .pager { display:flex; gap:6px; }
+    .pager button { width:36px; padding:0; }
+    .pager svg { width:15px; height:15px; }
+    .queue-message { border-top:1px solid var(--line); color:var(--muted); font-size:13px; text-align:center; padding:36px 16px; }
+    @media(max-width:1100px) {
+      .queue-row { grid-template-columns:minmax(135px,1fr) minmax(166px,1.4fr) 72px 98px 84px; gap:10px; padding-inline:14px; }
+    }
+    @media(max-width:760px) {
+      .charts { grid-template-columns:1fr; gap:12px; }
+      .audit-chart { padding:14px; }
+      .distribution { justify-content:space-around; margin-top:10px; }
+      #risk-list { max-width:48%; }
+      #anomaly-donut-chart { max-width:125px; }
+      #period button { padding:0 3px; }
+      .queue-labels { display:none; }
+      .queue-row {
+        grid-template-columns:1fr auto; grid-template-areas:"subject risk" "finding finding" "deadline review";
+        padding:15px; gap:12px;
+      }
+      .subject { grid-area:subject; }
+      .finding { grid-area:finding; }
+      .risk { grid-area:risk; justify-self:end; }
+      .deadline { grid-area:deadline; }
+      .deadline.no-sla { display:none; }
+      .review { grid-area:review; }
+      .queue-head, .queue-foot { padding:12px 14px; }
+      .queue-scope { width:100%; }
+      .queue-scope button { flex:1; padding:0 5px; min-height:44px; }
+      .pager button, .review { min-height:44px; min-width:44px; }
+      .summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .summary-grid button { padding:9px 10px; text-transform:none; letter-spacing:0; gap:6px; }
+      .summary-grid span { display:flex; align-items:center; min-height:32px; }
+      .summary-grid strong { font-size:20px; }
+    }
   </style>
 </head>
 <body class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans">
@@ -39,7 +134,7 @@
       <!-- Logo -->
       <div class="h-14 px-4 flex items-center gap-2.5">
         <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
-          <img src="assets/nexa-logo.png" alt="Nexa" class="h-9 object-contain" onerror="this.src='https://placehold.co/72x22/222845/ffffff?text=NEXA'">
+          <img src="assets/nexa-logo.png" alt="Nexa" width="72" height="36" class="h-9 object-contain">
           <span class="text-[9px] font-bold uppercase tracking-[2px] text-white/40 whitespace-nowrap">Fleet Management</span>
         </a>
         <button id="sidebar-close-btn" class="ml-auto lg:hidden text-white/50 hover:text-white p-1">
@@ -48,7 +143,7 @@
       </div>
 
       <!-- Navigation Menu (Auditor structure) -->
-      <div class="flex-1 overflow-y-auto pl-0 pr-3 py-3 space-y-3 text-xs font-medium">
+      <nav aria-label="Menu auditor" class="flex-1 overflow-y-auto pl-0 pr-3 py-3 space-y-3 text-xs font-medium">
         <div>
           <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Ringkasan</p>
           <div class="space-y-1.5">
@@ -63,11 +158,11 @@
           <div class="space-y-1.5">
             <a href="auditor-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="user-round-x" class="size-4 shrink-0"></i>
-              <span>Audit Driver</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
+              <span>Audit Driver</span><span id="driver-count" class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-rose-600 text-white" hidden></span>
             </a>
             <a href="auditor-vehicle.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="car-front" class="size-4 shrink-0"></i>
-              <span>Audit Kendaraan</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
+              <span>Audit Kendaraan</span><span id="vehicle-count" class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-rose-600 text-white" hidden></span>
             </a>
           </div>
         </div>
@@ -84,7 +179,7 @@
             </a>
           </div>
         </div>
-      </div>
+      </nav>
 
       <!-- Sidebar User Footer -->
       <div class="p-2.5 pt-0 border-t border-white/5">
@@ -126,17 +221,6 @@
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2 shrink-0 pl-2">
-        <button class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
-          <i data-lucide="bell" class="size-4"></i>
-          <span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
-        </button>
-
-        <button title="Pengaturan" class="flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
-          <i data-lucide="settings" class="size-4"></i>
-        </button>
-
-        <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
-
         <!-- Role Switcher & Profile Dropdown -->
         <div class="relative">
           <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
@@ -151,7 +235,7 @@
           </button>
 
           <!-- Dropdown Popover -->
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+          <div id="user-dropdown" hidden class="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
             <div class="px-4 py-2 border-b border-gray-100">
               <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
               <p class="font-bold text-[#111827] truncate">auditor@nexa.id</p>
@@ -186,523 +270,346 @@
     </header>
 
     <!-- Page Body -->
-    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
-      
-      <!-- Page Header -->
-      <div class="flex items-start justify-between mb-5.5">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Ringkasan Dashboard</h1>
-          <p class="text-xs sm:text-sm text-gray-500 mt-1">
-            Pengawasan independen atas perilaku driver dan kepatuhan kendaraan selama operasional
-          </p>
-        </div>
+    <main class="flex-1 w-full max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-7">
+      <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Dashboard Auditor</h1>
+      <div class="summary-grid" role="group" aria-label="Filter status temuan">
+        <button type="button" data-status="ACTION" aria-pressed="true" aria-controls="queue">
+          <span>Perlu tindakan</span><strong>–</strong>
+        </button>
+        <button type="button" data-status="CLARIFICATION" aria-pressed="false" aria-controls="queue">
+          <span>Menunggu klarifikasi</span><strong>–</strong>
+        </button>
+        <button type="button" data-status="MANAGER" aria-pressed="false" aria-controls="queue">
+          <span>Tindak lanjut Manager</span><strong>–</strong>
+        </button>
+        <button type="button" data-status="OVERDUE" aria-pressed="false" aria-controls="queue">
+          <span>Lewat SLA driver</span><strong>–</strong>
+        </button>
       </div>
 
-      <!-- ─── 1. KPI CARDS (Auditor) ─── -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-        
-        <!-- Status Armada -->
-        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Temuan Kritis Terbuka</p>
-            <i data-lucide="octagon-alert" class="size-4 text-[#dc2626]"></i>
+      <div class="charts" hidden>
+        <section class="audit-chart" aria-labelledby="risk-title">
+          <h2 id="risk-title">Distribusi Kasus</h2>
+          <p>Temuan terbuka menurut risiko</p>
+          <div class="distribution">
+            <div id="anomaly-donut-chart">
+              <div class="donut-label"><strong id="risk-total"></strong>Terbuka</div>
+            </div>
+            <dl id="risk-list"></dl>
           </div>
-          <div class="mt-3 flex items-end gap-2"><p class="text-4xl font-extrabold tracking-tight text-[#111827]">3</p></div>
-          <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">2</b> Kendaraan diblokir tetap dipakai · <b class="text-[#111827]">1</b> Mengemudi tanpa lolos fit-to-drive</p>
-        </div>
-
-        <!-- Kasus Terbuka -->
-        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Kasus Terbuka</p>
-            <i data-lucide="alert-circle" class="size-4 text-[#dc2626]"></i>
+        </section>
+        <section class="audit-chart" aria-labelledby="trend-title">
+          <div class="chart-top">
+            <div><h2 id="trend-title">Tren Insiden</h2><p id="period-label"></p></div>
+            <div class="queue-scope" id="period" role="group" aria-label="Periode deteksi">
+              <button type="button" data-period="today" aria-pressed="false">Hari ini</button>
+              <button type="button" data-period="yesterday" aria-pressed="false">Kemarin</button>
+              <button type="button" data-period="week" aria-pressed="true">7 hari</button>
+            </div>
           </div>
-          <div class="mt-3 flex items-end gap-2"><p class="text-4xl font-extrabold tracking-tight text-[#111827]">16</p></div>
-          <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">7</b> Audit Driver · <b class="text-[#111827]">4</b> Audit Kendaraan · <b class="text-[#111827]">5</b> Uji Petik Menunggu Review</p>
-        </div>
-
-        <!-- Kasus Diselesaikan -->
-        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Kasus Diselesaikan</p>
-            <i data-lucide="shield-alert" class="size-4 text-[#16a34a]"></i>
+          <div id="incident-bar-chart" role="list" aria-label="Temuan terdeteksi"></div>
+          <div class="trend-key">
+            <span><i class="swatch driver-bar"></i>Driver <b id="trend-driver"></b></span>
+            <span><i class="swatch unit-bar"></i>Kendaraan <b id="trend-vehicle"></b></span>
           </div>
-          <div class="mt-3 flex items-end gap-2"><p class="text-4xl font-extrabold tracking-tight text-[#111827]">45</p></div>
-          <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">4.2%</b> False Positive Rate · <b class="text-[#111827]">38</b> Pelanggaran Dikonfirmasi</p>
-        </div>
-
+        </section>
       </div>
 
-      <!-- ─── 2. CHARTS & CASES LOG GRID (3:2 / 5 cols) ─── -->
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-stretch">
-        
-        <!-- Left Side: 2 Charts (col-span-3) -->
-        <div class="lg:col-span-3 flex flex-col gap-4">
-          
-          <!-- Anomaly Detection Donut Chart -->
-          <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs">
-            <div class="mb-4">
-              <h2 class="text-[14px] font-bold text-[#111827]">Distribusi Kasus</h2>
-              <p class="text-[12px] text-[#9aa3bf] mt-0.5">Distribusi berdasarkan jenis pelanggaran (30 hari)</p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center gap-6">
-              <!-- Donut Chart Container -->
-              <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
-                <div id="anomaly-donut-chart" class="w-full h-full"></div>
-                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span class="text-[26px] font-extrabold text-[#111827] leading-none tracking-[-1px]">54</span>
-                  <span class="text-[11px] font-medium text-[#9aa3bf] mt-0.5">Total Kasus</span>
-                </div>
-              </div>
-
-              <!-- Slices Breakdown List -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 w-full flex-1">
-                
-                <!-- 1. Pencurian BBM -->
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="size-2 rounded-full shrink-0 bg-[#dc2626]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Kebut-kebutan</span>
-                    </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">18</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#dc2626] rounded-full" style="width: 33%;"></div>
-                  </div>
-                  <div class="flex items-center justify-between text-[10.5px]">
-                    <span class="text-[#9aa3bf]">3 aktif</span>
-                    <span class="font-bold text-[#dc2626]">33%</span>
-                  </div>
-                </div>
-
-                <!-- 2. Overspeed -->
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="size-2 rounded-full shrink-0 bg-[#f97316]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Idle Tidak Wajar</span>
-                    </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">11</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#f97316] rounded-full" style="width: 20%;"></div>
-                  </div>
-                  <div class="flex items-center justify-between text-[10.5px]">
-                    <span class="text-[#9aa3bf]">2 aktif</span>
-                    <span class="font-bold text-[#f97316]">20%</span>
-                  </div>
-                </div>
-
-                <!-- 3. Tidak Sah -->
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="size-2 rounded-full shrink-0 bg-[#7c3aed]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Rem / Akselerasi Mendadak</span>
-                    </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">9</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#7c3aed] rounded-full" style="width: 17%;"></div>
-                  </div>
-                  <div class="flex items-center justify-between text-[10.5px]">
-                    <span class="text-[#9aa3bf]">1 aktif</span>
-                    <span class="font-bold text-[#7c3aed]">17%</span>
-                  </div>
-                </div>
-
-                <!-- 4. Pelanggaran Rute -->
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="size-2 rounded-full shrink-0 bg-[#d97706]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Melebihi Jam Mengemudi</span>
-                    </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">7</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#d97706] rounded-full" style="width: 13%;"></div>
-                  </div>
-                  <div class="flex items-center justify-between text-[10.5px]">
-                    <span class="text-[#9aa3bf]">2 aktif</span>
-                    <span class="font-bold text-[#d97706]">13%</span>
-                  </div>
-                </div>
-
-                <!-- 5. Idle Berlebihan (col-span-2) -->
-                <div class="sm:col-span-2">
-                  <div class="flex items-center justify-between mb-1">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="size-2 rounded-full shrink-0 bg-[#2563eb]"></span>
-                      <span class="text-[12px] font-semibold text-[#111827] truncate">Blokir Dilanggar &amp; Checklist Tidak Sah (Kendaraan)</span>
-                    </div>
-                    <span class="text-[12px] font-bold text-[#111827] ml-2 shrink-0">9</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-[#f1f3f9] rounded-full overflow-hidden mb-1">
-                    <div class="h-full bg-[#2563eb] rounded-full" style="width: 17%;"></div>
-                  </div>
-                  <div class="flex items-center justify-between text-[10.5px]">
-                    <span class="text-[#9aa3bf]">1 aktif</span>
-                    <span class="font-bold text-[#2563eb]">17%</span>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-
-          <!-- Incident Trend Bar Chart with Tabs -->
-          <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs">
-            <!-- Header with Tabs -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 class="text-[14px] font-bold text-[#111827]">Tren Insiden</h2>
-                <p class="text-[12px] text-[#9aa3bf] mt-0.5">Insiden hari ini setiap 4 jam (vs kemarin)</p>
-              </div>
-
-              <!-- Tabs -->
-              <div class="flex gap-1 bg-[#f8f9fc] p-1 rounded-lg border border-[#e4e8f0] self-start sm:self-auto">
-                <button id="btn-chart-today" class="px-2.5 py-1 text-[12px] font-semibold rounded-[5px] bg-[#2563eb] text-white transition-all cursor-pointer">
-                  Hari Ini
-                </button>
-                <button id="btn-chart-yesterday" class="px-2.5 py-1 text-[12px] font-semibold rounded-[5px] bg-white text-[#4b5675] hover:text-[#2563eb] border border-[#e4e8f0] transition-all cursor-pointer">
-                  Kemarin
-                </button>
-                <button id="btn-chart-7days" class="px-2.5 py-1 text-[12px] font-semibold rounded-[5px] bg-white text-[#4b5675] hover:text-[#2563eb] border border-[#e4e8f0] transition-all cursor-pointer">
-                  7 Hari
-                </button>
-              </div>
-            </div>
-
-            <!-- Bar Chart Container -->
-            <div id="incident-bar-chart" class="w-full h-[220px]"></div>
-
-            <!-- Chart Stats Sub-boxes -->
-            <div id="chart-stats-grid" class="grid grid-cols-3 gap-2 mt-3">
-              <div class="bg-[#f8f9fc] rounded-[7px] px-3 py-2.5">
-                <p class="text-[11px] font-bold text-[#9aa3bf] uppercase">HARI INI</p>
-                <p class="font-mono text-[17px] font-bold text-[#111827] mt-0.5" id="stat-1-val">54</p>
-                <p class="text-[11px] font-semibold text-[#2563eb] mt-0.5" id="stat-1-sub">insiden</p>
-              </div>
-              <div class="bg-[#f8f9fc] rounded-[7px] px-3 py-2.5">
-                <p class="text-[11px] font-bold text-[#9aa3bf] uppercase">KEMARIN</p>
-                <p class="font-mono text-[17px] font-bold text-[#111827] mt-0.5" id="stat-2-val">48</p>
-                <p class="text-[11px] font-semibold text-[#f97316] mt-0.5" id="stat-2-sub">insiden</p>
-              </div>
-              <div class="bg-[#f8f9fc] rounded-[7px] px-3 py-2.5">
-                <p class="text-[11px] font-bold text-[#9aa3bf] uppercase">VS KEMARIN</p>
-                <p class="font-mono text-[17px] font-bold text-[#dc2626] mt-0.5" id="stat-3-val">+6</p>
-                <p class="text-[11px] font-semibold text-[#dc2626] mt-0.5" id="stat-3-sub">+12.5% peningkatan</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right Side: Recent Cases Activity Log (col-span-2) -->
-        <div class="lg:col-span-2 bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs flex flex-col h-full">
-          <!-- Header -->
-          <div class="px-5 py-4 border-b border-[#e4e8f0] flex items-center justify-between shrink-0">
-            <div>
-              <h2 class="text-[14px] font-bold text-[#111827]">Kasus Terbaru</h2>
-              <p class="text-[12px] text-[#9aa3bf] mt-0.5">Kasus yang terdeteksi sistem secara real-time</p>
-            </div>
-            <a href="auditor-driver.html" class="flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline">
-              Semua Kasus <i data-lucide="chevron-right" class="size-3.5"></i>
-            </a>
-          </div>
-
-          <!-- Log List -->
-          <div class="flex-1 overflow-y-auto divide-y divide-[#e4e8f0]">
-            
-            <!-- Case 1 -->
-            <div class="flex items-start gap-2.5 px-4.5 py-3.5 hover:bg-[#f9fafc] transition-colors cursor-pointer">
-              <span class="size-2 rounded-full bg-[#2563eb] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>B 7720 SDA</strong> (Bus)
-                </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Kendaraan diblokir (rem gagal) bergerak 14 km · CRITICAL</p>
-                <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 14:18 WIB</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#eff6ff] text-[#2563eb]">NEW</span>
-            </div>
-
-            <!-- Case 2 -->
-            <div class="flex items-start gap-2.5 px-4.5 py-3.5 hover:bg-[#f9fafc] transition-colors cursor-pointer">
-              <span class="size-2 rounded-full bg-[#f97316] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Rudi Hartono</strong> (B 1234 XY)
-                </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Kebut-kebutan 92 km/jam di zona sekolah · HIGH</p>
-                <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 13:52 WIB</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fff7ed] text-[#92400e]">REVIEW</span>
-            </div>
-
-            <!-- Case 3 -->
-            <div class="flex items-start gap-2.5 px-4.5 py-3.5 hover:bg-[#f9fafc] transition-colors cursor-pointer">
-              <span class="size-2 rounded-full bg-[#16a34a] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Agus Setiawan</strong> (B 8812 FAD)
-                </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Idle tidak wajar 48 mnt di luar titik tugas · MEDIUM</p>
-                <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 12:40 WIB</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#f0fdf4] text-[#16a34a]">RESOLVED</span>
-            </div>
-
-            <!-- Case 4 -->
-            <div class="flex items-start gap-2.5 px-4.5 py-3.5 hover:bg-[#f9fafc] transition-colors cursor-pointer">
-              <span class="size-2 rounded-full bg-[#dc2626] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Dedi Wahyu</strong> (B 9014 PQR)
-                </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Mengemudi tanpa lolos fit-to-drive · CRITICAL</p>
-                <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 11:15 WIB</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fef2f2] text-[#dc2626]">CONFIRMED</span>
-            </div>
-
-            <!-- Case 5 -->
-            <div class="flex items-start gap-2.5 px-4.5 py-3.5 hover:bg-[#f9fafc] transition-colors cursor-pointer">
-              <span class="size-2 rounded-full bg-[#f97316] shrink-0 mt-1.5"></span>
-              <div class="flex-1 min-w-0">
-                <p class="text-[12.5px] font-semibold text-[#111827] leading-snug">
-                  <strong>Checklist B 3307 KLM</strong> (Uji Petik)
-                </p>
-                <p class="text-[11.5px] text-[#4b5675] mt-0.5">Lokasi pengisian 6,2 km dari garasi · MEDIUM</p>
-                <p class="font-mono text-[10.5px] text-[#9aa3bf] mt-0.5">23 Nov 2026, 09:30 WIB</p>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-[#fff7ed] text-[#92400e]">REVIEW</span>
-            </div>
-
-          </div>
-
-          <!-- Footer -->
-          <div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center justify-center gap-1.5 shrink-0">
-            <i data-lucide="refresh-cw" class="size-3 text-[#9aa3bf]"></i>
-            <p class="text-[11.5px] text-[#9aa3bf]">
-              Diperbarui secara <span class="font-semibold text-[#4b5675]">Langsung</span>
-            </p>
+      <section class="queue" id="queue" aria-labelledby="queue-title">
+        <div class="queue-head">
+          <h2 id="queue-title">Temuan prioritas</h2>
+          <div class="queue-scope" role="group" aria-label="Jenis audit">
+            <button type="button" data-scope="all" aria-pressed="true">Semua</button>
+            <button type="button" data-scope="driver" aria-pressed="false">Driver</button>
+            <button type="button" data-scope="vehicle" aria-pressed="false">Kendaraan</button>
           </div>
         </div>
-
-      </div>
-
+        <div class="queue-row queue-labels" aria-hidden="true" hidden>
+          <span>Driver / Kendaraan</span><span>Temuan</span><span>Risiko</span><span>SLA driver</span><span>Tindakan</span>
+        </div>
+        <ol id="findings"></ol>
+        <div id="message" class="queue-message" role="status">
+          <p>Memuat temuan…</p>
+          <button type="button" class="review mt-3" id="retry" hidden>Coba lagi</button>
+        </div>
+        <div class="queue-foot" hidden>
+          <span id="range" role="status"></span>
+          <div class="pager">
+            <button type="button" aria-label="Halaman sebelumnya" id="prev"><i data-lucide="chevron-left"></i></button>
+            <button type="button" aria-label="Halaman berikutnya" id="next"><i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+      </section>
+      <p id="reference" class="mt-3 text-xs text-[#4b5675]" hidden></p>
     </main>
   </div>
 
+  <template id="finding-row">
+    <li class="queue-row">
+      <div class="subject">
+        <span class="subject-icon" aria-hidden="true"><i></i></span>
+        <div><strong></strong><small></small></div>
+      </div>
+      <div class="finding"><strong></strong><small></small></div>
+      <span class="risk"></span>
+      <span class="deadline"></span>
+      <a class="review">Periksa</a>
+    </li>
+  </template>
   <script>
-    lucide.createIcons();
+    document.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      const store = window.NEXA_DRIVER_AUDIT_STORE;
+      const gov = window.NEXA_DRIVER_AUDIT_GOV;
+      const vehicle = window.NEXA_VEHICLE_AUDIT;
+      const $ = selector => document.querySelector(selector);
+      const statusButtons = [...document.querySelectorAll('[data-status]')];
+      const scopeButtons = [...document.querySelectorAll('[data-scope]')];
+      const periodButtons = [...document.querySelectorAll('[data-period]')];
+      const pageSize = 5;
+      const levels = ['Kritis', 'Tinggi', 'Sedang', 'Rendah'];
+      const tones = ['critical', 'high', 'medium', 'low'];
+      const titles = { ACTION: 'Temuan prioritas', CLARIFICATION: 'Menunggu klarifikasi', MANAGER: 'Menunggu laporan Manager', OVERDUE: 'Temuan lewat SLA' };
+      const params = new URLSearchParams(location.search);
+      let status = statusButtons.find(b => b.dataset.status === params.get('status'))?.dataset.status || 'ACTION';
+      let scope = scopeButtons.find(b => b.dataset.scope === params.get('scope'))?.dataset.scope || 'all';
+      let page = Math.max(1, parseInt(params.get('page'), 10) || 1);
+      let findings = [];
 
-    // Sidebar Mobile Toggle
-    const sidebar = document.getElementById('sidebar');
-    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
-    const toggleBtn = document.getElementById('sidebar-toggle-btn');
-    const closeBtn = document.getElementById('sidebar-close-btn');
-
-    function openSidebar() {
-      sidebar.classList.remove('-translate-x-full');
-      sidebarBackdrop.classList.remove('hidden');
-    }
-
-    function closeSidebar() {
-      sidebar.classList.add('-translate-x-full');
-      sidebarBackdrop.classList.add('hidden');
-    }
-
-    toggleBtn?.addEventListener('click', () => {
-      if (sidebar.classList.contains('-translate-x-full')) {
-        openSidebar();
-      } else {
-        closeSidebar();
+      function vehicleTime(value) {
+        const match = value.match(/^(\d\d)\/(\d\d) (\d\d)\.(\d\d)$/);
+        if (!match) return value;
+        const [, day, month, hours, minutes] = match;
+        return gov.fmtWib(Date.UTC(Number(vehicle.TODAY.slice(0, 4)), month - 1, Number(day), Number(hours), Number(minutes)));
       }
-    });
 
-    closeBtn?.addEventListener('click', closeSidebar);
-    sidebarBackdrop?.addEventListener('click', closeSidebar);
+      function readQueue() {
+        const state = store.loadState({ readOnly: true });
+        gov.ensureState(state);
+        const drivers = store.dedupeFindings(state.findings).filter(f =>
+          f.domain === 'driver' && gov.inScope(f) && f.status !== 'CONFORMING'
+        );
+        const driverRows = drivers.map(f => {
+          const rule = store.DRIVER_SCOPES.find(s => s.key === f.categoryKey);
+          const category = rule?.label || f.categoryLabel || 'Audit driver';
+          return {
+            domain: 'driver', status: store.queueState(f), subject: f.driverName || f.plate || 'Belum teridentifikasi',
+            date: f.detectedAt || f.detectedDate || '', heading: f.sourceType === 'FIELD_AUDIT' ? 'Uji petik · ' + category : category,
+            detail: f.cardTitle || f.title, level: store.SEVERITY_META[f.severity]?.label,
+            sla: gov.slaInfo(f), id: f.id, review: gov.stageOf(f) === 'AWAITING_CLOSURE',
+            dueAt: f.followUp?.dueAt
+          };
+        });
+        const units = vehicle.readVehicles();
+        const vehicleRows = units.flatMap(v => v.audits.map(a => ({
+          domain: 'vehicle', status: a.st === 'Selesai' ? null : a.followUp?.stage === 'WITH_MANAGER' ? 'MANAGER'
+            : a.st === 'Menunggu Manajer' ? 'CLARIFICATION' : 'ACTION',
+          review: a.followUp?.stage === 'AWAITING_CLOSURE', dueAt: a.followUp?.dueAt,
+          subject: v.plate, date: vehicleTime(a.date), heading: a.cat, detail: a.why, level: a.lv,
+          id: vehicle.auditId(v, a)
+        })));
+        setBadge('#driver-count', driverRows.filter(r => r.status).length, 'temuan terbuka');
+        setBadge('#vehicle-count', units.filter(v => vehicle.openOf(v).length).length, 'unit perlu ditinjau');
+        return [...driverRows, ...vehicleRows];
+      }
 
-    // User Dropdown Toggle
-    const userMenuBtn = document.getElementById('user-menu-btn');
-    const userDropdown = document.getElementById('user-dropdown');
-
-    userMenuBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      userDropdown.classList.toggle('hidden');
-    });
-
-    document.addEventListener('click', () => {
-      userDropdown?.classList.add('hidden');
-    });
-
-    // ── ANOMALY DONUT CHART ──
-    const anomalyDonutOptions = {
-      series: [18, 11, 9, 7, 9],
-      labels: [
-        'Kebut-kebutan',
-        'Idle Tidak Wajar',
-        'Rem / Akselerasi Mendadak',
-        'Melebihi Jam Mengemudi',
-        'Blokir Dilanggar & Checklist Tidak Sah'
-      ],
-      colors: ['#dc2626', '#f97316', '#7c3aed', '#d97706', '#2563eb'],
-      chart: {
-        type: 'donut',
-        height: 180,
-        sparkline: { enabled: true }
-      },
-      stroke: { width: 3, colors: ['#ffffff'] },
-      plotOptions: {
-        pie: {
-          donut: { size: '70%' }
-        }
-      },
-      dataLabels: { enabled: false },
-      tooltip: {
-        theme: 'dark',
-        y: {
-          formatter: function (val) {
-            return val + " kasus (" + Math.round((val / 54) * 100) + "%)";
+      function renderCharts() {
+        const colors = ['#e11d48', '#f97316', '#eab308', '#64748b'];
+        const open = findings.filter(item => item.status);
+        const slices = [];
+        let offset = 0;
+        $('#risk-list').innerHTML = levels.map((level, i) => {
+          const count = open.filter(item => item.level === level).length;
+          if (count) {
+            const start = offset;
+            offset += count * 100 / open.length;
+            slices.push(`${colors[i]} ${start}% ${offset}%`);
           }
+          return `<div><dt><i class="swatch" style="background:${colors[i]}"></i>${level}</dt><dd>${count}</dd></div>`;
+        }).join('');
+        $('#risk-total').textContent = open.length;
+        $('#anomaly-donut-chart').style.background = slices.length ? 'conic-gradient(' + slices.join(',') + ')' : '#e4e8f0';
+        renderTrend(periodButtons.find(btn => btn.ariaPressed === 'true')?.dataset.period || 'week');
+        $('.charts').hidden = false;
+      }
+
+      function renderTrend(period) {
+        for (const button of periodButtons) button.setAttribute('aria-pressed', button.dataset.period === period);
+        const day = 86400000;
+        const weekly = period === 'week';
+        const step = weekly ? day : day / 6;
+        const events = findings.map(item => ({ time: gov.parseWib(item.date), domain: item.domain })).filter(item => item.time);
+        // Gunakan waktu demo atau tanggal temuan terbaru jika ada data setelahnya.
+        const latest = Math.max(gov.DEMO_NOW, ...events.map(item => item.time));
+        const end = Math.floor(latest / day) * day - (period === 'yesterday' ? day : 0);
+        const start = weekly ? end - 6 * day : end;
+        $('#period-label').textContent = 'Deteksi · ' + (weekly
+          ? gov.fmtWib(start, false).slice(0, 6) + ' – ' + gov.fmtWib(end, false)
+          : gov.fmtWib(start, false) + ' · per 4 jam WIB');
+        const buckets = Array.from({ length: weekly ? 7 : 6 }, (_, i) => {
+          const date = gov.fmtWib(start + step * i);
+          return { label: weekly ? date.slice(0, 2) : date.slice(13, 18), date, driver: 0, vehicle: 0 };
+        });
+        for (const event of events) {
+          const bucket = buckets[Math.floor((event.time - start) / step)];
+          if (bucket) bucket[event.domain]++;
+        }
+        const max = Math.max(1, ...buckets.map(b => b.driver + b.vehicle));
+        $('#incident-bar-chart').innerHTML = buckets.map(b => {
+          const title = `${weekly ? b.date.slice(0, 11) : b.date} · Driver ${b.driver}, kendaraan ${b.vehicle}`;
+          return `<div class="bucket" role="listitem" aria-label="${title}" title="${title}">
+            <b>${b.driver + b.vehicle}</b>
+            <div class="bars">
+              <span class="driver-bar" style="height:${88 * b.driver / max}px"></span>
+              <span class="unit-bar" style="height:${88 * b.vehicle / max}px"></span>
+            </div>
+            <small>${b.label}</small>
+          </div>`;
+        }).join('');
+        for (const domain of ['driver', 'vehicle']) {
+          $('#trend-' + domain).textContent = buckets.reduce((sum, b) => sum + b[domain], 0);
         }
       }
-    };
+      periodButtons.forEach(button => button.onclick = () => renderTrend(button.dataset.period));
 
-    const anomalyDonut = new ApexCharts(document.querySelector("#anomaly-donut-chart"), anomalyDonutOptions);
-    anomalyDonut.render();
-
-    // ── INCIDENT TREND BAR CHART ──
-    const chartTabConfigs = {
-      today: {
-        categories: ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"],
-        series: [
-          { name: "Hari Ini", data: [3, 8, 12, 16, 10, 5] },
-          { name: "Kemarin", data: [2, 7, 10, 14, 9, 6] }
-        ],
-        stats: [
-          { label: "HARI INI", val: "54", sub: "insiden", subColor: "text-[#2563eb]" },
-          { label: "KEMARIN", val: "48", sub: "insiden", subColor: "text-[#f97316]" },
-          { label: "VS KEMARIN", val: "+6", sub: "+12.5% peningkatan", subColor: "text-[#dc2626]" }
-        ]
-      },
-      yesterday: {
-        categories: ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"],
-        series: [
-          { name: "Total Kemarin", data: [2, 7, 10, 14, 9, 6] }
-        ],
-        stats: [
-          { label: "TOTAL KEMARIN", val: "48", sub: "insiden", subColor: "text-[#2563eb]" },
-          { label: "RATA-RATA / 4 JAM", val: "8.0", sub: "insiden per slot", subColor: "text-[#f97316]" },
-          { label: "JAM PUNCAK", val: "12:00", sub: "14 insiden tercatat", subColor: "text-[#2563eb]" }
-        ]
-      },
-      last7days: {
-        categories: ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
-        series: [
-          { name: "Total Harian", data: [42, 38, 62, 45, 50, 27, 48] }
-        ],
-        stats: [
-          { label: "TOTAL 7 HARI", val: "312", sub: "insiden", subColor: "text-[#2563eb]" },
-          { label: "RATA-RATA HARIAN", val: "44.6", sub: "insiden/hari", subColor: "text-[#f97316]" },
-          { label: "HARI PUNCAK", val: "Rabu", sub: "62 insiden", subColor: "text-[#dc2626]" }
-        ]
+      function setBadge(selector, value, unit) {
+        const badge = $(selector);
+        badge.hidden = !value;
+        badge.textContent = value;
+        badge.title = value + ' ' + unit;
       }
-    };
 
-    let barChartOptions = {
-      series: chartTabConfigs.today.series,
-      chart: {
-        type: 'bar',
-        height: 220,
-        toolbar: { show: false },
-        fontFamily: '"Plus Jakarta Sans", sans-serif',
-      },
-      plotOptions: {
-        bar: {
-          horizontal: false,
-          columnWidth: '45%',
-          borderRadius: 3,
-        },
-      },
-      colors: ['#2563eb', '#94a3b8'],
-      dataLabels: { enabled: false },
-      stroke: { show: true, width: 2, colors: ['transparent'] },
-      xaxis: {
-        categories: chartTabConfigs.today.categories,
-        labels: {
-          style: { colors: '#9aa3bf', fontSize: '11px', fontWeight: 600 }
-        },
-        axisBorder: { show: false },
-        axisTicks: { show: false },
-      },
-      yaxis: {
-        labels: {
-          style: { colors: '#9aa3bf', fontSize: '11px' }
+      function byPriority(a, b) {
+        return Number(b.level === 'Kritis') - Number(a.level === 'Kritis')
+          || Number(!!b.sla?.overdue) - Number(!!a.sla?.overdue)
+          || levels.indexOf(a.level) - levels.indexOf(b.level)
+          || (a.sla?.deadline ?? Infinity) - (b.sla?.deadline ?? Infinity);
+      }
+
+      function matches(item, key) {
+        return key === 'OVERDUE' ? item.sla?.overdue : item.status === key;
+      }
+
+      function findingRow(item) {
+        const row = $('#finding-row').content.firstElementChild.cloneNode(true);
+        const unit = item.domain === 'vehicle';
+        const icon = row.querySelector('.subject-icon');
+        icon.classList.toggle('unit', unit);
+        icon.firstElementChild.dataset.lucide = unit ? 'car-front' : 'user-round';
+        row.querySelector('.subject strong').textContent = item.subject;
+        row.querySelector('.subject small').textContent = item.date;
+        row.querySelector('.finding strong').textContent = item.review ? 'Periksa tindak lanjut · ' + item.heading : item.heading;
+        row.querySelector('.finding small').textContent = item.detail || '';
+        const risk = row.querySelector('.risk');
+        risk.textContent = item.level || '–';
+        risk.classList.add(tones[levels.indexOf(item.level)] || 'low');
+        const deadline = row.querySelector('.deadline');
+        deadline.textContent = item.sla?.text || '—';
+        deadline.title = item.sla ? 'Tenggat ' + item.sla.deadlineLabel : 'SLA belum tersedia';
+        deadline.classList.toggle('late', !!item.sla?.overdue);
+        deadline.classList.toggle('no-sla', !item.sla);
+        if (item.status === 'MANAGER') {
+          deadline.textContent = item.dueAt;
+          deadline.title = 'Tenggat laporan Manager';
+          deadline.classList.remove('no-sla');
         }
-      },
-      grid: {
-        borderColor: '#f0f2f8',
-        strokeDashArray: 3,
-      },
-      tooltip: {
-        theme: 'dark',
-        y: {
-          formatter: function (val) {
-            return val + " insiden";
+        const link = row.querySelector('.review');
+        if (item.status === 'MANAGER') link.textContent = 'Lihat';
+        link.href = unit
+          ? 'auditor-vehicle.html?' + new URLSearchParams({ plate: item.subject, audit: item.id })
+          : 'auditor-driver.html?' + new URLSearchParams({ mode: 'signals', status, finding: item.id });
+        link.setAttribute('aria-label', link.textContent.trim() + ' ' + item.subject + ' · ' + item.heading + ' · ' + item.detail);
+        return row;
+      }
+
+      function render() {
+        const overdue = status === 'OVERDUE';
+        if (overdue) scope = 'all';
+        $('#queue .queue-scope').hidden = overdue;
+        $('.queue-labels span:nth-child(4)').textContent = status === 'MANAGER' ? 'Tenggat' : 'SLA driver';
+        $('#queue-title').textContent = titles[status];
+        for (const button of statusButtons) {
+          const key = button.dataset.status;
+          button.setAttribute('aria-pressed', String(status === key));
+          button.querySelector('strong').textContent = findings.filter(item => matches(item, key)).length;
+        }
+        for (const button of scopeButtons) {
+          button.setAttribute('aria-pressed', String(scope === button.dataset.scope));
+        }
+        const items = findings.filter(item => matches(item, status) && (scope === 'all' || item.domain === scope));
+        const pages = Math.ceil(items.length / pageSize);
+        page = Math.max(1, Math.min(page, pages));
+        const start = (page - 1) * pageSize;
+        const current = items.slice(start, start + pageSize);
+        $('#findings').replaceChildren(...current.map(findingRow));
+        $('.queue-labels').hidden = $('.queue-foot').hidden = !items.length;
+        $('#range').textContent = (start + 1) + '–' + (start + current.length) + ' dari ' + items.length + ' temuan';
+        $('.pager').hidden = pages < 2;
+        $('#prev').disabled = page === 1;
+        $('#next').disabled = page >= pages;
+        $('#message').hidden = !!items.length;
+        $('#message p').textContent = overdue ? 'Tidak ada temuan driver yang lewat SLA.'
+          : status === 'MANAGER' ? 'Tidak ada laporan Manager yang ditunggu.'
+          : status === 'CLARIFICATION' ? 'Tidak ada temuan yang menunggu klarifikasi.' : 'Tidak ada temuan yang perlu ditindaklanjuti.';
+        $('#reference').hidden = !current.some(item => item.sla);
+        $('#reference').textContent = 'Acuan waktu SLA untuk data demo · ' + gov.DEMO_NOW_LABEL;
+        window.lucide?.createIcons();
+      }
+
+      function select(nextStatus, nextScope, nextPage) {
+        status = nextStatus;
+        scope = nextScope;
+        page = nextPage;
+        render();
+        const query = new URLSearchParams();
+        if (status !== 'ACTION') query.set('status', status);
+        if (scope !== 'all') query.set('scope', scope);
+        if (page > 1) query.set('page', page);
+        history.replaceState(null, '', query.size ? '?' + query : '?');
+      }
+
+      function turnPage(step) {
+        select(status, scope, page + step);
+        $('#findings .review')?.focus({ preventScroll: true });
+        $('#queue').scrollIntoView({ block: 'start' });
+      }
+
+      function refresh() {
+        try {
+          findings = readQueue().sort(byPriority);
+          renderCharts();
+          $('#retry').hidden = true;
+          statusButtons.forEach(button => button.disabled = false);
+          render();
+        } catch {
+          $('#findings').replaceChildren();
+          for (const button of statusButtons) {
+            button.disabled = true;
+            button.querySelector('strong').textContent = '–';
           }
+          for (const selector of ['.charts', '#queue .queue-scope', '.queue-labels', '.queue-foot', '#reference', '#driver-count', '#vehicle-count']) {
+            $(selector).hidden = true;
+          }
+          $('#message p').textContent = 'Data audit tidak dapat dibaca. Periksa penyimpanan browser.';
+          $('#message').hidden = $('#retry').hidden = false;
         }
-      },
-      legend: {
-        position: 'top',
-        horizontalAlign: 'right',
-        fontSize: '12px',
-        labels: { colors: '#4b5675' }
       }
-    };
 
-    const incidentBarChart = new ApexCharts(document.querySelector("#incident-bar-chart"), barChartOptions);
-    incidentBarChart.render();
-
-    // Chart Tabs Switcher
-    const btnToday = document.getElementById('btn-chart-today');
-    const btnYesterday = document.getElementById('btn-chart-yesterday');
-    const btn7Days = document.getElementById('btn-chart-7days');
-
-    function updateChartTab(tabKey, activeBtn) {
-      [btnToday, btnYesterday, btn7Days].forEach(b => {
-        b.className = 'px-2.5 py-1 text-[12px] font-semibold rounded-[5px] bg-white text-[#4b5675] hover:text-[#2563eb] border border-[#e4e8f0] transition-all cursor-pointer';
+      statusButtons.forEach(button => button.onclick = () => {
+        select(button.dataset.status, 'all', 1);
+        if ($('#queue').getBoundingClientRect().top > innerHeight - 180) $('#queue').scrollIntoView({ block: 'start' });
       });
-      activeBtn.className = 'px-2.5 py-1 text-[12px] font-semibold rounded-[5px] bg-[#2563eb] text-white transition-all cursor-pointer';
-
-      const cfg = chartTabConfigs[tabKey];
-      incidentBarChart.updateOptions({
-        xaxis: { categories: cfg.categories },
-        series: cfg.series
+      scopeButtons.forEach(button => button.onclick = () => select(status, button.dataset.scope, 1));
+      $('#prev').onclick = () => turnPage(-1);
+      $('#next').onclick = () => turnPage(1);
+      $('#retry').onclick = refresh;
+      window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+      window.addEventListener('storage', event => {
+        if (!event.key || event.key === store.STORAGE_KEY || event.key === vehicle.auditKey) refresh();
       });
-
-      // Update stats below
-      document.getElementById('stat-1-val').innerText = cfg.stats[0].val;
-      document.getElementById('stat-1-sub').innerText = cfg.stats[0].sub;
-      document.getElementById('stat-1-sub').className = `text-[11px] font-semibold mt-0.5 ${cfg.stats[0].subColor}`;
-
-      document.getElementById('stat-2-val').innerText = cfg.stats[1].val;
-      document.getElementById('stat-2-sub').innerText = cfg.stats[1].sub;
-      document.getElementById('stat-2-sub').className = `text-[11px] font-semibold mt-0.5 ${cfg.stats[1].subColor}`;
-
-      document.getElementById('stat-3-val').innerText = cfg.stats[2].val;
-      document.getElementById('stat-3-sub').innerText = cfg.stats[2].sub;
-      document.getElementById('stat-3-sub').className = `text-[11px] font-semibold mt-0.5 ${cfg.stats[2].subColor}`;
-    }
-
-    btnToday?.addEventListener('click', () => updateChartTab('today', btnToday));
-    btnYesterday?.addEventListener('click', () => updateChartTab('yesterday', btnYesterday));
-    btn7Days?.addEventListener('click', () => updateChartTab('last7days', btn7Days));
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+      refresh();
+    });
   </script>
 </body>
 </html>

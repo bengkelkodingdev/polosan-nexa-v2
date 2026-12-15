@@ -1,50 +1,53 @@
 // Shared state, UI shell wiring, and Approval/Detail/Reject workflows for Admin Maintenance pages
 (function () {
-  const STORAGE_KEY = 'nexa_maint_items_v3';
+  const STORAGE_KEY = 'nexa_maint_items_v4';
+
+  // Nama kendaraan dan tipe armada diambil dari data induk (assets/fleet-master.js, harus dimuat sebelum berkas ini).
+  // odo = odometer saat dikerjakan: tidak melebihi odometer unit di FleetMaster, dan tidak lebih kecil dari
+  // odometer servis terakhir di FleetMaster.service(plat) pada tanggal sebelumnya.
+  function withMasterVehicle(item) {
+    const u = FleetMaster.get(item.plate);
+    return { ...item, vehicle: `${item.plate} - ${u.brand} ${u.model}`, fleetType: u.type };
+  }
 
   const DEFAULT_ITEMS = [
     // PERBAIKAN (kind: 'repair')
     {
-      id: 'PRB-031', kind: 'repair', stage: 'verify',
-      vehicle: 'B 7720 SDA - Bus Hino RK8', fleetType: 'Bus Besar',
+      id: 'PRB-031', kind: 'repair', stage: 'verify', plate: 'B 7720 SDA',
       issue: 'Rem utama gagal uji pra-trip & kebocoran seal', date: '2026-11-26',
-      odo: 102340, cost: 3250000, shop: 'Auto2000 Sudirman',
+      odo: 68300, cost: 3250000, shop: 'Auto2000 Sudirman',
       readiness: 'Tidak Siap Jalan', requester: 'Sari Manager · Pra-Trip Dedi Wahyu',
       photos: ['Kampas & seal rem baru terpasang', 'Hasil uji tekanan rem bengkel'],
       checkService: { enabled: false }
     },
     {
-      id: 'PRB-030', kind: 'repair', stage: 'requested',
-      vehicle: 'B 1234 XY - Toyota Innova Zenix V', fleetType: 'MPV / Mobil Dinas VIP',
+      id: 'PRB-030', kind: 'repair', stage: 'requested', plate: 'B 1234 XY',
       issue: 'AC kabin belakang tidak dingin & kompresor berisik', date: '2026-11-27',
-      odo: 48500, cost: 1850000, shop: 'Toyota Cempaka Putih (Usulan)',
+      odo: 105450, cost: 1850000, shop: 'Bengkel Bus Cempaka Putih (Usulan)',
       readiness: 'Tidak Siap Jalan', requester: 'Sari Manager · Pasca-Trip Supardi',
       photos: ['Kondisi unit kompresor AC'],
       checkService: { enabled: false }
     },
     {
-      id: 'PRB-029', kind: 'repair', stage: 'executing',
-      vehicle: 'B 9014 PQR - Honda CR-V Turbo', fleetType: 'SUV Operasional',
+      id: 'PRB-029', kind: 'repair', stage: 'executing', plate: 'B 9014 PQR',
       issue: 'Spion elektrik kiri patah akibat senggolan parkir', date: '2026-11-25',
-      odo: 39800, cost: 2150000, shop: 'Honda Pondok Indah',
+      odo: 44020, cost: 2150000, shop: 'Honda Pondok Indah',
       readiness: 'Siap Dengan Catatan', requester: 'Sari Manager · Gita Rahayu',
       photos: ['Foto kondisi spion kiri'],
       checkService: { enabled: false }
     },
     {
-      id: 'PRB-028', kind: 'repair', stage: 'done',
-      vehicle: 'B 5521 NNO - Toyota Hiace Commuter', fleetType: 'Van Operasional',
+      id: 'PRB-028', kind: 'repair', stage: 'done', plate: 'B 5521 NNO',
       issue: 'Penggantian kampas rem depan & belakang aus', date: '2026-11-12',
-      odo: 61200, cost: 1780000, shop: 'Bengkel Resmi Hiace',
+      odo: 87800, cost: 1780000, shop: 'Bengkel Resmi Hiace',
       readiness: 'Siap Jalan', requester: 'Sari Manager · Budi Setiadi',
       photos: ['Kampas rem lama', 'Kampas rem baru', 'Uji jalan'],
       checkService: { enabled: false }
     },
     {
-      id: 'PRB-027', kind: 'repair', stage: 'done',
-      vehicle: 'B 3381 OPA - Toyota Avanza 1.5 G', fleetType: 'Mobil Operasional Pool',
+      id: 'PRB-027', kind: 'repair', stage: 'done', plate: 'B 3381 OPA',
       issue: 'Penggantian alternator pengisian melemah', date: '2026-11-02',
-      odo: 51120, cost: 2450000, shop: 'Auto2000 Salemba',
+      odo: 56850, cost: 2450000, shop: 'Auto2000 Salemba',
       readiness: 'Siap Jalan', requester: 'Sari Manager · Rahmat',
       photos: ['Alternator baru terpasang', 'Pengujian tegangan 14.2V'],
       checkService: { enabled: false }
@@ -52,51 +55,46 @@
 
     // SERVIS BERKALA (kind: 'service')
     {
-      id: 'SRV-041', kind: 'service', stage: 'verify',
-      vehicle: 'B 8812 FAD - Hiace Premio', fleetType: 'Van Operasional',
+      id: 'SRV-041', kind: 'service', stage: 'verify', plate: 'B 8812 FAD',
       serviceType: 'Servis Rutin', date: '2026-11-27',
-      odo: 61920, nextKm: 67000, nextDate: '2027-05-27', cost: 2650000, shop: 'Auto2000 Sudirman',
+      odo: 61150, nextKm: 67000, nextDate: '2027-05-27', cost: 2650000, shop: 'Auto2000 Sudirman',
       readiness: 'Tidak Siap Jalan', requester: 'Sari Manager · Eksekusi Terjadwal',
       photos: ['Penggantian oli & filter', 'Pengecekan rem & suspensi'],
       checkService: { enabled: true, items: { oli: 'Lulus', rem: 'Lulus', ban: 'Lulus', aki: 'Lulus', lampu: 'Lulus' } }
     },
     {
-      id: 'SRV-040', kind: 'service', stage: 'requested',
-      vehicle: 'B 6602 TRE - Innova Zenix Hybrid', fleetType: 'MPV / Mobil Dinas VIP',
+      id: 'SRV-040', kind: 'service', stage: 'requested', plate: 'B 6602 TRE',
       serviceType: 'Ganti Ban', date: '2026-11-28',
-      odo: 34950, nextKm: 65000, nextDate: '2027-11-28', cost: 4800000, shop: 'Bridgestone Tomang (Usulan)',
+      odo: 34800, nextKm: 65000, nextDate: '2027-11-28', cost: 4800000, shop: 'Bridgestone Tomang (Usulan)',
       readiness: 'Siap Dengan Catatan', requester: 'Sari Manager · Pengajuan Berkala',
       photos: ['Ketebalan alur ban depan'],
       checkService: { enabled: true, items: { oli: 'Lulus', rem: 'Lulus', ban: 'Tidak Lulus', aki: 'Lulus', lampu: 'Lulus' } }
     },
     {
-      id: 'SRV-039', kind: 'service', stage: 'executing',
-      vehicle: 'B 7720 SDA - Bus Hino RK8', fleetType: 'Bus Besar',
+      id: 'SRV-039', kind: 'service', stage: 'executing', plate: 'B 7720 SDA',
       serviceType: 'Ganti Aki', date: '2026-11-24',
-      odo: 102100, nextKm: 130000, nextDate: '2027-11-24', cost: 3400000, shop: 'Shop&Drive Pusat',
+      odo: 68200, nextKm: 96100, nextDate: '2027-11-24', cost: 3400000, shop: 'Shop&Drive Pusat',
       readiness: 'Tidak Siap Jalan', requester: 'Sari Manager · Jadwal Kelistrikan',
       photos: ['Pengukuran CCA aki lama'],
       checkService: { enabled: true, items: { oli: 'Lulus', rem: 'Lulus', ban: 'Lulus', aki: 'Tidak Lulus', lampu: 'Lulus' } }
     },
     {
-      id: 'SRV-038', kind: 'service', stage: 'done',
-      vehicle: 'B 5521 NNO - Toyota Hiace Commuter', fleetType: 'Van Operasional',
+      id: 'SRV-038', kind: 'service', stage: 'done', plate: 'B 5521 NNO',
       serviceType: 'Servis Rutin', date: '2026-11-10',
-      odo: 60500, nextKm: 65500, nextDate: '2027-05-10', cost: 2150000, shop: 'Auto2000 Cempaka Putih',
-      readiness: 'Siap Jalan', requester: 'Sari Manager · Jadwal 60.000 km',
+      odo: 87700, nextKm: 92700, nextDate: '2027-05-10', cost: 2150000, shop: 'Auto2000 Cempaka Putih',
+      readiness: 'Siap Jalan', requester: 'Sari Manager · Jadwal 85.000 km',
       photos: ['Ruang mesin bersih', 'Check sheet servis resmi'],
       checkService: { enabled: true, items: { oli: 'Lulus', rem: 'Lulus', ban: 'Lulus', aki: 'Lulus', lampu: 'Lulus' } }
     },
     {
-      id: 'SRV-037', kind: 'service', stage: 'done',
-      vehicle: 'B 9014 PQR - Honda CR-V Turbo', fleetType: 'SUV Operasional',
+      id: 'SRV-037', kind: 'service', stage: 'done', plate: 'B 9014 PQR',
       serviceType: 'Ganti Ban', date: '2026-10-20',
-      odo: 38200, nextKm: 68200, nextDate: '2027-10-20', cost: 5400000, shop: 'Michelin Center Jakarta',
+      odo: 43300, nextKm: 73300, nextDate: '2027-10-20', cost: 5400000, shop: 'Michelin Center Jakarta',
       readiness: 'Siap Jalan', requester: 'Sari Manager · Penggantian Ban 4 Roda',
       photos: ['Ban baru terpasang', 'Spooring & balancing selesai'],
       checkService: { enabled: true, items: { oli: 'Lulus', rem: 'Lulus', ban: 'Lulus', aki: 'Lulus', lampu: 'Lulus' } }
     },
-  ];
+  ].map(withMasterVehicle);
 
   const CHECK_COMPONENTS = [
     { key: 'oli', label: 'Oli & Cairan' },
@@ -298,6 +296,7 @@
                 <div><dt class="text-[12px] text-[#52607a]">Nama Armada</dt><dd id="d-vehicle" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
                 <div><dt class="text-[12px] text-[#52607a]">Tipe Armada</dt><dd id="d-fleet-type" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
                 <div><dt class="text-[12px] text-[#52607a]">Tanggal</dt><dd id="d-date" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
+                <div><dt class="text-[12px] text-[#52607a]">Odometer Saat Dicatat</dt><dd id="d-odo" class="mt-0.5 text-[13px] font-medium text-[#111827] tabular-nums">-</dd></div>
                 <div><dt class="text-[12px] text-[#52607a]">Bengkel</dt><dd id="d-shop" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
                 <div><dt class="text-[12px] text-[#52607a]">Biaya</dt><dd id="d-cost" class="mt-0.5 text-[13px] font-medium text-[#111827] tabular-nums">-</dd></div>
                 <div><dt class="text-[12px] text-[#52607a]" id="d-extra-label">Sumber Pengajuan</dt><dd id="d-extra-val" class="mt-0.5 text-[13px] font-medium text-[#111827]">-</dd></div>
@@ -500,6 +499,7 @@
     el('d-vehicle').textContent = item.vehicle;
     el('d-fleet-type').textContent = item.fleetType;
     el('d-date').textContent = fmtDate(item.date);
+    el('d-odo').textContent = FleetMaster.fmtKm(item.odo);
     el('d-shop').textContent = item.shop || '-';
     el('d-cost').textContent = rp(item.cost);
     if (item.kind === 'service') {

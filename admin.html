@@ -55,7 +55,9 @@
     </style>
     <link rel="stylesheet" href="assets/sidebar.css" />
     <script src="assets/sidebar.js"></script>
-  </head>
+  <script src="assets/fleet-master.js"></script>
+<script src="assets/sale-flow.js"></script>
+</head>
   <body
     class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans"
   >
@@ -150,7 +152,7 @@
             </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
-              <span>Mutasi &amp; Penghapusan</span>
+              <span>Mutasi &amp; Penghapusan</span><span data-sale-badge="admin" class="hidden ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white" title="Saran Auditor perlu ditinjau"></span>
             </a>
             <a href="driver-mobile.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="smartphone" class="size-4 shrink-0"></i>
@@ -528,13 +530,22 @@
                 <span class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#fffbeb] text-[#d97706]">2</span>
                 <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
               </a>
+              <a href="admin-mutation.html#saran" class="group flex flex-1 items-center gap-3 px-5 py-3 hover:bg-[#f9fafc] transition-colors">
+                <i data-lucide="lightbulb" class="size-4 shrink-0 text-[#d97706]"></i>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[13px] font-semibold leading-snug text-[#111827]">Saran Auditor Menunggu Diajukan</span>
+                  <span id="dash-sar-sub" class="block text-[12px] text-[#52607a] truncate">Saran penjualan kendaraan dari Auditor</span>
+                </span>
+                <span id="dash-sar-count" class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#fffbeb] text-[#d97706]">0</span>
+                <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
+              </a>
               <a href="admin-mutation.html" class="group flex flex-1 items-center gap-3 px-5 py-3 hover:bg-[#f9fafc] transition-colors">
                 <i data-lucide="arrow-left-right" class="size-4 shrink-0 text-[#9aa3bf]"></i>
                 <span class="min-w-0 flex-1">
                   <span class="block text-[13px] font-semibold leading-snug text-[#111827]">Mutasi Menunggu Persetujuan Executive</span>
-                  <span class="block text-[12px] text-[#52607a] truncate">B 1190 HJK · penghapusan aset</span>
+                  <span id="dash-mut-sub" class="block text-[12px] text-[#52607a] truncate">B 1190 HJK · penghapusan aset</span>
                 </span>
-                <span class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#f1f3f9] text-[#4b5675]">1</span>
+                <span id="dash-mut-count" class="min-w-6 rounded-md px-1.5 py-0.5 text-center text-[12px] font-bold tabular-nums bg-[#f1f3f9] text-[#4b5675]">1</span>
                 <i data-lucide="chevron-right" class="size-4 shrink-0 text-[#9aa3bf] transition-transform group-hover:translate-x-0.5"></i>
               </a>
             </div>
@@ -820,6 +831,19 @@
       );
       donutChart.render();
 
+      // Kartu aksi Saran Auditor dan Mutasi dihitung dari penyimpanan bersama (assets/sale-flow.js)
+      function paintActions() {
+        const st = SaleFlow.state();
+        const list = (items, text) => items.slice(0, 2).map(text).join(" & ") + (items.length > 2 ? " dan " + (items.length - 2) + " lainnya" : "");
+        const sar = st.suggestions.filter((s) => s.status === "Terkirim");
+        document.getElementById("dash-sar-count").textContent = sar.length;
+        document.getElementById("dash-sar-sub").textContent = sar.length ? list(sar, (s) => s.plate) + " · usulan penjualan" : "Tidak ada saran baru";
+        const mut = st.requests.filter((r) => r.status === "Menunggu").sort((a, b) => b.id - a.id);
+        document.getElementById("dash-mut-count").textContent = mut.length;
+        document.getElementById("dash-mut-sub").textContent = mut.length ? list(mut, (r) => r.plate + " · " + r.type.toLowerCase()) : "Tidak ada pengajuan menunggu";
+      }
+      paintActions();
+      SaleFlow.subscribe(paintActions);
     </script>
 </body>
 </html>
