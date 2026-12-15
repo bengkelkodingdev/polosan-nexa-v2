@@ -1623,6 +1623,15 @@ function pageDashboard() {
     </div>`;
 }
 
+// ─── Status device di popup peta ───
+// Data demo: plat → jam terakhir device mengirim data. Plat yang tidak tercantum dianggap terkoneksi.
+// B 2290 PLM sama dengan device berstatus Inactive di halaman Admin (Device).
+const DEVICE_OFFLINE = { 'B 2290 PLM': '09:12' };
+function deviceLine(plate) {
+  const last = DEVICE_OFFLINE[plate];
+  return `<div style="margin-top:4px;display:flex;align-items:center;gap:6px;font-weight:700;color:${last ? '#be123c' : '#15803d'}"><span style="width:8px;height:8px;border-radius:50%;background:${last ? '#dc2626' : '#16a34a'}"></span>${last ? 'Device tidak terkoneksi · terakhir ' + last : 'Device terkoneksi'}</div>`;
+}
+
 let map;
 let attentionPins = [];
 let pinByTrip = {};
@@ -1648,7 +1657,7 @@ function drawMap() {
     const issues = at.issues.map((i) => `<div style="margin-top:4px;font-weight:600;color:${i.level === 2 ? '#be123c' : '#b45309'}">⚠ ${esc(i.text)}</div>`).join('');
     const firstAlert = (at.issues.find((i) => i.alert) || {}).alert || '';
     const remind = at.level ? `<button onclick="openRemind('${t.id}','${firstAlert}')" style="flex:1;padding:7px 8px;border-radius:7px;background:#2563eb;color:#fff;font-weight:600">Ingatkan Driver</button>` : '';
-    pinByTrip[t.id] = L.marker(t.pos, { icon: pin }).addTo(map).bindPopup(`<div style="width:250px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;line-height:1.45;color:#52607a"><div style="display:flex;align-items:center;gap:10px">${driverAvatar(d, true)}<div style="min-width:0"><div style="font-weight:700;color:#111827">${esc(d.name)}</div><div>${t.v} · ${fmtH(d.hos)} tanpa henti</div></div></div><div style="margin-top:8px;font-weight:600;color:#111827">${esc(tripTitle(t))}</div>${issues}<div style="display:flex;gap:8px;margin-top:10px">${remind}<button onclick="openTrip('${t.id}')" style="flex:1;padding:7px 8px;border-radius:7px;border:1px solid #d0d6e8;color:#374151;font-weight:600">Lihat penugasan</button></div></div>`, { autoPanPadding: [16, 24] });
+    pinByTrip[t.id] = L.marker(t.pos, { icon: pin }).addTo(map).bindPopup(`<div style="width:250px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;line-height:1.45;color:#52607a"><div style="display:flex;align-items:center;gap:10px">${driverAvatar(d, true)}<div style="min-width:0"><div style="font-weight:700;color:#111827">${esc(d.name)}</div><div>${t.v} · ${fmtH(d.hos)} tanpa henti</div></div></div><div style="margin-top:8px;font-weight:600;color:#111827">${esc(tripTitle(t))}</div>${issues}${deviceLine(t.v)}<div style="display:flex;gap:8px;margin-top:10px">${remind}<button onclick="openTrip('${t.id}')" style="flex:1;padding:7px 8px;border-radius:7px;border:1px solid #d0d6e8;color:#374151;font-weight:600">Lihat penugasan</button></div></div>`, { autoPanPadding: [16, 24] });
   });
 }
 
@@ -1736,12 +1745,16 @@ function tripLabel(t) {
 }
 const tripBadge = (t) => { const x = tripLabel(t); return badge(x.label, x.tone); };
 
-function pagePenugasan() {
-  return head('Penugasan &amp; Jadwal', 'Klik tanggal untuk melihat jadwalnya, klik dua kali untuk membuat jadwal baru.') +
-    `<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
+// Kalender + Daftar Jadwal halaman Penugasan.
+function scheduleView() {
+  return `<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
       <div class="min-w-0">${viewCalendar()}</div>
       <aside id="agenda-side" aria-label="Daftar jadwal" class="flex flex-col min-w-0 bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden xl:sticky xl:top-[4.5rem] xl:max-h-[calc(100vh-5.5rem)]">${sidePanel()}</aside>
     </div>`;
+}
+
+function pagePenugasan() {
+  return head('Penugasan &amp; Jadwal', 'Klik tanggal untuk melihat jadwalnya, klik dua kali untuk membuat jadwal baru.') + scheduleView();
 }
 
 // ─── Panel kanan: daftar jadwal ───
@@ -3006,7 +3019,7 @@ window.addEventListener('beforeunload', (e) => { if (dirtyTypes().length) { e.pr
 
 // ═══════════ ROUTER ═══════════
 const PAGES = {
-  dashboard: { title: 'Dashboard', render: pageDashboard, tabs: ['', 'berangkat'] },
+  dashboard: { title: 'Dashboard', render: pageDashboard, tabs: ['', 'berangkat', 'jadwal'] },
   penugasan: { title: 'Penugasan & Jadwal', render: pagePenugasan, tabs: [''] },
   kesiapan: { title: 'Kesiapan & Safety', render: pageKesiapan, tabs: ['mobil', 'driver', 'safety'] },
   template: { title: 'Template Checklist', render: pageTemplate, tabs: ['bus', 'hiace', 'car', 'motor', 'pickup'] },
@@ -3093,6 +3106,8 @@ function openFromHash() {
   // Alamat manager-kesiapan.html#mobil/perlu-diganti langsung memilih kategorinya.
   const [page, tab] = route(), key = tail.split('/')[1];
   ui.readyFilter = page === 'kesiapan' && (READY_LABELS[tab] || []).some(([k]) => k === key) ? key : 'all'; ui.readyQuery = '';
+  // Alamat manager.html#jadwal langsung membuka tab Jadwal Kendaraan.
+  if (page === 'dashboard' && tab === 'jadwal') ui.dashView = 'kalender';
   render();
   window.scrollTo(0, 0);
   // Di layar kecil daftar ada di bawah kartu, jadi langsung digeser ke kategori yang dipilih.

@@ -51,6 +51,24 @@
     display: none;
   }
 
+  /* Lencana hitungan (Saran Auditor, Persetujuan Aset): jadi titik merah kecil di pojok ikon */
+  html.sb-collapsed .sb-item {
+    position: relative;
+  }
+  html.sb-collapsed [data-sale-badge] {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    min-width: 0.6rem;
+    height: 0.6rem;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    border-radius: 9999px;
+    background: #ef4444 !important;
+    color: transparent !important;
+  }
+
   /* Label section jadi garis pemisah */
   html.sb-collapsed .sb-section {
     height: 1px !important;

@@ -41,6 +41,8 @@
   </style>
 <link rel="stylesheet" href="assets/sidebar.css">
 <script src="assets/sidebar.js"></script>
+<script src="assets/fleet-master.js"></script>
+<script src="assets/sale-flow.js"></script>
 </head>
 <body class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans">
 
@@ -113,7 +115,7 @@
             </a>
             <a href="admin-mutation.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="arrow-left-right" class="size-4 shrink-0"></i>
-              <span>Mutasi &amp; Penghapusan</span>
+              <span>Mutasi &amp; Penghapusan</span><span data-sale-badge="admin" class="hidden ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white" title="Saran Auditor perlu ditinjau"></span>
             </a>
             <a href="driver-mobile.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="smartphone" class="size-4 shrink-0"></i>
@@ -1001,12 +1003,8 @@
         ["2026-11-24", "Gita Rahayu", "Antar tamu dinas ke bandara", 22410, 22470, "LOLOS", "LOLOS", "-"],
       ],
     };
-    const SERVICE_LOG = {
-      "B 7720 SDA": [["2026-10-22", "Ganti Ban", 102340, 6400000]],
-      "B 1234 XY": [["2026-11-18", "Servis Berkala", 48500, 2350000]],
-      "B 2290 PLM": [["2026-10-09", "Servis Berkala", 35980, 1250000]],
-      "B 5521 NNO": [["2026-11-05", "Perbaikan Rem", 61200, 1780000]],
-    };
+    // Riwayat servis mengikuti data induk bersama (assets/fleet-master.js), sama dengan yang dilihat Auditor.
+    const serviceLogOf = (plate) => FleetMaster.service(plate).map((r) => [r.date, r.kind, r.odo, r.cost]);
     const chk = (s) => s === "-" ? '<span class="text-[#52607a]">—</span>' : quiet(s);
     const fmtD = (iso) => new Date(iso + "T00:00:00+07:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
 
@@ -1461,7 +1459,7 @@
     }
 
     function renderService() {
-      const rows = paginate("service", SERVICE_LOG[currentDetail] || []);
+      const rows = paginate("service", serviceLogOf(currentDetail));
       el("detail-service").innerHTML = rows.length ? rows.map(([d, t, odo, cost]) => `<tr>
           <td class="px-4 py-3 tabular-nums text-[#52607a]">${fmtD(d)}</td>
           <td class="px-4 py-3 font-semibold text-[#1a1f36]">${t}</td>
