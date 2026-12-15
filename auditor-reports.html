@@ -7,6 +7,14 @@
   <link rel="stylesheet" href="assets/auditor/tailwind.css">
   <link rel="stylesheet" href="assets/auditor/shell.css">
   <script src="assets/auditor/lucide.min.js"></script>
+  <style>
+    .audit-table th { height: 3.5rem; padding: 0.75rem; }
+    .audit-table td { padding: 0.75rem; vertical-align: middle; }
+    .audit-table td:nth-child(2) { white-space: nowrap; font-size: 12px; }
+    .audit-table td span { display: block; margin-top: 2px; font-size: 11px; }
+    .audit-table td span:not([class]) { color: #9aa3bf; }
+    .audit-table button { white-space: nowrap; }
+  </style>
 </head>
 <body class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans">
 
@@ -165,14 +173,14 @@
     </header>
 
     <!-- Page Body -->
-    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7 w-full max-w-[1600px] mx-auto">
 
-      <div class="flex items-start justify-between gap-3 mb-5.5">
+      <div class="mb-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Laporan Audit</h1>
-          <p class="text-xs sm:text-sm text-gray-500 mt-1">Contoh keputusan audit dan tindak lanjut Manager.</p>
+          <h1 class="text-2xl font-bold text-[#1a1f36]">Laporan Audit</h1>
+          <p class="text-sm text-[#52607a] mt-1">Contoh keputusan audit dan tindak lanjut Manager.</p>
         </div>
-        <button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-[#2563eb] border-[#2563eb] text-white hover:bg-[#1d4ed8]"><span class="inline-flex items-center gap-1.5"><i data-lucide="download" class="size-3.5"></i>Export Excel</span></button>
+        <button class="self-start shrink-0 h-8.5 px-3 text-[12px] font-semibold rounded-[7px] border transition-colors bg-[#2563eb] border-[#2563eb] text-white hover:bg-[#1d4ed8]"><span class="inline-flex items-center gap-1.5"><i data-lucide="download" class="size-3.5"></i>Export Excel</span></button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
         <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
@@ -216,28 +224,82 @@
             <p class="mt-3 text-xs text-[#52607a] truncate"><b class="text-[#111827]">19,5%</b> dari kasus yang diputuskan</p>
           </div>
       </div>
-      <div class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs">
-        <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-wrap items-center gap-2.5"><div class="relative flex-1 min-w-[240px] max-w-sm"><i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9aa3bf]"></i><input type="text" placeholder="Cari nomor kasus, driver, atau plat..." class="w-full h-9 pl-9 pr-3 text-[13px] bg-white border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] placeholder-[#9aa3bf] focus:outline-none focus:border-[#2563eb] transition-colors"></div><select class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]"><option>Semua Jenis</option></select><select class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]"><option>Semua Keputusan</option></select><select class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]"><option>30 Hari</option></select></div>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse">
-            <thead><tr><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">No. Kasus</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Objek</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Jenis</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Severity</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Keputusan</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Tindak Lanjut</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Tanggal</th><th class="text-left bg-[#f8f9fc] py-2.5 px-3.5 first:pl-4.5 text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px] whitespace-nowrap border-b border-[#e4e8f0]">Aksi</th></tr></thead>
-            <tbody>
-              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0131</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Rudi Hartono</div><div class="text-[11px] text-[#9aa3bf]">B 1234 XY</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Kebut-kebutan</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">HIGH</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Valid</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">Pembinaan · Manajer Ops</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">26/11/2026</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openModal()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="eye" class="size-3.5"></i>Lihat Detail</button></td></tr>
-              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">VEH-2026-0052</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827] font-mono whitespace-nowrap">B 6602 TRE</div><div class="text-[11px] text-[#9aa3bf]">Mobil</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Blokir dilanggar</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-600 text-white border-rose-600">CRITICAL</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Valid</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">Teguran PJ Pool</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">24/11/2026</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openModal()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="eye" class="size-3.5"></i>Lihat Detail</button></td></tr>
-              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0128</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Agus Setiawan</div><div class="text-[11px] text-[#9aa3bf]">B 8812 FAD</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Idle tidak wajar</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">MEDIUM</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Tidak Valid</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">Menunggu tamu VIP (izin ada)</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">23/11/2026</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openModal()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="eye" class="size-3.5"></i>Lihat Detail</button></td></tr>
-              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">CHK-87990</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827] font-mono whitespace-nowrap">B 5521 NNO</div><div class="text-[11px] text-[#9aa3bf]">Wahyu Saputra</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Uji petik</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">MEDIUM</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Valid</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">Klarifikasi + pembinaan</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">21/11/2026</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openModal()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="eye" class="size-3.5"></i>Lihat Detail</button></td></tr>
-              <tr class="border-b border-[#f1f3f9] last:border-none hover:bg-[#f8f9fc] transition-colors"><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="text-[12px] font-semibold text-[#111827]">DRV-2026-0120</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><div class="font-semibold text-[13px] text-[#111827]">Slamet Riyadi</div><div class="text-[11px] text-[#9aa3bf]">B 4470 UVW</div></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200">Melebihi jam mengemudi</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">HIGH</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-50 text-rose-700 border-rose-200">Valid</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle">Jadwal diubah · Manajer Ops</td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><span class="font-mono text-[11.5px]">18/11/2026</span></td><td class="py-3 px-3.5 first:pl-4.5 text-[12.5px] text-[#4b5675] align-middle"><button onclick="openModal()" class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold rounded-[5px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors"><i data-lucide="eye" class="size-3.5"></i>Lihat Detail</button></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="px-4.5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center justify-between text-[11.5px] text-[#9aa3bf]">
-          <span>Menampilkan 5 dari 41 data</span>
-          <div class="flex items-center gap-1">
-            <button class="h-8 px-3 rounded-[7px] border border-[#e4e8f0] bg-white text-[12.5px] text-[#4b5675] opacity-40" disabled>Prev</button>
-            <button class="h-8 min-w-8 px-3 rounded-[7px] bg-[#2563eb] text-white text-[12.5px] font-semibold">1</button>
-            <button class="h-8 px-3 rounded-[7px] border border-[#e4e8f0] bg-white text-[12.5px] text-[#4b5675]">Next</button>
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <section class="min-w-0 bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+          <div class="px-4 sm:px-5 py-3.5 border-b border-[#e4e8f0]">
+            <h2 class="text-[14px] font-bold text-[#111827]">Audit Driver</h2>
+            <p class="text-[12px] text-[#9aa3bf] mt-0.5">Klik nama untuk detail</p>
           </div>
-        </div>
+          <div class="overflow-x-auto">
+            <table class="audit-table w-full border-collapse text-left" aria-label="Audit Driver">
+              <thead class="border-b border-[#e4e8f0] bg-[#f8f9fc] text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">
+                <tr><th>Driver</th><th>No. Kasus</th><th>Jenis</th><th>Keputusan</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[#f1f3f9] text-[13px] text-[#52607a]">
+                  <tr class="hover:bg-[#f8f9fc] transition-colors">
+                    <td>
+                      <button type="button" onclick="openModal(this)" aria-label="Lihat detail DRV-2026-0131" class="text-left font-bold text-[#111827] hover:text-[#2563eb]">Rudi Hartono</button>
+                      <span>B 1234 XY</span>
+                    </td>
+                    <td>DRV-2026-0131<span>26/11/2026</span></td>
+                    <td>Kebut-kebutan<span class="text-rose-700 font-semibold">HIGH</span></td>
+                    <td><strong class="text-rose-700">Valid</strong><span>Pembinaan · Manajer Ops</span></td>
+                  </tr>
+                  <tr class="hover:bg-[#f8f9fc] transition-colors">
+                    <td>
+                      <button type="button" onclick="openModal(this)" aria-label="Lihat detail DRV-2026-0128" class="text-left font-bold text-[#111827] hover:text-[#2563eb]">Agus Setiawan</button>
+                      <span>B 8812 FAD</span>
+                    </td>
+                    <td>DRV-2026-0128<span>23/11/2026</span></td>
+                    <td>Idle tidak wajar<span class="text-amber-700 font-semibold">MEDIUM</span></td>
+                    <td><strong class="text-emerald-700">Tidak Valid</strong><span>Menunggu tamu VIP (izin ada)</span></td>
+                  </tr>
+                  <tr class="hover:bg-[#f8f9fc] transition-colors">
+                    <td>
+                      <button type="button" onclick="openModal(this)" aria-label="Lihat detail DRV-2026-0120" class="text-left font-bold text-[#111827] hover:text-[#2563eb]">Slamet Riyadi</button>
+                      <span>B 4470 UVW</span>
+                    </td>
+                    <td>DRV-2026-0120<span>18/11/2026</span></td>
+                    <td>Melebihi jam mengemudi<span class="text-rose-700 font-semibold">HIGH</span></td>
+                    <td><strong class="text-rose-700">Valid</strong><span>Jadwal diubah · Manajer Ops</span></td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="min-w-0 bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+          <div class="px-4 sm:px-5 py-3.5 border-b border-[#e4e8f0]">
+            <h2 class="text-[14px] font-bold text-[#111827]">Audit Kendaraan</h2>
+            <p class="text-[12px] text-[#9aa3bf] mt-0.5">Klik plat untuk detail</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="audit-table w-full border-collapse text-left" aria-label="Audit Kendaraan">
+              <thead class="border-b border-[#e4e8f0] bg-[#f8f9fc] text-[10.5px] font-bold text-[#9aa3bf] uppercase tracking-[0.6px]">
+                <tr><th>Kendaraan</th><th>No. Kasus</th><th>Jenis</th><th>Keputusan</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[#f1f3f9] text-[13px] text-[#52607a]">
+                  <tr class="hover:bg-[#f8f9fc] transition-colors">
+                    <td>
+                      <button type="button" onclick="openModal(this)" aria-label="Lihat detail VEH-2026-0052" class="font-mono text-left font-bold text-[#111827] hover:text-[#2563eb]">B 6602 TRE</button>
+                      <span>Mobil</span>
+                    </td>
+                    <td>VEH-2026-0052<span>24/11/2026</span></td>
+                    <td>Blokir dilanggar<span class="text-rose-700 font-semibold">CRITICAL</span></td>
+                    <td><strong class="text-rose-700">Valid</strong><span>Teguran PJ Pool</span></td>
+                  </tr>
+                  <tr class="hover:bg-[#f8f9fc] transition-colors">
+                    <td>
+                      <button type="button" onclick="openModal(this)" aria-label="Lihat detail CHK-87990" class="font-mono text-left font-bold text-[#111827] hover:text-[#2563eb]">B 5521 NNO</button>
+                      <span>Wahyu Saputra</span>
+                    </td>
+                    <td>CHK-87990<span>21/11/2026</span></td>
+                    <td>Uji petik<span class="text-amber-700 font-semibold">MEDIUM</span></td>
+                    <td><strong class="text-rose-700">Valid</strong><span>Klarifikasi + pembinaan</span></td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
 
       <!-- MODAL DETAIL LAPORAN -->
@@ -245,6 +307,8 @@
         <div class="absolute inset-0 bg-black/45" onclick="closeModal()"></div>
         <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl p-6 max-h-[90vh] overflow-y-auto">
           <p class="text-[10.5px] font-bold uppercase tracking-[.5px] text-[#9aa3bf]">Laporan Audit Kasus · contoh</p>
+          <div id="case-summary" hidden></div>
+          <div id="case-example">
           <div class="flex items-start justify-between gap-3 mt-1">
             <div><h2 class="text-[18px] font-extrabold text-[#111827]">DRV-2026-0131</h2><p class="text-[12px] text-[#9aa3bf]">Rudi Hartono · Bus B 1234 XY</p></div>
             <span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200">Selesai</span>
@@ -253,6 +317,7 @@
           <div class="mt-4 rounded-lg bg-[#f8f9fc] border border-[#e4e8f0] px-4"><div class="mt-3 divide-y divide-[#f1f3f9]"><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Bukti</span><span class="font-semibold text-[#111827] text-right">104 km/jam di tol (batas 80) · 3 mnt</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Keputusan</span><span class="font-semibold text-[#111827] text-right"><span class="text-rose-600">Valid</span></span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Dampak pada Nilai Driver</span><span class="font-semibold text-[#111827] text-right">−10 poin (risiko tinggi)</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Tindak lanjut</span><span class="font-semibold text-[#111827] text-right">Pembinaan oleh Manajer Operasional</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Diputuskan oleh</span><span class="font-semibold text-[#111827] text-right">Auditor Internal · 26/11/2026</span></div></div></div>
           <p class="text-[10.5px] font-bold uppercase tracking-[.5px] text-[#9aa3bf] mt-4">Catatan Auditor</p>
           <p class="text-[13px] text-[#4b5675] mt-1">Klarifikasi driver: mengejar jadwal antar-jemput. Bukan pelanggaran pertama dalam 30 hari.</p>
+          </div>
           <div class="mt-5 flex justify-end gap-2"><button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-white border-[#d0d6e8] text-[#111827] hover:border-[#2563eb]">Ubah Keputusan</button><button onclick="closeModal()" class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border bg-[#2563eb] border-[#2563eb] text-white">Tutup</button></div>
         </div>
       </div>
@@ -305,7 +370,23 @@
 
 
     // ── Modal detail laporan ──
-    function openModal() { document.getElementById('report-modal').classList.remove('hidden'); }
+    function openModal(button) {
+      const [object, caseNumber, kind, decision] = button.closest('tr').cells;
+      const example = caseNumber.firstChild.textContent === 'DRV-2026-0131';
+      const summary = document.getElementById('case-summary');
+      document.getElementById('case-example').hidden = !example;
+      summary.hidden = example;
+      if (!example) {
+        summary.replaceChildren();
+        for (const [label, cell] of [['No. Kasus', caseNumber], ['Objek', object], ['Jenis', kind], ['Keputusan', decision]]) {
+          const line = document.createElement('p');
+          line.className = 'mt-3 text-[13px] text-[#4b5675]';
+          line.textContent = label + ' · ' + cell.innerText.trim().replace(/\n+/g, ' · ');
+          summary.appendChild(line);
+        }
+      }
+      document.getElementById('report-modal').classList.remove('hidden');
+    }
     function closeModal() { document.getElementById('report-modal').classList.add('hidden'); }
   </script>
 </body>
