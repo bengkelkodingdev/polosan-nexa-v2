@@ -4,7 +4,7 @@
    Data simulasi disimpan di localStorage sehingga tetap sama saat berpindah halaman. */
 // ═══════════ DATA CONTOH (selaras dengan halaman Admin) ═══════════
 const TODAY = '2026-11-25';
-const KEY = 'nexa-manager-v11';
+const KEY = 'nexa-manager-v12';
 // Pengingat istirahat setelah mengemudi tanpa henti selama ini (jam). Tidak memblokir Driver.
 const REST_REMINDER = 4;
 
@@ -20,8 +20,10 @@ const TEAM_PLAN = {
   'B 4470 UVW': [null, null, null], 'B 3381 OPA': [null, null, null], 'B 2045 WSX': [null, null, null],
   'B 1023 KJA': ['DRV-006', null, null], 'B 7781 TQS': ['DRV-010', null, null], 'B 2290 PLM': ['DRV-005', null, 'DRV-003'],
   'B 6614 RRA': ['DRV-009', null, null], 'B 5108 GTA': ['DRV-007', 'DRV-001', null],
+  'B 1345 KLA': [null, null, null], 'B 2456 MNB': [null, null, null], 'B 3567 PQA': [null, null, null], 'B 4678 RST': [null, null, null],
+  'B 5789 UVA': [null, null, null], 'B 6890 WXC': [null, null, null], 'B 7901 YZD': [null, null, null], 'B 8123 ACE': [null, null, null],
 };
-const EXTRA_NAMES = ['Bayu Saputra', 'Candra Wibowo', 'Dimas Pratama', 'Edi Susanto', 'Feri Kurniawan', 'Galih Permana', 'Hari Santoso', 'Imam Syafii', 'Joko Purnomo', 'Kurnia Adi', 'Lukman Hakim', 'Mulyono', 'Nanang Qosim', 'Oki Firmansyah', 'Purwanto', 'Rahmat Hidayat', 'Sigit Prabowo', 'Teguh Widodo', 'Untung Basuki', 'Wahyu Nugraha', 'Yanto Wijaya', 'Zaenal Arifin', 'Arif Rahman', 'Bagus Setyo', 'Danang Aji', 'Endro Wicaksono', 'Gunawan', 'Heru Cahyono', 'Iwan Setiadi', 'Krisna Bayu', 'Maman Suryadi'];
+const EXTRA_NAMES = ['Bayu Saputra', 'Candra Wibowo', 'Dimas Pratama', 'Edi Susanto', 'Feri Kurniawan', 'Galih Permana', 'Hari Santoso', 'Imam Syafii', 'Joko Purnomo', 'Kurnia Adi', 'Lukman Hakim', 'Mulyono', 'Nanang Qosim', 'Oki Firmansyah', 'Purwanto', 'Rahmat Hidayat', 'Sigit Prabowo', 'Teguh Widodo', 'Untung Basuki', 'Wahyu Nugraha', 'Yanto Wijaya', 'Zaenal Arifin', 'Arif Rahman', 'Bagus Setyo', 'Danang Aji', 'Endro Wicaksono', 'Gunawan', 'Heru Cahyono', 'Iwan Setiadi', 'Krisna Bayu', 'Maman Suryadi', 'Arif Budiman', 'Bagus Santoso', 'Cahyo Nugroho', 'Danang Wibisono', 'Eka Putra', 'Farid Maulana', 'Guntur Aditya', 'Haryanto', 'Indra Kusuma', 'Jamal Ihsan', 'Kardi Utomo', 'Latif Rahman', 'Muji Slamet', 'Novi Hartanto', 'Oscar Pranata', 'Pandu Winata', 'Rizal Mahendra', 'Sigit Purnomo', 'Teguh Prakoso', 'Untung Subagyo', 'Wahyu Hidayat', 'Yusuf Ramadhan', 'Zainal Arifin', 'Bambang Irawan'];
 const SKILLS = { Bus: ['B2', ['Bus', 'Hiace']], Hiace: ['B1', ['Hiace', 'Mobil Dinas']], 'Mobil Dinas': ['A', ['Mobil Dinas']] };
 function withTeams(data) {
   let n = 0;
@@ -41,6 +43,8 @@ function withTeams(data) {
     d.driveToday = d.hos ? +(d.hos + (i % 3) * 0.5).toFixed(2) : 0;
     d.workToday = d.driveToday ? +(d.driveToday + 1 + (i % 4) * 0.5).toFixed(2) : 0;
     d.week = +(d.workToday + 10 + ((i * 7) % 22)).toFixed(2);
+    // Selesai kerja terakhir: yang sudah bekerja hari ini baru selesai pagi tadi, lainnya kemarin.
+    d.lastEnd = d.workToday ? TODAY + ' ' + ['08:30', '09:15', '09:45'][i % 3] : '2026-11-24 ' + ['16:00', '17:30', '19:00', '15:15', '21:30'][i % 5];
   });
   // Anomali perjalanan (simulasi) dan riwayat pengingat ke Driver.
   data.reminders = [];
@@ -57,13 +61,61 @@ function withTeams(data) {
     trp('TR-0250', 'B 4470 UVW', 'DRV-001', TODAY, '15:00', '18:00', 'Antar-jemput peserta pelatihan', 'Terjadwal', { pre: true, checkOpt: { fast: true }, loan: 'Driver utama dan kedua cadangan sedang cuti bersama' }),
     trp('TR-0251', 'B 1190 HJK', team('B 1190 HJK', 1), TODAY, '13:30', '16:30', 'Kunjungan lapangan Kec. Tembalang', 'Terjadwal'),
     trp('TR-0252', 'B 1234 XY', team('B 1234 XY', 0), TODAY, '16:00', '19:00', 'Antar rombongan kunjungan kerja', 'Terjadwal'),
-    trp('TR-0253', 'B 3381 OPA', team('B 3381 OPA', 0), TODAY, '15:30', '17:00', 'Survei lokasi kegiatan', 'Terjadwal'),
+    trp('TR-0253', 'B 3381 OPA', team('B 3381 OPA', 0), TODAY, '15:30', '17:00', 'Survei lokasi kegiatan', 'Terjadwal', { pre: true }),
+    // Keberangkatan malam yang sudah siap, supaya kartu di Dashboard terisi.
+    trp('TR-0264', 'B 8123 ACE', team('B 8123 ACE', 0), TODAY, '18:00', '20:00', 'Antar pulang peserta pelatihan', 'Terjadwal', { pre: true }),
+    trp('TR-0265', 'B 2045 WSX', team('B 2045 WSX', 0), TODAY, '18:30', '20:30', 'Jemput tamu dinas di stasiun', 'Terjadwal', { pre: true }),
+    // Trip kedua mobil B 2290 PLM hari ini dengan Driver berbeda (trip pertama: TR-0243).
+    trp('TR-0254', 'B 2290 PLM', team('B 2290 PLM', 1), TODAY, '13:00', '17:00', 'Antar tim audit ke Ungaran', 'Terjadwal', { pre: true }),
   );
-  // Kernet untuk penugasan Bus (Driver tim yang tidak sedang dipakai) dan surat tugas contoh.
+  // Perangkat IoT yang sedang mati. Mobil lain dianggap nyala.
+  data.vehicles.find((v) => v.plate === 'B 3381 OPA').iot = { on: false, last: '24 Nov 17:20' };
+  data.vehicles.find((v) => v.plate === 'B 5521 NNO').iot = { on: false, last: '25 Nov 09:15' };
+  // Contoh kerusakan kritis yang belum ditangani: trip pertama B 8812 FAD melapor rem rusak, trip kedua (TR-0245) terdampak.
+  const reporter = data.drivers.find((d) => d.id === team('B 8812 FAD', 1)).name, issue = 'Rem utama terasa dalam dan berbunyi', lastOk = reporter + ' · PRE-0255 pukul 06:00';
+  data.trips.push(trp('TR-0255', 'B 8812 FAD', team('B 8812 FAD', 1), TODAY, '06:30', '09:30', 'Antar tamu dinas ke stasiun', 'Selesai', {
+    km: 46, odoEnd: 61240, note: issue, ret: { at: '09:41', odoStart: 61194, fuel: '½', damage: [{ name: 'Rem utama', note: issue, when: 'Selama perjalanan', lastOk }] } }));
+  Object.assign(data.trips.find((t) => t.id === 'TR-0245'), {
+    voided: { check: 'PRE-0245', at: '09:41', why: 'mobil rusak setelah cek dikirim (Rem utama)' },
+    notice: { at: '09:41', text: 'Jangan memakai B 8812 FAD karena rusak. Tunggu arahan Manager.' } });
+  data.orders.unshift({ id: 'WO-033', v: 'B 8812 FAD', issue, source: 'Laporan pasca-trip 25 Nov · ' + reporter, priority: 'Kritis', status: 'report', photos: 1, lastOk,
+    proof: { by: reporter, trip: 'TR-0255', at: '09:41' } });
+  data.alerts.unshift({ id: 'AL-07', level: 'Kritis', kind: 'damage', v: 'B 8812 FAD', order: 'WO-033', title: 'Kerusakan kritis: Rem utama', detail: 'Dilaporkan ' + reporter + ' dari TR-0255 pukul 09:41 · mobil diblokir otomatis', state: 'Aktif' });
+  // Beberapa mobil rusak di hari yang sama. Laporan B 2456 MNB sengaja tanpa foto.
+  const MORE = [
+    ['WO-034', 'B 1345 KLA', 'Kemudi', 'Kemudi berat dan bergetar', 1, '09:12', ['TR-0256', '07:00', '09:00', 'Antar berkas ke Bappeda'], ['TR-0257', '12:00', '15:00', 'Rapat Dinas Perhubungan']],
+    ['WO-035', 'B 2456 MNB', 'Kondisi ban', 'Ban depan kiri sobek', 0, '08:47', ['TR-0258', '06:00', '08:30', 'Jemput narasumber'], ['TR-0259', '13:30', '16:00', 'Kunjungan ke RSUD']],
+    ['WO-036', 'B 3567 PQA', 'Lampu utama', 'Lampu utama mati', 1, '10:05', ['TR-0260', '07:30', '09:45', 'Antar peserta bimtek'], ['TR-0261', '14:00', '18:00', 'Jemput peserta bimtek']],
+    ['WO-037', 'B 4678 RST', 'Rem parkir', 'Rem parkir tidak menahan', 1, '08:20', ['TR-0262', '05:30', '08:00', 'Antar-jemput Rute D'], ['TR-0263', '15:00', '18:00', 'Antar-jemput Rute D sore']],
+  ];
+  const moreLogs = {};
+  MORE.forEach(([wo, plate, part, text, photos, at, first, second], i) => {
+    const by = data.drivers.find((d) => d.id === team(plate, 1)).name, v = data.vehicles.find((x) => x.plate === plate);
+    const good = by + ' · PRE-' + first[0].slice(3) + ' sebelum pukul ' + first[1];
+    data.trips.push(trp(first[0], plate, team(plate, 1), TODAY, first[1], first[2], first[3], 'Selesai', { km: 30 + i * 7, odoEnd: v.odo, note: text, ret: { at, odoStart: v.odo - 30 - i * 7, fuel: '½', damage: [{ name: part, note: text, when: 'Selama perjalanan', lastOk: good }] } }));
+    data.trips.push(trp(second[0], plate, team(plate, 0), TODAY, second[1], second[2], second[3], 'Terjadwal', { notice: { at, text: 'Jangan memakai ' + plate + ' karena rusak. Tunggu arahan Manager.' } }));
+    data.orders.unshift({ id: wo, v: plate, issue: text, source: 'Laporan pasca-trip 25 Nov · ' + by, priority: 'Kritis', status: 'report', photos, lastOk: good, proof: { by, trip: first[0], at } });
+    data.alerts.unshift({ id: 'AL-' + String(8 + i).padStart(2, '0'), level: 'Kritis', kind: 'damage', v: plate, order: wo, title: 'Kerusakan kritis: ' + part, detail: 'Dilaporkan ' + by + ' dari ' + first[0] + ' pukul ' + at + ' · mobil diblokir otomatis', state: 'Aktif' });
+    moreLogs[wo] = [['25 Nov ' + at, 'Dilaporkan ' + by + ' dari ' + first[0] + ' pukul ' + at + '. Mobil diblokir otomatis']];
+  });
+  // Riwayat penanganan contoh, supaya tiap tahap perbaikan punya jejaknya.
+  const LOGS = {
+    'WO-033': [['25 Nov 09:41', 'Dilaporkan ' + reporter + ' dari TR-0255 pukul 09:41. Mobil diblokir otomatis']],
+    'WO-032': [['24 Nov 13:12', 'Dilaporkan Gita Rahayu dari TR-0238 pukul 13:12']],
+    'WO-031': [['25 Nov 06:18', 'Dilaporkan Dedi Wahyu dari cek sebelum berangkat. Mobil diblokir otomatis'], ['25 Nov 06:30', 'Manager: mengirim perbaikan ke Admin dengan 2 foto']],
+    'WO-030': [['24 Nov 16:05', 'Dilaporkan Budi Setiadi dari laporan pasca-trip'], ['24 Nov 16:20', 'Manager: mengajukan perbaikan ke Admin'], ['25 Nov 08:10', 'Admin: Disetujui · Bawa ke Bengkel']],
+    'WO-029': [['18 Nov 10:00', 'Manager: mengajukan perbaikan ke Admin'], ['19 Nov 09:15', 'Admin: Perlu Info Tambahan']],
+    'WO-028': [['4 Nov 06:40', 'Dilaporkan Budi Setiadi dari cek sebelum berangkat'], ['4 Nov 07:05', 'Manager: mengajukan perbaikan ke Admin'], ['5 Nov 09:00', 'Admin: Disetujui · Bawa ke Bengkel'], ['9 Nov 15:30', 'Manager: mengirim nota dan foto pengerjaan']],
+    'WO-027': [['20 Okt 17:10', 'Dilaporkan Dedi Wahyu dari laporan pasca-trip'], ['21 Okt 08:00', 'Manager: mengajukan perbaikan ke Admin'], ['22 Okt 10:20', 'Admin: Disetujui · Bawa ke Bengkel'], ['27 Okt 14:00', 'Manager: mengirim nota dan foto pengerjaan'], ['28 Okt 09:30', 'Admin: Perlu Revisi Bukti']],
+    'WO-025': [['12 Nov 09:10', 'Manager: mengajukan perbaikan ke Admin'], ['12 Nov 14:00', 'Admin: Disetujui · Bawa ke Bengkel'], ['13 Nov 16:45', 'Manager: mengirim nota dan foto pengerjaan'], ['14 Nov 09:00', 'Admin: Selesai']],
+    'WO-024': [['8 Nov 11:00', 'Manager: mengajukan perbaikan ke Admin'], ['9 Nov 08:30', 'Admin: Ditolak']],
+  };
+  Object.assign(LOGS, moreLogs);
+  data.orders.forEach((o) => { if (LOGS[o.id]) o.log = LOGS[o.id].map(([at, text]) => ({ at, text })); });
+  // Kernet untuk penugasan Bus (Driver tim yang tidak sedang dipakai).
   const busyIds = data.trips.filter((t) => ['Terjadwal', 'Berjalan', 'Menunggu Pengembalian'].includes(t.stage)).map((t) => t.d);
   data.trips.forEach((t, i) => {
     t.tripType = t.tripType || (t.endDate && t.endDate > t.date ? 'inap' : 'antar');
-    t.st = t.st || { no: '090/ST/' + String(300 + i) + '/XI/2026', file: 'surat-tugas-' + t.id.toLowerCase() + '.pdf' };
     if (data.vehicles.find((v) => v.plate === t.v).type !== 'Bus' || t.kernet) return;
     const crew = (data.teams[t.v] || []).filter((id) => id !== t.d);
     t.kernet = crew.find((id) => !busyIds.includes(id)) || crew[0] || '';
@@ -80,16 +132,25 @@ const SEED = () => withTeams({
     veh('B 1234 XY', 'Mercedes-Benz OH 1626', 'Bus', 'Pool Kantor Pusat', 105600, 'SIAP DENGAN CATATAN', 'KIR habis dalam 45 hari.'),
     veh('B 8812 FAD', 'Toyota Hiace Premio', 'Hiace', 'Pool Operasional Regional 2', 61240, 'SIAP JALAN', 'Semua dimensi normal.'),
     veh('B 3307 KLM', 'Toyota Camry', 'Mobil Dinas', 'Pool Transportasi VIP', 27510, 'SIAP DENGAN CATATAN', 'Asuransi habis dalam 38 hari.', 'Sekretaris Daerah'),
-    veh('B 5521 NNO', 'Toyota Hiace Commuter', 'Hiace', 'Pool Operasional Regional 1', 88300, 'SIAP DENGAN CATATAN', 'Telemetri tidak mengirim data lebih dari 15 menit.'),
+    veh('B 5521 NNO', 'Toyota Hiace Commuter', 'Hiace', 'Pool Operasional Regional 1', 88300, 'SIAP JALAN', 'Semua dimensi normal.'),
     veh('B 9014 PQR', 'Honda CR-V', 'Mobil Dinas', 'Pool Kantor Pusat', 44120, 'SIAP JALAN', 'Semua dimensi normal.'),
     veh('B 4470 UVW', 'Hino RK8', 'Bus', 'Pool Bus Antar-Jemput', 132400, 'SIAP DENGAN CATATAN', 'Pajak tahunan habis dalam 21 hari.'),
-    veh('B 3381 OPA', 'Toyota Avanza', 'Mobil Dinas', 'Pool Operasional Regional 2', 57430, 'BELUM DINILAI', 'Belum ada cek sebelum berangkat hari ini.'),
-    veh('B 2045 WSX', 'Toyota Hiace Premio', 'Hiace', 'Pool Operasional Regional 1', 72180, 'BELUM DINILAI', 'Belum ada cek sebelum berangkat hari ini.'),
+    veh('B 3381 OPA', 'Toyota Avanza', 'Mobil Dinas', 'Pool Operasional Regional 2', 57430, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 2045 WSX', 'Toyota Hiace Premio', 'Hiace', 'Pool Operasional Regional 1', 72180, 'SIAP JALAN', 'Semua dimensi normal.'),
     veh('B 1023 KJA', 'Toyota Hiace Commuter', 'Hiace', 'Pool Operasional Regional 2', 39860, 'SIAP JALAN', 'Semua dimensi normal.'),
     veh('B 7781 TQS', 'Mercedes-Benz OH 1626', 'Bus', 'Pool Kantor Pusat', 98750, 'SIAP JALAN', 'Semua dimensi normal.'),
     veh('B 2290 PLM', 'Toyota Innova Zenix', 'Mobil Dinas', 'Pool Transportasi VIP', 22470, 'SIAP JALAN', 'Semua dimensi normal.'),
     veh('B 6614 RRA', 'Mitsubishi Pajero Sport', 'Mobil Dinas', 'Pool Operasional Regional 1', 51690, 'SIAP JALAN', 'Semua dimensi normal.'),
     veh('B 5108 GTA', 'Hino RK8', 'Bus', 'Pool Bus Antar-Jemput', 118320, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 9345 FGH', 'Toyota Hiace Commuter', 'Hiace', 'Pool Kantor Pusat', 214300, 'TIDAK DAPAT DIPAKAI', 'Rusak berat karena kecelakaan, menunggu penghapusan aset oleh Admin.'),
+    veh('B 1345 KLA', 'Toyota Avanza', 'Mobil Dinas', 'Pool Kantor Pusat', 48210, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 2456 MNB', 'Toyota Innova Zenix', 'Mobil Dinas', 'Pool Transportasi VIP', 30540, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 3567 PQA', 'Toyota Hiace Commuter', 'Hiace', 'Pool Operasional Regional 1', 77320, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 4678 RST', 'Hino RK8', 'Bus', 'Pool Bus Antar-Jemput', 121900, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 5789 UVA', 'Toyota Avanza', 'Mobil Dinas', 'Pool Operasional Regional 2', 35870, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 6890 WXC', 'Honda CR-V', 'Mobil Dinas', 'Pool Kantor Pusat', 26430, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 7901 YZD', 'Toyota Hiace Premio', 'Hiace', 'Pool Operasional Regional 2', 54980, 'SIAP JALAN', 'Semua dimensi normal.'),
+    veh('B 8123 ACE', 'Mercedes-Benz OH 1626', 'Bus', 'Pool Kantor Pusat', 87650, 'SIAP JALAN', 'Semua dimensi normal.'),
   ],
   drivers: [
     drv('DRV-001', 'Supardi Ardiansyah', 'B2', '2027-03-12', 'fit', 1.5, ['Bus', 'Hiace', 'Mobil Dinas']),
@@ -112,7 +173,7 @@ const SEED = () => withTeams({
     trp('TR-0240', 'B 5108 GTA', 'DRV-007', TODAY, '05:00', '07:30', 'Antar-jemput Rute C', 'Menunggu Pengembalian'),
     trp('TR-0245', 'B 8812 FAD', 'DRV-011', TODAY, '13:00', '17:00', 'Antar tamu dinas ke bandara', 'Terjadwal'),
     trp('TR-0246', 'B 5108 GTA', 'DRV-001', '2026-11-26', '06:00', '09:00', 'Antar-jemput Rute B', 'Terjadwal'),
-    trp('TR-0247', 'B 2045 WSX', 'DRV-009', '2026-11-27', '07:00', '17:00', 'Kab. Kendal', 'Terjadwal', { endDate: '2026-11-29', tripType: 'inap', purpose: 'Kunjungan kerja monitoring proyek', stay: 'Hotel Sae Inn Kendal', stops: ['Kantor Bappeda Kendal'], pax: 6 }),
+    trp('TR-0247', 'B 2045 WSX', 'DRV-009', '2026-11-27', '07:00', '17:00', 'Kab. Kendal', 'Terjadwal', { endDate: '2026-11-29', tripType: 'inap', purpose: 'Kunjungan kerja monitoring proyek', stay: 'Hotel Sae Inn Kendal', stops: ['Kantor Bappeda Kendal'] }),
     trp('TR-0239', 'B 1234 XY', 'DRV-001', '2026-11-24', '07:00', '17:00', 'Study tour pegawai', 'Selesai', { km: 290, odoEnd: 105600 }),
     trp('TR-0238', 'B 9014 PQR', 'DRV-005', '2026-11-24', '09:00', '13:00', 'Rapat koordinasi Provinsi', 'Selesai', { km: 80, odoEnd: 44120 }),
     trp('TR-0237', 'B 7720 SDA', 'DRV-004', '2026-11-22', '07:00', '16:00', 'Kunjungan kerja Kab. Kendal', 'Selesai', { km: 242, odoEnd: 68236 }),
@@ -139,9 +200,9 @@ const SEED = () => withTeams({
   orders: [
     { id: 'WO-032', v: 'B 9014 PQR', issue: 'Spion kiri retak', source: 'Laporan pasca-trip 24 Nov · Gita Rahayu', priority: 'Rendah', status: 'report', photos: 1 },
     { id: 'WO-031', v: 'B 7720 SDA', issue: 'Rem utama gagal saat cek sebelum berangkat', source: 'Cek sebelum berangkat 25 Nov · Dedi Wahyu', priority: 'Kritis', status: 'review', photos: 2 },
-    { id: 'WO-030', v: 'B 1190 HJK', issue: 'Lampu kabut kiri mati', source: 'Laporan pasca-trip 24 Nov · Budi Setiadi', priority: 'Rendah', status: 'approved', photos: 1 },
+    { id: 'WO-030', v: 'B 1190 HJK', issue: 'Lampu kabut kiri mati', source: 'Laporan pasca-trip 24 Nov · Budi Setiadi', priority: 'Rendah', status: 'approved', eta: '2026-11-28', photos: 1 },
     { id: 'WO-029', v: 'B 3307 KLM', issue: 'AC tidak dingin', source: 'Temuan Manager · 18 Nov 2026', priority: 'Rendah', status: 'info', photos: 1, note: 'Sejak kapan AC tidak dingin, dan apakah unit masih dipakai rute harian?' },
-    { id: 'WO-028', v: 'B 5521 NNO', issue: 'Kampas rem aus', source: 'Cek sebelum berangkat 4 Nov · Budi Setiadi', priority: 'Rendah', status: 'verify', actual: 1780000, photos: 1, nota: true, work: 2 },
+    { id: 'WO-028', v: 'B 6602 TRE', issue: 'Kampas rem aus', source: 'Cek sebelum berangkat 4 Nov · Budi Setiadi', priority: 'Rendah', status: 'verify', actual: 1780000, photos: 1, nota: true, work: 2 },
     { id: 'WO-027', v: 'B 7720 SDA', issue: 'Ban belakang aus, perlu diganti', source: 'Laporan pasca-trip 20 Okt · Dedi Wahyu', priority: 'Rendah', status: 'revision', actual: 6400000, photos: 1, nota: true, work: 1, note: 'Foto nota buram, nominal tidak terbaca. Mohon unggah ulang nota asli dari bengkel.' },
     { id: 'WO-025', v: 'B 2290 PLM', issue: 'Wiper kanan tidak berfungsi', source: 'Temuan Manager · 12 Nov 2026', priority: 'Rendah', status: 'done', actual: 275000, photos: 1, nota: true, work: 2 },
     { id: 'WO-024', v: 'B 6614 RRA', issue: 'Kaca film terkelupas', source: 'Temuan Manager · 8 Nov 2026', priority: 'Rendah', status: 'rejected', photos: 1, note: 'Tidak memengaruhi keselamatan. Dijadwalkan bersama servis berkala.' },
@@ -154,7 +215,7 @@ try {
   db = saved && Array.isArray(saved.trips) && saved.teams && saved.services ? saved : SEED();
 } catch (e) { db = SEED(); }
 
-const ui = { fleetQ: '', sideQ: '', page: {}, calMode: 'Bulan', calDate: TODAY, selected: null, readyFilter: 'all', typeQuery: '', repairView: 'active', up: {}, readyQuery: '' };
+const ui = { fleetQ: '', dashView: 'peta', dashDate: TODAY, dashMonth: TODAY, sideQ: '', page: {}, calMode: 'Bulan', calDate: TODAY, selected: null, readyFilter: 'all', svcQ: '', svcFilter: 'all', typeQuery: '', drafts: {}, repairView: 'active', up: {}, readyQuery: '' };
 
 // ═══════════ HELPER ═══════════
 const $ = (id) => document.getElementById(id);
@@ -174,14 +235,17 @@ const diffDays = (a, b) => Math.round((day(a) - day(b)) / 864e5);
 
 function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
 function toast(msg) {
+  const old = $('toast');
+  if (old) old.remove();
   const el = document.createElement('div');
+  el.id = 'toast';
   el.className = 'fixed bottom-5 right-5 z-[70] max-w-sm flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1a1f36] text-white text-xs font-semibold shadow-lg';
   el.textContent = msg;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 3200);
 }
 function commit(msg) { save(); closeModal(); render(); if (msg) toast(msg); }
-function resetDemo() { if (confirm('Kembalikan seluruh data simulasi seperti semula?')) { db = SEED(); commit('Data demo dikembalikan.'); } }
+function resetDemo() { if (confirm('Kembalikan seluruh data simulasi seperti semula?')) { db = SEED(); ui.drafts = {}; commit('Data demo dikembalikan.'); } }
 const nextId = (list, prefix, pad) => prefix + String(Math.max(0, ...list.map((x) => parseInt(String(x.id).replace(/\D/g, ''), 10) || 0)) + 1).padStart(pad, '0');
 
 // ═══════════ KOMPONEN UI ═══════════
@@ -191,7 +255,7 @@ const TONE = {
   b: 'bg-blue-50 text-blue-700 border-blue-200', p: 'bg-violet-50 text-violet-700 border-violet-200',
 };
 const BADGES = {
-  'SIAP JALAN': 'g', 'SIAP DENGAN CATATAN': 'y', 'TIDAK SIAP JALAN': 'r', 'BELUM DINILAI': 'n',
+  'SIAP JALAN': 'g', 'SIAP DENGAN CATATAN': 'y', 'TIDAK SIAP JALAN': 'r', 'TIDAK DAPAT DIPAKAI': 'n',
   'SIAP BERTUGAS': 'g', 'SIAP DENGAN PEMANTAUAN': 'y', 'TIDAK SIAP BERTUGAS': 'r', 'BELUM CEK KESIAPAN': 'n',
   Terjadwal: 'b', Berjalan: 'g', 'Menunggu Pengembalian': 'y', Selesai: 'n', Dibatalkan: 'r',
   Lolos: 'g', 'Tidak Lolos': 'r', 'Belum Diperiksa': 'y',
@@ -229,7 +293,71 @@ function modal(title, sub, body, actions, wide) {
   icons();
 }
 function closeModal() { $('modal-root').innerHTML = ''; }
-function icons() { if (window.lucide) lucide.createIcons(); }
+function icons() { drawFaces(); if (window.lucide) lucide.createIcons(); }
+// ─── Dropdown bergambar: Driver (foto) dan mobil (gambar) ───
+// Select asli tetap menyimpan nilainya (disembunyikan); tombol dan daftarnya menampilkan foto dan status.
+const FACE = {
+  driver: { find: (id) => D(id), row: (id) => faceRow(id), text: (d) => d.name, ask: 'Pilih Driver…', search: 'Cari nama Driver' },
+  car: { find: (id) => V(id), row: (id) => vehOption(id), text: (v) => [v.plate, v.model, v.type].join(' '), ask: 'Pilih mobil…', search: 'Cari plat, model, atau tipe' },
+};
+const faceField = (label, select, kind, locked) => `<div data-face="${kind || 'driver'}"><p class="block text-xs font-semibold text-[#374151] mb-1.5">${label}</p>${select}
+    <button type="button" data-face-now aria-expanded="false" ${locked ? 'disabled' : ''} onclick="faceToggle(this)" class="w-full min-h-14 flex items-center gap-3 rounded-lg border border-[#d0d6e8] px-3 py-2 text-left ${locked ? 'bg-[#f8f9fc] cursor-default' : 'bg-white hover:border-[#2563eb]'}"></button>
+    <div data-face-menu class="hidden mt-1.5 rounded-lg border border-[#d0d6e8] bg-white shadow-sm overflow-hidden">
+      <div class="p-2 border-b border-[#e4e8f0]"><input type="search" oninput="event.stopPropagation();faceList(this.closest('[data-face]'))" placeholder="${FACE[kind || 'driver'].search}" aria-label="${FACE[kind || 'driver'].search}" class="w-full h-9 px-3 text-[12.5px] border border-[#e4e8f0] rounded-md focus:outline-none focus:border-[#2563eb]"></div>
+      <ul class="max-h-60 overflow-y-auto divide-y divide-[#f1f3f9]"></ul>
+    </div></div>`;
+function faceRow(id) {
+  const d = D(id), st = dStatus(d)[0], plate = teamPlate(id);
+  return `${driverAvatar(d, true)}<span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-bold text-[#111827]">${esc(d.name)}</span><span class="block truncate text-[11.5px] text-[#52607a]">${plate ? teamRole(plate, id) + ' ' + plate + ' · ' : ''}SIM ${d.sim}</span>${restLine(d, 'mt-0.5')}</span><span class="shrink-0">${badge(SHORT_STATUS[st], BADGES[st])}</span>`;
+}
+// Hanya digambar ulang bila pilihannya berubah. Mengembalikan true bila ada yang digambar.
+function drawFaces() {
+  let changed = false;
+  document.querySelectorAll('[data-face]').forEach((root) => {
+    const value = root.querySelector('select').value, now = root.querySelector('[data-face-now]'), face = FACE[root.dataset.face];
+    if (now.dataset.value === value) return;
+    now.dataset.value = value;
+    now.innerHTML = (face.find(value) ? face.row(value) : `<span class="flex-1 text-[13px] text-[#52607a]">${face.ask}</span>`) + (now.disabled ? '' : icon('chevrons-up-down', 'size-4 shrink-0 text-[#9aa3bf]'));
+    changed = true;
+  });
+  return changed;
+}
+function faceToggle(button, open) {
+  const root = button.closest('[data-face]'), menu = root.querySelector('[data-face-menu]'), show = open ?? menu.classList.contains('hidden');
+  menu.classList.toggle('hidden', !show);
+  button.setAttribute('aria-expanded', String(show));
+  if (!show) return;
+  root.querySelector('input').value = '';
+  faceList(root);
+  root.querySelector('input').focus();
+}
+function faceList(root) {
+  const select = root.querySelector('select'), q = root.querySelector('input').value.trim().toLowerCase(), face = FACE[root.dataset.face];
+  const rows = (list) => [...list].filter((o) => face.find(o.value) && face.text(face.find(o.value)).toLowerCase().includes(q)).slice(0, 30)
+    .map((o) => `<li><button type="button" onclick="facePick(this,'${o.value}')" class="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-[#f5f7fb] ${o.value === select.value ? 'bg-blue-50/60' : ''}">${face.row(o.value)}</button></li>`).join('');
+  const groups = [...select.querySelectorAll('optgroup')];
+  root.querySelector('ul').innerHTML = (groups.length
+    ? groups.map((g) => { const r = rows(g.children); return r && `<li class="bg-[#f8f9fc] px-3 py-1.5 text-[11px] font-semibold text-[#52607a]">${esc(g.label)}</li>` + r; }).join('')
+    : rows(select.options)) || '<li class="px-3 py-6 text-center text-[12.5px] text-[#52607a]">Tidak ada yang cocok.</li>';
+  icons();
+}
+function facePick(button, id) {
+  const root = button.closest('[data-face]'), select = root.querySelector('select');
+  select.value = id;
+  faceToggle(root.querySelector('[data-face-now]'), false);
+  select.dispatchEvent(new Event('input', { bubbles: true }));
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+  icons();
+  root.querySelector('[data-face-now]').focus();
+}
+
+// ═══════════ DATA MASIH KOSONG (akun baru) ═══════════
+// Susunan halaman tidak berubah. Aksi yang butuh kendaraan atau Driver menjelaskan bahwa datanya dari Admin.
+const fleetReady = () => poolVehicles().length > 0 && db.drivers.length > 0;
+function askAdmin() {
+  modal('Kendaraan dan Driver belum ada', 'Didaftarkan oleh Admin', '<p class="text-[13px] leading-relaxed text-[#374151]">Penugasan, servis, dan perbaikan membutuhkan kendaraan dan Driver. Keduanya didaftarkan oleh Admin. Hubungi Admin jika datanya belum muncul.</p>',
+    btn('Mengerti', 'closeModal()', 'primary'));
+}
 
 // ═══════════ ATURAN KESIAPAN & PENUGASAN ═══════════
 const ONGOING = ['Berjalan', 'Menunggu Pengembalian'];
@@ -251,6 +379,21 @@ const fmtH = (h) => { const m = Math.round((h || 0) * 60); return Math.floor(m /
 const needsRest = (d) => d.hos >= REST_REMINDER;
 // Pengingat lembut: hanya penanda, tidak mengubah status.
 const restBadge = (d) => (needsRest(d) ? badge('Belum istirahat ' + REST_REMINDER + ' jam', 'y') : '');
+// ─── Istirahat Driver ───
+// Jam simulasi tetap, supaya hitungan "berapa jam lalu" cocok dengan jadwal contoh.
+const DEMO_NOW = '10:30', REST_ENOUGH = 8;
+function restNote(d) {
+  const mine = (t) => t.d === d.id || t.kernet === d.id, now = db.trips.find((t) => mine(t) && ONGOING.includes(t.stage));
+  if (now) return { tone: 'b', icon: 'steering', text: now.stage === 'Berjalan' ? 'Sedang bertugas sejak ' + now.start : 'Sudah sampai, menunggu pengembalian' };
+  const ends = db.trips.filter((t) => mine(t) && t.stage === 'Selesai').map((t) => endOf(t) + ' ' + ((t.ret && t.ret.at) || t.end));
+  const last = [...ends, d.lastEnd].filter(Boolean).sort().pop();
+  if (!last) return { tone: 'n', icon: 'moon', text: 'Belum pernah bertugas' };
+  const mins = Math.max(0, Math.round((new Date(TODAY + 'T' + DEMO_NOW) - new Date(last.replace(' ', 'T'))) / 60000)), hours = Math.floor(mins / 60);
+  const ago = hours ? hours + ' jam' + (hours < 10 && mins % 60 ? ' ' + (mins % 60) + ' menit' : '') : mins + ' menit';
+  if (mins < REST_ENOUGH * 60) return { tone: 'y', icon: 'clock', text: mins < 5 ? 'Baru saja selesai kerja' : 'Baru selesai kerja ' + ago + ' lalu' };
+  return { tone: 'g', icon: 'moon', text: hours >= 48 ? 'Istirahat, terakhir kerja ' + short(last.slice(0, 10)) : 'Istirahat ' + ago };
+}
+const restLine = (d, cls) => { const r = restNote(d); return `<span class="flex items-center gap-1 text-[11.5px] font-semibold ${{ b: 'text-blue-700', y: 'text-amber-700', g: 'text-emerald-700', n: 'text-[#52607a]' }[r.tone]} ${cls || ''}">${icon(r.icon === 'steering' ? 'route' : r.icon, 'size-3 shrink-0')}<span>${esc(r.text)}</span></span>`; };
 const workText = (d) => fmtH(d.driveToday) + ' mengemudi · ' + fmtH(d.workToday) + ' kerja hari ini';
 
 // Penugasan bisa berhari-hari: rentang dari tanggal+jam berangkat sampai tanggal+jam kembali.
@@ -263,10 +406,7 @@ const tripDays = (t) => diffDays(endOf(t), t.date) + 1;
 const tripTitle = (t) => (t.purpose ? t.purpose + ' · ' + t.dest : t.dest);
 const tripSearch = (t) => [t.dest, t.purpose, ...(t.stops || []), t.kernet && D(t.kernet) ? D(t.kernet).name : ''].join(' ');
 const TRIP_TYPES = { antar: 'Antar-jemput', inap: 'Menginap' };
-const CAPACITY = { Bus: 40, Hiace: 15, 'Mobil Dinas': 7 };
 const needsKernet = (plate) => !!V(plate) && V(plate).type === 'Bus';
-// Surat tugas opsional: dipakai untuk menampilkan tombol lampirkan, bukan syarat berangkat.
-const hasSt = (t) => !!(t.st && (t.st.file || t.st.no));
 const tripTime = (t) => (endOf(t) === t.date ? t.start + '–' + t.end : short(t.date) + ' ' + t.start + ' – ' + short(endOf(t)) + ' ' + t.end + ' (' + tripDays(t) + ' hari)');
 
 // Daftar alasan penugasan ditolak. Kosong berarti boleh disimpan.
@@ -278,7 +418,7 @@ function assignProblems(a, ignore) {
   if (endOf(a) < a.date) out.push('Tanggal kembali tidak boleh sebelum tanggal berangkat.');
   else if (endOf(a) === a.date && a.start >= a.end) out.push('Jam kembali harus setelah jam berangkat.');
   if (v.holder || v.retired) out.push('Kendaraan tidak termasuk armada pool.');
-  if (v.status === 'TIDAK SIAP JALAN') out.push('Kendaraan diblokir oleh sistem safety: ' + v.reason);
+  if (isBlocked(v)) out.push('Kendaraan diblokir oleh sistem safety: ' + v.reason);
   if (d.exp < endOf(a)) out.push('SIM driver tidak berlaku sampai tanggal kembali.');
   if (a.date === TODAY && dStatus(d)[0] === 'TIDAK SIAP BERTUGAS') out.push('Driver tidak siap bertugas hari ini: ' + dStatus(d)[1] + '.');
   if (!d.types.includes(v.type)) out.push('Kompetensi driver tidak mencakup tipe ' + v.type + '.');
@@ -299,11 +439,15 @@ function assignProblems(a, ignore) {
   return out;
 }
 
+// IoT dicek saat pra-trip: kalau mati, mobil tidak bisa dilacak sehingga belum boleh berangkat.
+const iotOn = (v) => !v.iot || v.iot.on;
 function gateChecks(t) {
   const v = V(t.v), d = D(t.d);
   return [
     ['Jadwal keberangkatan hari ini', t.date <= TODAY],
-    ['Cek sebelum berangkat diterima', t.pre],
+    ['Checklist untuk ' + v.type + ' sudah dibuat', hasChecklist(v.type)],
+    ['Cek sebelum berangkat diterima', checkDone(t)],
+    ['Perangkat IoT nyala', iotOn(v)],
     ['Kendaraan boleh jalan', ['SIAP JALAN', 'SIAP DENGAN CATATAN'].includes(v.status)],
     ['Driver siap bertugas', ['SIAP BERTUGAS', 'SIAP DENGAN PEMANTAUAN'].includes(dStatus(d)[0])],
     ['Kompetensi sesuai tipe kendaraan', d.types.includes(v.type)],
@@ -331,13 +475,13 @@ function defaultAssign(plate, date, driverId) {
 // current = tampilan mobil terpilih (dengan panah); selain itu satu baris di daftar pilihan.
 function vehOption(plate, current) {
   const v = V(plate);
-  return `${vehicleImage(v, 'xs')}<span class="min-w-0 flex-1"><span class="block font-mono text-[13px] font-bold text-[#111827]">${v.plate}</span><span class="block truncate text-[11.5px] text-[#9aa3bf]">${esc(v.model)} · ${v.type} · ${teamOf(plate).length ? 'tim ' + esc(D(teamOf(plate)[0]).name) : 'belum ada tim'}</span></span>${badge(SHORT_STATUS[v.status] || v.status, BADGES[v.status])}${current ? icon('chevrons-up-down', 'size-4 shrink-0 text-[#9aa3bf]') : ''}`;
+  return `${vehicleImage(v, 'xs')}<span class="min-w-0 flex-1"><span class="block font-mono text-[13px] font-bold text-[#111827]">${v.plate}</span><span class="block truncate text-[11.5px] text-[#9aa3bf]">${esc(v.model)} · ${v.type} · ${teamOf(plate).length ? 'tim ' + esc(D(teamOf(plate)[0]).name) : 'belum ada tim'}${usedBy(plate) ? ' · sedang dipakai' : ''}</span></span>${badge(SHORT_STATUS[v.status] || v.status, BADGES[v.status])}${current ? icon('chevrons-up-down', 'size-4 shrink-0 text-[#9aa3bf]') : ''}`;
 }
 function vehOptions(query) {
   const q = (query || '').trim().toLowerCase(), chosen = $('assign-form') ? formValues().v : '';
   const list = poolVehicles().filter((v) => !q || [v.plate, v.model, v.type].join(' ').toLowerCase().includes(q))
     .sort((a, b) => V_STATUS.indexOf(a.status) - V_STATUS.indexOf(b.status) || a.plate.localeCompare(b.plate));
-  return list.map((v) => `<li><button type="button" onclick="pickVehicle('${v.plate}')" class="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-[#f5f7fb] ${v.plate === chosen ? 'bg-blue-50/60' : ''} ${v.status === 'TIDAK SIAP JALAN' ? 'opacity-60' : ''}">${vehOption(v.plate)}</button></li>`).join('')
+  return list.map((v) => `<li><button type="button" onclick="pickVehicle('${v.plate}')" class="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-[#f5f7fb] ${v.plate === chosen ? 'bg-blue-50/60' : ''} ${isBlocked(v) ? 'opacity-60' : ''}">${vehOption(v.plate)}</button></li>`).join('')
     || '<li class="px-3 py-6 text-center text-[12.5px] text-[#9aa3bf]">Tidak ada mobil yang cocok.</li>';
 }
 function toggleVehPicker(open) {
@@ -353,7 +497,7 @@ function pickVehicle(plate) {
   checkAssign();
 }
 function openAssign(plate, date, driverId) {
-  ui.up = { st: '' };
+  if (!fleetReady()) return askAdmin();
   const a = defaultAssign(plate, date, driverId);
   const body = `
     <form id="assign-form" data-preset="${a.d}" class="grid grid-cols-1 sm:grid-cols-2 gap-4" oninput="checkAssign()" onsubmit="event.preventDefault()">
@@ -375,12 +519,12 @@ function openAssign(plate, date, driverId) {
         </label>
         <p id="assign-all-off" class="hidden mt-2.5 rounded-md bg-amber-50 px-2.5 py-2 text-[12px] font-semibold text-amber-800">Ketiga Driver mobil ini tidak bisa bertugas pada jadwal tersebut.</p>
         <div id="assign-borrow" class="hidden mt-3 space-y-3">
-          ${field('Driver lain *', `<select name="borrow" id="assign-borrow-d" class="${FIELD}"></select>`)}
+          ${faceField('Driver lain *', '<select name="borrow" id="assign-borrow-d" class="hidden"></select>')}
           ${field('Alasan memakai Driver lain *', `<textarea name="reason" rows="2" placeholder="Misal: Driver utama sakit dan cadangan sedang bertugas" class="${FIELD} h-auto py-2"></textarea>`)}
         </div>
       </div>
       <div id="kernet-box" class="sm:col-span-2 hidden">
-        ${field('Kernet * <span class="font-normal text-[#9aa3bf]">(khusus Bus · SIM B2, bisa menggantikan pengemudi)</span>', `<select name="kernet" id="kernet-select" class="${FIELD}"></select>`)}
+        ${faceField('Kernet * <span class="font-normal text-[#9aa3bf]">(khusus Bus · SIM B2, bisa menggantikan pengemudi)</span>', '<select name="kernet" id="kernet-select" class="hidden"></select>')}
         <div id="kernet-reason-box" class="hidden mt-3">${field('Alasan memakai kernet dari tim lain *', `<textarea name="kernetReason" rows="2" class="${FIELD} h-auto py-2"></textarea>`)}</div>
       </div>
       <div class="sm:col-span-2"><p class="text-xs font-semibold text-[#374151] mb-1.5">Jenis perjalanan *</p><div class="grid grid-cols-2 gap-2">
@@ -395,9 +539,6 @@ function openAssign(plate, date, driverId) {
       ${field('Tujuan utama *', `<input name="dest" value="" placeholder="Misal: Kantor Bupati Kendal" class="${FIELD}">`, 'sm:col-span-2')}
       <div class="sm:col-span-2 -mt-2"><div id="stops" class="space-y-2"></div><button type="button" onclick="addStop()" class="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#2563eb] hover:underline">${icon('plus', 'size-3.5')}Tambah titik singgah</button></div>
       ${field('Keperluan *', `<input name="purpose" placeholder="Misal: Rapat koordinasi monitoring proyek" class="${FIELD}">`, 'sm:col-span-2')}
-      ${field('Jumlah penumpang <span class="font-normal text-[#9aa3bf]">(opsional)</span>', `<input name="pax" type="number" min="1" placeholder="Misal: 12" class="${FIELD}">`)}
-      ${field('Nomor surat tugas <span class="font-normal text-[#9aa3bf]">(opsional)</span>', `<input name="stNo" placeholder="Misal: 090/ST/BU/XI/2026" class="${FIELD}">`)}
-      <div class="sm:col-span-2"><div id="zone-st">${uploadZone('st')}</div></div>
     </form>
     <div id="assign-check"></div>`;
   const actions = btn('Batal', 'closeModal()') +
@@ -449,8 +590,7 @@ function readAssign() {
   const stops = $('stops') && $('stops').querySelectorAll ? [...$('stops').querySelectorAll('input[name=stop]')].map((i) => i.value.trim()).filter(Boolean) : [];
   return { ...f, d: borrowed ? f.borrow : f.team, borrowed, reason: borrowed ? (f.reason || '').trim() : '',
     kernet, kernetBorrowed: !!kernet && !teamOf(f.v).includes(kernet), kernetReason: (f.kernetReason || '').trim(),
-    tripType, endDate: tripType === 'inap' ? f.endDate : f.date, stay: (f.stay || '').trim(), stops, purpose: (f.purpose || '').trim(),
-    pax: f.pax ? Number(f.pax) : null, stNo: (f.stNo || '').trim() };
+    tripType, endDate: tripType === 'inap' ? f.endDate : f.date, stay: (f.stay || '').trim(), stops, purpose: (f.purpose || '').trim() };
 }
 // Daftar Driver tim: yang tidak bisa bertugas tetap tampil beserta alasannya.
 function renderTeam() {
@@ -467,9 +607,10 @@ function renderTeam() {
     box.dataset.plate = f.v;
     box.innerHTML = states.map(([id, problems]) => {
       const d = D(id), off = problems.length > 0, main = teamRole(f.v, id) === 'Utama';
-      return `<label class="flex items-start gap-3 rounded-lg border border-[#e4e8f0] px-3 py-2.5 ${off ? 'bg-[#f8f9fc] cursor-not-allowed' : 'cursor-pointer hover:bg-blue-50/40'}">
-        <input type="radio" name="team" value="${id}" ${id === chosen ? 'checked' : ''} ${off ? 'disabled' : ''} class="mt-1">
-        <span class="min-w-0 flex-1"><span class="block text-[13px] font-bold ${off ? 'text-[#9aa3bf]' : 'text-[#111827]'}">${esc(d.name)}</span><span class="block text-[11.5px] ${off ? 'font-semibold text-rose-700' : 'text-[#9aa3bf]'}">${off ? esc(problems.join(' ')) : dStatus(d)[1]}</span></span>
+      return `<label class="flex items-center gap-3 rounded-lg border border-[#e4e8f0] px-3 py-2.5 ${off ? 'bg-[#f8f9fc] cursor-not-allowed' : 'cursor-pointer hover:bg-blue-50/40'}">
+        <input type="radio" name="team" value="${id}" ${id === chosen ? 'checked' : ''} ${off ? 'disabled' : ''} class="shrink-0">
+        ${driverAvatar(d, true)}
+        <span class="min-w-0 flex-1"><span class="block text-[13px] font-bold ${off ? 'text-[#9aa3bf]' : 'text-[#111827]'}">${esc(d.name)}</span><span class="block text-[11.5px] ${off ? 'font-semibold text-rose-700' : 'text-[#9aa3bf]'}">${off ? esc(problems.join(' ')) : dStatus(d)[1]}</span>${restLine(d, 'mt-0.5')}</span>
         ${badge(main ? 'Utama' : 'Cadangan', main ? 'b' : 'n')}
       </label>`;
     }).join('');
@@ -488,12 +629,12 @@ function readinessBox(plate, driverId, kernetId) {
   const v = V(plate), d = D(driverId), s = dStatus(d);
   const box = (label, status, detail) => `<div class="rounded-lg border border-[#e4e8f0] p-3"><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf] mb-1.5">${label}</p>${badge(status)}<p class="mt-1.5 text-[11.5px] text-[#52607a]">${detail}</p></div>`;
   const alerts = relatedAlerts(plate, driverId).map((a) => ({ tone: a.level === 'Kritis' ? 'r' : 'y', text: a.title }));
-  return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${box('Kesiapan Mobil', v.status, esc(v.reason))}${box('Kesiapan Driver', s[0], s[1] + ' · ' + workText(d) + ' · SIM s.d. ' + fmtDate(d.exp))}${kernetId && D(kernetId) ? box('Kesiapan Kernet', dStatus(D(kernetId))[0], esc(D(kernetId).name) + ' · SIM ' + D(kernetId).sim + ' s.d. ' + fmtDate(D(kernetId).exp)) : ''}</div>${alerts.length ? '<div class="mt-1">' + issueLines(alerts) + '</div>' : ''}`;
+  return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${box('Kesiapan Mobil', v.status, esc(v.reason))}${box('Kesiapan Driver', s[0], '<b class="text-[#374151]">' + restNote(d).text + '</b> · ' + s[1] + ' · ' + workText(d) + ' · SIM s.d. ' + fmtDate(d.exp))}${kernetId && D(kernetId) ? box('Kesiapan Kernet', dStatus(D(kernetId))[0], esc(D(kernetId).name) + ' · SIM ' + D(kernetId).sim + ' s.d. ' + fmtDate(D(kernetId).exp)) : ''}</div>${alerts.length ? '<div class="mt-1">' + issueLines(alerts) + '</div>' : ''}`;
 }
 function checkAssign() {
   renderTeam();
   syncTripForm(readAssign());
-  const a = readAssign(), problems = assignProblems(a), warnings = [];
+  const a = readAssign(), problems = assignProblems(a);
   if ($('assign-days') && a.date && a.endDate) $('assign-days').textContent = a.endDate > a.date ? 'Dinas ' + (diffDays(a.endDate, a.date) + 1) + ' hari: ' + fmtDate(a.date) + ' ' + a.start + ' sampai ' + fmtDate(a.endDate) + ' ' + a.end + '.' : 'Untuk dinas luar kota yang berhari-hari, isi tanggal kembali yang berbeda.';
   if (!a.dest.trim()) problems.push('Isi tujuan utama.');
   if (!a.purpose) problems.push('Isi keperluan perjalanan.');
@@ -501,51 +642,88 @@ function checkAssign() {
   if (needsKernet(a.v) && !a.kernet) problems.push('Pilih kernet untuk Bus.');
   if (a.kernetBorrowed && !a.kernetReason) problems.push('Isi alasan memakai kernet dari tim lain.');
   if (a.tripType === 'inap' && endOf(a) <= a.date) problems.push('Perjalanan menginap: tanggal pulang harus setelah tanggal berangkat.');
-  const cap = V(a.v) && CAPACITY[V(a.v).type];
-  if (a.pax && cap && a.pax > cap) warnings.push('Jumlah penumpang (' + a.pax + ') melebihi kapasitas ' + V(a.v).type + ' (' + cap + ' orang).');
-  $('assign-check').innerHTML = '<div class="space-y-3">' + (a.d ? readinessBox(a.v, a.d, a.kernet) : '') + (warnings.length ? note(warnings.map(esc).join('<br>'), 'y') : '') + (problems.length
+  $('assign-check').innerHTML = '<div class="space-y-3">' + (a.d ? readinessBox(a.v, a.d, a.kernet) : '') + (problems.length
     ? note('<p class="font-bold mb-1">Belum bisa disimpan:</p><ul class="list-disc pl-4 space-y-0.5">' + problems.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>', 'r')
     : note('Tidak ada benturan. Driver tetap mengirim cek sebelum berangkat.', 'g')) + '</div>';
   $('assign-submit').disabled = problems.length > 0;
+  if (drawFaces()) icons();
   return problems;
 }
 function submitAssign() {
   if (checkAssign().length) return;
   const a = readAssign(), id = nextId(db.trips, 'TR-', 4);
-  const st = a.stNo || ui.up.st ? { no: a.stNo, file: ui.up.st || '' } : null;
-  db.trips.unshift(trp(id, a.v, a.d, a.date, a.start, a.end, a.dest.trim(), 'Terjadwal', { loan: a.reason, endDate: endOf(a), tripType: a.tripType, stay: a.tripType === 'inap' ? a.stay : '', stops: a.stops, purpose: a.purpose, pax: a.pax, kernet: a.kernet, kernetLoan: a.kernetBorrowed ? a.kernetReason : '', st }));
-  ui.selected = ui.calDate = a.date;
+  db.trips.unshift(trp(id, a.v, a.d, a.date, a.start, a.end, a.dest.trim(), 'Terjadwal', { loan: a.reason, endDate: endOf(a), tripType: a.tripType, stay: a.tripType === 'inap' ? a.stay : '', stops: a.stops, purpose: a.purpose, kernet: a.kernet, kernetLoan: a.kernetBorrowed ? a.kernetReason : '' }));
+  ui.selected = ui.calDate = ui.dashDate = ui.dashMonth = a.date;
   commit(id + ' dijadwalkan. Driver perlu mengirim cek sebelum berangkat.');
 }
 // ═══════════ DETAIL PERJALANAN & SAFETY GATE ═══════════
+// Susunan detail: ringkasan, peringatan, mobil dan Driver, rincian, syarat, lalu tombol.
+const tripCard = (label, image, name, sub, badges, lines) => `<div class="rounded-lg border border-[#e4e8f0] p-3.5">
+    <p class="text-[12px] font-semibold text-[#52607a] mb-2.5">${label}</p>
+    <div class="flex items-center gap-3">${image}<div class="min-w-0"><p class="text-[13.5px] font-bold text-[#111827] truncate">${name}</p><p class="text-[12px] text-[#52607a] truncate">${sub}</p></div></div>
+    <div class="mt-3 flex flex-wrap gap-1.5">${badges}</div>
+    <div class="mt-2 space-y-1 text-[12px] leading-snug text-[#52607a]">${lines.filter(Boolean).join('')}</div>
+  </div>`;
+const driverCard = (label, d, extra) => tripCard(label, driverAvatar(d, true), esc(d.name), 'SIM ' + d.sim, badge(dStatus(d)[0]) + restBadge(d), [restLine(d), dStatus(d)[1] === 'Tidak ada catatan' ? '' : `<p>${esc(dStatus(d)[1])}</p>`, `<p>Hari ini ${workText(d)}</p>`, extra ? `<p>${esc(extra)}</p>` : '']);
+// Syarat yang belum terpenuhi ditulis langsung; daftar lengkapnya bisa dibuka.
+function tripGate(t) {
+  const list = gateChecks(t), open = list.filter((c) => !c[1]);
+  return `<div><p class="text-[13px] font-bold text-[#111827] mb-2">Syarat keberangkatan</p>
+    <details class="group rounded-lg border border-[#e4e8f0]"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-2.5 text-[12.5px]"><span class="font-semibold ${open.length ? 'text-amber-800' : 'text-emerald-700'}">${list.length - open.length} dari ${list.length} terpenuhi</span><span class="inline-flex items-center gap-1 text-[12px] font-semibold text-[#2563eb]">Lihat semua ${icon('chevron-down', 'size-3.5 group-open:rotate-180')}</span></summary><div class="px-3 pb-3">${gateList(t)}</div></details>
+    ${open.length ? `<ul class="mt-2 space-y-1">${open.map(([label]) => `<li class="flex items-center gap-1.5 text-[12.5px] text-[#374151]">${icon('x-circle', 'size-3.5 shrink-0 text-rose-600')}Belum: ${esc(label)}</li>`).join('')}</ul>` : ''}</div>`;
+}
 function openTrip(id) {
-  const t = T(id), v = V(t.v), d = D(t.d);
-  const checks = t.stage === 'Terjadwal' ? gateList(t) + `<p class="text-[11.5px] text-[#9aa3bf]">Cek sebelum berangkat (kondisi Driver dan kondisi mobil) dikirim dari aplikasi Driver. Tombol simulasi hanya untuk preview. Manager tidak dapat meloloskan syarat yang belum terpenuhi.</p>` : '';
-  const alerts = OPEN.includes(t.stage) ? relatedAlerts(t.v, t.d) : [];
-  const why = (text) => `<p class="mt-1 text-[11.5px] font-medium text-[#52607a]">${esc(text)}</p>`;
-  const body = `<div class="flex flex-wrap gap-2">${tripBadge(t)}</div>
-    <div class="grid grid-cols-2 gap-4">${info('Mobil Dinas', two(v.plate, v.model, true) + badge(v.status) + why(v.reason))}${info('Driver', two(d.name, 'SIM ' + d.sim) + badge(dStatus(d)[0]) + why(dStatus(d)[1] + ' · ' + workText(d)) + restBadge(d))}${info('Jadwal', endOf(t) === t.date ? fmtDate(t.date) + ' · ' + t.start + '–' + t.end : fmtDate(t.date) + ' ' + t.start + ' – ' + fmtDate(endOf(t)) + ' ' + t.end + ' (' + tripDays(t) + ' hari)')}${info('Tujuan utama', esc(t.dest) + (t.stops && t.stops.length ? `<p class="mt-0.5 text-[11.5px] font-normal text-[#52607a]">Singgah: ${t.stops.map(esc).join(' → ')}</p>` : ''))}${t.purpose ? info('Keperluan', esc(t.purpose)) : ''}${info('Jenis perjalanan', (TRIP_TYPES[t.tripType] || (endOf(t) > t.date ? 'Menginap' : 'Antar-jemput')) + (t.stay ? ` <span class="font-normal text-[#52607a]">· ${esc(t.stay)}</span>` : ''))}${t.kernet && D(t.kernet) ? info('Kernet', two(D(t.kernet).name, 'SIM ' + D(t.kernet).sim) + badge(dStatus(D(t.kernet))[0]) + (t.kernetLoan ? why('Dari tim lain: ' + t.kernetLoan) : '')) : needsKernet(t.v) ? info('Kernet', badge('Belum ditugaskan', 'r')) : ''}${t.pax ? info('Penumpang', t.pax + ' orang' + (t.pax > (CAPACITY[v.type] || 99) ? ` <span class="text-rose-700">· melebihi kapasitas ${CAPACITY[v.type]}</span>` : '')) : ''}${info('Surat tugas', hasSt(t) ? esc(t.st.no || 'Tanpa nomor') + (t.st.file ? ` <span class="font-normal text-[#9aa3bf]">· ${esc(t.st.file)}</span>` : '') : '<span class="font-normal text-[#9aa3bf]">Tidak dilampirkan</span>')}${['Berjalan', 'Menunggu Pengembalian', 'Selesai'].includes(t.stage) ? info('Diberangkatkan', 'pukul ' + (t.departedAt || t.start) + ' · oleh Manager') : ''}${info('Cek Sebelum Berangkat', badge(t.pre ? 'Diterima' : 'Belum', t.pre ? 'g' : 'y') + (t.pre ? ` <button type="button" onclick="openCheck('${id}')" class="ml-1 text-[12px] font-semibold text-[#2563eb] hover:underline">Lihat hasil cek</button>` + (checkFlags(t).length ? `<p class="mt-1 text-[11.5px] font-semibold text-rose-700">${checkFlags(t).length} tanda kecurigaan</p>` : '') : ''))}${info('Checklist Pasca-Trip', badge(t.stage === 'Selesai' ? 'Diterima' : 'Belum', t.stage === 'Selesai' ? 'g' : 'n'))}${t.stage === 'Selesai' ? info('Jarak', num(t.km) + ' km') + info('Odometer akhir', num(t.odoEnd) + ' km' + (t.ret ? ' ' + icon('camera', 'size-3.5 inline -mt-0.5 text-[#9aa3bf]') : '')) + (t.ret ? info('Bahan bakar', t.ret.fuel) + info('Pengembalian dikirim', t.ret.at) : '') : ''}</div>
-    ${t.ret && t.ret.damage.length ? `<div><p class="text-[10.5px] font-bold uppercase tracking-wide text-rose-700 mb-1.5">Kerusakan baru dari Driver</p><div class="rounded-lg border border-rose-200 divide-y divide-rose-100">${t.ret.damage.map((x) => `<div class="px-3.5 py-2.5 text-[12.5px]"><p class="font-bold text-[#111827]">${esc(x.name)}: ${esc(x.note)}</p><p class="text-[11.5px] text-[#52607a]">Terjadi: ${esc(x.when)} · foto terlampir</p>${x.lastOk ? `<p class="text-[11.5px] font-semibold text-amber-700">Terakhir ditandai baik: ${esc(x.lastOk)}</p>` : ''}</div>`).join('')}</div></div>` : ''}
-    ${tripReminders(id).length ? `<div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf] mb-1.5">Pengingat ke Driver</p><div class="rounded-lg border border-[#e4e8f0] divide-y divide-[#f1f3f9]">${tripReminders(id).map((r) => `<div class="flex items-start justify-between gap-3 px-3.5 py-2.5 text-[12.5px]"><span class="text-[#374151]">${esc(r.msg)}<span class="block text-[11px] text-[#9aa3bf]">Dikirim ${r.at}${r.confirmedAt ? ' · dikonfirmasi ' + r.confirmedAt : ''}</span></span>${badge(r.state, r.state === 'Dikonfirmasi' ? 'g' : 'b')}</div>`).join('')}</div></div>` : ''}
-    ${t.stage === 'Berjalan' ? note('Saat sampai, Driver menekan <b>Selesai Perjalanan</b> di aplikasi Driver. Tombol simulasi hanya untuk preview.') : ''}
-    ${t.stage === 'Menunggu Pengembalian' ? note('Driver sudah sampai. Pengembalian (odometer dan kondisi) diisi Driver lewat aplikasi Driver. Tombol simulasi hanya untuk preview.', 'y') : ''}
-    ${t.loan ? note('<b>Memakai Driver lain.</b> Alasan: ' + esc(t.loan), 'y') : ''}
-    ${t.note ? note('Catatan pasca-trip: ' + esc(t.note), 'y') : ''}
-    ${t.stage === 'Terjadwal' && !t.pre ? rejectedNote(t) : ''}
-    ${alerts.length ? `<div><p class="text-[10.5px] font-bold uppercase tracking-wide text-rose-700 mb-1.5">Peringatan Terkait</p><div class="rounded-lg border border-rose-200 overflow-hidden">${alertList(alerts, true)}</div></div>` : ''}${checks}`;
+  const t = T(id), v = V(t.v), d = D(t.d), k = t.kernet && D(t.kernet), st = tripLabel(t), held = st.label.startsWith('Tertahan: ');
+  // Hanya peringatan perilaku Driver. Servis, dokumen, dan kerusakan sudah tertulis di kartu mobil.
+  const alerts = ONGOING.includes(t.stage) ? relatedAlerts(t.v, t.d).filter((a) => a.kind === 'driving') : [], fatal = fatalOrder(t.v), done = t.stage === 'Selesai';
+  const when = endOf(t) === t.date ? fmtDate(t.date) + ' · ' + t.start + '–' + t.end : fmtDate(t.date) + ' ' + t.start + ' – ' + fmtDate(endOf(t)) + ' ' + t.end + ' (' + tripDays(t) + ' hari)';
+  const summary = `<div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+      <div class="min-w-0"><p class="text-[16px] font-bold text-[#111827]">${esc(t.dest)}</p><p class="mt-0.5 text-[12.5px] text-[#52607a]">${when}</p></div>
+      ${badge(held ? 'Tertahan' : st.label, st.tone)}
+    </div>`;
+  const warn = [...(held ? [{ red: true, title: st.label.slice(10).replace(/\.$/, '') }] : []),
+    ...alerts.map((a) => ({ red: ['Kritis', 'Tinggi'].includes(a.level), title: a.title, detail: a.detail })),
+    ...(t.stage === 'Berjalan' && needsRest(d) && !alerts.some((a) => /istirahat/i.test(a.title)) ? [{ title: 'Belum istirahat ' + REST_REMINDER + ' jam' }] : [])];
+  const remind = t.stage === 'Berjalan' ? btn('Ingatkan Driver', `openRemind('${id}','${(alerts[0] || {}).id || ''}')`, 'primary', { icon: 'bell-ring' }) : '';
+  const warnings = warn.length ? `<div class="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-[12.5px] font-bold text-rose-800">${held ? 'Alasan tertahan' : warn.length + ' peringatan untuk Driver'}</p>${remind}</div><ul class="mt-2 space-y-2">${warn.map((w) => `<li class="flex items-start gap-2 text-[12.5px]">${icon('triangle-alert', 'size-3.5 shrink-0 mt-0.5 ' + (w.red ? 'text-rose-600' : 'text-amber-600'))}<span><b class="text-[#111827]">${esc(w.title)}</b>${w.detail ? `<span class="block text-[12px] text-[#52607a]">${esc(w.detail)}</span>` : ''}</span></li>`).join('')}</ul></div>` : '';
+  const people = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      ${tripCard('Mobil dinas', vehicleImage(v, 'xs'), `<span class="font-mono">${v.plate}</span>`, esc(v.model) + ' · ' + v.type, badge(v.status), [v.reason === 'Semua dimensi normal.' ? '' : `<p>${esc(v.reason)}</p>`, `<p>${esc(v.unit)}</p>`])}
+      ${driverCard('Driver', d, t.loan ? 'Driver lain. Alasan: ' + t.loan : '')}
+      ${k ? driverCard('Kernet', k, t.kernetLoan ? 'Dari tim lain: ' + t.kernetLoan : '') : needsKernet(t.v) ? `<div class="rounded-lg border border-rose-200 p-3.5 text-[12.5px]"><p class="text-[12px] font-semibold text-[#52607a] mb-2">Kernet</p>${badge('Belum ditugaskan', 'r')}</div>` : ''}
+    </div>`;
+  const flags = t.pre ? checkFlags(t).length : 0;
+  const rows = [
+    t.purpose && ['Keperluan', esc(t.purpose)],
+    t.stops && t.stops.length && ['Titik singgah', t.stops.map(esc).join(' → ')],
+    ['Jenis perjalanan', (TRIP_TYPES[t.tripType] || (endOf(t) > t.date ? 'Menginap' : 'Antar-jemput')) + (t.stay ? ' · ' + esc(t.stay) : '')],
+    (ONGOING.includes(t.stage) || done) && ['Diberangkatkan', 'Pukul ' + (t.departedAt || t.start) + ' oleh Manager'],
+    ['Cek sebelum berangkat', t.pre ? `<span class="text-emerald-700">Diterima</span>${flags ? ` · <span class="text-rose-700">${flags} tanda kecurigaan</span>` : ''} · <button type="button" onclick="openCheck('${id}')" class="font-semibold text-[#2563eb] hover:underline">Lihat hasil</button>` : 'Belum dikirim'],
+    t.stage !== 'Terjadwal' && t.stage !== 'Dibatalkan' && ['Laporan pengembalian', done ? `<span class="text-emerald-700">Diterima</span>${t.ret ? ' pukul ' + t.ret.at : ''}` : 'Belum dikirim'],
+    done && ['Jarak tempuh', num(t.km) + ' km'], done && ['Odometer akhir', num(t.odoEnd) + ' km'], done && t.ret && ['Bahan bakar', t.ret.fuel],
+    t.moved && ['Jadwal semula', esc(t.moved.from) + '. Jadwal diundur karena: ' + esc(t.moved.why)],
+    t.cancelled && ['Dibatalkan', 'Pukul ' + t.cancelled.at + '. Alasan: ' + esc(t.cancelled.why)],
+    t.notice && ['Pesan ke Driver', 'Pukul ' + t.notice.at + ': ' + esc(t.notice.text)],
+    t.note && ['Catatan pasca-trip', esc(t.note)],
+  ].filter(Boolean);
+  const details = `<div><p class="text-[13px] font-bold text-[#111827] mb-2">Rincian</p><dl class="rounded-lg border border-[#e4e8f0] divide-y divide-[#f1f3f9]">${rows.map(([a, b]) => `<div class="flex flex-col sm:flex-row gap-x-4 gap-y-0.5 px-3.5 py-2.5 text-[12.5px]"><dt class="w-44 shrink-0 text-[#52607a]">${a}</dt><dd class="min-w-0 font-semibold text-[#111827]">${b}</dd></div>`).join('')}</dl></div>`;
+  const damage = t.ret && t.ret.damage.length ? `<div><p class="text-[13px] font-bold text-rose-700 mb-2">Kerusakan yang dilaporkan</p><div class="rounded-lg border border-rose-200 divide-y divide-rose-100">${t.ret.damage.map((x) => `<div class="px-3.5 py-2.5 text-[12.5px]"><p class="font-bold text-[#111827]">${esc(x.name)}: ${esc(x.note)}</p><p class="text-[12px] text-[#52607a]">Terjadi: ${esc(x.when)} · foto terlampir</p>${x.lastOk ? `<p class="text-[12px] font-semibold text-amber-700">Terakhir ditandai baik: ${esc(x.lastOk)}</p>` : ''}</div>`).join('')}</div></div>` : '';
+  const sent = tripReminders(id), reminders = sent.length ? `<div><p class="text-[13px] font-bold text-[#111827] mb-2">Pengingat ke Driver</p><div class="rounded-lg border border-[#e4e8f0] divide-y divide-[#f1f3f9]">${sent.map((r) => `<div class="flex items-start justify-between gap-3 px-3.5 py-2.5 text-[12.5px]"><span class="text-[#374151]">${esc(r.msg)}<span class="block text-[12px] text-[#52607a]">Dikirim ${r.at}${r.confirmedAt ? ' · dikonfirmasi ' + r.confirmedAt : ''}</span></span>${badge(r.state, r.state === 'Dikonfirmasi' ? 'g' : 'b')}</div>`).join('')}</div></div>` : '';
+  // Tombol simulasi dipisah dari tombol Manager, karena hanya untuk simulasi.
+  const pending = sent.find((r) => r.state === 'Terkirim'), sim = (label, fn) => btn(label, fn, 'plain', { icon: 'smartphone' });
+  const sims = [
+    t.stage === 'Terjadwal' && !fatal && (!t.pre || dStatus(d)[0] === 'BELUM CEK KESIAPAN') && sim('Simulasi Driver: kirim cek', `simulatePre('${id}')`) + sim('Simulasi: cek asal-asalan', `simulatePre('${id}',{fast:1,far:1})`),
+    pending && sim('Simulasi Driver: Saya mengerti', `confirmRemind('${pending.id}')`),
+    t.stage === 'Berjalan' && sim('Simulasi Driver: Selesai Perjalanan', `simulateArrive('${id}')`),
+    t.stage === 'Menunggu Pengembalian' && sim('Simulasi Driver: pengembalian tanpa temuan', `simulateReturn('${id}')`) + sim('Simulasi Driver: temuan kritis', `simulateReturn('${id}',true)`),
+  ].filter(Boolean).join('');
+  const preview = sims ? `<div class="rounded-lg border border-dashed border-[#d0d6e8] px-3.5 py-3"><p class="text-[12px] text-[#52607a] mb-2">Simulasi: meniru aplikasi Driver</p><div class="flex flex-wrap gap-2">${sims}</div></div>` : '';
+  const body = [summary, warnings, people, t.stage === 'Terjadwal' ? (!t.pre ? rejectedNote(t) + voidedNote(t) : '') + tripGate(t) : '', damage, details, reminders, preview].filter(Boolean).join('');
   let actions = btn('Tutup', 'closeModal()');
   if (t.stage === 'Terjadwal') {
-    actions += btn('Batalkan', `cancelTrip('${id}')`, 'danger') + btn('Ubah Unit/Driver', `openReplace('${id}')`);
-    if (!hasSt(t)) actions += btn('Lampirkan Surat Tugas', `openStUpload('${id}')`, 'plain', { icon: 'paperclip' });
-    if (!t.pre || dStatus(d)[0] === 'BELUM CEK KESIAPAN') actions += btn('Simulasi Driver: kirim cek', `simulatePre('${id}')`, 'plain', { icon: 'clipboard-check' }) + btn('Simulasi: cek asal-asalan', `simulatePre('${id}',{fast:1,far:1})`, 'plain', { icon: 'smartphone' });
-    actions += btn('Detail Keberangkatan', `askDispatch('${id}')`, 'primary', { icon: 'chevron-right' });
+    actions += btn('Batalkan', fatal ? `openCancel('${id}')` : `cancelTrip('${id}')`, 'danger') + (fatal ? btn('Undur Jadwal', `openPostpone('${id}')`) : '') + btn('Ubah Unit/Driver', `openReplace('${id}')`);
+    actions += fatal ? btn('Tangani', `openImpact('${fatal.id}')`, 'primary', { icon: 'arrow-right' }) : btn('Detail Keberangkatan', `askDispatch('${id}')`, 'primary', { icon: 'chevron-right' });
   }
-  const pending = tripReminders(id).find((r) => r.state === 'Terkirim');
-  if (pending) actions += btn('Simulasi Driver: Saya mengerti', `confirmRemind('${pending.id}')`, 'plain', { icon: 'smartphone' });
-  if (t.stage === 'Berjalan') actions += btn('Ingatkan Driver', `openRemind('${id}','${(alerts.find((a) => a.kind === 'driving') || {}).id || ''}')`, 'primary', { icon: 'bell-ring' });
-  if (t.stage === 'Berjalan') actions += btn('Simulasi Driver: Selesai Perjalanan', `simulateArrive('${id}')`, 'plain', { icon: 'smartphone' });
-  if (t.stage === 'Menunggu Pengembalian') actions += btn('Simulasi Driver: pengembalian tanpa temuan', `simulateReturn('${id}')`, 'plain', { icon: 'smartphone' }) + btn('Simulasi Driver: temuan kritis', `simulateReturn('${id}',true)`, 'danger', { icon: 'smartphone' });
-  modal('Detail Penugasan ' + id, v.unit, body, actions, true);
+  modal('Detail Penugasan', id, body, actions, true);
 }
 // ═══════════ CEK SEBELUM BERANGKAT (diisi Driver, diterima Manager) ═══════════
 // Aturan yang perlu disepakati tim. Ubah di sini saja.
@@ -583,6 +761,9 @@ function makeCheck(t) {
   };
 }
 const checkOf = (t) => (t.pre ? t.check || (t.check = makeCheck(t)) : null);
+// Cek tanpa satu pun item tidak dihitung sebagai cek.
+const checkDone = (t) => !!t.pre && checkOf(t).items.length > 0;
+const checklistLink = (v) => `<a href="#template/${TYPE_KEY[v.type] || ''}" class="inline-flex items-center gap-1 font-bold underline hover:no-underline">Buat checklist ${esc(v.type)} ${icon('arrow-right', 'size-3.5')}</a>`;
 // Lokasi pool (data demo) dan titik GPS saat Driver mengirim cek.
 const POOL_POS = {
   'Pool Kantor Pusat': [-6.9837, 110.4093], 'Pool Bus Antar-Jemput': [-6.9932, 110.4385], 'Pool Transportasi VIP': [-6.9905, 110.4218],
@@ -639,15 +820,18 @@ function accOf(d) {
 function accLine(d) {
   const a = accOf(d), warn = a.fast + a.rejected + a.missed > 0;
   const part = (n, text) => (n ? `<b class="text-amber-700">${text}</b>` : text);
+  if (!a.checks) return `<p class="mt-1 flex items-start gap-1.5 text-[11px] text-[#52607a]">${icon('clipboard-check', 'size-3 shrink-0 mt-px')}<span>Belum pernah mengirim cek.</span></p>`;
   return `<p class="mt-1 flex items-start gap-1.5 text-[11px] ${warn ? 'text-amber-800' : 'text-[#9aa3bf]'}">${icon('clipboard-check', 'size-3 shrink-0 mt-px')}<span>Ketelitian cek bulan ini: ${a.checks} cek · rata-rata ${fmtDur(a.avg)} · ${part(a.fast, 'terlalu cepat ' + a.fast + '×')} · ${part(a.rejected, 'cek ditolak ' + a.rejected + '×')} · ${part(a.missed, 'kerusakan terlewat ' + a.missed + '×')}</span></p>`;
 }
 
 function simulatePre(id, opt) {
   const t = T(id), v = V(t.v);
-  Object.assign(t, { pre: true, preAt: nowTime(), check: null, checkOpt: opt || null });
+  if (!hasChecklist(v.type)) return toast('Checklist ' + v.type + ' belum dibuat, jadi Driver belum bisa mengirim cek.');
+  if (fatalOrder(v.plate)) return toast(v.plate + ' sedang diblokir karena rusak, jadi Driver belum bisa mengirim cek.');
+  Object.assign(t, { pre: true, preAt: nowTime(), check: null, checkOpt: opt || null, voided: null });
   if (!D(t.d).decl) D(t.d).decl = 'fit';
-  if (v.base && v.base.status === 'BELUM DINILAI') setBase(v, 'SIAP JALAN', 'Cek sebelum berangkat lolos.');
   const a = accOf(D(t.d));
+  if (!a.checks) a.avg = checkOf(t).dur;
   a.checks++;
   if (opt && opt.fast) a.fast++;
   save(); render(); openTrip(id); toast('Cek sebelum berangkat diterima.');
@@ -655,10 +839,28 @@ function simulatePre(id, opt) {
 // Safety Gate dihitung otomatis, Manager cukup menekan Berangkatkan.
 function syncGates() {
   db.trips.filter((t) => t.stage === 'Terjadwal').forEach((t) => {
-    if (V(t.v).status === 'TIDAK SIAP JALAN') t.gate = 'Tidak Lolos';
+    if (isBlocked(V(t.v))) t.gate = 'Tidak Lolos';
     else if (!t.pre || t.date > TODAY) t.gate = 'Belum Diperiksa';
     else t.gate = gateChecks(t).every((c) => c[1]) ? 'Lolos' : 'Tidak Lolos';
   });
+}
+
+// ─── Status perangkat IoT ───
+function iotBox(t, actionable) {
+  const v = V(t.v), on = iotOn(v);
+  return `<div class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-3.5 py-3 ${on ? 'border-[#e4e8f0]' : 'border-rose-200 bg-rose-50'}">
+      <span class="flex size-8 shrink-0 items-center justify-center rounded-full ${on ? 'bg-emerald-50 text-emerald-700' : 'bg-white text-rose-700'}">${icon(on ? 'radio' : 'wifi-off', 'size-4')}</span>
+      <div class="flex-1 min-w-0"><p class="text-[12.5px] font-bold text-[#111827]">Perangkat IoT</p><p class="text-[12px] ${on ? 'text-[#52607a]' : 'text-rose-800'}">${on ? 'Mobil bisa dilacak selama perjalanan.' : 'Terakhir mengirim data ' + esc(v.iot.last) + '. Mobil tidak bisa dilacak. Nyalakan perangkatnya atau ganti mobil.'}</p></div>
+      ${badge(on ? 'Nyala' : 'Mati', on ? 'g' : 'r')}
+      ${!on && actionable && t.stage === 'Terjadwal' ? btn('Simulasi Driver: nyalakan IoT', `simulateIot('${t.id}')`, 'plain', { icon: 'smartphone' }) : ''}
+    </div>`;
+}
+// Meniru perangkat yang kembali mengirim data.
+function simulateIot(id) {
+  const v = V(T(id).v);
+  v.iot = { on: true, last: short(TODAY) + ' ' + nowTime() };
+  activeAlerts().filter((a) => a.v === v.plate && /^Telemetri/.test(a.title)).forEach((a) => resolveAlert(a, 'Perangkat IoT nyala lagi'));
+  save(); render(); askDispatch(id); toast('Perangkat IoT ' + v.plate + ' sudah nyala.');
 }
 
 // ─── Tampilan hasil cek (popup Berangkatkan dan Lihat hasil cek) ───
@@ -680,7 +882,7 @@ function checklistView(t, open, fn) {
   const crit = c.items.filter((i) => i.critical), critBad = crit.filter((i) => !i.ok).length;
   const summary = `<div class="grid grid-cols-1 ${open ? '' : 'sm:grid-cols-2'} gap-3">
       ${tile('Kondisi Driver', true, esc(c.fit), [['Tidur semalam', c.sleep + ' jam'], ['Mengemudi hari ini', fmtH(d.driveToday)], ['SIM ' + d.sim, 's.d. ' + fmtDate(d.exp)]])}
-      ${tile('Kondisi Mobil', !bad.length, c.items.length ? good + '<span class="text-[13px] font-bold text-[#9aa3bf]"> / ' + c.items.length + ' item baik</span>' : '–', [['Odometer awal', num(c.odo) + ' km ' + icon('camera', 'size-3 inline -mt-0.5 text-[#9aa3bf]')], ['Pengembalian terakhir', num(c.lastOdo) + ' km'], ['Item kritis', crit.length + ' item, ' + (critBad ? '<span class="text-rose-700">' + critBad + ' gagal</span>' : 'semua lolos')]], c.items.length ? Math.round((good / c.items.length) * 100) : null, toggle, open)}
+      ${tile('Kondisi Mobil', c.items.length > 0 && !bad.length, c.items.length ? good + '<span class="text-[13px] font-bold text-[#9aa3bf]"> / ' + c.items.length + ' item baik</span>' : '–', [['Odometer awal', num(c.odo) + ' km ' + icon('camera', 'size-3 inline -mt-0.5 text-[#9aa3bf]')], ['Pengembalian terakhir', num(c.lastOdo) + ' km'], ['Item wajib lolos', !c.items.length ? '<span class="text-rose-700">belum ada yang dicek</span>' : crit.length + ' item, ' + (critBad ? '<span class="text-rose-700">' + critBad + ' gagal</span>' : 'semua lolos')]], c.items.length ? Math.round((good / c.items.length) * 100) : null, toggle, open)}
     </div>`;
   const sender = `<div class="flex items-center gap-3 rounded-lg bg-[#f5f7fb] px-3.5 py-2.5">
       <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-[#2563eb] border border-[#e4e8f0]">${icon('smartphone', 'size-4')}</span>
@@ -694,15 +896,15 @@ function checklistView(t, open, fn) {
   const insBox = rejectedNote(t);
   const issues = bad.length ? `<div class="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3">
       <p class="flex items-center gap-1.5 text-[12px] font-bold text-amber-800">${icon('message-square-warning', 'size-3.5')}Catatan kondisi mobil</p>
-      <ul class="mt-1.5 space-y-1 text-[12px] text-amber-900">${bad.map((i) => `<li><b>${esc(i.name)}</b>: ${esc(i.note)} <span class="text-amber-700">· dari Driver${i.critical ? ', item kritis' : ', minor'}</span></li>`).join('')}</ul>
+      <ul class="mt-1.5 space-y-1 text-[12px] text-amber-900">${bad.map((i) => `<li><b>${esc(i.name)}</b>: ${esc(i.note)} <span class="text-amber-700">· dari Driver${i.critical ? ', wajib lolos' : ', boleh jalan dengan catatan'}</span></li>`).join('')}</ul>
     </div>` : '';
   const photos = [photoTile('odo', 'Odometer · ' + num(c.odo) + ' km', 'Wajib', 'bg-white/90 text-[#1a1f36]'),
     ...c.items.filter((i) => i.photo).map((i) => photoTile(i.ok ? 'work' : 'damage', i.name, !i.ok ? 'Bermasalah' : i.random ? 'Acak' : 'Wajib', !i.ok ? 'bg-amber-400 text-amber-950' : i.random ? 'bg-violet-500 text-white' : 'bg-white/90 text-[#1a1f36]'))];
   const photoBox = `<div>${label('Foto bukti · ' + photos.length + ' foto dari kamera langsung')}<div class="grid grid-cols-3 sm:grid-cols-4 gap-2">${photos.join('')}</div></div>`;
   const declared = `<p class="flex items-center gap-1.5 text-[11.5px] text-[#52607a]">${icon('square-check', 'size-3.5 shrink-0 text-emerald-600')}Driver menyatakan pemeriksaan ini sesuai kondisi sebenarnya.</p>`;
-  const failed = fn === 'askDispatch' ? gateChecks(t).filter((x) => !x[1]).map((x) => x[0]) : [];
+  const failed = fn === 'askDispatch' ? gateChecks(t).filter((x) => !x[1]).map((x) => (/^Checklist untuk/.test(x[0]) ? 'Checklist ' + v.type + ' belum dibuat' : /IoT/.test(x[0]) ? 'Perangkat IoT mati' : x[0])) : [];
   const safe = fn !== 'askDispatch' ? '' : failed.length
-    ? note('<p class="font-bold mb-1">Belum bisa diberangkatkan:</p><ul class="list-disc pl-4 space-y-0.5">' + failed.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>', 'r')
+    ? note('<p class="font-bold mb-1">Belum bisa diberangkatkan:</p><ul class="list-disc pl-4 space-y-0.5">' + failed.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (hasChecklist(v.type) ? '' : '<p class="mt-2">' + checklistLink(v) + '</p>'), 'r')
     : `<p class="flex items-center gap-1.5 text-[12px] font-semibold text-emerald-700">${icon('shield-check', 'size-4 shrink-0')}Semua syarat keselamatan terpenuhi. Mobil siap diberangkatkan.</p>`;
   const place = checkPlace(t);
   const locBox = `<div>${label('Lokasi kirim cek')}<div class="rounded-xl border border-[#e4e8f0] overflow-hidden">
@@ -714,7 +916,7 @@ function checklistView(t, open, fn) {
       </div>
       <p class="px-3.5 pb-2.5 text-[11px] text-[#9aa3bf]">GPS ponsel Driver saat menekan kirim · radius pool ${CHECK_RULES.poolRadius} m (garis putus-putus)</p>
     </div></div>`;
-  const left = sender + flagBox + insBox + summary + locBox + issues + photoBox + declared + safe;
+  const left = sender + flagBox + insBox + summary + iotBox(t, fn === 'askDispatch') + locBox + issues + photoBox + declared + safe;
   if (!open) return `<div class="space-y-4">${left}</div>`;
   const chip = (it) => `<span class="inline-flex items-center gap-1 h-6.5 px-2 rounded-md border text-[11.5px] font-medium ${!it.ok ? (it.critical ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-amber-800') : 'bg-white border-[#e4e8f0] text-[#374151]'}">${icon(!it.ok ? 'alert-triangle' : 'check', 'size-3 ' + (!it.ok ? (it.critical ? 'text-rose-500' : 'text-amber-500') : 'text-emerald-600'))}${esc(it.name)}${it.photo ? icon('camera', 'size-3 text-[#9aa3bf]') : ''}</span>`;
   const groups = [...new Set(c.items.map((i) => i.group))].map((g) => ({ name: g, icon: c.items.find((i) => i.group === g).icon, items: c.items.filter((i) => i.group === g) }));
@@ -739,21 +941,9 @@ const rejectedNote = (t) => (t.rejected ? note(`${icon('rotate-ccw', 'size-3.5 i
 // Belum ada cek (menunggu Driver) atau tertahan sebelum cek dikirim.
 function waitingView(t) {
   const st = departureState(t), blocked = st.tone === 'r';
-  return `${rejectedNote(t)}
-    ${blocked ? note('<b>Tertahan:</b> ' + esc(st.label.replace(/^Tertahan: /, '').replace(/\.$/, '')) + '. Ganti unit atau Driver agar bisa berangkat.', 'r') : note(`${icon('clock', 'size-3.5 inline -mt-0.5 mr-1')}${t.rejected ? 'Menunggu Driver mengirim cek ulang.' : 'Driver belum mengirim cek sebelum berangkat.'} Hasil cek akan tampil di sini setelah dikirim.`, 'b')}
+  return `${rejectedNote(t)}${voidedNote(t)}
+    ${blocked ? note('<b>Tertahan:</b> ' + esc(st.label.replace(/^Tertahan: /, '').replace(/\.$/, '')) + '. ' + (hasChecklist(V(t.v).type) ? 'Ganti unit atau Driver agar bisa berangkat.' : checklistLink(V(t.v))) + (fatalOrder(t.v) ? '<span class="block mt-2.5">' + impactLink(t.v) + '</span>' : ''), 'r') : note(`${icon('clock', 'size-3.5 inline -mt-0.5 mr-1')}${t.rejected ? 'Menunggu Driver mengirim cek ulang.' : 'Driver belum mengirim cek sebelum berangkat.'} Hasil cek akan tampil di sini setelah dikirim.`, 'b')}
     <div><p class="text-[10.5px] font-bold uppercase tracking-[.6px] text-[#9aa3bf] mb-2">Syarat keberangkatan</p>${gateList(t)}</div>`;
-}
-function openStUpload(id) {
-  const t = T(id);
-  ui.up = { st: '' };
-  modal('Lampirkan Surat Tugas', id + ' · ' + tripTitle(t), `${field('Nomor surat tugas', `<input id="st-no" value="${esc((t.st && t.st.no) || '')}" placeholder="Misal: 090/ST/BU/XI/2026" class="${FIELD}">`)}<div id="zone-st">${uploadZone('st')}</div><div id="st-error"></div>`,
-    btn('Batal', 'closeModal()') + btn('Simpan Surat Tugas', `saveStUpload('${id}')`, 'primary', { icon: 'upload' }));
-}
-function saveStUpload(id) {
-  const no = $('st-no').value.trim();
-  if (!no && !ui.up.st) return ($('st-error').innerHTML = note('Isi nomor atau unggah file surat tugas.', 'r'));
-  T(id).st = { no, file: ui.up.st || '' };
-  commit('Surat tugas ' + id + ' tersimpan.');
 }
 function askDispatch(id, open) {
   const t = T(id), v = V(t.v), d = D(t.d), ready = gateChecks(t).every((c) => c[1]);
@@ -817,9 +1007,14 @@ function simulateReturn(id, critical) {
   v.odo = odo;
   if (critical) {
     const wo = addOrder(v.plate, text, 'Laporan pasca-trip ' + short(TODAY) + ' · ' + D(t.d).name, 'Kritis');
-    if (lastOk) db.orders.find((o) => o.id === wo).lastOk = lastOk;
+    const order = db.orders.find((o) => o.id === wo);
+    if (lastOk) order.lastOk = lastOk;
+    order.proof = { by: D(t.d).name, trip: t.id, at: t.ret.at };
+    reportFatal(order, 'Rem utama', 'Dilaporkan ' + D(t.d).name + ' dari ' + t.id + ' pukul ' + nowTime());
+    commit('Kerusakan kritis dilaporkan. ' + v.plate + ' diblokir otomatis.');
+    return openImpact(wo);
   }
-  commit('Pengembalian dari ' + D(t.d).name + ' diterima.' + (critical ? ' Laporan kerusakan masuk ke Perbaikan.' : ''));
+  commit('Pengembalian dari ' + D(t.d).name + ' diterima.');
 }
 
 // ═══════════ PENGINGAT KE DRIVER ═══════════
@@ -884,33 +1079,327 @@ function replaceFromAlert(id) {
   if (!list.length) return toast('Tidak ada jadwal yang memakai ' + a.v + '.');
   openReplace(list[0].id, id);
 }
-function openReplace(tripId, alertId) {
-  const t = T(tripId);
-  const vs = poolVehicles().filter((v) => !assignProblems({ ...t, v: v.plate, date: t.date }, t.id).some((p) => /Kendaraan|Bentrok/.test(p)));
-  const body = `${info('Jadwal', tripId + ' · ' + fmtDate(t.date) + ' · ' + tripTime(t))}
-    ${field('Mobil Dinas', `<select id="rep-v" onchange="$('rep-d').innerHTML=replaceOptions(this.value);$('rep-k').innerHTML=kernetOptions(this.value,$('rep-d').value,'')" class="${FIELD}">${options(vs.map((v) => [v.plate, v.plate + ' · ' + v.type + ' · ' + v.status]), t.v)}</select>`)}
-    ${field('Driver', `<select id="rep-d" class="${FIELD}">${replaceOptions(vs.some((v) => v.plate === t.v) || !vs.length ? t.v : vs[0].plate, t.d)}</select>`)}
-    ${field('Kernet (khusus Bus)', `<select id="rep-k" class="${FIELD}">${kernetOptions(t.v, t.d, t.kernet)}</select>`)}
-    ${field('Alasan (wajib bila memakai Driver lain)', `<textarea id="rep-reason" rows="2" class="${FIELD} h-auto py-2">${esc(t.loan || '')}</textarea>`)}
-    <div id="rep-error"></div>`;
-  modal('Ganti Unit / Driver', 'Driver mengirim ulang cek setelah penggantian.', body, btn('Batal', 'closeModal()') + btn('Simpan Penggantian', `saveReplace('${tripId}','${alertId || ''}')`, 'primary'));
+// Yang diganti cukup mobilnya: Driver yang sudah ditugaskan dipertahankan.
+// Bila tidak bisa membawa mobil itu, disarankan Driver utama mobil pengganti, lalu cadangannya.
+// taken: pengganti yang sudah dipilih untuk penugasan lain pada layar yang sama.
+function replaceDriver(t, plate, taken) {
+  // Penugasan ini sendiri diabaikan, supaya Driver semula tidak dianggap bentrok dengan dirinya.
+  const ok = (d) => !assignProblems({ ...t, v: plate, d, kernet: '' }, t.id).some((p) => /driver/i.test(p)) && !(taken || []).some((x) => overlap(t, x) && (x.d === d || x.kernet === d));
+  return ok(t.d) ? t.d : teamOf(plate).find(ok) || teamOf(plate)[0] || t.d;
 }
-// Driver tim mobil terpilih di urutan atas, sisanya ditandai Driver lain.
-function replaceOptions(plate, selected) {
-  const team = teamOf(plate);
-  return options([...team.map(D), ...db.drivers.filter((d) => !team.includes(d.id))].map((d) => [d.id, d.name + ' · ' + (team.includes(d.id) ? teamRole(plate, d.id) : 'Driver lain') + ' · ' + dStatus(d)[0]]), selected);
+// Mobil yang kosong pada jadwal itu; yang bisa dibawa Driver semula dan bertipe sama di atas.
+function replaceVehicles(t, taken) {
+  const rank = (v) => (v.plate === t.v ? -4 : 0) + (D(t.d).types.includes(v.type) ? 0 : 2) + (v.type === V(t.v).type ? 0 : 1) + (v.type === 'Bus' && V(t.v).type !== 'Bus' ? 1 : 0) + (iotOn(v) ? 0 : 3);
+  return poolVehicles().filter((v) => !assignProblems({ ...t, v: v.plate }, t.id).some((p) => /Kendaraan|Bentrok/.test(p)) && !(taken || []).some((x) => x.v === v.plate && overlap(t, x)))
+    .sort((a, b) => rank(a) - rank(b) || V_STATUS.indexOf(a.status) - V_STATUS.indexOf(b.status));
 }
-function saveReplace(tripId, alertId) {
-  const t = T(tripId), next = { ...t, v: $('rep-v').value, d: $('rep-d').value };
-  next.kernet = needsKernet(next.v) ? $('rep-k').value : '';
-  const problems = assignProblems(next, t.id), outside = !teamOf(next.v).includes(next.d), reason = $('rep-reason').value.trim();
+const replaceKernet = (t, plate, d) => (needsKernet(plate) ? [t.kernet, ...teamOf(plate)].filter(Boolean).find((id) => id !== d && !assignProblems({ ...t, v: plate, d, kernet: id }, t.id).some((p) => /Kernet/.test(p))) || '' : '');
+// Mengembalikan daftar masalah; kosong berarti penggantian sudah diterapkan.
+function applyReplace(t, choice, reason) {
+  const next = { ...t, ...choice, kernet: needsKernet(choice.v) ? choice.kernet : '' };
+  const problems = assignProblems(next, t.id), outside = !teamOf(next.v).includes(next.d) && next.d !== t.d, old = { v: t.v, d: t.d };
   if (needsKernet(next.v) && !next.kernet) problems.push('Pilih kernet untuk Bus.');
   if (outside && !reason) problems.push('Isi alasan memakai Driver lain.');
-  if (problems.length) return ($('rep-error').innerHTML = note(problems.map(esc).join('<br>'), 'r'));
-  Object.assign(t, { v: next.v, d: next.d, kernet: next.kernet, loan: outside ? reason : '', pre: false, check: null, checkOpt: null, rejected: null, gate: 'Belum Diperiksa' });
-  if (alertId) resolveAlert(alertById(alertId), 'Unit pengganti ' + next.v + ' untuk ' + tripId);
-  commit(tripId + ' diperbarui.');
+  if (problems.length) return problems;
+  if (old.v !== next.v) decide(t, old.v, 'memakai ' + next.v + (next.d !== old.d ? ' dengan ' + D(next.d).name : ''));
+  Object.assign(t, { v: next.v, d: next.d, kernet: next.kernet, loan: outside ? reason : next.d === t.d ? t.loan || '' : '', pre: false, check: null, checkOpt: null, rejected: null, voided: null, gate: 'Belum Diperiksa',
+    notice: { at: nowTime(), text: 'Penugasan memakai ' + next.v + '. Kirim cek baru sebelum berangkat.' + (next.d !== old.d ? ' ' + D(old.d).name + ' diberi tahu tidak jadi bertugas.' : '') } });
+  return [];
 }
+// ─── Kartu pilihan mobil dan Driver pengganti ───
+// Nilai disimpan di input tersembunyi (data-f); tombolnya menampilkan gambar dan status seperti form Penugasan.
+const swapTag = (text, tone) => `<span class="shrink-0">${badge(text, tone)}</span>`;
+function swapDriverOption(t, plate, id, current) {
+  const d = D(id), s = dStatus(d), role = id === t.d ? 'Driver semula' : teamOf(plate).includes(id) ? teamRole(plate, id) : 'Driver lain';
+  const bad = assignProblems({ ...t, v: plate, d: id, kernet: '' }, t.id).filter((p) => /driver/i.test(p));
+  return { off: bad.length > 0, html: `${driverAvatar(d, true)}<span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-bold text-[#111827]">${esc(d.name)}</span><span class="block text-[11.5px] ${bad.length ? 'font-semibold text-rose-700' : 'truncate text-[#52607a]'}">${bad.length ? esc(bad.join(' ')) : role + ' · SIM ' + d.sim}</span>${restLine(d, 'mt-0.5')}</span>${swapTag(SHORT_STATUS[s[0]], BADGES[s[0]])}${current ? icon('chevrons-up-down', 'size-4 shrink-0 text-[#9aa3bf]') : ''}` };
+}
+const swapVehicle = (plate, current) => vehOption(plate, current) + (iotOn(V(plate)) ? '' : swapTag('IoT mati', 'r'));
+// Menjelaskan kenapa Driver semula tidak dipakai.
+function swapHint(t, plate, d) {
+  if (d === t.d) return '';
+  return D(t.d).types.includes(V(plate).type) ? 'Driver semula: ' + esc(D(t.d).name) + '.' : 'SIM ' + esc(D(t.d).name) + ' tidak sesuai untuk ' + V(plate).type + ', jadi disarankan Driver mobil ini.';
+}
+function swapCard(t, plate, d, k, ready) {
+  const picker = (f, label, value, html) => `<div><p class="block text-xs font-semibold text-[#374151] mb-1.5">${label}</p>
+      <input type="hidden" data-f="${f}" value="${value}" onchange="${f === 'v' ? `impactPick('${t.id}')` : `swapDraw('${t.id}')`}">
+      <button type="button" data-f="${f}-now" aria-expanded="false" onclick="swapToggle('${t.id}','${f}')" class="w-full flex items-center gap-3 rounded-lg border border-[#d0d6e8] bg-white px-3 py-2 text-left hover:border-[#2563eb]">${html}</button>
+      <div data-f="${f}-menu" class="hidden mt-1.5 rounded-lg border border-[#d0d6e8] bg-white shadow-sm overflow-hidden">
+        <div class="p-2 border-b border-[#e4e8f0]"><input type="search" data-f="${f}-q" oninput="swapList('${t.id}','${f}')" placeholder="${f === 'v' ? 'Cari plat, model, atau tipe' : 'Cari nama Driver'}" aria-label="${f === 'v' ? 'Cari mobil' : 'Cari Driver'}" class="w-full h-9 px-3 text-[12.5px] border border-[#e4e8f0] rounded-md focus:outline-none focus:border-[#2563eb]"></div>
+        <ul data-f="${f}-list" class="max-h-60 overflow-y-auto divide-y divide-[#f1f3f9]"></ul>
+      </div></div>`;
+  return `<div class="mt-3 space-y-3">
+      ${picker('v', 'Mobil pengganti', plate, swapVehicle(plate, true))}
+      ${picker('d', 'Driver', d, swapDriverOption(t, plate, d, true).html)}
+      <p data-f="hint" class="-mt-1.5 text-[12px] text-amber-700 ${swapHint(t, plate, d) ? '' : 'hidden'}">${swapHint(t, plate, d)}</p>
+      <div data-f="kbox" class="${needsKernet(plate) ? '' : 'hidden'}">${faceField('Kernet (khusus Bus)', `<select data-f="k" onchange="swapDraw('${t.id}')" class="hidden">${kernetOptions(plate, d, k)}</select>`)}</div>
+      ${ready ? `<div data-f="ready">${readinessBox(plate, d, k)}</div>` : ''}
+    </div>
+    <p data-f="warn" role="status" class="hidden mt-2 text-[12px] font-semibold text-rose-700"></p>`;
+}
+function swapToggle(id, f, open) {
+  const menu = impactField(id, f + '-menu'), show = open ?? menu.classList.contains('hidden');
+  ['v', 'd'].forEach((x) => { impactField(id, x + '-menu').classList.add('hidden'); impactField(id, x + '-now').setAttribute('aria-expanded', 'false'); });
+  if (!show) return;
+  menu.classList.remove('hidden');
+  impactField(id, f + '-now').setAttribute('aria-expanded', 'true');
+  impactField(id, f + '-q').value = '';
+  swapList(id, f);
+  impactField(id, f + '-q').focus();
+}
+function swapList(id, f) {
+  const t = T(id), plate = impactField(id, 'v').value, chosen = impactField(id, f).value, q = impactField(id, f + '-q').value.trim().toLowerCase();
+  const row = (value, html, off) => `<li><button type="button" ${off ? 'disabled' : ''} onclick="swapPick('${id}','${f}','${value}')" class="w-full flex items-center gap-3 px-3 py-2 text-left ${off ? 'bg-[#f8f9fc] opacity-70 cursor-not-allowed' : 'hover:bg-[#f5f7fb]'} ${value === chosen ? 'bg-blue-50/60' : ''}">${html}</button></li>`;
+  const title = (text) => `<li class="bg-[#f8f9fc] px-3 py-1.5 text-[11px] font-semibold text-[#52607a]">${text}</li>`;
+  let html;
+  if (f === 'v') html = replaceVehicles(t).filter((v) => !q || [v.plate, v.model, v.type].join(' ').toLowerCase().includes(q)).map((v) => row(v.plate, swapVehicle(v.plate))).join('');
+  else {
+    const team = teamOf(plate).filter((x) => x !== t.d), match = (x) => !q || D(x).name.toLowerCase().includes(q);
+    const mine = team.filter(match).map((x) => { const o = swapDriverOption(t, plate, x); return row(x, o.html, o.off); }).join('');
+    // Driver lain dibatasi supaya daftarnya tetap ringan; sisanya lewat pencarian.
+    const others = db.drivers.filter((d) => d.id !== t.d && !team.includes(d.id) && d.types.includes(V(plate).type) && match(d.id)).map((d) => [d.id, swapDriverOption(t, plate, d.id)]).filter(([, o]) => !o.off).slice(0, 20).map(([x, o]) => row(x, o.html)).join('');
+    const first = swapDriverOption(t, plate, t.d);
+    html = (match(t.d) ? title('Driver yang sudah ditugaskan') + row(t.d, first.html, first.off) : '') + (mine ? title('Driver mobil ini') + mine : '') + (others ? title('Driver dari tim lain') + others : '');
+  }
+  impactField(id, f + '-list').innerHTML = html || '<li class="px-3 py-6 text-center text-[12.5px] text-[#52607a]">Tidak ada yang cocok.</li>';
+  icons();
+}
+function swapPick(id, f, value) {
+  impactField(id, f).value = value;
+  if (f === 'd') impactField(id, 'd').dataset.manual = value === T(id).d ? '' : '1';
+  swapToggle(id, f, false);
+  if (f === 'v') impactPick(id); else swapDraw(id);
+  impactField(id, f + '-now').focus();
+}
+// Menggambar ulang pilihan setelah mobil, Driver, atau kernet berubah.
+function swapDraw(id) {
+  const t = T(id), plate = impactField(id, 'v').value, d = impactField(id, 'd').value, k = impactField(id, 'k').value;
+  impactField(id, 'v-now').innerHTML = swapVehicle(plate, true);
+  impactField(id, 'd-now').innerHTML = swapDriverOption(t, plate, d, true).html;
+  impactField(id, 'hint').textContent = impactField(id, 'd').dataset.manual ? '' : swapHint(t, plate, d);
+  impactField(id, 'hint').classList.toggle('hidden', !impactField(id, 'hint').textContent);
+  if (needsKernet(plate) && (!k || k === d)) impactField(id, 'k').innerHTML = kernetOptions(plate, d, replaceKernet(t, plate, d));
+  impactField(id, 'kbox').classList.toggle('hidden', !needsKernet(plate));
+  if (impactField(id, 'ready')) impactField(id, 'ready').innerHTML = readinessBox(plate, d, needsKernet(plate) ? impactField(id, 'k').value : '');
+  icons();
+  impactCheck();
+}
+function openReplace(tripId, alertId) {
+  const t = T(tripId);
+  const vs = replaceVehicles(t);
+  const first = vs.length ? vs[0].plate : t.v, driver = first === t.v ? t.d : replaceDriver(t, first);
+  const hint = !vs.length ? note('Tidak ada mobil lain yang kosong pada jadwal ini. Undur atau batalkan lewat detail penugasan.', 'r') : '';
+  const body = `${hint}${info('Jadwal', tripId + ' · ' + fmtDate(t.date) + ' · ' + tripTime(t))}
+    ${vs.length ? `<div data-impact="${tripId}">${swapCard(t, first, driver, first === t.v ? t.kernet : replaceKernet(t, first, driver), true)}</div>` : ''}
+    ${field('Alasan (wajib bila memakai Driver lain)', `<textarea id="rep-reason" rows="2" class="${FIELD} h-auto py-2">${esc(t.loan || (fatalOrder(t.v) ? 'Mobil ' + t.v + ' rusak' : ''))}</textarea>`)}
+    <div id="rep-error"></div>`;
+  modal('Ganti Unit / Driver', 'Driver mengirim ulang cek setelah penggantian.', body, btn('Batal', 'closeModal()') + btn('Simpan Penggantian', `saveReplace('${tripId}','${alertId || ''}')`, 'primary', { disabled: !vs.length }), true);
+}
+function saveReplace(tripId, alertId) {
+  const t = T(tripId), oldDriver = t.d;
+  const problems = applyReplace(t, { v: impactField(tripId, 'v').value, d: impactField(tripId, 'd').value, kernet: impactField(tripId, 'k').value }, $('rep-reason').value.trim());
+  if (problems.length) return ($('rep-error').innerHTML = note(problems.map(esc).join('<br>'), 'r'));
+  if (alertId) resolveAlert(alertById(alertId), 'Unit pengganti ' + t.v + ' untuk ' + tripId);
+  commit(tripId + ' diperbarui. ' + D(t.d).name + (t.d !== oldDriver ? ' dan ' + D(oldDriver).name : '') + ' diberi tahu.');
+}
+// ═══════════ KERUSAKAN KRITIS ═══════════
+// Mobil diblokir begitu Driver melapor, tanpa menunggu Manager. Blokir dibuka setelah perbaikan
+// diputuskan Admin; Driver tetap mengirim cek baru sebelum berangkat. Manager memutuskan penugasan yang terdampak.
+const isFatal = (o) => o.priority === 'Kritis' && !REPAIR_HISTORY.includes(o.status);
+const fatalOrder = (plate) => db.orders.find((o) => o.v === plate && isFatal(o));
+// Terdampak: penugasan sampai besok yang masih memakai mobil ini dan belum diputuskan.
+const affectedTrips = (o) => db.trips.filter((t) => t.v === o.v && t.stage === 'Terjadwal' && t.date <= addDays(TODAY, 1) && !(o.decisions || []).some((x) => x.trip === t.id && x.keep)).sort(byTime);
+const addLog = (o, text) => (o.log = o.log || []).push({ at: short(TODAY) + ' ' + nowTime(), text });
+const damageAlerts = () => activeAlerts().filter((a) => a.kind === 'damage');
+
+// Cek yang dikirim sebelum kerusakan atau sebelum perbaikan selesai tidak berlaku lagi.
+function voidChecks(plate, why, notice) {
+  db.trips.filter((t) => t.v === plate && t.stage === 'Terjadwal').forEach((t) => {
+    if (t.pre) t.voided = { check: checkOf(t).id, at: nowTime(), why };
+    Object.assign(t, { pre: false, preAt: null, check: null, checkOpt: null, notice: { at: nowTime(), text: notice } });
+  });
+}
+function reportFatal(o, part, by) {
+  addLog(o, by + '. Mobil diblokir otomatis');
+  voidChecks(o.v, 'mobil rusak setelah cek dikirim (' + part + ')', 'Jangan memakai ' + o.v + ' karena rusak. Tunggu arahan Manager.');
+  db.alerts.unshift({ id: nextId(db.alerts, 'AL-', 2), level: 'Kritis', kind: 'damage', v: o.v, order: o.id, title: 'Kerusakan kritis: ' + part, detail: by + ' · mobil diblokir otomatis', state: 'Aktif' });
+}
+// Peringatan selesai setelah semua penugasan terdampak diputuskan dan laporan diteruskan ke Admin.
+function syncDamageAlerts() {
+  damageAlerts().forEach((a) => {
+    const o = db.orders.find((x) => x.id === a.order);
+    if (!o || REPAIR_HISTORY.includes(o.status) || (o.status !== 'report' && !affectedTrips(o).length)) resolveAlert(a, o ? 'Penugasan terdampak diputuskan, perbaikan ' + o.id : 'Laporan tidak ada lagi');
+  });
+}
+function decide(t, plate, text, keep) {
+  const o = fatalOrder(plate);
+  if (!o) return;
+  (o.decisions = o.decisions || []).push({ trip: t.id, text, keep: !!keep, at: nowTime() });
+  addLog(o, 'Manager: ' + t.id + ' ' + text);
+}
+const voidedNote = (t) => (t.voided ? note(`${icon('rotate-ccw', 'size-3.5 inline -mt-0.5 mr-1')}<b>Cek ${t.voided.check} tidak berlaku lagi</b> sejak pukul ${t.voided.at}: ${esc(t.voided.why)}. Driver perlu mengirim cek baru.`, 'y') : '');
+const impactLink = (plate) => { const o = fatalOrder(plate); return o ? btn('Tangani kerusakan', `openImpact('${o.id}')`, 'primary', { icon: 'arrow-right' }) : ''; };
+
+
+// Foto dari Driver ditampilkan; bila belum ada, Manager wajib mengunggahnya sebelum mengirim perbaikan.
+function proofBox(o, send) {
+  const who = o.proof ? esc(o.proof.by) + ' · ' + o.proof.trip + ' · pukul ' + o.proof.at : esc(o.source);
+  const shot = `<figure><div class="h-32 rounded-lg border border-[#e4e8f0] bg-cover bg-center" style="background-image:url('${svgImg('damage')}')"></div><figcaption class="mt-1.5 text-[11.5px] text-[#52607a]">${who}</figcaption></figure>`;
+  const zone = !send ? '' : o.photos ? `<div id="zone-extra">${uploadZone('extra')}</div>` : `<div id="zone-damage">${uploadZone('damage')}</div>`;
+  return `<div><p class="text-[13px] font-bold text-[#111827] mb-2">Bukti kerusakan</p>
+    ${o.photos ? '' : '<div class="mb-3">' + note('Driver belum melampirkan foto. Unggah foto kerusakan sebelum mengirim perbaikan.', 'y') + '</div>'}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${o.photos ? `<div><p class="text-xs font-semibold text-[#374151] mb-1.5">Foto dari laporan (${o.photos})</p>${shot}</div>` : ''}${zone}</div>
+    ${o.lastOk ? `<p class="mt-2 text-[12px] font-semibold text-amber-700">Terakhir ditandai baik: ${esc(o.lastOk)}</p>` : ''}</div>`;
+}
+// Mobil rusak yang belum selesai ditangani; yang penugasannya paling dekat didahulukan.
+const openDamage = () => damageAlerts().map((a) => db.orders.find((o) => o.id === a.order))
+  .sort((a, b) => { const k = (o) => { const t = affectedTrips(o)[0]; return t ? t.date + t.start : '9'; }; return k(a).localeCompare(k(b)); });
+// Pilihan pengganti untuk semua penugasan satu mobil. taken mencegah mobil yang sama disarankan dua kali.
+function impactRows(o, taken, ready) {
+  return affectedTrips(o).map((t) => {
+    const vs = replaceVehicles(t, taken), head = `<p class="text-[13px] font-bold text-[#111827]">${esc(tripTitle(t))}</p>
+      <p class="text-[12px] text-[#52607a]">${t.date === TODAY ? 'Hari ini' : short(t.date)} · ${tripTime(t)} · ${t.id} · Driver semula: ${esc(D(t.d).name)}</p>`;
+    if (!vs.length) return { ok: false, html: `<div class="rounded-lg border border-rose-200 p-3.5">${head}<p class="mt-2 text-[12.5px] text-rose-700">Tidak ada mobil kosong pada jadwal ini, jadi penugasannya tetap tertahan. Undur atau batalkan lewat detail penugasan.</p><div class="mt-2.5">${btn('Buka penugasan', `openTrip('${t.id}')`)}</div></div>` };
+    const plate = vs[0].plate, d = replaceDriver(t, plate, taken), k = replaceKernet(t, plate, d);
+    taken.push({ ...t, v: plate, d, kernet: k });
+    return { ok: true, html: `<div data-impact="${t.id}" class="rounded-lg border border-[#e4e8f0] p-3.5">${head}${swapCard(t, plate, d, k, ready)}</div>` };
+  });
+}
+function openImpact(orderId) {
+  const o = db.orders.find((x) => x.id === orderId), send = o.status === 'report', rows = impactRows(o, [], true);
+  ui.up = { damage: '', extra: '' };
+  const swap = rows.some((r) => r.ok), label = swap && send ? 'Ganti &amp; Kirim Perbaikan' : swap ? 'Ganti Mobil' : 'Kirim Perbaikan';
+  const body = `${info('Kerusakan', esc(o.issue) + `<p class="mt-0.5 text-[12px] font-normal text-[#52607a]">${esc(o.source)} · mobil sudah diblokir otomatis</p>`)}
+    ${rows.length ? `<div><p class="text-[13px] font-bold text-[#111827] mb-2">Ganti mobil untuk penugasan ini</p><div class="space-y-2">${rows.map((r) => r.html).join('')}</div></div>` : '<p class="text-[12.5px] text-[#52607a]">Tidak ada penugasan yang perlu diganti mobilnya.</p>'}
+    ${send ? '' : `<p class="flex flex-wrap items-center gap-2 text-[12.5px] text-[#374151]">Perbaikan ${o.id} ${badge(...REPAIR[o.status])}</p>`}
+    ${proofBox(o, send)}
+    <div id="impact-error"></div>`;
+  const more = openDamage().length > 1;
+  modal(o.v + ' rusak', o.id + ' · ' + V(o.v).model, body, (more ? btn('Lihat semua mobil rusak', 'openImpactAll()', 'plain', { icon: 'list' }) : '') + btn('Tutup', 'closeModal()') + (swap || send ? btn(label, `saveImpact('${o.id}')`, 'primary', { icon: send ? 'send' : 'repeat' }) : ''), true);
+}
+// Semua mobil rusak dalam satu layar, pengganti sudah disarankan untuk masing-masing.
+function openImpactAll(done, errors) {
+  const list = openDamage(), taken = [];
+  if (!list.length) return closeModal();
+  if (list.length === 1 && !done) return openImpact(list[0].id);
+  ui.up = { damage: '', extra: '' };
+  let ready = 0, stuck = 0;
+  const cards = list.map((o) => {
+    const send = o.status === 'report', rows = impactRows(o, taken), noPhoto = send && !o.photos, error = (errors || {})[o.id];
+    const todo = !noPhoto && (send || rows.some((r) => r.ok));
+    if (todo) ready += 1;
+    stuck += rows.filter((r) => !r.ok).length;
+    return `<section class="rounded-xl border ${noPhoto || error ? 'border-amber-300' : 'border-[#e4e8f0]'} overflow-hidden">
+      <header class="flex items-center gap-3 bg-[#f8f9fc] px-3.5 py-2.5 border-b border-[#e4e8f0]">
+        ${o.photos ? `<span role="img" aria-label="Foto kerusakan ${o.v}" class="h-10 w-14 shrink-0 rounded-md border border-[#e4e8f0] bg-cover bg-center" style="background-image:url('${svgImg('damage')}')"></span>` : ''}
+        <div class="flex-1 min-w-0"><p class="font-mono text-[13px] font-bold text-[#111827]">${o.v}</p><p class="text-[12px] text-[#52607a] truncate" title="${esc(o.issue)}">${esc(o.issue)}${o.proof ? ' · ' + esc(o.proof.by) + ' ' + o.proof.at : ''}</p></div>
+        ${send ? '' : badge('Perbaikan terkirim', 'g')}${btn('Rincian', `openImpact('${o.id}')`)}
+      </header>
+      <div class="p-3 space-y-2">
+        ${error ? note(error.map(esc).join('<br>'), 'r') : ''}
+        ${noPhoto ? note('Belum ada foto kerusakan, jadi belum bisa diproses. Buka <b>Rincian</b> untuk mengunggahnya.', 'y') : ''}
+        ${rows.map((r) => r.html).join('') || '<p class="px-1 text-[12.5px] text-[#52607a]">Tidak ada penugasan terdampak. Perbaikannya saja yang dikirim.</p>'}
+      </div>
+    </section>`;
+  });
+  const lines = [done ? `<b>${done} mobil selesai ditangani.</b> Yang di bawah ini masih perlu perhatian.` : 'Mobil pengganti sudah disarankan, mulai dari yang berangkat paling awal. Drivernya tetap, dan bisa diganti kalau perlu.',
+    stuck ? `${stuck} penugasan belum mendapat mobil karena tidak ada yang kosong.` : ''].filter(Boolean);
+  modal(list.length + ' mobil rusak', 'Diblokir otomatis sejak dilaporkan Driver', `${note(lines.join(' '), done ? 'g' : 'b')}<div class="space-y-3">${cards.join('')}</div>`,
+    btn('Tutup', 'closeModal()') + (ready ? btn('Ganti &amp; Kirim Semua (' + ready + ')', 'saveImpactAll()', 'primary', { icon: 'send' }) : ''), true);
+}
+const impactField = (id, f) => document.querySelector(`[data-impact="${id}"] [data-f="${f}"]`);
+function impactPick(id) {
+  const t = T(id), plate = impactField(id, 'v').value, now = impactField(id, 'd');
+  // Driver yang dipilih sendiri oleh Manager dipertahankan selama masih bisa membawa mobil ini.
+  if (now.dataset.manual && swapDriverOption(t, plate, now.value).off) now.dataset.manual = '';
+  const d = now.dataset.manual ? now.value : replaceDriver(t, plate);
+  now.value = d;
+  impactField(id, 'k').innerHTML = kernetOptions(plate, d, replaceKernet(t, plate, d));
+  swapDraw(id);
+}
+// Menandai mobil atau orang yang dipilih dua kali pada jam yang bentrok.
+function impactCheck() {
+  const rows = [...document.querySelectorAll('[data-impact]')].map((el) => {
+    const id = el.dataset.impact, v = impactField(id, 'v').value;
+    return { ...T(id), id, v, people: [impactField(id, 'd').value, needsKernet(v) ? impactField(id, 'k').value : ''].filter(Boolean) };
+  });
+  rows.forEach((a) => {
+    const others = rows.filter((b) => b.id !== a.id && overlap(a, b));
+    const car = others.find((b) => b.v === a.v), who = others.find((b) => b.people.some((p) => a.people.includes(p)));
+    const text = car ? a.v + ' juga dipilih untuk ' + car.id + ' pada jam yang sama.' : who ? D(a.people.find((p) => who.people.includes(p))).name + ' juga dipilih untuk ' + who.id + ' pada jam yang sama.' : '';
+    impactField(a.id, 'warn').textContent = text;
+    impactField(a.id, 'warn').classList.toggle('hidden', !text);
+  });
+}
+// Memproses satu mobil. Semua penggantiannya berhasil, atau tidak ada yang diubah.
+function applyImpact(o) {
+  if (o.status === 'report' && !o.photos && !ui.up.damage) return ['Unggah foto kerusakan dulu. Admin membutuhkannya untuk menyetujui perbaikan.'];
+  const ids = affectedTrips(o).map((t) => t.id).filter((id) => impactField(id, 'v'));
+  const trips = JSON.stringify(db.trips), decisions = JSON.stringify(o.decisions || []), log = JSON.stringify(o.log || []), problems = [];
+  ids.forEach((id) => applyReplace(T(id), { v: impactField(id, 'v').value, d: impactField(id, 'd').value, kernet: impactField(id, 'k').value }, 'Mobil ' + o.v + ' rusak').forEach((p) => problems.push(id + ': ' + p)));
+  if (problems.length) {
+    db.trips = JSON.parse(trips); o.decisions = JSON.parse(decisions); o.log = JSON.parse(log);
+    return problems;
+  }
+  if (o.status === 'report') {
+    Object.assign(o, { status: 'review', date: TODAY, note: '', photos: (o.photos || 0) + (ui.up.damage ? 1 : 0) + (ui.up.extra ? 1 : 0) });
+    addLog(o, 'Manager: mengirim perbaikan ke Admin dengan ' + o.photos + ' foto');
+  }
+  return [];
+}
+function saveImpact(orderId) {
+  const o = db.orders.find((x) => x.id === orderId), send = o.status === 'report', ids = [...document.querySelectorAll('[data-impact]')].map((el) => el.dataset.impact);
+  const problems = applyImpact(o);
+  if (problems.length) return ($('impact-error').innerHTML = note(problems.map(esc).join('<br>'), 'r'));
+  commit([ids.length ? ids.map((id) => id + ' memakai ' + T(id).v).join(', ') : '', send ? 'perbaikan ' + o.id + ' dikirim ke Admin' : ''].filter(Boolean).join(' dan ').replace(/^p/, 'P') + '.');
+  // Masih ada mobil rusak lain: kembali ke daftarnya.
+  if (openDamage().length) openImpactAll(1);
+}
+// Yang bermasalah dilewati dan ditampilkan lagi beserta alasannya; yang lain tetap diproses.
+function saveImpactAll() {
+  const errors = {}, list = openDamage().filter((o) => o.status !== 'report' || o.photos);
+  list.forEach((o) => { const p = applyImpact(o); if (p.length) errors[o.id] = p; });
+  save(); render();
+  const left = openDamage(), done = list.filter((o) => !left.includes(o)).length;
+  if (!left.length) { closeModal(); return toast(done + ' mobil selesai ditangani dan dikirim ke Admin.'); }
+  openImpactAll(done, errors);
+}
+
+// Undur dan batalkan tersedia di detail penugasan yang mobilnya rusak.
+function openPostpone(id) {
+  const t = T(id), next = addDays(t.date < TODAY ? TODAY : t.date, 1), back = addDays(next, tripDays(t) - 1);
+  modal('Undur Jadwal ' + id, D(t.d).name + ' · ' + tripTitle(t), `<div class="grid grid-cols-2 gap-4">
+      ${field('Tanggal berangkat *', `<input id="pp-date" type="date" min="${TODAY}" value="${next}" class="${FIELD}">`)}${field('Jam berangkat *', `<input id="pp-start" type="time" value="${t.start}" class="${FIELD}">`)}
+      ${field('Tanggal kembali *', `<input id="pp-back" type="date" min="${TODAY}" value="${back}" class="${FIELD}">`)}${field('Jam kembali *', `<input id="pp-end" type="time" value="${t.end}" class="${FIELD}">`)}
+    </div>${field('Alasan *', `<textarea id="pp-why" rows="2" class="${FIELD} h-auto py-2">${esc('Mobil ' + t.v + ' rusak, menunggu perbaikan')}</textarea>`)}
+    ${note('Penugasan tetap memakai <b>' + t.v + '</b>. Kalau sampai waktunya mobil belum selesai diperbaiki, penugasan ini tetap tertahan.', 'y')}<div id="pp-error"></div>`,
+    btn('Kembali', `openTrip('${id}')`) + btn('Simpan Jadwal Baru', `savePostpone('${id}')`, 'primary', { icon: 'calendar-clock' }));
+}
+function savePostpone(id) {
+  const t = T(id), why = $('pp-why').value.trim(), next = { ...t, date: $('pp-date').value, start: $('pp-start').value, endDate: $('pp-back').value, end: $('pp-end').value };
+  // Mobilnya memang sedang diblokir; bentrok jadwal dan kondisi Driver tetap diperiksa.
+  const problems = assignProblems(next, id).filter((p) => !/diblokir/.test(p));
+  if (next.date + next.start <= t.date + t.start) problems.push('Jadwal baru harus lebih lambat dari jadwal lama.');
+  if (!why) problems.push('Isi alasan.');
+  if (problems.length) return ($('pp-error').innerHTML = note(problems.map(esc).join('<br>'), 'r'));
+  const from = tripDays(t) > 1 ? tripTime(t) : short(t.date) + ' ' + tripTime(t), to = (next.date === TODAY ? 'hari ini' : short(next.date)) + ' ' + next.start;
+  Object.assign(t, { date: next.date, start: next.start, endDate: next.endDate, end: next.end, moved: { from, why }, notice: { at: nowTime(), text: 'Jadwal diundur ke ' + to + '.' } });
+  decide(t, t.v, 'diundur ke ' + to, true);
+  commit(id + ' diundur. ' + D(t.d).name + ' diberi tahu.');
+}
+function openCancel(id) {
+  const t = T(id);
+  modal('Batalkan Penugasan ' + id, D(t.d).name + ' · ' + tripTitle(t), field('Alasan *', `<textarea id="cc-why" rows="3" class="${FIELD} h-auto py-2">${esc('Mobil ' + t.v + ' rusak dan tidak ada pengganti')}</textarea>`) + '<div id="cc-error"></div>',
+    btn('Kembali', `openTrip('${id}')`) + btn('Batalkan Penugasan', `saveCancel('${id}')`, 'danger', { icon: 'x' }));
+}
+function saveCancel(id) {
+  const t = T(id), why = $('cc-why').value.trim();
+  if (!why) return ($('cc-error').innerHTML = note('Isi alasan pembatalan.', 'r'));
+  Object.assign(t, { stage: 'Dibatalkan', cancelled: { at: nowTime(), why }, notice: { at: nowTime(), text: 'Penugasan dibatalkan.' } });
+  decide(t, t.v, 'dibatalkan: ' + why);
+  commit(id + ' dibatalkan. ' + D(t.d).name + ' diberi tahu.');
+}
+
 function openResponse(id) {
   const a = alertById(id);
   modal('Catat Respons ' + id, a.title, `${field('Tindakan operasional', `<select id="res-action" class="${FIELD}">${options(['Hubungi driver dan minta istirahat', 'Koordinasikan pemeriksaan', 'Tunda / ubah penugasan', 'Eskalasi ke Admin', 'Monitor lanjutan'])}</select>`)}${field('Catatan *', `<textarea id="res-note" rows="3" class="${FIELD} h-auto py-2"></textarea>`)}`, btn('Batal', 'closeModal()') + btn('Simpan Respons', `saveResponse('${id}')`, 'primary'));
@@ -922,7 +1411,7 @@ function saveResponse(id) {
   commit('Respons dicatat. Kondisi teknis tidak otomatis dipulihkan.');
 }
 function alertList(list, stacked) {
-  return `<div class="divide-y divide-[#f1f3f9]">${list.map((a) => `<div class="${stacked ? 'px-3 py-3 flex flex-col' : 'px-4 sm:px-5 py-3.5 flex flex-col 2xl:flex-row 2xl:items-center'} justify-between gap-3"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2">${badge(a.level)}<p class="text-[13px] font-bold text-[#111827]">${a.v ? `<span class="font-mono">${a.v}</span> · ` : ''}${esc(a.title)}</p></div><p class="text-[12px] text-[#9aa3bf] mt-1">${esc(a.detail)}</p>${a.response ? `<p class="text-[12px] text-blue-700 mt-1">Respons: ${esc(a.response)}</p>` : ''}</div><div class="flex flex-wrap gap-2 shrink-0">${a.state === 'Aktif' ? (a.kind === 'service' ? btn('Catat Servis Selesai', `openFinishService('${a.svc}')`, 'primary', { icon: 'wrench' }) : a.kind === 'driving' ? remindButton(a) : a.v ? btn('Laporan Perbaikan', `toWorkshop('${a.id}')`, 'primary', { icon: 'wrench' }) + btn('Ganti Unit', `replaceFromAlert('${a.id}')`, 'plain', { icon: 'repeat' }) : '') + btn('Catat Respons', `openResponse('${a.id}')`) : badge('Ditindaklanjuti')}</div></div>`).join('') || '<p class="py-10 text-center text-sm text-[#9aa3bf]">Tidak ada peringatan.</p>'}</div>`;
+  return `<div class="divide-y divide-[#f1f3f9]">${list.map((a) => `<div class="${stacked ? 'px-3 py-3 flex flex-col' : 'px-4 sm:px-5 py-3.5 flex flex-col 2xl:flex-row 2xl:items-center'} justify-between gap-3"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2">${badge(a.level)}<p class="text-[13px] font-bold text-[#111827]">${a.v ? `<span class="font-mono">${a.v}</span> · ` : ''}${esc(a.title)}</p></div><p class="text-[12px] text-[#9aa3bf] mt-1">${esc(a.detail)}</p>${a.response ? `<p class="text-[12px] text-blue-700 mt-1">Respons: ${esc(a.response)}</p>` : ''}</div><div class="flex flex-wrap gap-2 shrink-0">${a.state === 'Aktif' ? (a.kind === 'service' ? btn('Catat Servis Selesai', `openFinishService('${a.svc}')`, 'primary', { icon: 'wrench' }) : a.kind === 'driving' ? remindButton(a) : a.kind === 'damage' ? btn('Tangani', `openImpact('${a.order}')`, 'primary', { icon: 'arrow-right' }) : a.v ? btn('Laporan Perbaikan', `toWorkshop('${a.id}')`, 'primary', { icon: 'wrench' }) + btn('Ganti Unit', `replaceFromAlert('${a.id}')`, 'plain', { icon: 'repeat' }) : '') + (a.kind === 'damage' ? '' : btn('Catat Respons', `openResponse('${a.id}')`)) : badge('Ditindaklanjuti')}</div></div>`).join('') || '<p class="py-10 text-center text-sm text-[#9aa3bf]">Tidak ada peringatan.</p>'}</div>`;
 }
 
 // ═══════════ HALAMAN: DASHBOARD ═══════════
@@ -947,20 +1436,22 @@ function depRow(t, st) {
       <span class="w-12 shrink-0 font-mono text-[13px] font-bold text-[#2563eb]">${t.start}</span>
       <span class="min-w-0">
         <span class="block text-[13px] font-bold text-[#111827]">${esc(tripTitle(t))}</span>
-        <span class="block text-[11.5px] text-[#52607a]">${t.v} · ${esc(D(t.d).name)}${t.loan ? ' (Driver lain)' : ''}${t.date < TODAY ? ' · terlewat sejak ' + short(t.date) : ''}</span>
+        <span class="flex items-center gap-1.5 mt-0.5 text-[11.5px] text-[#52607a]">${driverAvatar(D(t.d), 'xs')}<span>${t.v} · ${esc(D(t.d).name)}${t.loan ? ' (Driver lain)' : ''}${t.date < TODAY ? ' · terlewat sejak ' + short(t.date) : ''}</span></span>
         ${flags ? `<span class="flex items-start gap-1.5 mt-1 text-[11.5px] font-semibold leading-snug text-rose-700">${icon('shield-alert', 'size-3.5 shrink-0 mt-px')}<span>${flags} tanda kecurigaan pada cek Driver</span></span>` : ''}
       </span>
     </button>
     <div class="shrink-0 pl-16 sm:pl-0">${st.action}</div>
   </li>`;
 }
+// Kartu di Dashboard hanya memuat beberapa baris; sisanya lewat tautan di kaki kartu.
+const DASH_ROWS = 3;
 function depPanel() {
   const ready = readyDepartures(), all = todayDepartures();
   const blocked = all.filter(([, s]) => s.tone === 'r').length, waiting = all.filter(([, s]) => s.label === 'Menunggu cek Driver').length;
   const body = ready.length
-    ? `<ul class="divide-y divide-[#f1f3f9]">${ready.map(([t, st]) => depRow(t, st)).join('')}</ul>`
+    ? `<ul class="divide-y divide-[#f1f3f9]">${ready.slice(0, DASH_ROWS).map(([t, st]) => depRow(t, st)).join('')}</ul>`
     : `<div class="py-10 text-center">${icon('circle-check', 'size-7 mx-auto text-emerald-500')}<p class="mt-2 text-[13px] font-bold text-[#1a1f36]">Belum ada yang siap diberangkatkan</p><p class="mt-0.5 text-[12px] text-[#9aa3bf]">Penugasan muncul di sini setelah Driver mengirim cek dan semua syarat terpenuhi.</p></div>`;
-  const other = [blocked && `<b class="text-rose-700">${blocked}</b> tertahan`, waiting && `<b class="text-[#4b5675]">${waiting}</b> menunggu cek Driver`].filter(Boolean).join(' · ');
+  const other = [ready.length > DASH_ROWS && `<b class="text-[#4b5675]">${ready.length - DASH_ROWS}</b> siap lainnya`, blocked && `<b class="text-rose-700">${blocked}</b> tertahan`, waiting && `<b class="text-[#4b5675]">${waiting}</b> menunggu cek Driver`].filter(Boolean).join(' · ');
   const footer = `<a href="#penugasan/hari-ini" class="flex flex-wrap items-center justify-center gap-x-1.5 px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] text-[12px] text-[#9aa3bf] hover:bg-[#f1f3f9]">${other ? other + ' ·' : ''}<span class="inline-flex items-center gap-1 font-semibold text-[#2563eb]">Lihat semua penugasan hari ini ${icon('arrow-right', 'size-3.5')}</span></a>`;
   return card('Siap Diberangkatkan (' + ready.length + ')', `<div class="flex-1">${body}</div>` + footer, { cls: 'h-full flex flex-col', sub: 'Hari ini · buka Detail untuk menolak, mengganti, atau memberangkatkan' });
 }
@@ -968,16 +1459,16 @@ function depPanel() {
 // Kerusakan yang dilaporkan Driver saat pengembalian dan belum diteruskan ke Admin.
 // Temuan dari cek sebelum berangkat sudah terlihat di Detail Keberangkatan dan tetap masuk ke Perbaikan.
 function reportPanel() {
-  const list = db.orders.filter((o) => o.status === 'report' && /pasca-trip/i.test(o.source));
-  const rows = list.map((o) => `<li class="flex flex-col sm:flex-row sm:items-center gap-3 px-5 py-3.5">
+  const list = db.orders.filter((o) => o.status === 'report' && /pasca-trip/i.test(o.source)).sort((a, b) => isFatal(b) - isFatal(a));
+  const rows = list.slice(0, DASH_ROWS).map((o) => `<li class="flex flex-col sm:flex-row sm:items-center gap-3 px-5 py-3.5">
       <div class="flex-1 min-w-0">
         <div class="flex flex-wrap items-center gap-2">${o.priority === 'Kritis' ? badge('Kritis') : ''}<p class="text-[13px] font-bold text-[#111827]"><span class="font-mono">${o.v}</span> · ${esc(o.issue)}</p></div>
         <p class="text-[12px] text-[#9aa3bf] mt-1">${esc(o.source)}</p>
         ${o.lastOk ? `<p class="text-[11.5px] font-semibold text-amber-700 mt-0.5">Terakhir ditandai baik: ${esc(o.lastOk)}</p>` : ''}
       </div>
-      ${btn('Teruskan ke Admin', `openRepair('${o.id}')`, 'primary', { icon: 'send' })}
+      ${isFatal(o) ? btn('Tangani', `openImpact('${o.id}')`, 'primary', { icon: 'arrow-right' }) : btn('Teruskan ke Admin', `openRepair('${o.id}')`, 'primary', { icon: 'send' })}
     </li>`).join('');
-  return card('Temuan Pasca-Trip (' + list.length + ')', `<div class="flex-1">${rows ? `<ul class="divide-y divide-[#f1f3f9]">${rows}</ul>` : emptyList('Tidak ada temuan baru dari pengembalian.')}</div>` + cardFooter('wrench', 'Mobil <b class="text-[#4b5675]">Siap dengan Catatan</b> sampai laporan diteruskan ke Admin'),
+  return card('Temuan Pasca-Trip (' + list.length + ')', `<div class="flex-1">${rows ? `<ul class="divide-y divide-[#f1f3f9]">${rows}</ul>` : emptyList('Tidak ada temuan baru dari pengembalian.')}</div>` + (list.length > DASH_ROWS ? `<a href="#perawatan/perbaikan" class="flex items-center justify-center gap-1 px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] text-[12px] font-semibold text-[#2563eb] hover:bg-[#f1f3f9]">Lihat semua temuan (${list.length}) ${icon('arrow-right', 'size-3.5')}</a>` : cardFooter('wrench', 'Kerusakan <b class="text-[#4b5675]">Kritis</b> langsung memblokir mobil, lainnya Siap dengan Catatan')),
     { cls: 'h-full flex flex-col', sub: 'Kerusakan yang dilaporkan Driver saat pengembalian', actions: '<a href="#perawatan/perbaikan" class="text-[12.5px] font-semibold text-[#2563eb] hover:underline">Buka Perbaikan</a>' });
 }
 // ─── Armada di peta: unit yang sedang di jalan, klik untuk melihat lokasinya ───
@@ -997,7 +1488,7 @@ function fleetRows(units) {
         <span class="relative shrink-0">${vehicleImage(V(t.v), true)}<span class="absolute -top-1 -left-1 size-3 rounded-full ring-2 ring-white" style="background:${ATTN[at.level][1]}"></span></span>
         <span class="min-w-0 flex-1">
           <span class="flex items-center gap-2"><span class="font-mono text-[12.5px] font-bold text-[#111827] whitespace-nowrap">${t.v}</span><span class="ml-auto shrink-0 text-[#9aa3bf]" title="Lihat di peta">${icon('map-pin', 'size-3.5')}</span></span>
-          <span class="block mt-0.5 text-[12px] text-[#4b5675] truncate">${esc(d.name)}</span>
+          <span class="flex items-center gap-1.5 mt-0.5 text-[12px] text-[#4b5675]">${driverAvatar(d, 'xs')}<span class="truncate">${esc(d.name)}</span></span>
           <span class="block text-[11px] text-[#9aa3bf] truncate">${esc(tripTitle(t))} · ${fmtH(d.hos)} tanpa henti</span>
           ${at.level ? `<span class="inline-block mt-1.5">${badge(ATTN[at.level][0], ATTN[at.level][2])}</span>` : ''}
         </span>
@@ -1014,68 +1505,122 @@ function refreshFleet() {
   icons();
   if ((ui.fleetQ || '').trim() && units.length === 1) focusTrip(units[0][0].id);
 }
-function fleetPanel() {
+// Kaki kartu (bila ada) mengurangi tinggi daftar, jadi ukuran kedua tab tetap sama.
+function fleetCard(title, sub, rows, onsearch, footer) {
   const tools = `<div class="px-3 py-2.5 border-b border-[#e4e8f0]">
-      <label class="relative block">${icon('search', 'size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9aa3bf]')}<input type="search" value="${esc(ui.fleetQ || '')}" oninput="ui.fleetQ=this.value;refreshFleet()" placeholder="Cari plat, Driver, atau tujuan" aria-label="Cari armada" class="w-full h-8 pl-8 pr-2.5 text-[12.5px] border border-[#e4e8f0] rounded-lg focus:outline-none focus:border-[#2563eb]"></label>
+      <label class="relative block">${icon('search', 'size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9aa3bf]')}<input type="search" value="${esc(ui.fleetQ || '')}" oninput="ui.fleetQ=this.value;${onsearch}" placeholder="Cari plat, Driver, atau tujuan" aria-label="Cari armada" class="w-full h-8 pl-8 pr-2.5 text-[12.5px] border border-[#e4e8f0] rounded-lg focus:outline-none focus:border-[#2563eb]"></label>
     </div>`;
   // Tinggi daftar disamakan dengan kartu peta di sebelahnya.
-  return card('Armada di Peta (' + onRoad().length + ')', tools + `<ul id="fleet-list" class="divide-y divide-[#f1f3f9] overflow-y-auto lg:h-[400px]">${fleetRows(fleetUnits())}</ul>`,
-    { sub: 'Klik unit untuk melihat lokasinya' });
+  return card(title, tools + `<ul id="fleet-list" class="divide-y divide-[#f1f3f9] overflow-y-auto ${footer ? 'h-[351px] lg:h-[571px]' : 'h-[400px] lg:h-[620px]'}">${rows}</ul>${footer ? `<div class="h-[49px] border-t border-[#e4e8f0] bg-[#f8f9fc] px-3 py-[7px] [&>button]:w-full">${footer}</div>` : ''}`, { cls: 'h-full', sub });
 }
+const fleetPanel = () => fleetCard('Armada di Peta (' + onRoad().length + ')', 'Klik unit untuk lokasinya', fleetRows(fleetUnits()), 'refreshFleet()');
 // Memperbesar peta ke unit dan membuka keterangannya.
 function focusTrip(id) {
   const m = pinByTrip[id];
   if (!map || !m) return;
-  map.setView(m.getLatLng(), 14);
+  map.setView(m.getLatLng(), 14, { animate: false }); // tanpa animasi, supaya popup digeser agar tampil utuh
   m.openPopup();
 }
-// Isi tab Live Map: peta + Armada di Peta, lalu keberangkatan + laporan.
-function liveMapView() {
-  const attention = db.trips.filter((t) => t.stage === 'Berjalan' && unitAttention(t).level).length;
-
-  return `<div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">
-            ${card('Live Maps', '<div id="fleet-map" class="w-full z-0" style="height:420px"></div>' + `<div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex flex-wrap items-center gap-4 text-[11.5px] text-[#52607a]">${ATTN.map(([label, color]) => `<span class="flex items-center gap-1.5"><span class="size-2.5 rounded-full" style="background:${color}"></span>${label}</span>`).join('')}<span class="ml-auto text-[#9aa3bf]">Posisi simulasi</span></div>`, { cls: 'lg:col-span-3', sub: 'Posisi kendaraan yang sedang bertugas', actions: attention ? `<button type="button" onclick="focusAttention()" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-rose-200 bg-rose-50 text-[12px] font-bold text-rose-700 hover:bg-rose-100">${icon('triangle-alert', 'size-3.5')}${attention} unit perlu perhatian</button>` : '<span class="text-[12px] font-semibold text-emerald-700">Semua unit normal</span>' })}
-      ${fleetPanel()}
-    </div>
-    <!-- Dua kartu bawah dibuat sama tinggi; footer keduanya sejajar di bawah. -->
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-      <div id="dispatch-panel" class="min-w-0 scroll-mt-20">${depPanel()}</div>
-      <div class="min-w-0">${reportPanel()}</div>
-    </div>`;
+// ─── Tab Live Maps / Jadwal Kendaraan ───
+// Kedua tab memakai susunan dan ukuran yang sama: peta atau kalender di kiri, daftar kendaraan di kanan.
+// Klik tanggal untuk melihat; penugasan baru dibuat lewat tombol di daftar kendaraan.
+const DASH_HEIGHT = 'h-[440px] lg:h-[640px]';
+function dashTabs() {
+  return `<div role="tablist" aria-label="Tampilan armada" class="inline-flex max-w-full overflow-x-auto p-1 rounded-lg bg-white border border-[#e4e8f0] mb-4">${[['peta', 'Live Maps', 'map'], ['kalender', 'Jadwal Kendaraan', 'calendar-days']].map(([key, label, ic]) => `<button type="button" role="tab" aria-selected="${key === ui.dashView}" onclick="setDashView('${key}')" class="flex items-center gap-2 px-4 py-2 rounded-md text-[13px] font-semibold whitespace-nowrap ${key === ui.dashView ? 'bg-[#222845] text-white' : 'text-[#52607a] hover:bg-[#f5f7fb]'}">${icon(ic)}${label}</button>`).join('')}</div>`;
 }
-// Baris tab Dashboard; gayanya sama dengan tabs(), tetapi berupa tombol karena berganti tab tidak mengubah halaman.
-function dashTabs(active) {
-  return `<div role="tablist" class="inline-flex max-w-full overflow-x-auto p-1 rounded-lg bg-white border border-[#e4e8f0] mb-5">${[['', 'Live Map', 'map-pin'], ['jadwal', 'Jadwal Penugasan', 'calendar-check']].map(([key, label, ic]) => `<button type="button" role="tab" aria-selected="${key === active}" onclick="setDashTab('${key}')" class="flex items-center gap-2 px-4 py-2 rounded-md text-[13px] font-semibold whitespace-nowrap ${key === active ? 'bg-[#222845] text-white' : 'text-[#52607a] hover:bg-[#f5f7fb]'}">${icon(ic)}${label}</button>`).join('')}</div>`;
+function setDashView(view) { ui.dashView = view; ui.fleetQ = ''; render(); }
+function dashMove(n) { const d = day(ui.dashMonth); d.setMonth(d.getMonth() + n, 1); ui.dashMonth = iso(d); render(); }
+function dashToday() { ui.dashMonth = ui.dashDate = TODAY; render(); }
+// Hanya menandai ulang sel dan menggambar ulang daftar di kanan.
+function dashPick(date) {
+  ui.dashDate = date;
+  $('dash-manage').href = '#penugasan/' + date;
+  document.querySelectorAll('[data-dash-day]').forEach((cell) => SELECTED.forEach((c) => cell.classList.toggle(c, cell.dataset.dashDay === date)));
+  $('dash-fleet').innerHTML = dashFleetPanel();
+  icons();
 }
-// Ganti tab tanpa memuat ulang halaman: alamat diganti diam-diam, lalu digambar ulang.
-function setDashTab(key) {
-  history.replaceState(null, '', key ? '#' + key : location.pathname + location.search);
-  if (key === 'jadwal' && !ui.selected) ui.selected = TODAY;
-  render();
+function dashCalendar() {
+  const ref = day(ui.dashMonth), begin = weekStart(iso(new Date(ref.getFullYear(), ref.getMonth(), 1, 12))), events = calEvents();
+  const risky = (e) => tripRisky(T(e.ref));
+  const chip = (e) => {
+    const risk = risky(e);
+    return `<span title="${esc(tripTime(T(e.ref)) + ' ' + e.title + ' · ' + e.v)}" class="block truncate rounded border-l-2 px-1 mt-0.5 text-[10px] font-semibold leading-4 ${risk ? 'bg-rose-50 border-rose-500 text-rose-800' : 'bg-blue-50 border-blue-500 text-blue-800'}">${risk ? '⚠ ' : ''}${e.day && e.start === '00:00' ? '' : e.start + ' '}${e.v}</span>`;
+  };
+  const cells = Array.from({ length: 42 }, (_, i) => addDays(begin, i)).map((d) => {
+    const es = events.filter((e) => e.date === d).sort((a, b) => risky(b) - risky(a)), dim = day(d).getMonth() !== ref.getMonth();
+    return `<div data-dash-day="${d}" tabindex="0" role="button" aria-label="${fmtDate(d)}, ${es.length} penugasan" onclick="dashPick('${d}')" onkeydown="if(event.key==='Enter')dashPick('${d}')" class="min-w-0 overflow-hidden px-1 pt-1 border-b border-r border-[#e4e8f0] cursor-pointer hover:bg-blue-50/40 focus:outline-none focus-visible:bg-blue-50 ${d === TODAY ? 'bg-blue-50/60' : dim ? 'bg-[#f8f9fc]' : ''} ${d === ui.dashDate ? SELECTED.join(' ') : ''}">
+        <div class="flex items-center justify-between gap-1 leading-4"><span class="px-1 rounded text-[11px] font-bold ${d === TODAY ? 'bg-[#2563eb] text-white' : dim ? 'text-[#b4bccf]' : 'text-[#374151]'}">${day(d).getDate()}</span>${[[2, 'lg:hidden'], [4, 'hidden lg:inline']].map(([max, cls]) => (es.length > max ? `<span class="${cls} text-[10px] font-bold ${es.slice(max).some(risky) ? 'text-rose-700' : 'text-[#2563eb]'}" title="${es.length - max} penugasan lain${es.slice(max).some(risky) ? ', ada masalah safety' : ''}">${es.slice(max).some(risky) ? '⚠ ' : ''}+${es.length - max}</span>` : '')).join('')}</div>
+        <div class="${dim ? 'opacity-55' : ''}">${es.slice(0, 4).map((e, i) => `<div class="${i > 1 ? 'hidden lg:block' : ''}">${chip(e)}</div>`).join('')}</div>
+      </div>`;
+  }).join('');
+  const names = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((x) => `<div class="flex items-center justify-center text-[11px] font-bold text-[#52607a] bg-[#f8f9fc] border-b border-r border-[#e4e8f0]">${x}</div>`).join('');
+  const legend = [['bg-blue-500', 'Penugasan'], ['bg-rose-500', 'Masalah safety']].map(([c, l]) => `<span class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm ${c}"></span>${l}</span>`).join('');
+  return card('Jadwal Kendaraan · ' + ref.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }),
+    `<div class="overflow-x-auto overflow-y-hidden select-none ${DASH_HEIGHT}"><div class="grid grid-cols-7 h-full min-w-[560px]" style="grid-template-rows:28px repeat(6,minmax(0,1fr))">${names}${cells}</div></div><div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center gap-x-4 overflow-x-auto whitespace-nowrap text-[11.5px] text-[#52607a]">${legend}<a id="dash-manage" href="#penugasan/${ui.dashDate}" class="ml-auto inline-flex items-center gap-1 font-semibold text-[#2563eb] hover:underline" aria-label="Kelola di Penugasan"><span>Kelola<span class="hidden sm:inline"> di Penugasan</span></span>${icon('arrow-right', 'size-3.5')}</a></div>`,
+    { cls: 'lg:col-span-2 xl:col-span-3', sub: 'Klik tanggal untuk melihat kendaraannya', actions: btn('‹', 'dashMove(-1)', 'plain', { title: 'Bulan sebelumnya' }) + btn('Hari Ini', 'dashToday()') + btn('›', 'dashMove(1)', 'plain', { title: 'Bulan berikutnya' }) });
 }
-function pageDashboard(tab) {
+// Kendaraan yang punya penugasan di tanggal terpilih, satu kendaraan satu baris.
+function dashFleetRows() {
+  const q = (ui.fleetQ || '').trim().toLowerCase();
+  const trips = db.trips.filter((t) => t.stage !== 'Dibatalkan' && activeOn(t, ui.dashDate)).sort(riskFirst);
+  const shown = trips.filter((t) => !q || [t.v, D(t.d).name, tripSearch(t)].join(' ').toLowerCase().includes(q));
+  return [...new Set(shown.map((t) => t.v))].map((plate) => `<li class="px-4 py-3">
+      <div class="flex items-center gap-3">${vehicleImage(V(plate), true)}<div class="min-w-0"><p class="font-mono text-[12.5px] font-bold text-[#111827] whitespace-nowrap">${plate}</p><p class="text-[11px] text-[#9aa3bf] truncate">${esc(V(plate).model)}</p></div></div>
+      ${shown.filter((t) => t.v === plate).map((t) => { const st = tripLabel(t); return `<button type="button" onclick="openTrip('${t.id}')" title="Lihat penugasan" class="block w-full mt-2 rounded-lg border border-[#e4e8f0] px-2.5 py-2 text-left hover:bg-[#f8f9fc]">
+        <span class="block font-mono text-[11px] font-semibold text-[#2563eb]">${tripTime(t)}</span>
+        <span class="block text-[12px] font-semibold text-[#111827] truncate">${esc(tripTitle(t))}</span>
+        <span class="flex items-center gap-1.5 mt-1 text-[11.5px] text-[#4b5675]">${driverAvatar(D(t.d), 'xs')}<span class="truncate">${esc(D(t.d).name)}</span></span>
+        <span class="block mt-1 text-[11px] font-semibold leading-snug ${{ r: 'text-rose-700', y: 'text-amber-700', g: 'text-emerald-700', b: 'text-blue-700' }[st.tone] || 'text-[#52607a]'}">${esc(st.label)}</span>
+      </button>`; }).join('')}
+    </li>`).join('') || `<li class="px-4 py-10 text-center text-[12.5px] text-[#9aa3bf]">${q ? 'Tidak ada kendaraan yang cocok.' : 'Tidak ada kendaraan yang bertugas di tanggal ini.'}</li>`;
+}
+function dashFleetPanel() {
+  const count = new Set(db.trips.filter((t) => t.stage !== 'Dibatalkan' && activeOn(t, ui.dashDate)).map((t) => t.v)).size;
+  return fleetCard('Kendaraan (' + count + ')', fmtDate(ui.dashDate, { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }), dashFleetRows(), "$('fleet-list').innerHTML=dashFleetRows();icons()",
+    btn('Tambah Penugasan', `newOnDate('${ui.dashDate}')`, 'primary', { icon: 'plus', disabled: ui.dashDate < TODAY, title: ui.dashDate < TODAY ? 'Tanggal sudah lewat' : 'Buat penugasan di tanggal ini' }));
+}
+// ─── Kartu Mobil Bisa Ditugaskan dan Mobil Perlu Diganti ───
+// Bisa ditugaskan: tidak diblokir dan tidak punya penugasan lagi hari ini.
+const freeVehicles = () => poolVehicles().filter((v) => !isBlocked(v) && !db.trips.some((t) => t.v === v.plate && OPEN.includes(t.stage) && activeOn(t, TODAY)))
+  .sort((a, b) => V_STATUS.indexOf(a.status) - V_STATUS.indexOf(b.status) || a.plate.localeCompare(b.plate));
+// Perlu diganti: rusak kritis dari laporan pasca-trip dan masih dipakai penugasan yang belum diputuskan.
+const replaceOrders = () => db.orders.filter((o) => isFatal(o) && /pasca-trip/i.test(o.source) && affectedTrips(o).length);
+function freeCard() {
+  return statCard('Mobil Bisa Ditugaskan', freeVehicles().length, 'unit', 'Kosong dan tidak diblokir hari ini', 'truck', '#16a34a', '#kesiapan/mobil/bisa-ditugaskan');
+}
+function replaceCard() {
+  const list = replaceOrders(), trips = list.reduce((n, o) => n + affectedTrips(o).length, 0);
+  return statCard('Mobil Perlu Diganti', list.length ? `<span class="text-[#dc2626]">${list.length}</span>` : 0, 'unit', trips ? `<b class="text-[#dc2626]">${trips}</b> penugasan terdampak` : 'Tidak ada kerusakan kritis', 'repeat', '#ea580c', '#kesiapan/mobil/perlu-diganti');
+}
+function pageDashboard() {
   const dispatch = readyDepartures(), todayAll = todayDepartures();
-  const blocked = db.vehicles.filter((v) => !v.retired && v.status === 'TIDAK SIAP JALAN');
+  const blocked = poolVehicles().filter((v) => isBlocked(v));
   const active = db.trips.filter((t) => t.stage === 'Berjalan');
   const returningTrips = db.trips.filter((t) => t.stage === 'Menunggu Pengembalian');
-  const returning = returningTrips.length;
-  const onDuty = [...new Set(db.trips.filter((t) => ONGOING.includes(t.stage)).map((t) => t.d))].map(D);
-  const resting = onDuty.filter(needsRest);
-  const busiest = [...db.drivers].sort((a, b) => b.workToday - a.workToday)[0];
   const alerts = activeAlerts();
-  const jadwal = tab === 'jadwal';
+
+  const unitRows = [...active, ...returningTrips].map((t) => [t, unitAttention(t)]).sort((a, b) => b[1].level - a[1].level);
+  const attention = unitRows.filter(([t, at]) => t.stage === 'Berjalan' && at.level).length;
 
   return `<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5.5">
       <div><h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Dashboard Operasional</h1><p class="text-xs sm:text-sm text-gray-500 mt-1">Pemantauan operasional dan prioritas keselamatan · ${fmtDate(TODAY)}</p></div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
       ${statCard('Siap Diberangkatkan', dispatch.length, 'penugasan', `<b class="text-[#dc2626]">${todayAll.filter(([, x]) => x.tone === 'r').length}</b> tertahan · ${todayAll.filter(([, x]) => x.label === 'Menunggu cek Driver').length} menunggu cek`, 'send', '#7c3aed', '#dashboard/berangkat')}
-      ${statCard('Mobil Tidak Siap Jalan', blocked.length, 'unit', '<b class="text-[#dc2626]">Diblokir</b> dari penugasan', 'shield-alert', '#dc2626', '#kesiapan/mobil')}
-      ${statCard('Unit Dalam Tugas', active.length, 'unit', `<b class="text-[#111827]">${returning}</b> menunggu pengembalian`, 'route', '#2563eb', '#penugasan')}
-      ${statCard('Pengingat Istirahat', resting.length, 'driver', 'Kerja terlama: <b class="text-[#111827]">' + esc(busiest.name) + '</b> · ' + fmtH(busiest.workToday), 'timer', '#d97706', '#kesiapan/driver')}
+      ${statCard('Mobil Tidak Siap Jalan', blocked.length, 'unit', '<b class="text-[#dc2626]">Diblokir</b> dari penugasan', 'shield-alert', '#dc2626', '#kesiapan/mobil/no')}
+      ${freeCard()}
+      ${replaceCard()}
     </div>
-    ${dashTabs(jadwal ? 'jadwal' : '')}
-    ${jadwal ? scheduleView() : liveMapView()}`;
+    ${dashTabs()}
+    <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-4">
+      ${ui.dashView === 'kalender' ? dashCalendar() : card('Live Maps', `<div id="fleet-map" class="w-full z-0 ${DASH_HEIGHT}"></div>` + `<div class="px-5 py-2.5 border-t border-[#e4e8f0] bg-[#f8f9fc] flex items-center gap-x-4 overflow-x-auto whitespace-nowrap text-[11.5px] text-[#52607a]">${ATTN.map(([label, color]) => `<span class="flex items-center gap-1.5"><span class="size-2.5 rounded-full" style="background:${color}"></span>${label}</span>`).join('')}<span class="hidden xl:inline ml-auto text-[#9aa3bf]">Posisi simulasi</span></div>`, { cls: 'lg:col-span-2 xl:col-span-3', sub: 'Posisi kendaraan yang bertugas', actions: '<div class="flex items-center h-8.5">' + (attention ? `<button type="button" onclick="focusAttention()" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-rose-200 bg-rose-50 text-[12px] font-bold text-rose-700 hover:bg-rose-100">${icon('triangle-alert', 'size-3.5')}${attention} unit perlu perhatian</button>` : active.length ? '<span class="text-[12px] font-semibold text-emerald-700">Semua unit normal</span>' : '<span class="text-[12px] text-[#52607a]">Belum ada unit di jalan</span>') + '</div>' })}
+      <div id="dash-fleet" class="min-w-0">${ui.dashView === 'kalender' ? dashFleetPanel() : fleetPanel()}</div>
+    </div>
+    <!-- Dua kartu bawah dibuat sama tinggi; footer keduanya sejajar di bawah. -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div id="dispatch-panel" class="min-w-0 scroll-mt-[4.5rem]">${depPanel()}</div>
+      <div class="min-w-0">${reportPanel()}</div>
+    </div>`;
 }
 
 // ─── Status device di popup peta ───
@@ -1093,7 +1638,8 @@ let pinByTrip = {};
 // Memperbesar peta ke unit yang perlu perhatian.
 function focusAttention() { if (map && attentionPins.length) map.fitBounds(L.latLngBounds(attentionPins), { padding: [60, 60], maxZoom: 13 }); }
 function drawMap() {
-  if (map) { map.remove(); map = null; }
+  // Animasi zoom dihentikan dulu, supaya tidak berlanjut pada peta yang sudah dihapus.
+  if (map) { map.stop(); map._animatingZoom = false; map.remove(); map = null; }
   const el = $('fleet-map');
   if (!el) return;
   if (!window.L) return (el.innerHTML = '<p class="h-full flex items-center justify-center text-sm text-[#9aa3bf]">Peta membutuhkan koneksi internet.</p>');
@@ -1108,19 +1654,31 @@ function drawMap() {
     const d = D(t.d), at = unitAttention(t), color = ATTN[at.level][1], size = at.level === 2 ? 22 : 18;
     if (at.level) attentionPins.push(t.pos);
     const pin = L.divIcon({ className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2], html: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3)${at.level === 2 ? ',0 0 0 6px rgba(220,38,38,.25)' : ''}"></div>` });
-    const issues = at.issues.map((i) => `<div style="margin-top:4px;font-weight:700;color:${i.level === 2 ? '#be123c' : '#b45309'}">⚠ ${esc(i.text)}</div>`).join('');
+    const issues = at.issues.map((i) => `<div style="margin-top:4px;font-weight:600;color:${i.level === 2 ? '#be123c' : '#b45309'}">⚠ ${esc(i.text)}</div>`).join('');
     const firstAlert = (at.issues.find((i) => i.alert) || {}).alert || '';
-    const remind = at.level ? `<button onclick="openRemind('${t.id}','${firstAlert}')" style="margin-top:8px;margin-right:10px;padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;font-weight:700">Ingatkan Driver</button>` : '';
-    pinByTrip[t.id] = L.marker(t.pos, { icon: pin }).addTo(map).bindPopup(`<div style="min-width:220px;font-family:'Plus Jakarta Sans',sans-serif"><b>${t.v}</b> · ${esc(d.name)}${issues}<div style="margin-top:4px;color:#6b7280">${fmtH(d.hos)} tanpa henti · ${fmtH(d.workToday)} kerja hari ini</div><div style="color:#6b7280">${esc(tripTitle(t))}</div>${deviceLine(t.v)}${remind}<button onclick="openTrip('${t.id}')" style="margin-top:8px;color:#2563eb;font-weight:700">Lihat penugasan</button></div>`);
+    const remind = at.level ? `<button onclick="openRemind('${t.id}','${firstAlert}')" style="flex:1;padding:7px 8px;border-radius:7px;background:#2563eb;color:#fff;font-weight:600">Ingatkan Driver</button>` : '';
+    pinByTrip[t.id] = L.marker(t.pos, { icon: pin }).addTo(map).bindPopup(`<div style="width:250px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;line-height:1.45;color:#52607a"><div style="display:flex;align-items:center;gap:10px">${driverAvatar(d, true)}<div style="min-width:0"><div style="font-weight:700;color:#111827">${esc(d.name)}</div><div>${t.v} · ${fmtH(d.hos)} tanpa henti</div></div></div><div style="margin-top:8px;font-weight:600;color:#111827">${esc(tripTitle(t))}</div>${issues}${deviceLine(t.v)}<div style="display:flex;gap:8px;margin-top:10px">${remind}<button onclick="openTrip('${t.id}')" style="flex:1;padding:7px 8px;border-radius:7px;border:1px solid #d0d6e8;color:#374151;font-weight:600">Lihat penugasan</button></div></div>`, { autoPanPadding: [16, 24] });
   });
 }
 
 // ═══════════ HALAMAN: PENUGASAN & JADWAL ═══════════
 // Satu halaman: kalender di kiri, daftar jadwal di kanan.
-const V_STATUS = ['SIAP JALAN', 'SIAP DENGAN CATATAN', 'TIDAK SIAP JALAN', 'BELUM DINILAI'];
+const V_STATUS = ['SIAP JALAN', 'SIAP DENGAN CATATAN', 'TIDAK SIAP JALAN', 'TIDAK DAPAT DIPAKAI'];
+// Status kendaraan menjawab "boleh dijadwalkan atau tidak". Cek Driver adalah syarat berangkat, bukan status kendaraan.
+const isBlocked = (v) => ['TIDAK SIAP JALAN', 'TIDAK DAPAT DIPAKAI'].includes(v.status);
+const STATUS_HINT = {
+  'SIAP JALAN': 'Boleh dijadwalkan. Driver tetap cek sebelum berangkat.',
+  'SIAP DENGAN CATATAN': 'Boleh dijadwalkan, ada masalah ringan.',
+  'TIDAK SIAP JALAN': 'Belum boleh dijadwalkan sampai masalahnya selesai.',
+  'TIDAK DAPAT DIPAKAI': 'Tidak bisa dijadwalkan lagi.',
+};
+// Pemakaian terpisah dari kesiapan: mobil bisa Siap dengan Catatan sekaligus sedang dipakai.
+const usedBy = (plate) => db.trips.find((t) => t.v === plate && ONGOING.includes(t.stage));
+const usedBadge = (plate) => (usedBy(plate) ? badge('SEDANG DIPAKAI', 'b') : '');
+const usedText = (plate) => { const t = usedBy(plate); return t ? 'Dipakai ' + D(t.d).name + ' · ' + t.id + (t.stage === 'Berjalan' ? ' · perkiraan kembali ' + (endOf(t) === TODAY ? '' : short(endOf(t)) + ' ') + t.end : ' · menunggu pengembalian') : ''; };
 const D_STATUS = ['SIAP BERTUGAS', 'SIAP DENGAN PEMANTAUAN', 'TIDAK SIAP BERTUGAS', 'BELUM CEK KESIAPAN'];
 const SHORT_STATUS = {
-  'SIAP JALAN': 'Siap', 'SIAP DENGAN CATATAN': 'Ada catatan', 'TIDAK SIAP JALAN': 'Tidak siap', 'BELUM DINILAI': 'Belum dinilai',
+  'SIAP JALAN': 'Siap', 'SIAP DENGAN CATATAN': 'Ada catatan', 'TIDAK SIAP JALAN': 'Tidak siap', 'TIDAK DAPAT DIPAKAI': 'Tidak dapat dipakai',
   'SIAP BERTUGAS': 'Siap', 'SIAP DENGAN PEMANTAUAN': 'Dipantau', 'TIDAK SIAP BERTUGAS': 'Tidak siap', 'BELUM CEK KESIAPAN': 'Belum cek',
 };
 const DOT = { g: ['bg-emerald-500', 'text-emerald-700'], y: ['bg-amber-500', 'text-amber-700'], r: ['bg-rose-500', 'text-rose-700'], n: ['bg-slate-400', 'text-slate-600'] };
@@ -1130,22 +1688,27 @@ const relatedAlerts = (plate, driverId) => activeAlerts().filter((a) => (a.v && 
 // Hal yang perlu diperhatikan pada penugasan yang belum selesai.
 function tripIssues(t) {
   if (!OPEN.includes(t.stage)) return [];
-  const v = V(t.v), d = D(t.d), alerts = relatedAlerts(t.v, t.d);
+  const v = V(t.v), d = D(t.d), blocked = isBlocked(v), off = t.date === TODAY && dStatus(d)[0] === 'TIDAK SIAP BERTUGAS';
+  // Peringatan yang isinya sudah disebut pada alasan mobil diblokir tidak ditulis dua kali.
+  const alerts = relatedAlerts(t.v, t.d).filter((a) => !(blocked && a.v === t.v && (a.kind === 'damage' || v.reason.toLowerCase().includes(a.title.toLowerCase()))));
   const out = alerts.map((a) => ({ tone: a.level === 'Kritis' ? 'r' : 'y', text: a.title }));
-  if (v.status === 'TIDAK SIAP JALAN' && !alerts.some((a) => a.v === t.v)) out.push({ tone: 'r', text: 'Mobil tidak siap: ' + v.reason });
+  if (blocked) out.push({ tone: 'r', text: 'Mobil tidak siap: ' + v.reason });
   if (d.exp < t.date) out.push({ tone: 'r', text: 'SIM driver tidak berlaku' });
-  else if (t.date === TODAY && !alerts.some((a) => a.d === t.d)) {
+  else if (off || (t.date === TODAY && !alerts.some((a) => a.d === t.d))) {
     const s = dStatus(d);
     if (s[0] !== 'SIAP BERTUGAS') out.push({ tone: s[0] === 'TIDAK SIAP BERTUGAS' ? 'r' : 'y', text: 'Driver: ' + s[1] });
   }
   return out;
 }
+// Bermasalah: ada temuan merah, atau penugasannya tertahan. Dipakai kalender Dashboard dan Penugasan.
+const tripRisky = (t) => tripIssues(t).some((i) => i.tone === 'r') || (t.stage === 'Terjadwal' && tripLabel(t).tone === 'r');
+const riskFirst = (a, b) => tripRisky(b) - tripRisky(a) || byTime(a, b);
 const issueLines = (issues) => issues.map((i) => `<span class="flex items-start gap-1.5 mt-1 text-[11px] font-semibold leading-snug ${DOT[i.tone][1]}">${icon('triangle-alert', 'size-3 shrink-0 mt-0.5')}<span>${esc(i.text)}</span></span>`).join('');
-function readyLine(ic, name, status) {
+function readyLine(ic, name, status, face) {
   const tone = DOT[BADGES[status]];
-  return `<span class="flex items-center gap-1.5 mt-1 text-[11.5px]" title="${status}">${icon(ic, 'size-3.5 shrink-0 text-[#9aa3bf]')}<span class="truncate font-semibold text-[#374151]">${esc(name)}</span><span class="ml-auto flex shrink-0 items-center gap-1 text-[10.5px] font-bold ${tone[1]}"><span class="size-1.5 rounded-full ${tone[0]}"></span>${SHORT_STATUS[status]}</span></span>`;
+  return `<span class="flex items-center gap-1.5 mt-1 text-[11.5px]" title="${status}">${face ? driverAvatar(face, 'xs') : `<span class="flex w-5 shrink-0 justify-center">${icon(ic, 'size-3.5 text-[#9aa3bf]')}</span>`}<span class="truncate font-semibold text-[#374151]">${esc(name)}</span><span class="ml-auto flex shrink-0 items-center gap-1 text-[10.5px] font-bold ${tone[1]}"><span class="size-1.5 rounded-full ${tone[0]}"></span>${SHORT_STATUS[status]}</span></span>`;
 }
-const unitLines = (plate, driverId) => readyLine('truck', plate, V(plate).status) + readyLine('user', D(driverId).name, dStatus(D(driverId))[0]);
+const unitLines = (plate, driverId) => readyLine('truck', plate, V(plate).status) + readyLine('user', D(driverId).name, dStatus(D(driverId))[0], D(driverId));
 
 // ─── Keadaan keberangkatan ───
 // Keadaan tiap penugasan yang perlu dipantau hari ini.
@@ -1153,18 +1716,23 @@ function departureState(t) {
   if (t.stage === 'Berjalan') return { group: 'road', label: 'Di jalan', tone: 'g' };
   if (t.stage === 'Menunggu Pengembalian') return { group: 'waiting', label: 'Menunggu pengembalian dari Driver', tone: 'y' };
   const v = V(t.v), d = D(t.d), failed = gateChecks(t).filter((c) => !c[1] && c[0] !== 'Cek sebelum berangkat diterima');
+  const busy = db.trips.find((x) => x.id !== t.id && ONGOING.includes(x.stage) && (x.v === t.v || x.d === t.d || x.kernet === t.d));
   if (failed.length) {
-    const reason = !['SIAP JALAN', 'SIAP DENGAN CATATAN', 'BELUM DINILAI'].includes(v.status) ? v.reason
+    const reason = isBlocked(v) ? v.reason
       : !['SIAP BERTUGAS', 'SIAP DENGAN PEMANTAUAN', 'BELUM CEK KESIAPAN'].includes(dStatus(d)[0]) ? dStatus(d)[1]
+      : !hasChecklist(v.type) ? 'Checklist ' + v.type + ' belum dibuat'
+      : checkDone(t) && !iotOn(v) ? 'Perangkat IoT mati'
       : !d.types.includes(v.type) ? 'Kompetensi driver tidak sesuai'
-      : vBusy(t.v, t.id) || dBusy(t.d, t.id) ? 'Mobil atau driver masih bertugas'
+      : busy ? 'Menunggu ' + busy.id + ' selesai'
       : needsKernet(t.v) && !t.kernet ? 'Kernet belum ditugaskan'
       : t.kernet && dStatus(D(t.kernet))[0] === 'TIDAK SIAP BERTUGAS' ? 'Kernet tidak siap bertugas'
       : t.kernet && dBusy(t.kernet, t.id) ? 'Kernet masih bertugas' : '';
+    // Giliran berikutnya dari mobil atau Driver yang sama: wajar, bukan masalah safety.
+    if (busy && reason === 'Menunggu ' + busy.id + ' selesai') return { group: 'waiting', label: reason, tone: 'n', action: btn('Detail', `askDispatch('${t.id}')`, 'plain', { icon: 'chevron-right' }) };
     // Mobil yang belum dinilai dan Driver yang belum cek kesiapan dinilai lewat cek sebelum berangkat.
     if (reason) return { group: 'action', label: 'Tertahan: ' + reason, tone: 'r', action: btn('Detail', `askDispatch('${t.id}')`, 'plain', { icon: 'chevron-right' }) };
   }
-  if (!t.pre || dStatus(d)[0] === 'BELUM CEK KESIAPAN') return { group: 'waiting', label: 'Menunggu cek Driver', tone: 'n', action: btn('Detail', `askDispatch('${t.id}')`, 'plain', { icon: 'chevron-right' }) };
+  if (!checkDone(t) || dStatus(d)[0] === 'BELUM CEK KESIAPAN') return { group: 'waiting', label: 'Menunggu cek Driver', tone: 'n', action: btn('Detail', `askDispatch('${t.id}')`, 'plain', { icon: 'chevron-right' }) };
   return { group: 'action', label: 'Siap diberangkatkan', tone: 'b', action: btn('Detail', `askDispatch('${t.id}')`, 'plain', { icon: 'chevron-right' }) };
 }
 const departures = () => db.trips.filter((t) => ONGOING.includes(t.stage) || (t.stage === 'Terjadwal' && t.date <= TODAY)).sort(byTime).map((t) => [t, departureState(t)]);
@@ -1177,7 +1745,7 @@ function tripLabel(t) {
 }
 const tripBadge = (t) => { const x = tripLabel(t); return badge(x.label, x.tone); };
 
-// Kalender + Daftar Jadwal; dipakai halaman Penugasan dan tab Jadwal di Dashboard.
+// Kalender + Daftar Jadwal halaman Penugasan.
 function scheduleView() {
   return `<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
       <div class="min-w-0">${viewCalendar()}</div>
@@ -1210,12 +1778,14 @@ function sidePanel() {
 function refreshSide() { $('agenda-side').innerHTML = sidePanel(); icons(); }
 const emptyList = (text) => `<p class="py-8 text-center text-[12.5px] text-[#9aa3bf]">${text}</p>`;
 function tripItem(t) {
-  const issues = tripIssues(t), st = tripLabel(t);
-  return `<div class="rounded-lg border border-[#e4e8f0] border-l-[3px] ${issues.some((i) => i.tone === 'r') ? 'border-l-rose-500' : 'border-l-blue-500'} hover:bg-[#f8f9fc] transition-colors">
+  const issues = tripIssues(t), st = tripLabel(t), held = st.label.startsWith('Tertahan: ');
+  // Label cukup "Tertahan"; alasannya ditulis sebagai baris di bawah, bila belum ada.
+  if (held && !issues.some((i) => i.tone === 'r')) issues.push({ tone: 'r', text: st.label.slice(10) });
+  return `<div class="rounded-lg border border-[#e4e8f0] border-l-[3px] ${tripRisky(t) ? 'border-l-rose-500' : 'border-l-blue-500'} hover:bg-[#f8f9fc] transition-colors">
     <button type="button" onclick="openTrip('${t.id}')" class="block w-full text-left p-3 pb-2">
-      <span class="flex items-center justify-between gap-2"><span class="font-mono text-[11.5px] font-semibold text-[#2563eb]">${tripTime(t)}</span>${badge(st.label, st.tone)}</span>
+      <span class="flex items-center justify-between gap-2"><span class="font-mono text-[11.5px] font-semibold text-[#2563eb]">${tripTime(t)}</span>${badge(held ? 'Tertahan' : st.label, st.tone)}</span>
       <span class="block mt-1 text-[13px] font-bold text-[#111827]">${esc(tripTitle(t))}</span>
-      ${unitLines(t.v, t.d)}${t.kernet && D(t.kernet) ? readyLine('user-plus', D(t.kernet).name + ' (kernet)', dStatus(D(t.kernet))[0]) : ''}${issueLines(issues)}
+      ${unitLines(t.v, t.d)}${t.kernet && D(t.kernet) ? readyLine('user-plus', D(t.kernet).name + ' (kernet)', dStatus(D(t.kernet))[0], D(t.kernet)) : ''}${issueLines(issues)}
       <span class="block mt-2 font-mono text-[10.5px] text-[#9aa3bf]">${t.id}${t.stage === 'Selesai' ? ' · ' + num(t.km) + ' km' : ''}</span>
     </button>
     ${st.action ? `<div class="px-3 pb-3 flex justify-end">${st.action}</div>` : ''}
@@ -1224,7 +1794,7 @@ function tripItem(t) {
 const byTime = (a, b) => (a.date + a.start).localeCompare(b.date + b.start);
 function scheduleList() {
   const sel = ui.selected, q = ui.sideQ.trim().toLowerCase();
-  const all = db.trips.filter((t) => activeOn(t, sel) && t.stage !== 'Dibatalkan').sort(byTime);
+  const all = db.trips.filter((t) => activeOn(t, sel) && t.stage !== 'Dibatalkan').sort(riskFirst);
   // Pencarian: plat, nama Driver, tujuan, atau ID penugasan.
   const trips = q ? all.filter((t) => [t.v, D(t.d).name, tripSearch(t), t.id].join(' ').toLowerCase().includes(q)) : all;
   if (q && !trips.length) return emptyList('Tidak ada jadwal yang cocok dengan "' + esc(ui.sideQ.trim()) + '".');
@@ -1258,11 +1828,11 @@ function calCard(e) {
   const cls = 'bg-blue-50 border-blue-500 text-blue-800';
   const compact = ui.calMode === 'Bulan';
   const issues = tripIssues(T(e.ref)).filter((i) => i.tone === 'r');
-  const risk = issues.length ? '⚠ ' : '';
+  const held = tripRisky(T(e.ref)), risk = held ? '⚠ ' : '';
   // Penugasan berhari-hari: hari pertama memakai jam berangkat, hari berikutnya label "Hari n/m".
   const when = e.day && e.start === '00:00' ? e.day : e.start;
   // Hanya penanda: klik dan klik dua kali diteruskan ke sel tanggal di bawahnya.
-  return `<div title="${esc([tripTime(T(e.ref)) + ' ' + e.title + ' · ' + e.v, ...issues.map((i) => i.text)].join('\n'))}" class="block w-full text-left rounded-md border-l-[3px] px-1.5 py-1 mb-1 ${risk ? 'bg-rose-50 border-rose-500 text-rose-800' : cls}"><span class="block text-[10.5px] font-bold leading-snug ${compact ? 'truncate' : ''}">${risk}${when} ${esc(e.title)}</span><span class="block font-mono text-[10px] opacity-80 truncate">${e.v}${e.day ? ' · ' + e.day : ''}</span></div>`;
+  return `<div title="${esc([tripTime(T(e.ref)) + ' ' + e.title + ' · ' + e.v, ...(issues.length ? issues.map((i) => i.text) : held ? [tripLabel(T(e.ref)).label] : [])].join('\n'))}" class="block w-full text-left rounded-md border-l-[3px] px-1.5 py-1 mb-1 ${risk ? 'bg-rose-50 border-rose-500 text-rose-800' : cls}"><span class="block text-[10.5px] font-bold leading-snug ${compact ? 'truncate' : ''}">${risk}${when} ${esc(e.title)}</span><span class="block font-mono text-[10px] opacity-80 truncate">${e.v}${e.day ? ' · ' + e.day : ''}</span></div>`;
 }
 function calMove(n) { const d = day(ui.calDate); if (ui.calMode === 'Bulan') d.setMonth(d.getMonth() + n, 1); else d.setDate(d.getDate() + n * 7); ui.calDate = iso(d); render(); }
 function calMode(mode) { ui.calMode = mode; if (ui.selected) ui.calDate = ui.selected; render(); }
@@ -1277,11 +1847,13 @@ function viewCalendar() {
   let body;
   if (mode === 'Kendaraan') {
     const res = poolVehicles().map((v) => [v.plate, v.plate, v.model]);
-    body = `<div class="overflow-x-auto select-none"><table class="w-full min-w-[760px] table-fixed border-collapse"><thead><tr class="bg-[#f8f9fc] border-b border-[#e4e8f0]"><th class="w-40 py-2.5 px-3 text-left text-[10.5px] font-bold uppercase text-[#9aa3bf]">Kendaraan</th>${days.map((d) => `<th class="py-2.5 px-1 text-[11px] font-bold ${d === TODAY ? 'text-[#2563eb]' : 'text-[#52607a]'}">${fmtDate(d, { weekday: 'short' })}<br>${short(d)}</th>`).join('')}</tr></thead><tbody>${res.map(([id, name, sub]) => `<tr class="border-b border-[#f1f3f9]"><th class="py-2 px-3 text-left align-top">${two(name, sub)}</th>${days.map((d) => { const es = visible.filter((e) => e.date === d && e.v === id); return `<td ${cellAttrs(d, id)} class="p-1 h-16 align-top border-l border-[#f1f3f9] cursor-pointer hover:bg-blue-50/40 ${ring(d)}">${es.map(calCard).join('') || '<span class="block text-center text-[11px] text-[#d0d6e8]">—</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="px-5 py-2.5 text-[11.5px] text-[#9aa3bf]">Kosong berarti tidak ada agenda tercatat, bukan jaminan kendaraan atau driver siap.</p>`;
+    body = `<div class="overflow-x-auto select-none"><table class="w-full min-w-[760px] table-fixed border-collapse"><thead><tr class="bg-[#f8f9fc] border-b border-[#e4e8f0]"><th class="w-40 py-2.5 px-3 text-left text-[10.5px] font-bold uppercase text-[#9aa3bf]">Kendaraan</th>${days.map((d) => `<th class="py-2.5 px-1 text-[11px] font-bold ${d === TODAY ? 'text-[#2563eb]' : 'text-[#52607a]'}">${fmtDate(d, { weekday: 'short' })}<br>${short(d)}</th>`).join('')}</tr></thead><tbody>${res.map(([id, name, sub]) => `<tr class="border-b border-[#f1f3f9]"><th class="py-2 px-3 text-left align-top">${two(name, sub)}</th>${days.map((d) => { const es = visible.filter((e) => e.date === d && e.v === id); return `<td ${cellAttrs(d, id)} class="p-1 h-16 align-top border-l border-[#f1f3f9] cursor-pointer hover:bg-blue-50/40 ${ring(d)}">${es.map(calCard).join('') || '<span class="block text-center text-[11px] text-[#d0d6e8]">—</span>'}</td>`; }).join('')}</tr>`).join('') || '<tr><td colspan="8" class="py-10 text-center text-[12.5px] text-[#9aa3bf]">Belum ada kendaraan.</td></tr>'}</tbody></table></div><p class="px-5 py-2.5 text-[11.5px] text-[#9aa3bf]">Kosong berarti tidak ada agenda tercatat, bukan jaminan kendaraan atau driver siap.</p>`;
   } else {
     const max = mode === 'Bulan' ? 3 : 20;
     const cells = days.map((d) => {
       const es = visible.filter((e) => e.date === d);
+      // Sel bulan hanya memuat beberapa agenda, jadi yang bermasalah didahulukan.
+      if (mode === 'Bulan') es.sort((a, b) => tripRisky(T(b.ref)) - tripRisky(T(a.ref)));
       const dim = mode === 'Bulan' && day(d).getMonth() !== ref.getMonth();
       return `<div ${cellAttrs(d)} class="group min-w-0 ${mode === 'Bulan' ? 'min-h-[124px]' : 'min-h-[560px]'} p-1.5 border-b border-r border-[#e4e8f0] cursor-pointer hover:bg-blue-50/40 focus:outline-none focus-visible:bg-blue-50 ${d === TODAY ? 'bg-blue-50/60' : dim ? 'bg-[#f8f9fc]' : ''} ${ring(d)}">
         <div class="flex items-center justify-between gap-1 mb-1.5"><span class="px-1.5 py-0.5 rounded text-[12px] font-bold ${d === TODAY ? 'bg-[#2563eb] text-white' : dim ? 'text-[#b4bccf]' : 'text-[#374151]'}">${mode === 'Bulan' ? day(d).getDate() : short(d)}</span>${d >= TODAY ? '<span aria-hidden="true" class="pr-1 text-[15px] font-bold leading-none text-[#9aa3bf] opacity-0 group-hover:opacity-100">+</span>' : ''}</div>
@@ -1302,15 +1874,27 @@ function viewCalendar() {
 // Tiga tab: Mobil, Driver, Peringatan.
 const timesOn = (key, value, date) => db.trips.filter((t) => t[key] === value && activeOn(t, date) && OPEN.includes(t.stage)).map((t) => tripTime(t)).join(', ');
 // ─── Gambar Driver dan kendaraan ───
-// Belum ada foto asli: Driver memakai inisial, kendaraan memakai ilustrasi sesuai tipe.
+// Belum ada foto asli: Driver memakai ilustrasi wajah (bukan orang sungguhan), kendaraan memakai ilustrasi sesuai tipe.
 // Isi d.photo / v.photo dengan URL foto bila sudah tersedia.
 const AVATAR_COLORS = ['#2563eb', '#7c3aed', '#0891b2', '#16a34a', '#d97706', '#db2777', '#4f46e5', '#0d9488'];
 const initials = (name) => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 // small: ukuran kecil untuk baris tabel.
+// Ilustrasi tetap per Driver: warna kulit, rambut, dan baju diambil dari ID-nya.
+function faceSvg(d) {
+  const h = mixHash(d.id), pick = (list, n) => list[(h >>> n) % list.length];
+  const skin = pick(['#f1c9a5', '#e0ac7e', '#c98f5f', '#a9713f'], 2), hair = pick(['#1c1917', '#292524', '#44342a', '#57534e'], 6), bg = AVATAR_COLORS[hashOf(d.id) % AVATAR_COLORS.length], shirt = pick(['#1e3a5f', '#334155', '#f8fafc', '#7c2d12', '#14532d'], 10);
+  const top = pick([
+    '<path d="M19 30c-1-13 5-19 13-19s14 6 13 19c-2-6-5-9-13-9s-11 3-13 9z"/>',
+    '<path d="M18.5 31c-2-14 6-21 14-21 9 0 15 7 13 21-1-5-2-8-4-10-6 2-13 1-17-2-3 3-5 7-6 12z"/>',
+    '<path d="M19.5 27c0-10 5-15 12.5-15s12.5 5 12.5 15c-3-5-6-6-12.5-6s-9.5 1-12.5 6z"/>',
+    '<path d="M18 25c0-9 6-14 14-14s14 5 14 14z"/><rect x="17" y="24" width="33" height="3" rx="1.5"/>',
+  ], 14);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${bg}" opacity=".22"/><path d="M8 64c1-13 11-18 24-18s23 5 24 18z" fill="${shirt}"/><path d="M26 39h12v9c-3 4-9 4-12 0z" fill="${skin}"/><ellipse cx="32" cy="30" rx="12.5" ry="14.5" fill="${skin}"/><g fill="${hair}">${top}</g><circle cx="27" cy="31" r="1.6" fill="#1c1917"/><circle cx="37" cy="31" r="1.6" fill="#1c1917"/>${h & 1 ? '<g fill="none" stroke="#1c1917"><circle cx="27" cy="31" r="4"/><circle cx="37" cy="31" r="4"/><path d="M31 31h2"/></g>' : ''}${h & 2 ? `<path d="M27.5 36.5c3-1.5 6-1.5 9 0" stroke="${hair}" stroke-width="1.8" fill="none" stroke-linecap="round"/>` : ''}<path d="M28.5 39c2 1.8 5 1.8 7 0" stroke="#7c2d12" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`;
+}
+// small: true = baris daftar, 'xs' = keterangan satu baris.
 function driverAvatar(d, small) {
-  const size = small ? 'size-10 rounded-full' : 'size-20 sm:size-24 rounded-2xl';
-  if (d.photo) return `<img src="${esc(d.photo)}" alt="${esc(d.name)}" class="${size} shrink-0 object-cover">`;
-  return `<span class="inline-flex ${size} shrink-0 items-center justify-center ${small ? 'text-[13px]' : 'text-[26px] sm:text-[30px]'} font-bold text-white" style="background:${AVATAR_COLORS[hashOf(d.id) % AVATAR_COLORS.length]}" aria-hidden="true">${initials(d.name)}</span>`;
+  const size = small === 'xs' ? 'size-5 rounded-full' : small ? 'size-10 rounded-full' : 'size-20 sm:size-24 rounded-2xl';
+  return `<img src="${d.photo ? esc(d.photo) : 'data:image/svg+xml;utf8,' + encodeURIComponent(faceSvg(d))}" alt="Foto ${esc(d.name)}" class="${size} shrink-0 object-cover bg-[#f5f7fb]">`;
 }
 const WHEELS = (y) => `<circle cx="16" cy="${y}" r="4.5" fill="#1a1f36"/><circle cx="16" cy="${y}" r="1.8" fill="#9aa3bf"/><circle cx="48" cy="${y}" r="4.5" fill="#1a1f36"/><circle cx="48" cy="${y}" r="1.8" fill="#9aa3bf"/>`;
 const VEH_SVG = {
@@ -1327,15 +1911,31 @@ function vehicleImage(v, small) {
 }
 
 // Satu tab satu tujuan: Mobil, Driver, Peringatan. Daftar diurutkan dari yang bermasalah.
-const CAR_GROUP ={ 'TIDAK SIAP JALAN': 'no', 'BELUM DINILAI': 'unknown', 'SIAP DENGAN CATATAN': 'ok', 'SIAP JALAN': 'ok' };
+const CAR_GROUP = { 'TIDAK SIAP JALAN': 'no', 'TIDAK DAPAT DIPAKAI': 'no', 'SIAP DENGAN CATATAN': 'ok', 'SIAP JALAN': 'ok' };
 const DRIVER_GROUP = { 'TIDAK SIAP BERTUGAS': 'no', 'BELUM CEK KESIAPAN': 'unknown', 'SIAP DENGAN PEMANTAUAN': 'ok', 'SIAP BERTUGAS': 'ok' };
 const READY_LABELS = {
-  mobil: [['all', 'Semua'], ['ok', 'Bisa dipakai'], ['no', 'Tidak bisa dipakai'], ['unknown', 'Belum dicek']],
+  mobil: [['all', 'Semua'], ['ok', 'Bisa dipakai'], ['no', 'Tidak bisa dipakai'], ['sedang-dipakai', 'Sedang dipakai'], ['bisa-ditugaskan', 'Bisa ditugaskan'], ['perlu-diganti', 'Perlu diganti']],
   driver: [['all', 'Semua'], ['ok', 'Bisa bertugas'], ['no', 'Tidak bisa bertugas'], ['unknown', 'Belum cek kesiapan']],
 };
-const RANK = ['TIDAK SIAP JALAN', 'BELUM DINILAI', 'SIAP DENGAN CATATAN', 'SIAP JALAN', 'TIDAK SIAP BERTUGAS', 'BELUM CEK KESIAPAN', 'SIAP DENGAN PEMANTAUAN', 'SIAP BERTUGAS'];
+const RANK = ['TIDAK SIAP JALAN', 'SIAP DENGAN CATATAN', 'SIAP JALAN', 'TIDAK DAPAT DIPAKAI', 'TIDAK SIAP BERTUGAS', 'BELUM CEK KESIAPAN', 'SIAP DENGAN PEMANTAUAN', 'SIAP BERTUGAS'];
 const todayUse = (key, id) => { const used = timesOn(key, id, TODAY); return used ? 'Bertugas hari ini ' + used : 'Belum ada tugas hari ini'; };
 
+// Kategori dari kartu Dashboard dihitung dengan aturan yang sama, jadi jumlahnya selalu cocok.
+const READY_SPECIAL = {
+  'sedang-dipakai': () => poolVehicles().filter((v) => usedBy(v.plate)).map((v) => v.plate),
+  'bisa-ditugaskan': () => freeVehicles().map((v) => v.plate),
+  'perlu-diganti': () => replaceOrders().map((o) => o.v),
+};
+function readyPick(items, key) {
+  if (key === 'all') return items;
+  const plates = READY_SPECIAL[key] && READY_SPECIAL[key]();
+  return items.filter((x) => (plates ? plates.includes(x.id) : x.group === key));
+}
+function setReadyFilter(tab, key) {
+  ui.readyFilter = key; ui.page.ready = 1;
+  history.replaceState(null, '', '#' + tab + (key === 'all' ? '' : '/' + key));
+  render();
+}
 function readyItems(tab) {
   if (tab === 'mobil') return poolVehicles().map((v) => ({ id: v.plate, status: v.status, group: CAR_GROUP[v.status], text: v.plate + ' ' + v.model + ' ' + teamOf(v.plate).map((d) => D(d).name).join(' ') }));
   return db.drivers.map((d) => ({ id: d.id, status: dStatus(d)[0], group: DRIVER_GROUP[dStatus(d)[0]], text: d.name + ' ' + (teamPlate(d.id) || '') }));
@@ -1345,9 +1945,9 @@ function readyItems(tab) {
 const readyRow = (image, title, sub, action, body, open) => `<li class="flex items-start gap-4 sm:gap-5 px-4 sm:px-5 py-4">
     <button type="button" onclick="${open}" title="Lihat detail" class="shrink-0 rounded-2xl hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#2563eb]">${image}</button>
     <div class="flex-1 min-w-0">
-      <div class="flex items-start justify-between gap-3">
+      <div class="flex flex-col sm:flex-row items-start justify-between gap-3">
         <button type="button" onclick="${open}" class="min-w-0 text-left">${title}<p class="text-[12px] text-[#9aa3bf] mt-0.5">${sub}</p></button>
-        <div class="shrink-0 flex flex-wrap justify-end gap-2">${btn('Detail', open, 'plain', { icon: 'eye' })}${action || ''}</div>
+        <div class="sm:shrink-0 flex flex-wrap sm:justify-end gap-2">${btn('Detail', open, 'plain', { icon: 'eye' })}${action || ''}</div>
       </div>
       <div class="mt-2.5">${body}</div>
     </div>
@@ -1358,19 +1958,19 @@ function repairButton(plate) {
   return btn('Perbaikan', open ? `openOrderModal('${open.id}')` : `openRepair('', '${plate}')`, 'danger', { icon: 'wrench', title: open ? 'Lihat perbaikan ' + open.id : 'Ajukan perbaikan untuk ' + plate });
 }
 function carRow(plate) {
-  const v = V(plate);
+  const v = V(plate), fatal = fatalOrder(plate), affected = fatal ? affectedTrips(fatal).length : 0;
   const team = teamOf(plate).map((id, i) => { const d = D(id), tone = DOT[BADGES[dStatus(d)[0]]]; return `<span class="inline-flex items-center gap-1.5 text-[11.5px] ${i ? 'text-[#52607a]' : 'font-bold text-[#1a1f36]'}" title="${i ? 'Cadangan' : 'Driver utama'} · ${dStatus(d)[0]}"><span class="size-1.5 rounded-full ${tone[0]}"></span>${esc(d.name)}${i ? '' : ' ★'}</span>`; }).join('');
   return readyRow(vehicleImage(v),
     `<p class="font-mono text-[15px] font-bold text-[#111827]">${plate}</p>`, esc(v.model) + ' · ' + v.type,
-    v.status === 'TIDAK SIAP JALAN' ? repairButton(plate) : btn('Tugaskan', `openAssign('${plate}')`),
-    `${badge(v.status)}<p class="mt-1.5 text-[12.5px] text-[#4b5675]">${esc(v.reason)}</p><p class="mt-2 flex flex-wrap gap-x-3 gap-y-1">${team}</p><p class="mt-1 text-[11px] text-[#9aa3bf]">${todayUse('v', plate)}</p>`, `openVehicle('${plate}')`);
+    isBlocked(v) ? (affected ? btn('Tangani', `openImpact('${fatal.id}')`, 'primary', { icon: 'arrow-right', title: 'Ganti mobil dan kirim perbaikan' }) : '') + (v.status === 'TIDAK DAPAT DIPAKAI' ? '' : repairButton(plate)) : btn('Tugaskan', `openAssign('${plate}'${ui.readyFilter === 'bisa-ditugaskan' ? ',TODAY' : ''})`),
+    `<div class="flex flex-wrap gap-1.5">${badge(v.status)}${usedBadge(plate)}</div><p class="mt-1.5 text-[12px] text-[#52607a]">${STATUS_HINT[v.status]}</p>${v.reason === 'Semua dimensi normal.' ? '' : `<p class="mt-0.5 text-[12.5px] font-semibold text-[#374151]">${esc(v.reason)}</p>`}${usedBy(plate) ? `<p class="mt-0.5 text-[12.5px] font-semibold text-blue-700">${esc(usedText(plate))}</p>` : ''}<p class="mt-2 flex flex-wrap gap-x-3 gap-y-1">${team}</p>${affected ? `<p class="mt-1 text-[12px] font-semibold text-rose-700">${affected} penugasan perlu mobil pengganti</p>` : ''}<p class="mt-1 text-[11px] text-[#9aa3bf]">${todayUse('v', plate)}</p>`, `openVehicle('${plate}')`);
 }
 function driverRow(id) {
   const d = D(id), s = dStatus(d), plate = teamPlate(id);
   return readyRow(driverAvatar(d),
     `<p class="text-[15px] font-bold text-[#111827]">${esc(d.name)}</p>`, plate ? teamRole(plate, id) + ' · ' + plate : 'Belum masuk tim',
     s[0] === 'TIDAK SIAP BERTUGAS' ? '' : btn('Tugaskan', `openAssign('','','${id}')`),
-    `<span class="inline-flex flex-wrap gap-1.5">${badge(s[0])}${restBadge(d)}</span><p class="mt-1.5 text-[12.5px] text-[#4b5675]">${esc(s[1])}</p><p class="mt-1 text-[11px] text-[#9aa3bf]">Hari ini ${workText(d)} · minggu ini ${fmtH(d.week)} · SIM ${d.sim} s.d. ${fmtDate(d.exp)} · ${todayUse('d', id)}</p>${accLine(d)}`, `openDriver('${id}')`);
+    `<span class="inline-flex flex-wrap gap-1.5">${badge(s[0])}${restBadge(d)}</span><p class="mt-1.5 text-[12.5px] text-[#4b5675]">${esc(s[1])}</p>${restLine(d, 'mt-1')}<p class="mt-1 text-[11px] text-[#9aa3bf]">Hari ini ${workText(d)} · minggu ini ${fmtH(d.week)} · SIM ${d.sim} s.d. ${fmtDate(d.exp)} · ${todayUse('d', id)}</p>${accLine(d)}`, `openDriver('${id}')`);
 }
 // ─── Paginasi ───
 const PAGE_SIZE = 10;
@@ -1400,24 +2000,23 @@ function pager(key, p, redraw) {
 }
 function readyList(tab) {
   const q = ui.readyQuery.trim().toLowerCase();
-  const list = readyItems(tab).filter((x) => (ui.readyFilter === 'all' || x.group === ui.readyFilter) && x.text.toLowerCase().includes(q))
+  const list = readyPick(readyItems(tab), ui.readyFilter).filter((x) => x.text.toLowerCase().includes(q))
     .sort((a, b) => RANK.indexOf(a.status) - RANK.indexOf(b.status));
   const p = pageSlice('ready', list);
-  return list.length ? `<ul class="divide-y divide-[#f1f3f9]">${p.rows.map((x) => (tab === 'mobil' ? carRow(x.id) : driverRow(x.id))).join('')}</ul>` + pager('ready', p, `$('ready-body').innerHTML=readyList('${tab}');icons()`) : emptyList('Tidak ada yang cocok.');
+  return list.length ? `<ul class="divide-y divide-[#f1f3f9]">${p.rows.map((x) => (tab === 'mobil' ? carRow(x.id) : driverRow(x.id))).join('')}</ul>` + pager('ready', p, `$('ready-body').innerHTML=readyList('${tab}');icons()`) : emptyList(readyItems(tab).length ? (!q && { 'bisa-ditugaskan': 'Tidak ada mobil yang kosong hari ini.', 'perlu-diganti': 'Tidak ada mobil yang perlu diganti.' }[ui.readyFilter]) || 'Tidak ada yang cocok.' : tab === 'mobil' ? 'Belum ada kendaraan. Kendaraan didaftarkan oleh Admin.' : 'Belum ada Driver. Driver didaftarkan oleh Admin.');
 }
-function refreshReady() { render(); }
 // Kategori lalu pencarian; tampil di kanan baris tab.
 function readyTools(tab) {
   const items = readyItems(tab);
-  const kinds = READY_LABELS[tab].map(([key, label]) => [key, label + ' (' + (key === 'all' ? items.length : items.filter((x) => x.group === key).length) + ')']);
+  const kinds = READY_LABELS[tab].map(([key, label]) => [key, label + ' (' + readyPick(items, key).length + ')']);
   return `<div class="flex flex-col sm:flex-row gap-2">
-      ${select(`aria-label="Kategori" onchange="ui.readyFilter=this.value;ui.page.ready=1;refreshReady()"`, kinds, ui.readyFilter)}
+      ${select(`aria-label="Kategori" onchange="setReadyFilter('${tab}',this.value)"`, kinds, ui.readyFilter)}
       <label class="relative block w-full sm:w-80">${icon('search', 'size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9aa3bf]')}<input type="search" value="${esc(ui.readyQuery)}" oninput="ui.readyQuery=this.value;ui.page.ready=1;$('ready-body').innerHTML=readyList('${tab}');icons()" placeholder="${tab === 'mobil' ? 'Cari plat, mobil, Driver' : 'Cari nama atau plat'}" aria-label="Cari" class="w-full h-9 pl-8 pr-3 text-[12.5px] border border-[#e4e8f0] rounded-lg bg-white focus:outline-none focus:border-[#2563eb]"></label>
     </div>`;
 }
 function viewReady(tab) {
   const hint = tab === 'mobil' ? 'Titik warna di nama menunjukkan kesiapan Driver. ★ Driver utama.' : 'Rincian kesehatan tidak ditampilkan pada role Manager.';
-  return `<section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden"><div id="ready-body">${readyList(tab)}</div><p class="px-5 py-3 border-t border-[#e4e8f0] bg-[#f8f9fc] text-[11.5px] text-[#9aa3bf]">${hint}</p></section>`;
+  return `<section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">${ui.readyFilter === 'perlu-diganti' && openDamage().length > 1 ? `<div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[#e4e8f0] bg-[#f8f9fc]"><p class="text-[12.5px] text-[#52607a]">Ganti semua mobil dan kirim perbaikannya sekaligus.</p>${btn('Tangani semua (' + openDamage().length + ')', 'openImpactAll()', 'primary', { icon: 'list-checks' })}</div>` : ''}<div id="ready-body">${readyList(tab)}</div><p class="px-5 py-3 border-t border-[#e4e8f0] bg-[#f8f9fc] text-[11.5px] text-[#9aa3bf]">${hint}</p></section>`;
 }
 function viewAlerts() {
   const active = activeAlerts(), done = db.alerts.filter((a) => a.state !== 'Aktif');
@@ -1429,19 +2028,19 @@ function pageKesiapan(tab) {
   const count = (name, group) => readyItems(name).filter((x) => x.group === group).length;
   const alerts = activeAlerts(), today = db.trips.filter((t) => t.date === TODAY && OPEN.includes(t.stage));
   const cards = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
-      ${statCard('Mobil Bisa Dipakai', count('mobil', 'ok'), 'dari ' + poolVehicles().length + ' unit', `<b class="text-[#dc2626]">${count('mobil', 'no')}</b> tidak bisa dipakai · ${count('mobil', 'unknown')} belum dicek`, 'truck', '#16a34a', '#kesiapan/mobil')}
+      ${statCard('Mobil Bisa Dipakai', count('mobil', 'ok'), 'dari ' + poolVehicles().length + ' unit', `<b class="text-[#dc2626]">${count('mobil', 'no')}</b> tidak bisa dipakai · ${readyPick(readyItems('mobil'), 'sedang-dipakai').length} sedang dipakai`, 'truck', '#16a34a', '#kesiapan/mobil')}
       ${statCard('Driver Bisa Bertugas', count('driver', 'ok'), 'dari ' + db.drivers.length + ' driver', `<b class="text-[#dc2626]">${count('driver', 'no')}</b> tidak bisa bertugas · ${count('driver', 'unknown')} belum cek kesiapan`, 'users', '#2563eb', '#kesiapan/driver')}
       ${statCard('Bertugas Hari Ini', today.length, 'penugasan', `<b class="text-[#111827]">${today.filter((t) => t.stage === 'Berjalan').length}</b> sedang di jalan`, 'route', '#7c3aed', '#dashboard/berangkat')}
       ${statCard('Peringatan Aktif', alerts.length, 'peringatan', `<b class="text-[#dc2626]">${alerts.filter((a) => a.level === 'Kritis').length}</b> kritis`, 'shield-alert', '#dc2626', '#kesiapan/safety')}
     </div>`;
   return head('Kesiapan &amp; Safety', 'Cek mobil dan Driver yang bisa dipakai hari ini, serta peringatan yang perlu ditangani.') + cards +
     // Tab di kiri, pencarian dan kategori di kanan dalam satu baris.
-    `<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">${tabs('kesiapan', [['mobil', 'Mobil', 'truck'], ['driver', 'Driver', 'users'], ['safety', 'Peringatan', 'shield-alert', activeAlerts().length]], tab).replace(' mb-5', '')}${tab === 'safety' ? '' : readyTools(tab)}</div>` +
+    `<div id="ready-top" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5 scroll-mt-[4.5rem]">${tabs('kesiapan', [['mobil', 'Mobil', 'truck'], ['driver', 'Driver', 'users'], ['safety', 'Peringatan', 'shield-alert', activeAlerts().length]], tab).replace(' mb-5', '')}${tab === 'safety' ? '' : readyTools(tab)}</div>` +
     (tab === 'safety' ? viewAlerts() : viewReady(tab));
 }
 
 // ═══════════ HALAMAN: PERAWATAN ═══════════
-const REC = { pending: ['Menunggu Persetujuan Admin', 'y'], approved: ['Disetujui Admin', 'g'], revision: ['Perlu Revisi', 'r'] };
+const REC = { pending: ['Nota diperiksa Admin', 'b'], approved: ['Nota disetujui', 'g'], revision: ['Nota perlu diperbaiki', 'r'] };
 const REPAIR = { report: ['Laporan Masuk', 'b'], review: ['Menunggu Persetujuan Admin', 'y'], info: ['Perlu Info Tambahan', 'p'], rejected: ['Ditolak', 'r'], approved: ['Disetujui · Bawa ke Bengkel', 'b'], verify: ['Menunggu Verifikasi Admin', 'y'], revision: ['Perlu Revisi Bukti', 'r'], done: ['Selesai', 'g'] };
 const photo = (label, i) => `<figure class="rounded-lg border border-[#e4e8f0] overflow-hidden"><div class="h-24 flex items-center justify-center ${i ? 'bg-slate-200 text-slate-500' : 'bg-[#f8f9fc] text-[#9aa3bf]'}">${icon(i ? 'image' : 'receipt', 'size-7')}</div><figcaption class="px-2 py-1.5 text-[11px] text-[#52607a]">${esc(label)}</figcaption></figure>`;
 // ─── Servis: jadwal menetap per kendaraan, diperbarui setiap kali servis selesai ───
@@ -1467,7 +2066,7 @@ function syncServiceAlerts() {
 }
 
 function openRecord(id) {
-  const s = SVC(id), v = V(s.v), st = serviceState(s);
+  const s = SVC(id), v = V(s.v), st = serviceState(s), key = serviceKey(s), step = SVC_STEP[key];
   const box = (label, value) => `<div class="rounded-xl bg-[#f8f9fc] border border-[#e4e8f0] p-3.5"><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">${label}</p><p class="mt-1 text-[12.5px] font-semibold text-[#111827]">${value}</p></div>`;
   const entry = (h, i) => `<div class="px-4 py-3.5 ${i ? 'border-t border-[#f1f3f9]' : ''}">
       <div class="flex flex-wrap items-center justify-between gap-2"><p class="text-[13px] font-bold text-[#111827]">${fmtDate(h.date)} · <span class="font-mono">${num(h.odo)} km</span></p>${badge(...REC[h.status])}</div>
@@ -1475,28 +2074,29 @@ function openRecord(id) {
       <div class="mt-2 flex gap-2"><span class="block w-24 h-16 rounded-lg border border-[#e4e8f0] bg-cover bg-center" style="background-image:url('${svgImg('nota')}');${h.status === 'revision' ? 'filter:blur(2px)' : ''}" title="Nota bengkel"></span><span class="block w-24 h-16 rounded-lg border border-[#e4e8f0] bg-cover bg-center" style="background-image:url('${svgImg('work')}')" title="Foto pengerjaan"></span></div>
       ${h.note ? `<p class="mt-2 text-[12px] font-semibold text-rose-700">Revisi dari Admin: ${esc(h.note)}</p>` : ''}
       ${h.log && h.log.length ? `<p class="mt-1 text-[11px] text-[#9aa3bf]">Riwayat nota: ${h.log.map(esc).join(' → ')}</p>` : ''}
-      <div class="mt-2 flex flex-wrap justify-end gap-2">${h.status === 'pending' ? btn('Simulasi Admin: Minta Revisi', `serviceDecide('${id}',${i},false)`, 'danger') + btn('Simulasi Admin: Sesuai', `serviceDecide('${id}',${i},true)`, 'green') : ''}${h.status === 'revision' ? btn('Unggah Ulang Nota', `openReupload('${id}',${i})`, 'primary', { icon: 'upload' }) : ''}</div>
+      <div class="mt-2 flex flex-wrap justify-end gap-2">${h.status === 'pending' ? btn('Simulasi Admin: Minta Revisi', `serviceDecide('${id}',${i},false)`, 'danger') + btn('Simulasi Admin: Sesuai', `serviceDecide('${id}',${i},true)`, 'green') : ''}${h.status === 'revision' && !(i === 0 && key === 'revision') ? btn('Perbaiki Nota', `openReupload('${id}',${i})`, 'plain', { icon: 'upload' }) : ''}</div>
     </div>`;
-  const body = `<div class="flex flex-wrap gap-2">${badge(st.label, st.tone)}</div>
+  const body = `<div class="flex flex-wrap items-center gap-2.5">${badge(step.label, step.tone)}<span class="text-[12.5px] text-[#52607a]">${step.hint}</span></div>
     ${st.key === 'late' ? note('<b>' + esc(st.text) + '.</b> Status mobil menjadi SIAP DENGAN CATATAN sampai servis selesai dicatat.', 'y') : ''}
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${box('Mobil', s.v + '<span class="block text-[11px] font-normal text-[#9aa3bf]">' + esc(v.model) + '</span>')}${box('Jenis Servis', esc(s.type))}${box('Servis Berikutnya', dueText(s))}${box('Odometer Terakhir', '<span class="font-mono">' + num(v.odo) + ' km</span><span class="block text-[11px] font-normal text-[#9aa3bf]">dari laporan Driver</span>')}</div>
     <div><h4 class="text-[13px] font-bold text-[#111827] mb-2">Riwayat Servis</h4><div class="rounded-xl border border-[#e4e8f0] overflow-hidden">${s.history.map(entry).join('') || '<p class="py-6 text-center text-[12.5px] text-[#9aa3bf]">Belum ada riwayat.</p>'}</div></div>
     <p class="flex items-center gap-2 text-[11.5px] text-[#9aa3bf]">${icon('info', 'size-4')}Nota tidak pernah ditimpa. Unggah ulang menyimpan versi baru. Verifikasi Admin tidak mengubah status mobil.</p>`;
-  modal(s.type + ' · ' + s.v, esc(s.shop || 'Bengkel belum ditentukan'), body, btn('Tutup', 'closeModal()') + btn('Catat Servis Selesai', `openFinishService('${id}')`, 'primary', { icon: 'check' }), true);
+  modal(s.type + ' · ' + s.v, esc(s.shop || 'Bengkel belum ditentukan'), body, btn('Tutup', 'closeModal()') + (step.action ? step.action(s) : key === 'ok' ? btn('Catat Servis Lebih Awal', `openFinishService('${id}')`, 'plain', { icon: 'check' }) : ''), true);
 }
 
 // 1. Buat jadwal servis sekali, tanpa biaya.
-function openService() {
-  const cars = db.vehicles.filter((v) => !v.retired);
+function openService(preset) {
+  if (!db.vehicles.length) return askAdmin();
+  const cars = serviceCars(), first = V(preset) || cars[0];
   const body = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      ${field('Mobil Dinas *', `<select id="sv-v" onchange="$('sv-odo-now').textContent=num(V(this.value).odo)+' km'" class="${FIELD}">${options(cars.map((v) => [v.plate, v.plate + ' · ' + v.model]))}</select>`)}
-      ${field('Jenis Servis *', `<select id="sv-type" class="${FIELD}">${options(SERVICE_TYPES)}</select>`)}
+      <div class="sm:col-span-2">${faceField('Mobil Dinas *', `<select id="sv-v" onchange="$('sv-odo-now').textContent=num(V(this.value).odo)+' km'" class="hidden">${options(cars.map((v) => [v.plate, v.plate]), first.plate)}</select>`, 'car')}</div>
+      ${field('Jenis Servis *', `<select id="sv-type" class="${FIELD}">${options(SERVICE_TYPES)}</select>`, 'sm:col-span-2')}
       ${field('Bengkel Langganan', `<input id="sv-shop" placeholder="Misal: Auto2000 Sudirman" class="${FIELD}">`, 'sm:col-span-2')}
       ${field('Servis Berikutnya (km)', `<input id="sv-next-km" type="number" min="0" placeholder="53500" class="${FIELD} font-mono">`)}
       ${field('Servis Berikutnya (tanggal)', `<input id="sv-next-date" type="date" min="${TODAY}" class="${FIELD}">`)}
     </div>
-    <p class="mt-3 text-[12px] text-[#52607a]">Odometer terakhir dari Driver: <b id="sv-odo-now" class="font-mono">${num(cars[0].odo)} km</b>. Isi salah satu atau keduanya. Mana yang tercapai lebih dulu menjadi batas servis.</p>`;
-  drawer('Buat Jadwal Servis', 'Jadwal menetap dan diperbarui setiap kali servis selesai. Biaya diisi setelah servis.', body, 'Simpan Jadwal', 'saveService()');
+    <p class="mt-3 text-[12px] text-[#52607a]">Odometer terakhir dari Driver: <b id="sv-odo-now" class="font-mono">${num(first.odo)} km</b>. Isi salah satu atau keduanya. Mana yang tercapai lebih dulu menjadi batas servis.</p>`;
+  formModal(preset ? 'Atur Servis ' + preset : 'Buat Jadwal Servis', 'Jadwal menetap dan diperbarui setiap kali servis selesai. Biaya diisi setelah servis.', body, 'Simpan Jadwal', 'saveService()');
 }
 function readNext(prefix, odo, after) {
   const km = Number($(prefix + 'next-km').value), date = $(prefix + 'next-date').value;
@@ -1507,47 +2107,87 @@ function readNext(prefix, odo, after) {
 }
 function saveService() {
   const plate = $('sv-v').value, type = $('sv-type').value, next = readNext('sv-', V(plate).odo, TODAY);
-  if (typeof next === 'string') return drawerError(next);
-  if (db.services.some((s) => s.v === plate && s.type === type)) return drawerError('Jadwal ' + type + ' untuk ' + plate + ' sudah ada. Perbarui lewat Catat Servis Selesai.');
+  if (typeof next === 'string') return formError(next);
+  if (db.services.some((s) => s.v === plate && s.type === type)) return formError('Jadwal ' + type + ' untuk ' + plate + ' sudah ada. Perbarui lewat Catat Servis Selesai.');
   const id = nextId(db.services, 'SV-', 2);
   db.services.unshift({ id, v: plate, type, shop: $('sv-shop').value.trim(), ...next, history: [] });
-  commit('Jadwal ' + type + ' ' + plate + ' disimpan.');
+  commit('Jadwal ' + type + ' ' + plate + ' disimpan. Peringatan servis sudah aktif.');
 }
 
 // 2. Servis selesai: tanggal, odometer, biaya, nota, bukti, lalu batas berikutnya.
+// Batas servis berikutnya dihitung dari servis yang baru selesai: +5.000 km dan +3 bulan, jaraknya bisa diatur.
+const NEXT_KM = 5000, NEXT_MONTHS = 3;
+// Jarak servis diatur dengan tombol naik-turun atau diketik. [terkecil, terbesar, langkah]
+const KM_RANGE = [2000, 15000, 1000], MONTH_RANGE = [1, 12, 1];
+const stepField = (label, id, value, unit, range, from) => `<div><label for="${id}" class="block text-xs font-semibold text-[#374151] mb-1.5">${label}</label>
+    <div class="relative"><input id="${id}" type="number" min="1" value="${value}" data-range="${range}" autocomplete="off" oninput="nextService('${from}')" onkeydown="if(event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();stepValue('${id}',event.key==='ArrowUp'?1:-1)}" class="${FIELD} pr-24 font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
+      <span class="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 text-[12px] text-[#52607a]">${unit}</span>
+      <span class="absolute inset-y-px right-px flex w-9 flex-col overflow-hidden rounded-r-[7px] border-l border-[#e4e8f0]">${[[1, 'chevron-up', 'Tambah'], [-1, 'chevron-down', 'Kurangi']].map(([dir, ic, name]) => `<button type="button" aria-label="${name} ${label.toLowerCase()}" onclick="stepValue('${id}', ${dir})" class="flex flex-1 items-center justify-center text-[#4b5675] hover:bg-blue-50 hover:text-[#2563eb] disabled:opacity-30 ${dir > 0 ? 'border-b border-[#e4e8f0]' : ''}">${icon(ic, 'size-3.5')}</button>`).join('')}</span></div>
+    <p id="${id}-hint" role="status" class="hidden mt-1 text-[12px] text-amber-700"></p></div>`;
+// Angka yang diketik di antara dua langkah dibulatkan ke langkah terdekat searah tombol: 7.500 naik jadi 8.000, turun jadi 7.000.
+function stepValue(id, dir) {
+  const input = $(id), [min, max, step] = input.dataset.range.split(',').map(Number), now = Number(input.value) || min;
+  input.value = Math.min(max, Math.max(min, dir > 0 ? (Math.floor(now / step) + 1) * step : (Math.ceil(now / step) - 1) * step));
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function addMonths(date, n) {
+  const d = day(date), target = new Date(d.getFullYear(), d.getMonth() + n, 1, 12);
+  // 30 Nov + 3 bulan menjadi akhir Februari, bukan awal Maret.
+  target.setDate(Math.min(d.getDate(), new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate()));
+  return iso(target);
+}
+// from: isian yang baru diubah. Hasil yang diketik sendiri tidak ditimpa sampai jaraknya diubah lagi.
+function nextService(from) {
+  const km = $('fs-next-km'), date = $('fs-next-date'), odo = Number($('fs-odo').value), done = $('fs-date').value;
+  const everyKm = Number($('fs-every-km').value), months = Number($('fs-every-month').value);
+  // Pengingat kalau angkanya tidak biasa, misalnya kelebihan nol. Tidak menghalangi penyimpanan.
+  const odd = everyKm && (everyKm < KM_RANGE[0] || everyKm > KM_RANGE[1]);
+  [['fs-every-km', KM_RANGE], ['fs-every-month', MONTH_RANGE]].forEach(([id, [min, max]]) => { const [up, down] = $(id).parentElement.querySelectorAll('button'); up.disabled = Number($(id).value) >= max; down.disabled = Number($(id).value) <= min; });
+  $('fs-every-km-hint').textContent = odd ? 'Di luar jarak umum 2.000–15.000 km. Pastikan angkanya benar.' : '';
+  $('fs-every-km-hint').classList.toggle('hidden', !odd);
+  if (from === 'km') km.dataset.own = '1';
+  if (from === 'date') date.dataset.own = '1';
+  if (from === 'every-km') km.dataset.own = '';
+  if (from === 'every-month') date.dataset.own = '';
+  if (!km.dataset.own) km.value = odo && everyKm > 0 ? odo + everyKm : '';
+  if (!date.dataset.own) date.value = done && months > 0 ? addMonths(done, Math.round(months)) : '';
+}
 function openFinishService(id) {
   const s = SVC(id), v = V(s.v);
   ui.up = { nota: '', work: '' };
   const body = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      ${field('Tanggal Servis *', `<input id="fs-date" type="date" max="${TODAY}" value="${TODAY}" class="${FIELD}">`)}
-      ${field('Odometer Saat Servis (km) *', `<input id="fs-odo" type="number" min="0" value="${v.odo}" class="${FIELD} font-mono">`)}
+      ${field('Tanggal Servis *', `<input id="fs-date" type="date" oninput="nextService()" max="${TODAY}" value="${TODAY}" class="${FIELD}">`)}
+      ${field('Odometer Saat Servis (km) *', `<input id="fs-odo" type="number" min="0" oninput="nextService()" value="${v.odo}" class="${FIELD} font-mono">`)}
       ${field('Nama Bengkel *', `<input id="fs-shop" value="${esc(s.shop || '')}" class="${FIELD}">`)}
       ${field('Biaya (Rp) *', `<input id="fs-cost" type="number" min="0" placeholder="1500000" class="${FIELD} font-mono">`)}
       <div id="zone-nota">${uploadZone('nota')}</div><div id="zone-work">${uploadZone('work')}</div>
-      <p class="sm:col-span-2 pt-2 border-t border-[#e4e8f0] text-[12px] font-bold text-[#111827]">Servis berikutnya</p>
-      ${field('Servis Berikutnya (km)', `<input id="fs-next-km" type="number" min="0" placeholder="${v.odo + 5000}" class="${FIELD} font-mono">`)}
-      ${field('Servis Berikutnya (tanggal)', `<input id="fs-next-date" type="date" class="${FIELD}">`)}
+      <div class="sm:col-span-2 pt-4 border-t border-[#e4e8f0]"><p class="text-[13px] font-bold text-[#111827]">Servis berikutnya</p><p class="mt-0.5 text-[12px] text-[#52607a]">Terisi otomatis dari odometer dan tanggal servis di atas. Yang tercapai lebih dulu menjadi batas servis.</p></div>
+      ${stepField('Servis lagi setelah (km)', 'fs-every-km', s.everyKm || NEXT_KM, 'km', KM_RANGE, 'every-km')}
+      ${field('Odometer servis berikutnya (km)', `<input id="fs-next-km" type="number" min="0" oninput="nextService('km')" class="${FIELD} font-mono">`)}
+      ${stepField('Servis lagi setelah (bulan)', 'fs-every-month', s.everyMonths || NEXT_MONTHS, 'bulan', MONTH_RANGE, 'every-month')}
+      ${field('Tanggal servis berikutnya', `<input id="fs-next-date" type="date" oninput="nextService('date')" class="${FIELD}">`)}
     </div>`;
-  drawer('Catat Servis Selesai', s.type + ' · ' + s.v + ' · batas sebelumnya ' + dueText(s), body, 'Simpan &amp; Kirim ke Admin', `saveFinishService('${id}')`);
+  formModal('Catat Servis Selesai', s.type + ' · ' + s.v + ' · batas sebelumnya ' + dueText(s), body, 'Simpan &amp; Kirim ke Admin', `saveFinishService('${id}')`);
+  nextService();
 }
 function saveFinishService(id) {
   const s = SVC(id), v = V(s.v), date = $('fs-date').value, odo = Number($('fs-odo').value), cost = Number($('fs-cost').value), shop = $('fs-shop').value.trim();
-  if (!date || !odo || !cost || !shop) return drawerError('Lengkapi tanggal, odometer, bengkel, dan biaya.');
-  if (!ui.up.nota || !ui.up.work) return drawerError('Foto nota bengkel dan foto pengerjaan fisik wajib diunggah.');
+  if (!date || !odo || !cost || !shop) return formError('Lengkapi tanggal, odometer, bengkel, dan biaya.');
+  if (!ui.up.nota || !ui.up.work) return formError('Foto nota bengkel dan foto pengerjaan fisik wajib diunggah.');
   const next = readNext('fs-', odo, date);
-  if (typeof next === 'string') return drawerError(next);
+  if (typeof next === 'string') return formError(next);
   s.history.unshift({ date, odo, cost, shop, status: 'pending', version: 1, note: '', by: 'Manager', log: [] });
-  Object.assign(s, { shop, ...next });
+  Object.assign(s, { shop, ...next, everyKm: Number($('fs-every-km').value) || null, everyMonths: Number($('fs-every-month').value) || null });
   v.odo = Math.max(v.odo, odo);
   commit('Servis ' + s.v + ' dicatat. Batas berikutnya ' + dueText(s) + '. Nota menunggu verifikasi Admin.');
 }
 function openReupload(id, i) {
   ui.up = { nota: '', work: '' };
   const h = SVC(id).history[i];
-  drawer('Unggah Ulang Nota', fmtDate(h.date) + ' · versi lama tetap tersimpan', `${note('<b>Revisi dari Admin:</b> ' + esc(h.note), 'r')}<div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4"><div id="zone-nota">${uploadZone('nota')}</div><div id="zone-work">${uploadZone('work')}</div></div>`, 'Kirim ke Admin', `saveReupload('${id}',${i})`);
+  formModal('Perbaiki Nota', fmtDate(h.date) + ' · versi lama tetap tersimpan', `${note('<b>Revisi dari Admin:</b> ' + esc(h.note), 'r')}<div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4"><div id="zone-nota">${uploadZone('nota')}</div><div id="zone-work">${uploadZone('work')}</div></div>`, 'Kirim ke Admin', `saveReupload('${id}',${i})`);
 }
 function saveReupload(id, i) {
-  if (!ui.up.nota || !ui.up.work) return drawerError('Foto nota bengkel dan foto pengerjaan fisik wajib diunggah.');
+  if (!ui.up.nota || !ui.up.work) return formError('Foto nota bengkel dan foto pengerjaan fisik wajib diunggah.');
   const h = SVC(id).history[i];
   h.log = [...(h.log || []), 'v' + h.version + ' ditolak: ' + h.note];
   Object.assign(h, { version: h.version + 1, status: 'pending', note: '' });
@@ -1559,32 +2199,81 @@ function serviceDecide(id, i, ok) {
   save(); render(); openRecord(id); toast(ok ? 'Nota diverifikasi Admin.' : 'Admin meminta revisi nota.');
 }
 
-function serviceView() {
-  const ORDER = { late: 0, soon: 1, ok: 2 };
-  const rows = db.services.map((s) => [s, serviceState(s)]).sort((a, b) => ORDER[a[1].key] - ORDER[b[1].key]).map(([s, st]) => {
-    const v = V(s.v), h = lastEntry(s);
-    return [two(s.v, v.model, true), two(s.type, s.shop || '-'), `<span class="font-mono whitespace-nowrap">${dueText(s)}</span>`, `<span class="font-mono whitespace-nowrap">${num(v.odo)} km</span>`, badge(st.label, st.tone), h ? two(fmtDate(h.date), REC[h.status][0]) : '<span class="text-[#9aa3bf]">Belum ada</span>',
-      `<div class="flex justify-end gap-2">${btn('Detail', `openRecord('${s.id}')`)}${btn('Catat Selesai', `openFinishService('${s.id}')`, st.key === 'ok' ? 'plain' : 'primary')}</div>`];
+// Satu status dan satu tombol utama per kendaraan, sesuai hal yang harus dilakukan Manager sekarang.
+const SVC_STEP = {
+  late: { label: 'Terlambat servis', tone: 'r', hint: 'Bawa ke bengkel, lalu catat hasilnya', action: (s) => btn('Catat Selesai', `openFinishService('${s.id}')`, 'primary', { icon: 'check' }) },
+  revision: { label: 'Nota perlu diperbaiki', tone: 'r', hint: 'Admin meminta foto nota yang baru', action: (s) => btn('Perbaiki Nota', `openReupload('${s.id}',0)`, 'primary', { icon: 'upload' }) },
+  soon: { label: 'Segera servis', tone: 'y', hint: 'Batas servis sudah dekat', action: (s) => btn('Catat Selesai', `openFinishService('${s.id}')`, 'plain', { icon: 'check' }) },
+  pending: { label: 'Nota diperiksa Admin', tone: 'b', hint: 'Servis selesai, tinggal menunggu Admin' },
+  none: { label: 'Belum diatur', tone: 'n', hint: 'Peringatan belum aktif' },
+  ok: { label: 'Terjadwal', tone: 'g', hint: 'Belum perlu servis' },
+};
+function serviceKey(s) {
+  const due = serviceState(s).key, nota = (lastEntry(s) || {}).status;
+  return due === 'late' ? 'late' : nota === 'revision' ? 'revision' : due === 'soon' ? 'soon' : nota === 'pending' ? 'pending' : 'ok';
+}
+// Semua kendaraan dari Admin tampil di sini. Yang belum punya jadwal belum mendapat peringatan servis.
+const SVC_LABELS = [['all', 'Semua'], ...Object.entries(SVC_STEP).map(([key, x]) => [key, x.label])];
+const serviceCars = () => db.vehicles.filter((v) => !v.retired && v.status !== 'TIDAK DAPAT DIPAKAI');
+function serviceRows() {
+  const ORDER = Object.keys(SVC_STEP);
+  const unset = serviceCars().filter((v) => !db.services.some((s) => s.v === v.plate)).map((v) => ({ v, key: 'none' }));
+  return [...db.services.map((s) => ({ v: V(s.v), s, key: serviceKey(s) })), ...unset]
+    .sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key) || a.v.plate.localeCompare(b.v.plate));
+}
+function serviceBody() {
+  const q = ui.svcQ.trim().toLowerCase();
+  const list = serviceRows().filter((r) => (ui.svcFilter === 'all' || r.key === ui.svcFilter) && [r.v.plate, r.v.model, r.v.type, r.s ? r.s.type : ''].join(' ').toLowerCase().includes(q));
+  const p = pageSlice('svc', list), km = (v) => `<span class="font-mono whitespace-nowrap">${num(v.odo)} km</span>`, none = (text) => `<span class="text-[#52607a]">${text}</span>`;
+  const status = (key) => `${badge(SVC_STEP[key].label, SVC_STEP[key].tone)}<p class="mt-1 max-w-40 text-[11.5px] leading-snug text-[#52607a]">${SVC_STEP[key].hint}</p>`;
+  const rows = p.rows.map(({ v, s, key }) => {
+    const car = `<span class="flex items-center gap-3">${vehicleImage(v, 'xs')}<span>${two(v.plate, v.model, true)}</span></span>`;
+    if (!s) return [car, none('–'), none('Belum diatur'), km(v), status('none'), none('Belum ada'), `<div class="flex justify-end">${btn('Atur Servis', `openService('${v.plate}')`, 'primary', { icon: 'bell-plus' })}</div>`];
+    const h = lastEntry(s);
+    return [car, two(s.type, s.shop || '-'), [s.nextKm ? num(s.nextKm) + ' km' : '', s.nextDate ? fmtDate(s.nextDate) : ''].filter(Boolean).map((x) => `<span class="block font-mono whitespace-nowrap">${x}</span>`).join(''), km(v), status(key), h ? `<span class="whitespace-nowrap">${fmtDate(h.date)}</span>` : none('Belum ada'),
+      `<div class="flex flex-col items-end gap-1.5">${SVC_STEP[key].action ? SVC_STEP[key].action(s) : ''}${btn('Detail', `openRecord('${s.id}')`)}</div>`];
   });
+  return table(['Mobil', 'Jenis Servis', 'Servis Berikutnya', 'Odometer Terakhir', 'Status', 'Servis Terakhir', 'Aksi'], rows, db.vehicles.length ? 'Tidak ada kendaraan yang cocok.' : 'Belum ada kendaraan. Kendaraan didaftarkan oleh Admin.')
+    .replace(/ px-4/g, ' px-3') + pager('svc', p, "$('svc-body').innerHTML=serviceBody();icons()");
+}
+function serviceView() {
+  const all = serviceRows(), unset = all.filter((r) => r.key === 'none').length;
+  const kinds = SVC_LABELS.map(([key, label]) => [key, label + ' (' + (key === 'all' ? all.length : all.filter((r) => r.key === key).length) + ')']);
   return `<section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
-    <div class="px-4 py-3 border-b border-[#e4e8f0] flex flex-wrap items-center justify-between gap-3"><p class="text-[12px] text-[#9aa3bf]">Batas servis dikunci odometer dan tanggal. Terlambat → mobil SIAP DENGAN CATATAN.</p>
-      <button type="button" onclick="openService()" class="h-9 px-3.5 text-[12.5px] font-semibold rounded-[7px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] shadow-xs flex items-center gap-1.5 whitespace-nowrap">${icon('plus')} Buat Jadwal Servis</button></div>
-    ${table(['Mobil', 'Jenis Servis', 'Servis Berikutnya', 'Odometer Terakhir', 'Status', 'Servis Terakhir', 'Aksi'], rows, 'Belum ada jadwal servis.')}
+    <div class="px-4 py-3 border-b border-[#e4e8f0] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <p class="text-[12.5px] text-[#52607a]">${unset ? `<b class="text-[#111827]">${unset} kendaraan</b> belum diatur servisnya, jadi peringatannya belum aktif.` : 'Semua kendaraan sudah punya jadwal servis.'}</p>
+      <div class="flex flex-col sm:flex-row gap-2">
+        ${select(`aria-label="Status servis" onchange="ui.svcFilter=this.value;ui.page.svc=1;render()"`, kinds, ui.svcFilter)}
+        <label class="relative block w-full sm:w-64">${icon('search', 'size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9aa3bf]')}<input type="search" value="${esc(ui.svcQ)}" oninput="ui.svcQ=this.value;ui.page.svc=1;$('svc-body').innerHTML=serviceBody();icons()" placeholder="Cari plat, model, atau tipe" aria-label="Cari kendaraan" class="w-full h-9 pl-8 pr-3 text-[12.5px] border border-[#e4e8f0] rounded-lg bg-white focus:outline-none focus:border-[#2563eb]"></label>
+        <button type="button" onclick="openService()" class="h-9 px-3.5 text-[12.5px] font-semibold rounded-[7px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap">${icon('plus')} Buat Jadwal Servis</button>
+      </div></div>
+    <div id="svc-body">${serviceBody()}</div>
   </section>`;
 }
 
 // ═══════════ STATUS KENDARAAN (dihitung otomatis) ═══════════
 // base: kondisi dari dokumen, cek Driver, atau penangguhan Manager. Perbaikan dan servis dihitung dari datanya.
-const SEVERITY = ['TIDAK SIAP JALAN', 'BELUM DINILAI', 'SIAP DENGAN CATATAN', 'SIAP JALAN'];
+const SEVERITY = ['TIDAK DAPAT DIPAKAI', 'TIDAK SIAP JALAN', 'SIAP DENGAN CATATAN', 'SIAP JALAN'];
+const etaText = (o) => (o.eta ? (o.eta < TODAY ? ' · lewat dari perkiraan ' : ' · perkiraan selesai ') + short(o.eta) : '');
+const REPAIR_STAGE = { review: 'Menunggu persetujuan Admin', info: 'Admin meminta info tambahan', approved: 'Sedang di bengkel', verify: 'Menunggu verifikasi Admin', revision: 'Bukti perbaikan perlu direvisi' };
 function repairState(plate) {
-  const list = db.orders.filter((o) => o.v === plate);
-  const working = list.find((o) => ['review', 'info', 'approved'].includes(o.status));
-  if (working) return ['TIDAK SIAP JALAN', 'Dalam perbaikan: ' + working.issue];
+  const list = db.orders.filter((o) => o.v === plate), fatal = fatalOrder(plate);
+  if (fatal && fatal.status === 'report') return ['TIDAK SIAP JALAN', 'Kerusakan kritis: ' + fatal.issue];
+  const working = fatal || list.find((o) => REPAIR_STAGE[o.status]);
+  if (working) return ['TIDAK SIAP JALAN', REPAIR_STAGE[working.status] + ': ' + working.issue + (working.status === 'approved' ? etaText(working) : '')];
   const reported = list.find((o) => o.status === 'report');
   return reported ? ['SIAP DENGAN CATATAN', 'Laporan kerusakan: ' + reported.issue] : null;
 }
+function saveEta(id) {
+  const o = db.orders.find((x) => x.id === id), date = $('wo-eta').value;
+  if (!date || date < TODAY) return toast('Pilih tanggal hari ini atau setelahnya.');
+  o.eta = date;
+  addLog(o, 'Manager: perkiraan selesai ' + short(date));
+  save(); render(); openOrderModal(id); toast('Perkiraan selesai disimpan.');
+}
 function syncVehicles() {
   syncServiceAlerts();
+  syncDamageAlerts();
   db.vehicles.forEach((v) => {
     if (!v.base) v.base = { status: v.status, reason: v.reason };
     const late = db.services.filter((s) => s.v === v.plate).map(serviceState).filter((st) => st.key === 'late').map((st) => ['SIAP DENGAN CATATAN', st.text]);
@@ -1611,20 +2300,20 @@ const repairCost = (o) => (o.actual ? [rp(o.actual), 'sesuai nota'] : ['-', 'dii
 const proofCount = (o) => (o.photos || 0) + (o.nota ? 1 + (o.work || 0) : 0);
 
 // Panel samping (gaya admin-maintenance.html)
-function drawer(title, sub, body, submitLabel, onsubmit) {
-  $('modal-root').innerHTML = `<div class="fixed inset-0 z-50"><div class="absolute inset-0 bg-black/50" onclick="closeModal()"></div>
-    <div role="dialog" aria-modal="true" class="absolute inset-y-0 right-0 w-full max-w-xl bg-white shadow-2xl flex flex-col">
-      <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#e4e8f0]"><div><h3 class="text-lg font-bold text-[#111827]">${title}</h3><p class="text-xs text-[#9aa3bf] mt-0.5">${sub}</p></div><button type="button" onclick="closeModal()" class="text-gray-400 hover:text-gray-600 p-1" title="Tutup">${icon('x', 'size-5')}</button></div>
-      <div class="flex-1 overflow-y-auto px-5 py-5">${body}<p id="drawer-error" class="hidden mt-4 text-xs font-semibold text-rose-600"></p></div>
-      <div class="px-5 py-4 border-t border-[#e4e8f0] flex justify-end gap-2.5"><button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Batal</button><button type="button" onclick="${onsubmit}" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs flex items-center gap-1.5">${icon('send', 'size-3.5')} ${submitLabel}</button></div>
+// Form di pop-up tengah, sama seperti Buat Penugasan.
+function formModal(title, sub, body, submitLabel, onsubmit) {
+  $('modal-root').innerHTML = `<div class="fixed inset-0 z-50 flex items-center justify-center p-4"><div class="fixed inset-0 bg-black/50" onclick="closeModal()"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="form-title" class="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-[#e4e8f0]">
+      <div class="flex items-start justify-between gap-3 px-6 py-4 border-b border-[#e4e8f0]"><div><h3 id="form-title" class="text-lg font-bold text-[#111827]">${title}</h3><p class="text-xs text-[#52607a] mt-0.5">${sub}</p></div><button type="button" onclick="closeModal()" class="text-gray-400 hover:text-gray-600 p-1" title="Tutup">${icon('x', 'size-5')}</button></div>
+      <div class="p-6 overflow-y-auto">${body}</div>
+      <div class="px-6 py-4 border-t border-[#e4e8f0] flex flex-wrap items-center justify-end gap-2.5"><p id="form-error" role="alert" class="hidden mr-auto text-[12.5px] font-semibold text-rose-700"></p>${btn('Batal', 'closeModal()')}${btn(submitLabel, onsubmit, 'primary', { icon: 'send' })}</div>
     </div></div>`;
   icons();
 }
-const drawerError = (msg) => { $('drawer-error').textContent = msg; $('drawer-error').classList.remove('hidden'); };
+const formError = (msg) => { $('form-error').textContent = msg; $('form-error').classList.remove('hidden'); };
 // Simulasi unggah: klik mengisi foto contoh, klik lagi untuk menghapus.
 SVG.odo = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#1a1f36"/><circle cx="160" cy="100" r="78" fill="#0b0f1f" stroke="#52607a" stroke-width="4"/><rect x="92" y="112" width="136" height="34" rx="5" fill="#000" stroke="#52607a"/><text x="160" y="137" font-family="monospace" font-size="24" fill="#a7f3d0" text-anchor="middle">ODO</text></svg>';
-const UPLOAD = { st: ['Surat tugas (PDF/foto, opsional)', 'file-text', 'surat-tugas', true], damage: ['Bukti (Foto kerusakan)', 'camera', 'kerusakan'], nota: ['Foto Nota Bengkel', 'receipt', 'nota-bengkel'], work: ['Foto Pengerjaan Fisik', 'camera', 'pengerjaan'] };
-SVG.st = SVG.nota;
+const UPLOAD = { extra: ['Tambah foto <span class="font-normal text-[#9aa3bf]">(opsional)</span>', 'camera', 'foto-manager', true], damage: ['Bukti (Foto kerusakan)', 'camera', 'kerusakan'], nota: ['Foto Nota Bengkel', 'receipt', 'nota-bengkel'], work: ['Foto Pengerjaan Fisik', 'camera', 'pengerjaan'] };
 function uploadZone(k) {
   const [label, ic] = UPLOAD[k], done = ui.up[k];
   return `<p class="block text-xs font-semibold text-[#374151] mb-1.5">${label}${UPLOAD[k][3] ? '' : ' *'}</p>
@@ -1633,35 +2322,50 @@ function uploadZone(k) {
     </div>`;
 }
 function pickUpload(k) {
-  // Form penugasan memeriksa ulang syarat surat tugas setelah file dipilih.
-  setTimeout(() => { if (k === 'st' && document.getElementById('assign-check')) checkAssign(); });
   ui.up[k] = ui.up[k] ? '' : UPLOAD[k][2] + '-' + TODAY.replace(/-/g, '') + '.jpg';
   $('zone-' + k).innerHTML = uploadZone(k);
-  if ($('drawer-error')) $('drawer-error').classList.add('hidden');
+  if ($('form-error')) $('form-error').classList.add('hidden');
   icons();
 }
 
 // Ajukan perbaikan: baru, atau dari laporan Driver/temuan yang masuk.
 // preset: plat yang langsung terpilih (dari tombol Perbaikan di Kesiapan › Mobil).
+// Driver pada laporan; untuk temuan Manager, Driver yang terakhir memakai mobilnya.
+function orderDriver(o) {
+  if (o.driver) return o.driver;
+  const found = db.drivers.find((d) => (o.proof && o.proof.by === d.name) || o.source.endsWith('· ' + d.name));
+  return found ? found.id : '';
+}
+const lastDriver = (plate) => { const now = usedBy(plate), last = now || historyOf((x) => x.v === plate)[0]; return last && D(last.d) ? last.d : ''; };
+function repairDrivers(plate, selected) {
+  const team = teamOf(plate), opt = (id) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${esc(D(id).name)}</option>`;
+  return `<option value="">-</option>${team.length ? `<optgroup label="Driver mobil ini">${team.map(opt).join('')}</optgroup>` : ''}<optgroup label="Driver dari tim lain">${db.drivers.filter((d) => !team.includes(d.id)).map((d) => opt(d.id)).join('')}</optgroup>`;
+}
+function repairPick(plate) {
+  $('rp-d').innerHTML = repairDrivers(plate, lastDriver(plate));
+  icons();
+}
 function openRepair(orderId, preset) {
+  if (!db.vehicles.length) return askAdmin();
   const o = orderId ? db.orders.find((x) => x.id === orderId) : null;
-  const cars = db.vehicles.filter((v) => !v.retired), plate = o ? o.v : preset || cars[0].plate;
+  const cars = db.vehicles.filter((v) => !v.retired), plate = o ? o.v : preset || cars[0].plate, driver = o ? orderDriver(o) : '';
   ui.up = { damage: o && o.photos ? 'foto-dari-laporan.jpg' : '' };
   const body = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      ${field('Nama Armada *', `<select id="rp-v" ${o ? 'disabled' : ''} onchange="$('rp-type').value=V(this.value).type" class="${FIELD}">${options(cars.map((v) => [v.plate, v.plate + ' · ' + v.model]), plate)}</select>`)}
-      ${field('Tipe Armada', `<input id="rp-type" value="${esc(V(plate).type)}" readonly class="${FIELD} bg-[#f8f9fc] text-[#52607a]">`)}
+      <div class="sm:col-span-2">${faceField('Mobil dinas *', `<select id="rp-v" onchange="repairPick(this.value)" class="hidden">${options(cars.map((v) => [v.plate, v.plate]), plate)}</select>`, 'car', !!o)}</div>
+      <div class="sm:col-span-2">${faceField(o && driver ? 'Driver yang melapor' : 'Driver terakhir memakai mobil ini <span class="font-normal text-[#9aa3bf]">(bisa diganti)</span>', `<select id="rp-d" class="hidden">${repairDrivers(plate, driver || lastDriver(plate))}</select>`, 'driver', !!(o && driver))}</div>
       ${field('Masalah *', `<textarea id="rp-issue" rows="3" placeholder="Misal: Rem berdecit dan terasa dalam saat diinjak" class="${FIELD} h-auto py-2">${o ? esc(o.issue) : ''}</textarea>`, 'sm:col-span-2')}
       <div id="zone-damage" class="sm:col-span-2">${uploadZone('damage')}</div>
     </div>${o ? `<div class="mt-4">${note('Dari laporan: ' + esc(o.source), 'b')}</div>` : ''}`;
-  drawer('Ajukan Perbaikan', 'Admin menyetujui dulu sebelum kendaraan dibawa ke bengkel. Biaya diisi setelah perbaikan selesai.', body, 'Ajukan ke Admin', `saveRepair('${orderId || ''}')`);
+  formModal('Ajukan Perbaikan', 'Admin menyetujui dulu sebelum kendaraan dibawa ke bengkel. Biaya diisi setelah perbaikan selesai.', body, 'Ajukan ke Admin', `saveRepair('${orderId || ''}')`);
 }
 function saveRepair(orderId) {
   const issue = $('rp-issue').value.trim();
-  if (!issue) return drawerError('Isi masalah yang ditemukan.');
-  if (!ui.up.damage) return drawerError('Foto bukti kerusakan wajib diunggah.');
+  if (!issue) return formError('Isi masalah yang ditemukan.');
+  if (!ui.up.damage) return formError('Foto bukti kerusakan wajib diunggah.');
   let o = orderId && db.orders.find((x) => x.id === orderId);
   if (!o) { o = { id: nextId(db.orders, 'WO-', 3), v: $('rp-v').value, source: 'Temuan Manager · ' + fmtDate(TODAY), priority: 'Rendah' }; db.orders.unshift(o); }
-  Object.assign(o, { issue, photos: Math.max(o.photos || 0, 1), status: 'review', date: TODAY, note: '' });
+  Object.assign(o, { issue, driver: $('rp-d').value, photos: Math.max(o.photos || 0, 1), status: 'review', date: TODAY, note: '' });
+  addLog(o, 'Manager: mengajukan perbaikan ke Admin');
   ui.repairView = 'active';
   commit(o.id + ' diajukan ke Admin.');
 }
@@ -1677,13 +2381,14 @@ function openFinish(id) {
     </div>
     ${field('Biaya sesuai nota (Rp) *', `<input id="fn-cost" type="number" min="0" value="${o.actual || ''}" placeholder="Sesuai nota bengkel" class="${FIELD} font-mono">`)}
     <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4"><div id="zone-nota">${uploadZone('nota')}</div><div id="zone-work">${uploadZone('work')}</div></div>`;
-  drawer(o.status === 'revision' ? 'Unggah Ulang Nota &amp; Bukti' : 'Catat Hasil Perbaikan', o.id + ' · ' + esc(o.issue), body, 'Kirim ke Admin', `saveFinish('${id}')`);
+  formModal(o.status === 'revision' ? 'Unggah Ulang Nota &amp; Bukti' : 'Catat Hasil Perbaikan', o.id + ' · ' + esc(o.issue), body, 'Kirim ke Admin', `saveFinish('${id}')`);
 }
 function saveFinish(id) {
   const o = db.orders.find((x) => x.id === id), actual = Number($('fn-cost').value);
-  if (!actual) return drawerError('Isi biaya sesuai nota.');
-  if (!ui.up.nota || !ui.up.work) return drawerError('Foto nota bengkel dan foto pengerjaan fisik wajib diunggah.');
+  if (!actual) return formError('Isi biaya sesuai nota.');
+  if (!ui.up.nota || !ui.up.work) return formError('Foto nota bengkel dan foto pengerjaan fisik wajib diunggah.');
   Object.assign(o, { actual, nota: true, work: 2, status: 'verify', note: '', sentAt: TODAY });
+  addLog(o, 'Manager: mengirim nota dan foto pengerjaan');
   commit(id + ' dikirim ke Admin untuk diverifikasi.');
 }
 
@@ -1704,12 +2409,15 @@ function openOrderModal(id) {
   };
   const body = `<div class="flex flex-wrap gap-2">${badge(...REPAIR[o.status])}${o.priority === 'Kritis' ? badge('Kritis', 'r') : ''}</div>
     ${note(...STATE_NOTE[o.status])}
-    ${note(...({ report: ['Status mobil: <b>SIAP DENGAN CATATAN</b> sampai laporan diteruskan ke Admin.', 'y'], review: ['Status mobil: <b>TIDAK SIAP JALAN</b> sampai nota dan bukti diunggah.', 'r'], info: ['Status mobil: <b>TIDAK SIAP JALAN</b> sampai nota dan bukti diunggah.', 'r'], approved: ['Status mobil: <b>TIDAK SIAP JALAN</b> sampai nota dan bukti diunggah.', 'r'], rejected: ['Laporan ini tidak lagi memengaruhi status mobil.', 'n'] }[o.status] || ['Status mobil kembali siap. Verifikasi Admin tidak mengubah status mobil.', 'g']))}
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${box('Nama Armada', o.v + '<span class="block text-[11px] font-normal text-[#9aa3bf]">' + esc(v.model) + '</span>')}${box('Tipe Armada', esc(v.type))}${box('Biaya', cost + `<span class="block text-[11px] font-normal text-[#9aa3bf] font-sans">${costNote}</span>`, true)}${box('Sumber', esc(o.source))}</div>
+    ${note(...(o.status === 'done' ? ['Status mobil kembali <b>SIAP JALAN</b> bila tidak ada masalah lain. Driver tetap cek sebelum berangkat.', 'g'] : o.status === 'rejected' ? ['Laporan ini tidak lagi memengaruhi status mobil.', 'n'] : o.status === 'report' && !isFatal(o) ? ['Status mobil: <b>SIAP DENGAN CATATAN</b> sampai laporan diteruskan ke Admin.', 'y'] : ['Status mobil: <b>TIDAK SIAP JALAN</b> sampai Admin memverifikasi perbaikan.', 'r']))}
+    ${o.status === 'approved' ? `<div class="flex flex-wrap items-end gap-2">${field('Perkiraan selesai di bengkel', `<input id="wo-eta" type="date" min="${TODAY}" value="${o.eta || ''}" class="${FIELD}">`, 'flex-1 min-w-40')}${btn('Simpan Perkiraan', `saveEta('${id}')`)}</div>` : ''}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${tripCard('Mobil dinas', vehicleImage(v, 'xs'), `<span class="font-mono">${o.v}</span>`, esc(v.model) + ' · ' + v.type, badge(v.status) + usedBadge(o.v), [])}${D(orderDriver(o)) ? driverCard(/^Temuan Manager/.test(o.source) ? 'Driver terakhir memakai' : 'Driver yang melapor', D(orderDriver(o))) : ''}</div>
+    <div class="grid grid-cols-2 gap-3">${box('Biaya', cost + `<span class="block text-[11px] font-normal text-[#9aa3bf] font-sans">${costNote}</span>`, true)}${box('Sumber', esc(o.source))}</div>
     ${o.answer ? info('Jawaban Manager', esc(o.answer)) : ''}
     ${o.status === 'info' ? field('Jawaban untuk Admin *', `<textarea id="wo-answer" rows="3" class="${FIELD} h-auto py-2"></textarea>`) : ''}
     ${o.photos ? `<div><h4 class="text-[13px] font-bold text-[#111827] mb-2.5">Foto Kerusakan</h4><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${shots('damage', o.photos, 'Kerusakan')}</div></div>` : ''}
     ${o.nota ? `<div><h4 class="text-[13px] font-bold text-[#111827] mb-2.5">Foto Nota Bengkel</h4><div class="h-44 rounded-xl border border-[#e4e8f0] bg-cover bg-center" style="background-image:url('${svgImg('nota')}');${o.status === 'revision' ? 'filter:blur(2px)' : ''}"></div></div><div><h4 class="text-[13px] font-bold text-[#111827] mb-2.5">Foto Pengerjaan Fisik</h4><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${shots('work', o.work, 'Pengerjaan')}</div></div>` : ''}
+    ${(o.log || []).length ? `<div><h4 class="text-[13px] font-bold text-[#111827] mb-2.5">Riwayat Penanganan</h4><ol class="rounded-lg border border-[#e4e8f0] divide-y divide-[#f1f3f9]">${o.log.map((x) => `<li class="flex gap-3 px-3.5 py-2.5 text-[12.5px]"><span class="w-24 shrink-0 text-[#52607a]">${x.at}</span><span class="text-[#111827]">${esc(x.text)}</span></li>`).join('')}</ol></div>` : ''}
     <p class="flex items-center gap-2 text-[11.5px] text-[#9aa3bf]">${icon('info', 'size-4')}Manager mengajukan dan mengunggah bukti. Persetujuan dan verifikasi dilakukan Admin.</p>`;
   const MANAGER_ACTION = {
     report: btn('Ajukan ke Admin', `openRepair('${id}')`, 'primary', { icon: 'send' }),
@@ -1740,8 +2448,13 @@ function adminDecide(id, action) {
     pass: ['done', '', 'diverifikasi Admin. Perbaikan selesai.'],
   }[action];
   Object.assign(o, { status: RESULT[0], note: RESULT[1] });
+  addLog(o, 'Admin: ' + REPAIR[o.status][0]);
   if (action === 'pass') {
     o.doneAt = TODAY;
+  }
+  // Setelah kerusakan kritis ditutup, mobil baru boleh jalan lagi dengan cek baru.
+  if (o.priority === 'Kritis' && REPAIR_HISTORY.includes(o.status) && !fatalOrder(o.v)) {
+    voidChecks(o.v, 'mobil baru selesai ditangani', o.v + ' sudah selesai ditangani. Kirim cek baru sebelum berangkat.');
   }
   save(); render(); openOrderModal(id); toast(id + ' ' + RESULT[2]);
 }
@@ -1773,7 +2486,7 @@ function repairView() {
         <button type="button" onclick="openRepair()" class="h-9 px-3.5 text-[12.5px] font-semibold rounded-[7px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] shadow-xs flex items-center gap-1.5 whitespace-nowrap">${icon('plus')} Ajukan Perbaikan</button>
       </div>
       <div class="overflow-x-auto"><table class="w-full border-collapse text-left"><thead><tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">${th('Nama Armada')}${th('Tipe Armada')}${th('Masalah')}${th('Biaya', 'text-right')}${th('Status')}${th('Bukti', 'text-center')}${th('Aksi', 'text-right')}</tr></thead>
-      <tbody class="divide-y divide-[#f1f3f9] text-[13px]">${rows || `<tr><td colspan="7" class="py-10 text-center text-sm text-[#9aa3bf]">Belum ada data.</td></tr>`}</tbody></table></div>
+      <tbody class="divide-y divide-[#f1f3f9] text-[13px]">${rows || `<tr><td colspan="7" class="py-10 text-center text-sm text-[#9aa3bf]">${history ? 'Belum ada riwayat perbaikan.' : 'Belum ada perbaikan.'}</td></tr>`}</tbody></table></div>
     </div>`;
 }
 function pagePerawatan(tab) {
@@ -1857,17 +2570,17 @@ function vProfile(v) {
   };
 }
 // Status operasional: Maintenance selama perbaikan berjalan, selain itu status kesiapan.
-const opStatus = (v) => (db.orders.some((o) => o.v === v.plate && ['review', 'info', 'approved'].includes(o.status)) ? ['Maintenance', 'p'] : [v.status, BADGES[v.status]]);
+const opStatus = (v) => [v.status, BADGES[v.status]];
 
 // ─── Data Driver ───
 const ADDRESSES = ['Jl. Pandanaran No. 12, Semarang Tengah', 'Jl. Majapahit No. 88, Pedurungan', 'Perum Graha Taman Asri Blok C-4, Tembalang', 'Jl. Setiabudi No. 45, Banyumanik', 'Jl. Siliwangi No. 210, Semarang Barat', 'Jl. Fatmawati No. 7, Pedurungan'];
 function dProfile(d) {
-  const h = hashOf(d.id), user = d.name.toLowerCase().replace(/[^a-z ]/g, '').trim().split(' ').slice(0, 2).join('.');
+  const h = hashOf(d.id);
   const simNo = (s) => String(hashOf(d.id + s)).padStart(12, '3').slice(-12).replace(/(\d{4})(\d{4})(\d{4})/, '$1-$2-$3');
   const sims = [{ type: d.sim, no: simNo(d.sim), exp: d.exp }];
   if (d.sim !== 'A') sims.push({ type: 'A', no: simNo('A'), exp: addDays(d.exp, 200 + (h % 300)) });
   return {
-    user, phone: '08' + String(hashOf(d.id + 'hp')).padStart(10, '1').slice(-10).replace(/(\d{2})(\d{4})(\d{4})/, '$1-$2-$3'), email: user + '@nexa.id',
+    phone: '08' + String(hashOf(d.id + 'hp')).padStart(10, '1').slice(-10).replace(/(\d{2})(\d{4})(\d{4})/, '$1-$2-$3'),
     address: ADDRESSES[h % ADDRESSES.length], joined: addDays(TODAY, -(400 + (h % 2200))), account: d.exp < TODAY ? ['Aktif · perlu perpanjang SIM', 'y'] : ['Aktif', 'g'], sims,
   };
 }
@@ -1939,15 +2652,23 @@ const detailPage = (back, header, actions, tabsHtml, body) => `<a href="${back[0
   <section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs p-5 mb-4"><div class="flex flex-col md:flex-row md:items-start justify-between gap-4">${header}<div class="flex flex-wrap gap-2 shrink-0">${actions}</div></div></section>
   <section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs"><div class="px-5 pt-3">${tabsHtml}</div><div class="p-5">${body}</div></section>`;
 const notFound = (what, back) => `<div class="py-16 text-center"><p class="text-[15px] font-bold text-[#111827]">${what} tidak ditemukan</p><a href="${back}" class="mt-2 inline-block text-[13px] font-semibold text-[#2563eb] hover:underline">Kembali ke Kesiapan &amp; Safety</a></div>`;
+// IoT melekat pada kendaraan, jadi statusnya ada di sini. Kendaraan jabatan tidak dilacak.
+function iotDetail(v) {
+  if (v.holder) return '<p class="text-[12.5px] text-[#4b5675]">Tidak dipasang. Hanya kendaraan pool yang dilacak.</p>';
+  const on = iotOn(v);
+  return dl([['Status', badge(on ? 'Nyala' : 'Mati', on ? 'g' : 'r')], ['Data terakhir', v.iot ? esc(v.iot.last) : 'Kurang dari 15 menit lalu']])
+    + `<p class="mt-3 text-[12.5px] text-[#4b5675]">${on ? 'Mobil bisa dilacak selama perjalanan.' : 'Mobil tidak bisa dilacak. Boleh dijadwalkan, tapi belum bisa berangkat sampai perangkatnya nyala.'}</p>`;
+}
 function vehiclePage(tab, slug) {
   const plate = plateFromSlug(slug);
   if (!plate) return notFound('Kendaraan', '#kesiapan/mobil');
   tab = tab || 'data';
   const v = V(plate), p = vProfile(v), u = vehicleUsage(v), op = opStatus(v), team = teamOf(plate);
-  const header = `<div class="flex items-start gap-4">${vehicleImage(v)}<div class="min-w-0"><p class="font-mono text-[17px] font-bold text-[#111827]">${plate}</p><p class="text-[12.5px] text-[#9aa3bf]">${esc(v.model)} · ${v.type} · ${esc(p.holder)}</p><div class="mt-2 flex flex-wrap gap-1.5">${badge(op[0], op[1])}${op[0] === 'Maintenance' ? badge(v.status) : ''}</div><p class="mt-1.5 text-[12px] text-[#52607a]">${esc(v.reason)}</p></div></div>`;
+  const header = `<div class="flex items-start gap-4">${vehicleImage(v)}<div class="min-w-0"><p class="font-mono text-[17px] font-bold text-[#111827]">${plate}</p><p class="text-[12.5px] text-[#9aa3bf]">${esc(v.model)} · ${v.type} · ${esc(p.holder)}</p><div class="mt-2 flex flex-wrap gap-1.5">${badge(op[0], op[1])}${usedBadge(plate)}</div><p class="mt-1.5 text-[12px] text-[#52607a]">${esc(v.reason)}</p><p class="mt-0.5 text-[12px] text-[#52607a]">${esc(usedText(plate) || STATUS_HINT[v.status])}</p></div></div>`;
   let body;
   if (tab === 'data') {
     body = `${sectionTitle('Data Armada')}${dl([['Plat nomor', `<span class="font-mono">${plate}</span>`], ['Brand', esc(p.brand)], ['Model', esc(p.model)], ['Kategori', esc(p.category)], ['Unit kerja / pemegang', esc(p.holder)], ['Odometer', num(v.odo) + ' km'], ['Status', badge(op[0], op[1])], ['Tahun kendaraan', p.year], ['Jenis BBM', esc(p.fuel)], ['No. rangka', `<span class="font-mono text-[12px]">${p.chassis}</span>`], ['No. mesin', `<span class="font-mono text-[12px]">${p.engine}</span>`], ['Catatan', esc(p.note || v.reason)]])}
+      <div class="mt-5 pt-4 border-t border-[#e4e8f0]">${sectionTitle('Perangkat IoT')}${iotDetail(v)}</div>
       <div class="mt-5 pt-4 border-t border-[#e4e8f0]">${sectionTitle('Tipe Armada')}${dl([['Nama tipe', v.type], ['Jumlah unit', db.vehicles.filter((x) => x.type === v.type && !x.retired).length + ' unit']])}<p class="mt-3 text-[12.5px] text-[#4b5675]">${TYPE_INFO[v.type] || ''}</p></div>
       ${team.length ? `<div class="mt-5 pt-4 border-t border-[#e4e8f0]">${sectionTitle('Tim Driver')}<div class="flex flex-wrap gap-2">${team.map((id, i) => `<button type="button" onclick="openDriver('${id}')" class="inline-flex items-center gap-2 rounded-lg border border-[#e4e8f0] px-2.5 py-1.5 hover:bg-[#f5f7fb]"><span class="text-[12.5px] font-semibold text-[#111827]">${esc(D(id).name)}</span><span class="text-[11px] text-[#9aa3bf]">${i ? 'Cadangan' : 'Utama ★'}</span></button>`).join('')}</div></div>` : ''}`;
   } else if (tab === 'docs') {
@@ -1963,7 +2684,7 @@ function vehiclePage(tab, slug) {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">${weekBars(weekly(u.list.filter((x) => x.pre !== 'Gagal'), (x) => x.km), 'km', 'Jarak per minggu (km)')}${weekBars(weekly(u.list.filter((x) => x.pre !== 'Gagal'), () => 1), 'perjalanan', 'Perjalanan per minggu')}</div>`;
   }
   const tabsHtml = innerTabs(VEH_TABS, tab, (k) => `openVehicle('${plate}','${k}')`);
-  const actions = v.status === 'TIDAK SIAP JALAN' ? repairButton(plate) : btn('Tugaskan', `openAssign('${plate}')`, 'primary', { icon: 'plus' });
+  const actions = v.status === 'TIDAK DAPAT DIPAKAI' ? '' : isBlocked(v) ? repairButton(plate) : btn('Tugaskan', `openAssign('${plate}')`, 'primary', { icon: 'plus' });
   return detailPage(['#kesiapan/mobil', 'Kembali ke daftar mobil'], header, actions, tabsHtml, body);
 }
 
@@ -1972,10 +2693,10 @@ function driverPage(tab, id) {
   if (!D(id)) return notFound('Driver', '#kesiapan/driver');
   tab = tab || 'profile';
   const d = D(id), p = dProfile(d), s = dStatus(d), plate = teamPlate(id), perf = driverPerf(d);
-  const header = `<div class="flex items-start gap-4">${driverAvatar(d)}<div class="min-w-0"><p class="text-[17px] font-bold text-[#111827]">${esc(d.name)}</p><p class="text-[12.5px] text-[#9aa3bf]">${plate ? teamRole(plate, id) + ' · ' + plate : 'Belum masuk tim'} · @${p.user} · ${d.id}</p><div class="mt-2 flex flex-wrap gap-1.5">${badge(s[0])}${restBadge(d)}</div><p class="mt-1.5 text-[12px] text-[#52607a]">${esc(s[1])}</p></div></div>`;
+  const header = `<div class="flex items-start gap-4">${driverAvatar(d)}<div class="min-w-0"><p class="text-[17px] font-bold text-[#111827]">${esc(d.name)}</p><p class="text-[12.5px] text-[#9aa3bf]">${plate ? teamRole(plate, id) + ' · ' + plate : 'Belum masuk tim'} · ${d.id}</p><div class="mt-2 flex flex-wrap gap-1.5">${badge(s[0])}${restBadge(d)}</div><p class="mt-1.5 text-[12px] text-[#52607a]">${esc(s[1])}</p>${restLine(d, 'mt-0.5')}</div></div>`;
   let body;
   if (tab === 'profile') {
-    body = `${sectionTitle('Data Driver')}${dl([['Nama lengkap', esc(d.name)], ['Nomor telepon', p.phone], ['Alamat', esc(p.address)], ['Status akun', badge(p.account[0], p.account[1])], ['Kompetensi kendaraan', d.types.join(', ')]])}`;
+    body = `${sectionTitle('Data Driver')}${dl([['Nama lengkap', esc(d.name)], ['Nomor telepon', p.phone], ['Alamat domisili', esc(p.address)], ['Tanggal bergabung', fmtDate(p.joined)], ['Status akun', badge(p.account[0], p.account[1])], ['Kompetensi kendaraan', d.types.join(', ')]])}`;
   } else if (tab === 'sim') {
     body = `${sectionTitle('SIM · ' + p.sims.length + ' terdaftar')}<div class="rounded-xl border border-[#e4e8f0] overflow-hidden">${table(['Tipe SIM', 'Nomor SIM', 'Masa berlaku', 'Status'], p.sims.map((x) => { const st = docState(x.exp); return [`<b class="text-[#111827]">SIM ${x.type}</b>`, `<span class="font-mono text-[12px]">${x.no}</span>`, fmtDate(x.exp), badge(st[0], st[1])]; }))}</div>
       <p class="mt-3 text-[11.5px] text-[#9aa3bf]">SIM utama (${d.sim}) menentukan tipe kendaraan yang boleh dibawa. SIM yang kedaluwarsa membuat Driver Tidak Siap Bertugas.</p>`;
@@ -1994,9 +2715,9 @@ function driverPage(tab, id) {
     // Tanpa skor gabungan: performa dibaca langsung dari angka-angka di bawah.
     const a = perf.acc, vs = pageSlice('dviol', perf.violations);
     body = `${sectionTitle('Performa Kinerja · ' + HISTORY_DAYS + ' hari terakhir')}
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">${statBox('Perjalanan', perf.trips, num(perf.km) + ' km')}${statBox('Jam mengemudi', fmtH(perf.hours).replace(' 00 m', ''), 'total ' + HISTORY_DAYS + ' hari')}${statBox('Tepat waktu', perf.onTime + '%', 'kembali sesuai jadwal')}${statBox('Pelanggaran', perf.speeding + perf.offroute, perf.speeding + ' ngebut · ' + perf.offroute + ' keluar rute')}</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">${statBox('Perjalanan', perf.trips, num(perf.km) + ' km')}${statBox('Jam mengemudi', fmtH(perf.hours).replace(' 00 m', ''), 'total ' + HISTORY_DAYS + ' hari')}${statBox('Pelanggaran', perf.speeding + perf.offroute, perf.speeding + ' ngebut · ' + perf.offroute + ' keluar rute')}</div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">${weekBars(weekly(perf.list.filter((x) => x.pre !== 'Gagal'), () => 1), 'perjalanan', 'Perjalanan per minggu')}
-        <div><p class="text-[12px] font-semibold text-[#374151] mb-2">Ketelitian cek</p><div class="rounded-xl border border-[#e4e8f0] divide-y divide-[#f1f3f9] text-[12.5px]">${[['Cek dikirim', a.checks], ['Rata-rata durasi', fmtDur(a.avg)], ['Cek terlalu cepat', a.fast + '×'], ['Cek ditolak Manager', a.rejected + '×'], ['Kerusakan terlewat', a.missed + '×']].map(([k, val]) => `<div class="flex justify-between px-3.5 py-2"><span class="text-[#4b5675]">${k}</span><b class="text-[#111827]">${val}</b></div>`).join('')}</div></div></div>
+        <div><p class="text-[12px] font-semibold text-[#374151] mb-2">Ketelitian cek</p><div class="rounded-xl border border-[#e4e8f0] divide-y divide-[#f1f3f9] text-[12.5px]">${[['Cek dikirim', a.checks], ['Rata-rata durasi', a.checks ? fmtDur(a.avg) : '–'], ['Cek terlalu cepat', a.fast + '×'], ['Cek ditolak Manager', a.rejected + '×'], ['Kerusakan terlewat', a.missed + '×']].map(([k, val]) => `<div class="flex justify-between px-3.5 py-2"><span class="text-[#4b5675]">${k}</span><b class="text-[#111827]">${val}</b></div>`).join('')}</div></div></div>
       <div class="mt-6">${sectionTitle('Rincian Pelanggaran · ' + perf.violations.length + ' kejadian')}<div class="rounded-xl border border-[#e4e8f0] overflow-hidden">${table(['Tanggal', 'Jenis', 'Keterangan', 'Armada', 'Perjalanan'], vs.rows.map((x) => [fmtDate(x.date) + (x.date === TODAY ? ' <span class="text-[11px] text-[#9aa3bf]">hari ini</span>' : ''), badge(x.title, x.kind === 'speed' ? 'r' : 'y'), `<span class="text-[12px] text-[#4b5675]">${esc(x.detail)}</span>`, x.v ? `<button type="button" onclick="openVehicle('${x.v}')" class="font-mono font-semibold text-[#111827] hover:text-[#2563eb] whitespace-nowrap">${x.v}</button>` : '–', esc(x.dest || '–')]), 'Tidak ada pelanggaran. 👍')}${pager('dviol', vs, 'render()')}</div></div>`;
   }
   const tabsHtml = innerTabs(DRV_TABS, tab, (k) => `openDriver('${id}','${k}')`);
@@ -2016,10 +2737,10 @@ function perfSection() {
   return card('Performa Kinerja Driver', '<div class="flex-1">' + compactTable(table(['Driver', 'Perjalanan', 'Tepat waktu', 'Pelanggaran', 'Skor'], ps.rows.map(([d, p]) => {
     const t = scoreTone(p.score), a = p.acc, notes = a.fast + a.rejected + a.missed, bad = p.speeding + p.offroute;
     return [`<button type="button" onclick="openDriver('${d.id}','perf')" class="flex items-center gap-3 text-left">${driverAvatar(d, true)}<span class="min-w-0"><span class="block font-bold text-[#111827] hover:text-[#2563eb] whitespace-nowrap">${esc(d.name)}</span><span class="block text-[11px] text-[#9aa3bf]">${teamPlate(d.id) || 'Belum masuk tim'}</span></span></button>`,
-      sub(p.trips + 'x', num(p.km) + ' km'), `<b class="text-[#111827]">${p.onTime}%</b>`,
-      sub(bad, notes ? notes + ' catatan cek' : 'cek teliti', bad ? 'text-rose-700' : ''),
+      sub(p.trips + 'x', num(p.km) + ' km'), p.trips ? `<b class="text-[#111827]">${p.onTime}%</b>` : '–',
+      sub(bad, notes ? notes + ' catatan cek' : a.checks ? 'cek teliti' : 'belum cek', bad ? 'text-rose-700' : ''),
       // Skor berwarna sesuai predikat; nama predikat tampil sebagai keterangan kecil.
-      sub(`<span class="${{ g: 'text-emerald-700', y: 'text-amber-700', r: 'text-rose-700' }[t[1]]}" title="${t[0]}">${p.score}</span>`, t[0])];
+      !p.trips ? '–' : sub(`<span class="${{ g: 'text-emerald-700', y: 'text-amber-700', r: 'text-rose-700' }[t[1]]}" title="${t[0]}">${p.score}</span>`, t[0])];
   }))) + '</div>' + pager('perf', ps, 'render()'), { cls: 'h-full flex flex-col', sub: HISTORY_DAYS + ' hari terakhir · klik nama untuk detail' });
 }
 function usageSection() {
@@ -2048,9 +2769,10 @@ function pageLaporan() {
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">${perfSection()}<div id="usage-section" class="scroll-mt-20 h-full">${usageSection()}</div></div>`;
 }
 function exportCSV(type) {
+  if (!db[type].length) return toast(type === 'alerts' ? 'Belum ada peringatan untuk diekspor.' : 'Belum ada perjalanan untuk diekspor.');
   const rows = type === 'alerts'
     ? [['ID', 'Prioritas', 'Mobil', 'Temuan', 'Status', 'Respons'], ...db.alerts.map((a) => [a.id, a.level, a.v, a.title, a.state, a.response || ''])]
-    : [['ID', 'Tanggal Berangkat', 'Jam Berangkat', 'Tanggal Kembali', 'Jam Kembali', 'Mobil', 'Driver', 'Kernet', 'Jenis', 'Tujuan Utama', 'Titik Singgah', 'Keperluan', 'Surat Tugas', 'Status', 'Keterangan', 'KM'], ...db.trips.map((t) => [t.id, t.date, t.start, endOf(t), t.end, t.v, D(t.d).name, t.kernet && D(t.kernet) ? D(t.kernet).name : '', TRIP_TYPES[t.tripType] || '', t.dest, (t.stops || []).join(' > '), t.purpose || '', hasSt(t) ? t.st.no || t.st.file : '', t.stage, tripLabel(t).label, t.km])];
+    : [['ID', 'Tanggal Berangkat', 'Jam Berangkat', 'Tanggal Kembali', 'Jam Kembali', 'Mobil', 'Driver', 'Kernet', 'Jenis', 'Tujuan Utama', 'Titik Singgah', 'Keperluan', 'Status', 'Keterangan', 'KM'], ...db.trips.map((t) => [t.id, t.date, t.start, endOf(t), t.end, t.v, D(t.d).name, t.kernet && D(t.kernet) ? D(t.kernet).name : '', TRIP_TYPES[t.tripType] || '', t.dest, (t.stops || []).join(' > '), t.purpose || '', t.stage, tripLabel(t).label, t.km])];
   // Awalan kutip tunggal mencegah teks dibaca sebagai rumus oleh spreadsheet.
   const cell = (x) => '"' + String(x ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
   const url = URL.createObjectURL(new Blob(['﻿' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
@@ -2061,7 +2783,7 @@ function exportCSV(type) {
 }
 
 // ═══════════ HALAMAN: TEMPLATE CHECKLIST ═══════════
-// Tampilan dan perilaku disamakan dengan admin-templates.html.
+// Perubahan ditampung sebagai draf per tipe. Checklist yang dipakai Driver baru berubah setelah disimpan.
 const CHECK_TYPES = { bus: 'Bus', hiace: 'Hiace', car: 'Mobil Dinas', motor: 'Motor', pickup: 'Pickup' };
 const checkBase = () => ([
   { name: 'Kendali', icon: 'gauge', items: [['Rem utama', 1], ['Rem parkir', 1], ['Kemudi', 1]] },
@@ -2071,130 +2793,229 @@ const checkBase = () => ([
   { name: 'Khusus Bus / Hiace', icon: 'door-open', only: ['bus', 'hiace'], items: [['Pintu darurat', 1], ['Palu pemecah kaca', 1]] },
   { name: 'Eksterior & Kenyamanan', icon: 'armchair', items: [['AC', 0], ['Body baret', 0], ['Lampu kabut', 0]] },
 ]);
+// Isi standar yang berbeda dari checkBase() untuk tipe tertentu.
+const STANDARD_ITEMS = {
+  motor: {
+    Kendali: [['Rem depan', 1], ['Rem belakang', 1], ['Setang', 1]],
+    Roda: [['Kondisi ban', 1], ['Tekanan ban', 1], ['Rantai', 1]],
+    Visibilitas: [['Lampu utama', 1], ['Lampu sein', 1], ['Lampu rem', 1], ['Spion', 1]],
+    'Keselamatan Umum': [['Helm', 1], ['Klakson', 1]],
+    'Eksterior & Kenyamanan': [['Body baret', 0], ['Jok', 0]],
+  },
+  pickup: {
+    'Keselamatan Umum': [['Sabuk pengaman', 1], ['APAR', 1], ['Kotak P3K', 1], ['Pengunci bak belakang', 1], ['Tali pengikat muatan', 1]],
+  },
+};
 const allowedGroups = (type) => checkBase().filter((g) => !g.only || g.only.includes(type));
-const makeTemplate = (type) => allowedGroups(type).map((g) => ({ name: g.name, icon: g.icon, items: g.items.map(([name, c]) => ({ name, critical: !!c })) }));
+const makeTemplate = (type) => allowedGroups(type).map((g) => ({ name: g.name, icon: g.icon, items: ((STANDARD_ITEMS[type] || {})[g.name] || g.items).map(([name, c]) => ({ name, critical: !!c })) }));
 // Dibuat saat pertama dipakai, jadi data demo lama di localStorage tetap terbaca. Motor dan Pickup belum punya checklist.
 const templates = () => db.templates || (db.templates = { bus: makeTemplate('bus'), hiace: makeTemplate('hiace'), car: makeTemplate('car'), motor: [], pickup: [] });
-const itemsOf = (type) => templates()[type].flatMap((g) => g.items);
+const savedItems = (type) => templates()[type].flatMap((g) => g.items);
+// Dipakai syarat keberangkatan: hanya checklist yang sudah disimpan yang dihitung.
+const hasChecklist = (vehicleType) => { const key = TYPE_KEY[vehicleType]; return !!key && savedItems(key).length > 0; };
+
+const copyGroups = (groups) => groups.map((g) => ({ ...g, items: g.items.map((i) => ({ ...i })) }));
+const draftOf = (type) => ui.drafts[type] || templates()[type];
+const editDraft = (type) => ui.drafts[type] || (ui.drafts[type] = copyGroups(templates()[type]));
+const itemsOf = (type) => draftOf(type).flatMap((g) => g.items);
+const sameGroups = (a, b) => JSON.stringify(a.filter((g) => g.items.length)) === JSON.stringify(b.filter((g) => g.items.length));
+const isDirty = (type) => !!ui.drafts[type] && !sameGroups(ui.drafts[type], templates()[type]);
+const dirtyTypes = () => Object.keys(CHECK_TYPES).filter(isDirty);
 const currentType = () => route()[1];
 
 const TPL_BTN = 'h-9 px-3.5 text-[12.5px] font-semibold rounded-[7px] transition-colors flex items-center gap-1.5 whitespace-nowrap';
 const TPL_PRIMARY = TPL_BTN + ' bg-[#2563eb] text-white hover:bg-[#1d4ed8] disabled:opacity-40 disabled:pointer-events-none shadow-xs';
+const TPL_PLAIN = TPL_BTN + ' border border-[#d0d6e8] bg-white text-[#374151] hover:bg-[#f5f7fb]';
+const LEVEL = {
+  must: { label: 'Wajib lolos', text: 'Jika bermasalah, mobil tidak boleh jalan.' },
+  note: { label: 'Boleh jalan dengan catatan', text: 'Jika bermasalah, mobil tetap boleh jalan dan masalahnya dicatat.' },
+};
 
 function typeList() {
   const q = ui.typeQuery.trim().toLowerCase();
+  const tag = (text) => `<span class="text-[10.5px] font-bold px-1.5 py-0.5 rounded border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">${text}</span>`;
   return Object.entries(CHECK_TYPES).filter(([, v]) => v.toLowerCase().includes(q)).map(([k, v]) => {
     const n = itemsOf(k).length, active = k === currentType();
-    const count = n
-      ? `<span class="text-[11px] whitespace-nowrap ${active ? 'text-white/70' : 'text-[#9aa3bf]'}">${n} item</span>`
-      : `<span class="text-[10.5px] font-bold px-1.5 py-0.5 rounded border whitespace-nowrap bg-amber-50 text-amber-700 border-amber-200">Belum ada</span>`;
+    const count = isDirty(k) ? tag('Belum disimpan') : n ? `<span class="text-[11px] whitespace-nowrap ${active ? 'text-white/70' : 'text-[#9aa3bf]'}">${n} item</span>` : tag('Belum ada');
     return `<li><button type="button" onclick="setType('${k}')" aria-current="${active}" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left text-[13px] font-semibold transition-colors ${active ? 'bg-[#222845] text-white' : 'text-[#1a1f36] hover:bg-[#f5f7fb]'}"><span class="truncate">${v}</span>${count}</button></li>`;
   }).join('') || '<li class="px-3 py-4 text-center text-[12px] text-[#9aa3bf]">Tipe tidak ditemukan.</li>';
 }
 
+// Panduan langkah, tampil selama tipe ini belum punya checklist tersimpan.
+function tplSteps(filled) {
+  const now = filled ? 2 : 1;
+  return `<ol class="grid grid-cols-2 xl:grid-cols-4 gap-2 mb-5">${['Pilih tipe kendaraan', 'Isi daftar item', 'Tentukan yang wajib lolos', 'Simpan'].map((text, i) => {
+    const done = i < now, active = i === now;
+    return `<li ${active ? 'aria-current="step"' : ''} class="flex items-center gap-2.5 rounded-[10px] border px-3 py-2.5 ${active ? 'border-[#2563eb] bg-blue-50' : 'border-[#e4e8f0] bg-white'}">
+      <span class="flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${done ? 'bg-emerald-500 text-white' : active ? 'bg-[#2563eb] text-white' : 'bg-[#f1f3f9] text-[#52607a]'}">${done ? icon('check', 'size-3.5') : i + 1}</span>
+      <span class="text-[12px] font-semibold leading-snug ${active ? 'text-[#1d4ed8]' : 'text-[#52607a]'}">${text}</span></li>`;
+  }).join('')}</ol>`;
+}
+
+function tplEmpty(type) {
+  const label = CHECK_TYPES[type], sources = Object.entries(CHECK_TYPES).filter(([k]) => k !== type && itemsOf(k).length);
+  const total = makeTemplate(type).reduce((n, g) => n + g.items.length, 0);
+  return `<div class="bg-white border border-dashed border-[#d0d6e8] rounded-[10px] px-5 py-10 text-center">
+      ${icon('clipboard-list', 'size-8 mx-auto text-amber-500')}
+      <h3 class="mt-3 text-[15px] font-bold text-[#1a1f36]">Belum ada checklist untuk ${label}</h3>
+      <p class="mt-1 text-[12.5px] text-[#52607a] max-w-md mx-auto">Checklist ini diisi Driver sebelum berangkat. Mulai dari daftar standar, lalu sesuaikan dengan kebutuhan Anda.</p>
+      <div class="mt-5 flex flex-col sm:flex-row justify-center gap-2">
+        <button type="button" onclick="useStandard()" class="${TPL_PRIMARY} justify-center h-10">${icon('list-checks')} Gunakan template standar (${total} item)</button>
+        <button type="button" onclick="openAddItem()" class="${TPL_PLAIN} justify-center h-10">${icon('plus')} Buat dari nol</button>
+      </div>
+      ${sources.length ? `<div class="mt-6 pt-5 border-t border-[#f1f3f9] max-w-sm mx-auto">
+        <label for="copy-from" class="block text-[12px] text-[#52607a] mb-2">Atau salin dari tipe lain</label>
+        <div class="flex gap-2"><select id="copy-from" class="${FIELD}">${options(sources.map(([k, v]) => [k, v + ' (' + itemsOf(k).length + ' item)']))}</select>
+        <button type="button" onclick="copyTemplate()" class="${TPL_PLAIN} justify-center h-10">${icon('copy')} Salin</button></div>
+      </div>` : ''}
+    </div>`;
+}
+
 function pageTemplate(type) {
-  const label = CHECK_TYPES[type], groups = templates()[type], all = itemsOf(type);
-  const filled = Object.entries(CHECK_TYPES).filter(([k]) => itemsOf(k).length);
-  const missing = Object.keys(CHECK_TYPES).length - filled.length;
-  const stat = (name, value, labelColor, valueColor) => `<div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4"><p class="text-[11px] font-semibold ${labelColor} uppercase tracking-wide">${name}</p><p class="text-xl font-bold ${valueColor}">${value}</p></div>`;
-  const row = (it, gi, ii) => `<li class="flex items-center gap-3 px-5 py-3">
-      <span class="text-[13px] font-medium text-[#1a1f36] flex-1">${esc(it.name)}</span>
-      <span class="text-[10.5px] font-bold px-2 py-1 rounded-md border whitespace-nowrap ${it.critical ? TONE.r : TONE.y}">${it.critical ? 'HARD FAIL' : 'MINOR'}</span>
-      <button type="button" role="switch" aria-checked="${it.critical}" title="is_critical" onclick="toggleCritical(${gi}, ${ii})" class="relative w-10 h-5.5 rounded-full transition-colors shrink-0 ${it.critical ? 'bg-rose-500' : 'bg-[#d0d6e8]'}"><span class="absolute top-0.5 left-0.5 size-4.5 rounded-full bg-white shadow transition-transform ${it.critical ? 'translate-x-4.5' : ''}"></span></button>
-      <button type="button" onclick="removeItem(${gi}, ${ii})" class="w-8 h-8 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#fef2f2] hover:text-[#dc2626] transition-colors" title="Hapus item">${icon('trash-2')}</button>
+  const label = CHECK_TYPES[type], groups = draftOf(type), all = itemsOf(type), dirty = isDirty(type), isNew = !savedItems(type).length;
+  const missing = Object.keys(CHECK_TYPES).filter((k) => !savedItems(k).length).length;
+  const row = (it, gi, ii) => `<li class="flex items-center gap-3 px-4 sm:px-5 py-3">
+      <span class="text-[13px] font-medium text-[#1a1f36] flex-1 min-w-0">${esc(it.name)}</span>
+      <span class="text-[10.5px] font-bold px-2 py-1 rounded-md border text-center ${it.critical ? TONE.r : TONE.y}">${it.critical ? LEVEL.must.label : LEVEL.note.label}</span>
+      <button type="button" role="switch" aria-checked="${it.critical}" aria-label="Wajib lolos: ${esc(it.name)}" title="${it.critical ? 'Ubah jadi boleh jalan dengan catatan' : 'Ubah jadi wajib lolos'}" onclick="toggleCritical(${gi}, ${ii})" class="relative w-10 h-5.5 rounded-full transition-colors shrink-0 ${it.critical ? 'bg-rose-500' : 'bg-[#d0d6e8]'}"><span class="absolute top-0.5 left-0.5 size-4.5 rounded-full bg-white shadow transition-transform ${it.critical ? 'translate-x-4.5' : ''}"></span></button>
+      <button type="button" onclick="removeItem(${gi}, ${ii})" aria-label="Hapus ${esc(it.name)}" class="w-8 h-8 shrink-0 flex items-center justify-center rounded-md text-[#9aa3bf] hover:bg-[#fef2f2] hover:text-[#dc2626] transition-colors" title="Hapus item">${icon('trash-2')}</button>
     </li>`;
-  const body = !all.length
-    ? `<div class="bg-white border border-dashed border-[#d0d6e8] rounded-[10px] px-5 py-10 text-center">
-        ${icon('clipboard-list', 'size-8 mx-auto text-amber-500')}
-        <h3 class="mt-3 text-[15px] font-bold text-[#1a1f36]">Belum ada checklist untuk ${label}</h3>
-        <p class="mt-1 text-[12.5px] text-[#52607a]">Salin dari tipe lain, atau isi sendiri lewat Tambah Item.</p>
-        <div class="mt-4 flex flex-col sm:flex-row justify-center gap-2 max-w-sm mx-auto">
-          <select id="copy-from" aria-label="Salin dari tipe" class="${FIELD}">${options(filled.map(([k, v]) => [k, v + ' (' + itemsOf(k).length + ' item)']))}</select>
-          <button type="button" onclick="copyTemplate()" ${filled.length ? '' : 'disabled'} class="${TPL_PRIMARY} justify-center h-10">${icon('copy')} Salin</button>
-        </div>
-      </div>`
-    : `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">${stat('Total Item', all.length, 'text-[#9aa3bf]', 'text-[#1a1f36]')}${stat('Item Kritis (Hard Fail)', all.filter((i) => i.critical).length, 'text-rose-500', 'text-rose-600')}${stat('Item Minor', all.filter((i) => !i.critical).length, 'text-amber-600', 'text-amber-600')}</div>
-      <div class="flex items-start gap-3 rounded-[10px] border border-rose-200 bg-rose-50 text-rose-800 px-4 py-3 mb-5 text-[12.5px] leading-relaxed">${icon('octagon-alert', 'size-4.5 shrink-0 mt-0.5')}<p>Jika driver menandai satu item <span class="font-bold">kritis</span> sebagai bermasalah, status kendaraan langsung menjadi <span class="font-bold">TIDAK SIAP JALAN</span> dan diblokir dari penugasan, tidak peduli skor item lainnya.</p></div>
+  const dirtyBar = dirty ? `<div role="status" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-2.5 mb-5 text-[12.5px] text-amber-800">
+      <p class="flex items-center gap-2">${icon('circle-alert', 'size-4 shrink-0')}<span><b>Belum disimpan.</b> ${isNew ? 'Checklist ini belum bisa dipakai Driver.' : 'Driver masih memakai checklist yang lama.'}</span></p>
+      <button type="button" onclick="discardDraft()" class="font-semibold underline hover:no-underline">Batalkan perubahan</button>
+    </div>` : '';
+  const body = !all.length ? tplEmpty(type)
+    : `<div class="rounded-[10px] border border-[#e4e8f0] bg-white px-4 py-3 mb-5 text-[12.5px] leading-relaxed text-[#52607a] space-y-1">
+        <p><b class="text-rose-700">${LEVEL.must.label}:</b> ${LEVEL.must.text}</p>
+        <p><b class="text-amber-700">${LEVEL.note.label}:</b> ${LEVEL.note.text}</p>
+        <p>Geser sakelar di tiap item untuk mengubahnya.</p>
+      </div>
       <div class="space-y-4">${groups.map((g, gi) => (!g.items.length ? '' : `<section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
         <header class="px-5 py-3 border-b border-[#e4e8f0] bg-[#f8f9fc] flex items-center gap-2.5">${icon(g.icon, 'size-4 text-[#52607a]')}<h3 class="text-[13px] font-bold text-[#1a1f36]">${esc(g.name)}</h3><span class="ml-auto text-[11px] text-[#9aa3bf]">${g.items.length} item</span></header>
         <ul class="divide-y divide-[#f1f3f9]">${g.items.map((it, ii) => row(it, gi, ii)).join('')}</ul>
       </section>`)).join('')}</div>`;
-  return head('Template Checklist', 'Atur formulir checklist harian per tipe mobil dinas. Item kritis yang gagal otomatis memblokir kendaraan (Hard Fail).') +
+  return head('Template Checklist', 'Atur daftar yang harus dicek Driver sebelum berangkat, untuk tiap tipe kendaraan.') +
     `<div class="flex flex-col lg:flex-row lg:items-start gap-5">
       <div class="lg:hidden">
         <label for="type-select" class="block text-xs font-semibold text-[#374151] mb-1.5">Tipe Kendaraan</label>
-        <select id="type-select" onchange="setType(this.value)" class="${FIELD}">${options(Object.entries(CHECK_TYPES).map(([k, v]) => [k, v + (itemsOf(k).length ? ' (' + itemsOf(k).length + ' item)' : ' (belum ada checklist)')]), type)}</select>
+        <select id="type-select" onchange="setType(this.value)" class="${FIELD}">${options(Object.entries(CHECK_TYPES).map(([k, v]) => [k, v + (isDirty(k) ? ' (belum disimpan)' : itemsOf(k).length ? ' (' + itemsOf(k).length + ' item)' : ' (belum ada checklist)')]), type)}</select>
       </div>
       <aside class="hidden lg:flex flex-col w-64 shrink-0 sticky top-[4.5rem] max-h-[calc(100vh-9rem)] bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
         <div class="p-3 border-b border-[#e4e8f0]">
-          <p class="text-[11px] font-bold uppercase tracking-wide text-[#9aa3bf] mb-2">Tipe Kendaraan</p>
+          <p class="text-[12px] font-semibold text-[#52607a] mb-2">Tipe Kendaraan</p>
           <input type="search" value="${esc(ui.typeQuery)}" oninput="ui.typeQuery=this.value;$('type-list').innerHTML=typeList()" placeholder="Cari tipe..." aria-label="Cari tipe kendaraan" class="w-full h-9 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] focus:outline-none focus:border-[#2563eb]">
         </div>
         <ul id="type-list" class="flex-1 overflow-y-auto p-2 space-y-1">${typeList()}</ul>
         ${missing ? `<p class="px-3 py-2.5 border-t border-[#e4e8f0] text-[11.5px] font-semibold text-amber-700">${missing} tipe belum punya checklist</p>` : ''}
       </aside>
       <div class="flex-1 min-w-0">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 min-h-9">
           <h2 class="text-lg font-bold text-[#1a1f36]">${label}</h2>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="openAddItem()" class="${TPL_BTN} border border-[#d0d6e8] bg-white text-[#374151] hover:bg-[#f5f7fb]">${icon('plus')} Tambah Item</button>
-            <button type="button" onclick="saveTemplate()" ${all.length ? '' : 'disabled'} class="${TPL_PRIMARY}">${icon('save')} Simpan Template</button>
+            ${all.length ? `<button type="button" onclick="openAddItem()" class="${TPL_PLAIN}">${icon('plus')} Tambah Item</button>` : ''}
+            ${all.length || dirty ? `<button type="button" onclick="saveTemplate()" ${dirty ? '' : 'disabled title="Belum ada perubahan"'} class="${TPL_PRIMARY}">${icon('save')} Simpan Template</button>` : ''}
           </div>
         </div>
-        ${body}
+        ${isNew ? tplSteps(all.length > 0) : ''}${dirtyBar}${body}
       </div>
     </div>`;
 }
 function setType(type) { history.replaceState(null, '', '#' + type); render(); }
-function toggleCritical(gi, ii) { const it = templates()[currentType()][gi].items[ii]; it.critical = !it.critical; render(); }
-function removeItem(gi, ii) { templates()[currentType()][gi].items.splice(ii, 1); render(); }
-// Hanya dipakai saat checklist masih kosong, jadi tidak menimpa data.
+function toggleCritical(gi, ii) { const it = editDraft(currentType())[gi].items[ii]; it.critical = !it.critical; render(); }
+function removeItem(gi, ii) { editDraft(currentType())[gi].items.splice(ii, 1); render(); }
+function discardDraft() { delete ui.drafts[currentType()]; render(); toast('Perubahan dibatalkan.'); }
+// Template standar dan salin hanya dipakai saat checklist masih kosong, jadi tidak menimpa data.
+function useStandard() {
+  const type = currentType();
+  if (itemsOf(type).length) return;
+  ui.drafts[type] = makeTemplate(type);
+  render();
+  toast('Template standar dimuat. Sesuaikan itemnya, lalu simpan.');
+}
 function copyTemplate() {
   const type = currentType(), from = $('copy-from').value;
   if (!from || itemsOf(type).length) return;
   const names = allowedGroups(type).map((g) => g.name);
-  templates()[type] = templates()[from].filter((g) => names.includes(g.name)).map((g) => ({ name: g.name, icon: g.icon, items: g.items.map((i) => ({ ...i })) }));
+  ui.drafts[type] = copyGroups(draftOf(from).filter((g) => names.includes(g.name)));
   render();
   toast('Disalin dari ' + CHECK_TYPES[from] + '. Sesuaikan itemnya, lalu simpan.');
 }
 function openAddItem() {
+  const level = (key, dot) => `<label class="flex items-start gap-3 rounded-lg border border-[#e4e8f0] px-3 py-2.5 cursor-pointer hover:bg-[#f8f9fc]">
+      <input type="radio" name="n-level" value="${key}" required class="mt-0.5 size-4 shrink-0 ${dot}">
+      <span><span class="block text-[13px] font-semibold text-[#111827]">${LEVEL[key].label}</span><span class="block text-[11.5px] text-[#52607a]">${LEVEL[key].text}</span></span>
+    </label>`;
   $('modal-root').innerHTML = `<div class="fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="fixed inset-0 bg-black/50" onclick="closeModal()"></div>
-    <div role="dialog" aria-modal="true" class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10">
-      <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4"><h3 class="text-base font-bold text-[#111827]">Tambah Item Checklist</h3><button type="button" onclick="closeModal()" title="Tutup" class="text-gray-400 hover:text-gray-600 p-1">${icon('x', 'size-5')}</button></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="n-title" class="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#e4e8f0] p-6 z-10">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4"><h3 id="n-title" class="text-base font-bold text-[#111827]">Tambah Item untuk ${CHECK_TYPES[currentType()]}</h3><button type="button" onclick="closeModal()" title="Tutup" class="text-gray-400 hover:text-gray-600 p-1">${icon('x', 'size-5')}</button></div>
       <form onsubmit="addItem(event)">
         <div class="space-y-3.5">
-          ${field('Nama Item *', `<input id="n-name" required placeholder="Misal: Kondisi wiper" class="${FIELD}">`)}
+          ${field('Apa yang harus dicek? *', `<input id="n-name" required placeholder="Misal: Kondisi wiper" class="${FIELD}">`)}
           ${field('Kelompok *', `<select id="n-group" class="${FIELD}">${options(allowedGroups(currentType()).map((g) => g.name))}</select>`)}
-          <label class="flex items-center justify-between gap-3 rounded-lg border border-[#e4e8f0] px-3 py-2.5 cursor-pointer">
-            <span><span class="block text-[13px] font-semibold text-[#111827]">Item Kritis (is_critical)</span><span class="block text-[11.5px] text-[#9aa3bf]">Gagal = Hard Fail, kendaraan diblokir</span></span>
-            <input type="checkbox" id="n-critical" class="size-4 rounded border-[#d0d6e8] text-rose-600 focus:ring-0">
-          </label>
+          <fieldset><legend class="text-xs font-semibold text-[#374151] mb-1.5">Jika item ini bermasalah? *</legend><div class="space-y-2">${level('must', 'accent-rose-600')}${level('note', 'accent-amber-500')}</div></fieldset>
+          <p id="n-added" role="status" class="text-[12px] font-semibold text-emerald-700"></p>
         </div>
-        <div class="mt-6 flex justify-end gap-2.5 pt-4 border-t border-gray-100">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Batal</button>
-          <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Tambah</button>
+        <div class="mt-4 flex flex-wrap justify-end gap-2.5 pt-4 border-t border-gray-100">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg">Tutup</button>
+          <button type="submit" value="more" class="px-4 py-2 text-xs font-semibold text-[#374151] border border-[#d0d6e8] hover:bg-[#f5f7fb] rounded-lg">Tambah &amp; isi lagi</button>
+          <button type="submit" value="done" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg shadow-xs">Tambah</button>
         </div>
       </form>
     </div>
   </div>`;
   icons();
+  $('n-name').focus();
 }
 function addItem(e) {
   e.preventDefault();
   const type = currentType(), name = $('n-name').value.trim(), groupName = $('n-group').value;
   if (!name) return toast('Isi nama item.');
-  const allowed = allowedGroups(type), order = allowed.map((g) => g.name);
-  let group = templates()[type].find((g) => g.name === groupName);
+  const draft = editDraft(type), allowed = allowedGroups(type), order = allowed.map((g) => g.name);
+  let group = draft.find((g) => g.name === groupName);
   if (!group) {
     group = { name: groupName, icon: allowed.find((g) => g.name === groupName).icon, items: [] };
-    templates()[type].push(group);
-    templates()[type].sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+    draft.push(group);
+    draft.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
   }
-  group.items.push({ name, critical: $('n-critical').checked });
-  closeModal(); render(); toast('Item ditambahkan');
+  group.items.push({ name, critical: document.querySelector('input[name="n-level"]:checked').value === 'must' });
+  render();
+  if (e.submitter && e.submitter.value === 'more') {
+    $('n-added').textContent = '"' + name + '" ditambahkan. Total ' + itemsOf(type).length + ' item.';
+    $('n-name').value = '';
+    document.querySelectorAll('input[name="n-level"]').forEach((r) => { r.checked = false; });
+    $('n-name').focus();
+    return;
+  }
+  closeModal();
+  toast('Item ditambahkan. Jangan lupa simpan template.');
 }
-function saveTemplate() { save(); toast('Template ' + CHECK_TYPES[currentType()] + ' berhasil disimpan'); }
+function storeDrafts(types) {
+  types.forEach((type) => { templates()[type] = ui.drafts[type].filter((g) => g.items.length); delete ui.drafts[type]; });
+  save();
+}
+const emptyWarning = (types) => `Tipe <b>${types.map((k) => CHECK_TYPES[k]).join(', ')}</b> tidak akan punya checklist. Semua kendaraan tipe ini <b>tidak bisa diberangkatkan</b> sampai checklist diisi lagi.`;
+function saveTemplate(sure) {
+  const type = currentType();
+  if (!isDirty(type)) return;
+  if (!itemsOf(type).length && !sure) return modal('Kosongkan checklist?', CHECK_TYPES[type], note(emptyWarning([type]), 'r'), btn('Batal', 'closeModal()') + btn('Ya, kosongkan', 'saveTemplate(true)', 'danger', { icon: 'trash-2' }));
+  storeDrafts([type]);
+  commit('Template ' + CHECK_TYPES[type] + ' berhasil disimpan.');
+}
+// Pindah halaman saat masih ada draf: tahan dulu dan tanyakan. target adalah alamat file tujuan.
+function askLeave(target) {
+  const types = dirtyTypes(), emptied = types.filter((k) => !itemsOf(k).length);
+  ui.leaveTo = target;
+  modal('Simpan perubahan dulu?', 'Template Checklist', `<p class="text-[13px] text-[#374151]">Perubahan checklist <b>${types.map((k) => CHECK_TYPES[k]).join(', ')}</b> belum disimpan.</p>${emptied.length ? note(emptyWarning(emptied), 'r') : ''}`,
+    btn('Tetap di sini', 'closeModal()') + btn('Buang perubahan', 'leaveTemplate(false)', 'danger') + btn('Simpan & lanjut', 'leaveTemplate(true)', 'primary', { icon: 'save' }));
+}
+function leaveTemplate(keep) {
+  if (keep) storeDrafts(dirtyTypes());
+  // Draf dikosongkan dulu supaya browser tidak bertanya lagi.
+  ui.drafts = {};
+  location.href = ui.leaveTo;
+}
+window.addEventListener('beforeunload', (e) => { if (dirtyTypes().length) { e.preventDefault(); e.returnValue = ''; } });
 
 // ═══════════ ROUTER ═══════════
 const PAGES = {
@@ -2225,6 +3046,7 @@ function toUrl(hash) {
 }
 function go(hash) {
   const url = toUrl(hash), [file, tab] = url.split('#');
+  if (file !== PAGE_FILES[CURRENT] && dirtyTypes().length) return askLeave(url);
   if (file === PAGE_FILES[CURRENT]) location.hash = tab ? '#' + tab : '';
   else location.href = url;
 }
@@ -2233,6 +3055,13 @@ function fixLinks(rootEl) {
   if (!rootEl || !rootEl.querySelectorAll) return;
   rootEl.querySelectorAll('a[href^="#"]').forEach((a) => { const h = a.getAttribute('href'); if (PAGE_FILES[h.slice(1).split('/')[0]]) a.setAttribute('href', toUrl(h)); });
 }
+// Tautan ke file lain (sidebar, isi halaman) ditahan bila checklist belum disimpan.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href]'), url = a ? a.getAttribute('href') : '';
+  if (!a || url.startsWith('#') || url.split('#')[0] === PAGE_FILES[CURRENT] || e.ctrlKey || e.metaKey || a.target === '_blank' || !dirtyTypes().length) return;
+  e.preventDefault();
+  askLeave(url);
+});
 document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('a[href^="#"]');
   if (a && PAGE_FILES[a.getAttribute('href').slice(1).split('/')[0]]) { e.preventDefault(); go(a.getAttribute('href')); }
@@ -2272,11 +3101,17 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 // Alamat seperti #kesiapan/driver atau #kesiapan/safety langsung membuka bagian yang dimaksud.
 function openFromHash() {
   ui.selected = null; ui.sideQ = ''; ui.page = {};
-  if (CURRENT === 'dashboard' && route()[1] === 'jadwal') ui.selected = TODAY;
-  if (CURRENT === 'penugasan' && location.hash === '#hari-ini') ui.selected = TODAY;
-  ui.readyFilter = 'all'; ui.readyQuery = '';
+  const tail = location.hash.slice(1), picked = CURRENT !== 'penugasan' ? '' : tail === 'hari-ini' ? TODAY : (tail.match(/^\d{4}-\d{2}-\d{2}$/) || [])[0];
+  if (picked && !isNaN(day(picked))) ui.selected = ui.calDate = picked;
+  // Alamat manager-kesiapan.html#mobil/perlu-diganti langsung memilih kategorinya.
+  const [page, tab] = route(), key = tail.split('/')[1];
+  ui.readyFilter = page === 'kesiapan' && (READY_LABELS[tab] || []).some(([k]) => k === key) ? key : 'all'; ui.readyQuery = '';
+  // Alamat manager.html#jadwal langsung membuka tab Jadwal Kendaraan.
+  if (page === 'dashboard' && tab === 'jadwal') ui.dashView = 'kalender';
   render();
   window.scrollTo(0, 0);
+  // Di layar kecil daftar ada di bawah kartu, jadi langsung digeser ke kategori yang dipilih.
+  if (ui.readyFilter !== 'all' && $('ready-body').getBoundingClientRect().top > window.innerHeight * 0.75) $('ready-top').scrollIntoView();
   if (route()[1] === 'berangkat' && $('dispatch-panel')) $('dispatch-panel').scrollIntoView({ behavior: 'smooth' });
 }
 window.addEventListener('hashchange', () => { setSidebar(false); closeModal(); openFromHash(); });
