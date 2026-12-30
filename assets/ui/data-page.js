@@ -183,10 +183,7 @@
       const now = tabs.find((t) => t.key === tab.key);
       const part = paginate(now.rows, tab.page, 10);
       tab.page = part.page;
-      // data-label menjadi judul kolom saat baris ditumpuk di ponsel.
-      $('#detail-panel').innerHTML = `<table class="table detail-table"><thead><tr>${now.heads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>${part.rows.map((cells) => `<tr>${cells.map((html, i) => `<td data-label="${esc(now.heads[i])}"><div>${html}</div></td>`).join('')}</tr>`).join('') ||
-          `<tr><td class="empty" colspan="${now.heads.length}">${esc(now.empty)}</td></tr>`}</tbody></table>
+      $('#detail-panel').innerHTML = `${parts.table(now.heads, part.rows, now.empty)}
         ${part.pages > 1 ? pagerHtml(part, `<span>${part.from}–${part.to} dari ${part.total}</span>`) : ''}${now.note ? `<div class="tab-note">${now.note}</div>` : ''}`;
     }
 
@@ -425,6 +422,10 @@
     name: (id, main, sub) => `<a class="row-name" href="${address(id)}">${esc(main)}</a>${sub ? `<span class="row-sub">${esc(sub)}</span>` : ''}`,
     avatar: (person) => `<i class="avatar" aria-hidden="true">${esc(initials(person))}</i>`,
     props: (list) => `<dl class="props">${list.map(([label, html]) => `<div><dt>${esc(label)}</dt><dd>${html}</dd></div>`).join('')}</dl>`,
+    // Tabel yang hanya dibaca. rows: html[][]; data-label menjadi judul kolom saat baris ditumpuk di ponsel.
+    table: (heads, rows, empty) => `<table class="table detail-table"><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map((cells) => `<tr>${cells.map((html, i) => `<td data-label="${esc(heads[i])}"><div>${html}</div></td>`).join('')}</tr>`).join('') ||
+          `<tr><td class="empty" colspan="${heads.length}">${esc(empty)}</td></tr>`}</tbody></table>`,
     // Diletakkan di dalam <dl class="tiles">.
     tile: (name, label, html) => `<div class="tile">${icon(name)}<div><dt>${esc(label)}</dt><dd>${html}</dd></div></div>`,
     // span: lebar 1–4 kolom kisi; className untuk gaya milik satu halaman.

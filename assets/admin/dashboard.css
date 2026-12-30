@@ -1,0 +1,75 @@
+/* Dashboard: kisi empat kolom berjarak 16px supaya tepi semua kotak segaris. */
+.dash-stats, .dash-grid { display: grid; gap: 16px; }
+.dash-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; }
+.dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dash-tabs { grid-column: 1 / -1; }
+
+.dash-stat { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 0 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; color: var(--muted); }
+.dash-stat:hover { border-color: var(--link); }
+/* Lengkung satu sudut hanya dipakai di sini. */
+.corner { display: grid; place-items: center; grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 0 0 18px 0; background: var(--selected); color: var(--link); }
+[data-theme="dark"] .corner { color: var(--ink); }
+.corner .icon { width: 20px; height: 20px; }
+.dash-stat .label { font-size: 12px; line-height: 17px; }
+.dash-stat .value { line-height: 30px; }
+.dash-stat .value b { margin-right: 2px; font-size: 24px; font-weight: 700; color: var(--ink); }
+.dash-stat .note { grid-column: 1 / -1; margin-top: 10px; font-size: 12px; line-height: 17px; }
+
+.dash-todo { display: flex; flex-direction: column; }
+.dash-todo ul, .ready-list { margin: 0; padding: 0; list-style: none; }
+/* Barisnya mengisi tinggi kotak di sebelahnya, jadi tidak ada ruang kosong di atas tombol. */
+.dash-todo ul { display: grid; flex: 1; }
+.dash-todo li { display: grid; }
+.dash-todo li + li { border-top: 1px solid var(--line); }
+.dash-todo a { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 9px 12px 9px 16px; text-decoration: none; color: var(--muted); }
+.dash-todo a:hover { --muted: var(--ink); background: var(--selected); }
+.dash-todo a:focus-visible, #dash-more:focus-visible { outline-offset: -2px; }
+.dash-todo a > span { flex: 1; min-width: 0; }
+.dash-todo b { display: block; font-weight: 600; color: var(--ink); }
+.dash-todo small { display: block; font-size: 12px; line-height: 17px; }
+.dash-todo strong { font-size: 15px; font-weight: 700; color: var(--ink); }
+.dash-todo strong.quiet { color: var(--muted); }
+#dash-more { min-height: 44px; padding: 0 16px; border-top: 1px solid var(--line); border-radius: 0; }
+
+.tone-ok { --tone: var(--ok); }
+.tone-warn { --tone: var(--warn); }
+.tone-bad { --tone: var(--bad); }
+.tone-idle { --tone: var(--muted); }
+.ready { display: flex; align-items: center; gap: 28px; padding: 16px 20px; }
+.donut { position: relative; flex: none; width: 176px; height: 176px; }
+.donut svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.donut circle { fill: none; stroke: var(--tone); stroke-width: 14; transition: opacity .15s; }
+.donut .donut-track { stroke: var(--head); }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.donut-center b { font-size: 28px; font-weight: 700; line-height: 34px; color: var(--ink); }
+.donut-center span { font-size: 12px; color: var(--muted); }
+.ready-list { flex: 1; min-width: 0; }
+.ready-list li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; color: var(--ink); transition: opacity .15s; }
+.ready-list li + li { border-top: 1px solid var(--line); }
+.ready-list span { flex: 1; min-width: 0; font-weight: 600; }
+.ready-list small { display: block; font-size: 12px; font-weight: 400; line-height: 17px; color: var(--muted); }
+.ready-list b { font-size: 15px; font-weight: 700; }
+.ready-list em { width: 34px; font-style: normal; text-align: right; color: var(--muted); }
+/* Titik warna hanya untuk keterangan grafik. */
+.dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--tone); }
+.is-dim { opacity: .35; }
+
+.dash-note { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dash-note a { font-size: 13px; white-space: nowrap; }
+
+@media (max-width: 1180px) {
+  /* Ikon naik ke atas tulisan, dan keempat kartu berbagi baris yang sama supaya angkanya tetap sejajar. */
+  .dash-stats { grid-template-rows: auto auto auto auto; gap: 0 16px; }
+  .dash-stat { grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; }
+  .corner { grid-row: auto; margin-bottom: 12px; }
+  .dash-stat .note { margin-top: 6px; }
+  /* Donat naik ke atas keterangannya supaya kalimatnya tidak terpotong-potong. */
+  .ready { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px 16px 10px; }
+  .donut { align-self: center; width: 140px; height: 140px; }
+}
+@media (max-width: 900px) {
+  .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  .dash-stat:nth-child(n + 3) { margin-top: 16px; }
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
+  .donut { width: 176px; height: 176px; }
+}

@@ -9,7 +9,7 @@ export const FIXTURE = path.join(ROOT, 'tests/fixtures/other-pages-errors.json')
 
 // Halaman yang sudah bergaya baru. Halaman *-baru.html adalah pengganti yang sedang dikerjakan.
 export const NEW_PAGES = ['admin-fleet.html', 'admin-device.html', 'admin-work-units.html', 'admin-users.html', 'admin-repair.html', 'admin-service.html',
-  'admin-maintenance-history.html', 'admin-mutation.html', 'admin-driver.html'];
+  'admin-maintenance-history.html', 'admin-mutation.html', 'admin-driver.html', 'admin.html'];
 
 export async function otherPages() {
   return (await fs.readdir(ROOT)).filter((f) => f.endsWith('.html') && !f.endsWith('-baru.html') && !NEW_PAGES.includes(f)).sort();
