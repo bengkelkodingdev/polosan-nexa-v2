@@ -1,0 +1,175 @@
+{
+  "heads": [
+    "Nama Armada",
+    "Tipe Armada",
+    "Masalah",
+    "Biaya",
+    "Status",
+    "Aksi"
+  ],
+  "stats": [
+    [
+      "Menunggu Approval",
+      "1"
+    ],
+    [
+      "Tidak Siap Jalan",
+      "0"
+    ],
+    [
+      "Siap Dengan Catatan",
+      "1"
+    ],
+    [
+      "Menunggu Verifikasi",
+      "1"
+    ]
+  ],
+  "filters": {
+    "status": [
+      "Semua Status",
+      "Menunggu Approval",
+      "Tidak Siap Jalan",
+      "Siap Dengan Catatan",
+      "Menunggu Verifikasi",
+      "Ditolak"
+    ]
+  },
+  "forms": {
+    "tolak": [
+      "Tolak Pengajuan Manager",
+      "PRB-030 · B 1234 XY - Mercedes-Benz OH 1626",
+      "Status Kesiapan Kendaraan *",
+      "Tidak Siap Jalan",
+      "Siap Dengan Catatan",
+      "Alasan Penolakan / Catatan Revisi *",
+      "Batal",
+      "Konfirmasi Reject"
+    ],
+    "revisi": [
+      "Tolak Verifikasi / Minta Revisi",
+      "PRB-031 · B 7720 SDA - Mercedes-Benz OH 1626",
+      "Status Kesiapan Kendaraan *",
+      "Tidak Siap Jalan",
+      "Siap Dengan Catatan",
+      "Alasan Penolakan / Catatan Revisi *",
+      "Batal",
+      "Konfirmasi Reject"
+    ],
+    "nota": [
+      "Foto Nota Bengkel · PRB-031",
+      "Unduh",
+      "Tutup"
+    ],
+    "foto": [
+      "Hasil uji tekanan rem bengkel",
+      "Unduh",
+      "Tutup"
+    ]
+  },
+  "rows": {
+    "PRB-031": [
+      "B 7720 SDA - Mercedes-Benz OH 1626",
+      "PRB-031",
+      "Bus",
+      "Rem utama gagal uji pra-trip & kebocoran seal",
+      "Sari Manager · Pra-Trip Dedi Wahyu",
+      "Rp 3.250.000",
+      "Menunggu Verifikasi",
+      "Perbaikan",
+      "26 Nov 2026",
+      "Kesiapan",
+      "Tidak Siap Jalan",
+      "Pelacakan Alur Perawatan",
+      "1. Diajukan Manager",
+      "2. Approve Admin",
+      "3. Eksekusi Manager",
+      "4. Accept Admin",
+      "Nama Armada",
+      "Tipe Armada",
+      "Tanggal",
+      "Odometer Saat Dicatat",
+      "68.300 km",
+      "Bengkel",
+      "Auto2000 Sudirman",
+      "Biaya",
+      "Sumber Pengajuan",
+      "Foto Nota / Invoice Bengkel",
+      "Unduh",
+      "Foto Pengerjaan / Bukti Kondisi",
+      "Klik foto untuk memperbesar",
+      "Kampas & seal rem baru terpasang",
+      "Hasil uji tekanan rem bengkel",
+      "Reject (Minta Revisi)",
+      "Accept → Selesai & Siap Jalan"
+    ],
+    "PRB-030": [
+      "B 1234 XY - Mercedes-Benz OH 1626",
+      "PRB-030",
+      "Bus",
+      "AC kabin belakang tidak dingin & kompresor berisik",
+      "Sari Manager · Pasca-Trip Supardi",
+      "Rp 1.850.000",
+      "Menunggu Approval",
+      "Perbaikan",
+      "27 Nov 2026",
+      "Kesiapan",
+      "Tidak Siap Jalan",
+      "Pelacakan Alur Perawatan",
+      "1. Diajukan Manager",
+      "2. Approve Admin",
+      "3. Eksekusi Manager",
+      "4. Accept Admin",
+      "Nama Armada",
+      "Tipe Armada",
+      "Tanggal",
+      "Odometer Saat Dicatat",
+      "105.450 km",
+      "Bengkel",
+      "Bengkel Bus Cempaka Putih (Usulan)",
+      "Biaya",
+      "Sumber Pengajuan",
+      "Foto Nota / Invoice Bengkel",
+      "Unduh",
+      "Foto Pengerjaan / Bukti Kondisi",
+      "Klik foto untuk memperbesar",
+      "Kondisi unit kompresor AC",
+      "Reject",
+      "Approve → Eksekusi Manager"
+    ],
+    "PRB-029": [
+      "B 9014 PQR - Honda CR-V",
+      "PRB-029",
+      "Mobil Dinas",
+      "Spion elektrik kiri patah akibat senggolan parkir",
+      "Sari Manager · Gita Rahayu",
+      "Rp 2.150.000",
+      "Siap Dengan Catatan",
+      "Perbaikan",
+      "25 Nov 2026",
+      "Kesiapan",
+      "Pelacakan Alur Perawatan",
+      "1. Diajukan Manager",
+      "2. Approve Admin",
+      "3. Eksekusi Manager",
+      "4. Accept Admin",
+      "Sedang Dieksekusi Manager Operasional",
+      "Setelah Manager menyelesaikan pengerjaan & mengunggah nota, status beralih ke Menunggu Verifikasi (Accept Admin).",
+      "Simulasi Manager Selesai",
+      "Nama Armada",
+      "Tipe Armada",
+      "Tanggal",
+      "Odometer Saat Dicatat",
+      "44.020 km",
+      "Bengkel",
+      "Honda Pondok Indah",
+      "Biaya",
+      "Sumber Pengajuan",
+      "Foto Nota / Invoice Bengkel",
+      "Unduh",
+      "Foto Pengerjaan / Bukti Kondisi",
+      "Klik foto untuk memperbesar",
+      "Foto kondisi spion kiri"
+    ]
+  }
+}
