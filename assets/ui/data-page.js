@@ -243,8 +243,9 @@
       root.NexaShell.setCrumbs([{ label: 'Admin', href: 'admin.html' }, { label: crumb }]);
       if (!from) return;
       scrollTo(0, listScroll);
+      // Barisnya bisa sudah tidak ada, misalnya pekerjaan yang baru selesai.
       const origin = nodeOf(fromId);
-      if (origin) origin.querySelector('a').focus({ preventScroll: true });
+      (origin ? origin.querySelector('a') : $(`#${key}-list h1`)).focus({ preventScroll: true });
     }
 
     // Back atau Forward. Formulir yang sudah diubah tetap terbuka di halamannya, jadi isiannya tidak hilang.
@@ -253,8 +254,9 @@
         setAddress(current ? address(idOf(current)) : hashOf(view));
         return;
       }
-      const confirming = $('.dialog-confirm[open]');
-      if (confirming) confirming.close('');
+      // Konfirmasi atau foto yang masih terbuka milik halaman yang ditinggalkan.
+      const opened = $('.dialog[open]');
+      if (opened) opened.close('');
       route();
     }
 
@@ -333,7 +335,7 @@
       // Tombol yang langsung bekerja (misalnya Suspend) digambar ulang; fokusnya tetap di tombol yang sama.
       const pressed = document.activeElement.closest(`#${key}-detail [data-act]`);
       renderDetail();
-      if (pressed) $(`#${key}-detail [data-act="${pressed.dataset.act}"]`)?.focus({ preventScroll: true });
+      if (pressed) ($(`#${key}-detail [data-act="${pressed.dataset.act}"]`) || $(`#${key}-detail h1`)).focus({ preventScroll: true });
     }
 
     // ─── Klik ───

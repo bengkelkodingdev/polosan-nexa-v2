@@ -9,12 +9,6 @@
 .card.is-selected .vehicle { background: var(--card); }
 
 .maintenance { display: flex; align-items: center; gap: 6px; color: var(--muted); }
-.reason { --tone: var(--muted); margin: 11px 16px 0; padding: 11px 14px; border-radius: 9px; background: color-mix(in srgb, var(--tone) 9%, var(--card)); }
-.reason-bad { --tone: var(--bad); }
-.reason-warn { --tone: var(--warn); }
-.reason-ok { --tone: var(--ok); }
-.reason h3 { margin: 0 0 3px; font-size: 12px; font-weight: 700; color: var(--tone); }
-.reason p { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
 /* Kalau tidak muat, tautannya turun utuh ke baris berikutnya. */
 .driver-card > header { flex-wrap: wrap; gap: 2px 12px; }
 .driver-card > header > * { white-space: nowrap; }
