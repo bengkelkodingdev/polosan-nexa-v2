@@ -4,7 +4,7 @@ const S = require('../../assets/ui/status.js');
 
 test('label kendaraan, tidak peduli kapital', () => {
   assert.deepEqual(S.vehicle('TIDAK SIAP JALAN'), { key: 'TIDAK SIAP JALAN', label: 'Tidak siap', tone: 'bad' });
-  assert.equal(S.vehicle('Siap Dengan Catatan').label, 'Ada catatan');   // maintenance-shared.js
+  assert.equal(S.vehicle('Siap Dengan Catatan').label, 'Ada catatan');   // maint-data.js
   assert.equal(S.vehicle('Siap Jalan').label, 'Siap');                   // vehicle-data.js
   assert.equal(S.vehicle('BELUM DINILAI').tone, 'idle');
 });

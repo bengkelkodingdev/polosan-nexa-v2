@@ -7,6 +7,8 @@ test('catatan disingkat menjadi lima kata', () => {
   assert.equal(L.brief('Ganti Ban'), 'Ganti Ban');
   assert.equal(L.brief('  satu dua   tiga empat lima '), 'satu dua tiga empat lima');
   assert.equal(L.brief('satu dua tiga', 2), 'satu dua…');
+  assert.equal(L.brief('Penggantian kampas rem depan & belakang aus'), 'Penggantian kampas rem depan…');
+  assert.equal(L.brief('satu dua tiga empat (lima) enam'), 'satu dua tiga empat (lima)…');
 });
 
 test('tanggal', () => {

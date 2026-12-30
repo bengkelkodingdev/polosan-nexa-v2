@@ -16,7 +16,8 @@
     // Catatan untuk tabel dan kartu; kalimat lengkapnya di halaman detail.
     brief(text, words = 5) {
       const all = text.trim().split(/\s+/);
-      return all.length > words ? all.slice(0, words).join(' ') + '…' : all.join(' ');
+      // "depan &…" dibaca aneh, jadi tanda di ujungnya dibuang.
+      return all.length > words ? all.slice(0, words).join(' ').replace(/[^\p{L}\p{N})]+$/u, '') + '…' : all.join(' ');
     },
     // Zona waktu ditetapkan supaya tanggalnya tidak bergeser di perangkat yang memakai zona lain.
     date(iso) {

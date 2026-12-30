@@ -71,7 +71,7 @@ test('hasil Check Service', () => {
 });
 
 test('isi dari halaman lama terbaca apa adanya dan ditulis dengan bentuk yang sama', () => {
-  // Bentuk satu baris yang ditulis assets/maintenance-shared.js.
+  // Bentuk satu baris yang ditulis halaman lama.
   const saved = { id: 'PRB-099', kind: 'repair', stage: 'requested', plate: 'Z 1 A', issue: 'Uji', date: '2026-11-01', odo: 1, cost: 2, shop: 'Bengkel', readiness: 'Tidak Siap Jalan', requester: 'Sari Manager', photos: [], checkService: { enabled: false }, vehicle: 'Z 1 A - Lama X', fleetType: 'Bus' };
   store = box(JSON.stringify([saved]));
   M = load(store);
