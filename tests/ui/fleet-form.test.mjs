@@ -60,6 +60,7 @@ test('langkah wajib diisi, lalu kendaraan bertambah', async () => {
   await search(p, 'b 9 new');
   assert.match((await text(p, row('B 9 NEW')))[0], /B 9 NEW Hino RK8 Belum dinilai (GR )?Gita Rahayu Melekat Kantor Pusat 0 km/);
   await p.click(`${row('B 9 NEW')} .plate`);
+  await p.until(() => document.querySelector('#fleet-detail h1'));
   assert.deepEqual(await text(p, '.reason p'), ['<img src=x onerror=alert(1)>']);
   assert.equal(await count(p, '#fleet-detail img'), 0);
   assert.deepEqual(p.errors, []);

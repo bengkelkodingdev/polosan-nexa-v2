@@ -73,7 +73,7 @@ function connect(url) {
 
 const errorText = (d) => d.exception?.description || d.exception?.value || d.text;
 
-async function openPage(cdp, origin, target, { width = 1440, height = 900, scheme = 'light', storage = {}, blockStorage = false } = {}) {
+async function openPage(cdp, origin, target, { width = 1440, height = 900, scheme = 'light', storage = {}, blockStorage = false, webFonts = false } = {}) {
   const { browserContextId } = await cdp.send('Target.createBrowserContext');
   const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
@@ -99,6 +99,11 @@ async function openPage(cdp, origin, target, { width = 1440, height = 900, schem
   };
   const resize = (w, h) => send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
 
+  // Google Fonts kadang baru menjawab setelah 10 detik. Tanpanya judul memakai huruf cadangan, dan uji tidak bergantung pada jaringan.
+  if (!webFonts) {
+    await send('Network.enable');
+    await send('Network.setBlockedURLs', { urls: ['*fonts.googleapis.com*', '*fonts.gstatic.com*'] });
+  }
   await send('Page.enable');
   await send('Runtime.enable');
   await resize(width, height);
