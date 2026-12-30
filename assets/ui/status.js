@@ -22,8 +22,14 @@
   var CHECK = {
     'LOLOS': ['Lolos', 'none'], 'CATATAN': ['Catatan', 'warn'], 'GAGAL': ['Gagal', 'bad'],
     'LENGKAP': ['Lengkap', 'none'], '≤60 HARI': ['≤60 hari', 'warn'], 'KEDALUWARSA': ['Kedaluwarsa', 'bad'],
+    'LULUS': ['Lulus', 'none'], 'TIDAK LULUS': ['Tidak Lulus', 'bad'],
     'BERLAKU': ['Berlaku', 'none'], 'SEHAT': ['Sehat', 'none'], 'IZIN': ['Izin', 'warn'], 'TIDAK SEHAT': ['Tidak sehat', 'bad'],
     '-': ['—', 'none'],
+  };
+  // Alur persetujuan: perbaikan, servis, mutasi, dan saran Auditor.
+  var FLOW = {
+    'MENUNGGU APPROVAL': ['Menunggu Approval', 'warn'], 'MENUNGGU VERIFIKASI': ['Menunggu Verifikasi', 'warn'], 'MENUNGGU': ['Menunggu', 'warn'],
+    'DITOLAK': ['Ditolak', 'bad'], 'DISETUJUI': ['Disetujui', 'ok'],
   };
 
   function lookup(map) {
@@ -46,6 +52,11 @@
     driver: lookup(DRIVER),
     account: lookup(ACCOUNT),
     check: lookup(CHECK),
+    // Pekerjaan yang sedang dieksekusi memakai kesiapan kendaraannya sebagai status.
+    flow: function (value) {
+      var found = lookup(FLOW)(value);
+      return Object.prototype.hasOwnProperty.call(FLOW, found.key) ? found : api.vehicle(value);
+    },
     html: function (status) { return '<span class="status status-' + status.tone + '">' + esc(status.label) + '</span>'; },
   };
 

@@ -21,6 +21,16 @@ test('label SIM dan kesehatan Driver', () => assert.deepEqual(
   ['BERLAKU', 'SEHAT', 'IZIN'].map((v) => [S.check(v).label, S.check(v).tone]),
   [['Berlaku', 'none'], ['Sehat', 'none'], ['Izin', 'warn']]));
 
+test('label alur persetujuan', () => {
+  assert.deepEqual(['Menunggu Approval', 'Menunggu Verifikasi', 'Menunggu', 'Ditolak', 'Disetujui'].map((v) => [S.flow(v).label, S.flow(v).tone]),
+    [['Menunggu Approval', 'warn'], ['Menunggu Verifikasi', 'warn'], ['Menunggu', 'warn'], ['Ditolak', 'bad'], ['Disetujui', 'ok']]);
+  // Kesiapan kendaraan diteruskan ke label kendaraan.
+  assert.deepEqual(['Tidak Siap Jalan', 'Siap Dengan Catatan', 'Siap Jalan'].map((v) => [S.flow(v).label, S.flow(v).tone]), [['Tidak siap', 'bad'], ['Ada catatan', 'warn'], ['Siap', 'ok']]);
+  assert.equal(S.flow('constructor').label, 'constructor');
+});
+
+test('label Check Service', () => assert.deepEqual(['Lulus', 'Tidak Lulus'].map((v) => [S.check(v).label, S.check(v).tone]), [['Lulus', 'none'], ['Tidak Lulus', 'bad']]));
+
 test('label akun', () => assert.deepEqual(
   ['Active', 'Under Review', 'Pending', 'Suspended', 'On Leave', 'Inactive'].map((v) => [S.account(v).label, S.account(v).tone]),
   [['Active', 'ok'], ['Under Review', 'warn'], ['Pending', 'warn'], ['Suspended', 'bad'], ['On Leave', 'idle'], ['Inactive', 'idle']]));
