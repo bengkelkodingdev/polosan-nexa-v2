@@ -1,0 +1,13 @@
+/* Bagian yang hanya ada di Data Driver: tombol verifikasi, inisial di kartu, dan kotak detail. */
+.card-id .avatar { width: 40px; height: 40px; font-size: 13px; }
+.sim-until { white-space: nowrap; }
+.card-line .row-sub { font-size: 12px; line-height: 17px; }
+.driver-id { display: flex; align-items: center; gap: 13px; padding: 16px 16px 0; }
+.driver-id .avatar { width: 40px; height: 40px; font-size: 13px; }
+.detail-grid .driver-id h2 { padding: 0; }
+.driver-vehicle p { display: flex; align-items: flex-start; gap: 11px; margin: 0; padding: 16px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.driver-vehicle .icon { margin-top: 2px; color: var(--muted); }
+@media (max-width: 900px) {
+  .list-verify span { display: none; }
+  .list-verify { padding-inline: 11px; }
+}

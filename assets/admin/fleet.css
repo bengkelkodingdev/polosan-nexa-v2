@@ -1,7 +1,5 @@
 /* Bagian yang hanya ada di Data Mobil Dinas: driver, pool, gambar kendaraan, dan kotak status. */
 .driver { display: flex; align-items: center; gap: 9px; color: var(--body); }
-.avatar { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--selected); font-size: 10px; font-style: normal; font-weight: 700; color: var(--ink); }
-.list-table tr:hover .avatar, .is-selected .avatar { background: var(--card); }
 .pool { color: var(--body); }
 .pool b { font-weight: 600; color: var(--ink); }
 .card .vehicle { flex: none; width: 68px; height: 46px; padding: 6px 8px; border-radius: 9px; background: var(--selected); }

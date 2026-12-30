@@ -3,7 +3,7 @@
 (function (root) {
   const { esc, icon } = NexaUI;
   const { date } = NexaList;
-  const { name, props, tile, panel } = NexaDataPage.parts;
+  const { name, avatar, props, tile, panel } = NexaDataPage.parts;
 
   // Ilustrasi per tipe, sama dengan halaman Manager (assets/manager.js).
   const WHEELS = (y) => `<circle cx="16" cy="${y}" r="4.5" fill="#1a1f36"/><circle cx="16" cy="${y}" r="1.8" fill="#9aa3bf"/><circle cx="48" cy="${y}" r="4.5" fill="#1a1f36"/><circle cx="48" cy="${y}" r="1.8" fill="#9aa3bf"/>`;
@@ -17,7 +17,6 @@
 
   const km = (n) => Number(n || 0).toLocaleString('id-ID') + ' km';
   const check = (value) => NexaStatus.html(NexaStatus.check(value));
-  const initials = (person) => person.split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
   const plain = (value) => ({ value, label: value });
   const filter = (key, label, all, options) => ({ key, label, options: () => [{ value: '', label: all }, ...options()], test: (v, value) => FleetList.fits(v, key, value) });
   const plotLink = (label) => `<button type="button" class="btn-link" data-act="plot">${label}</button>`;
@@ -30,7 +29,6 @@
   ];
 
   // ─── Daftar ───
-  const avatar = (person) => `<i class="avatar" aria-hidden="true">${esc(initials(person))}</i>`;
   function driverHtml(v) {
     const driver = FleetList.driver(v);
     if (!driver) return plotLink('Plot Driver');
