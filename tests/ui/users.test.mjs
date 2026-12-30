@@ -113,6 +113,17 @@ test('password wajib dan minimal 8 karakter saat menambah, boleh kosong saat men
   assert.deepEqual(p.errors, []);
 });
 
+test('unit yang tidak ada di pilihan tetap tampil dan tersimpan', async () => {
+  const p = await b.open(PAGE);
+  await p.eval(() => { UserData.update(3, { unit: 'Pool <b>Baru</b>' }); UserPage.start(); });
+  await P.open(p, 3);
+  await p.click('#user-detail button', 'Edit');
+  assert.deepEqual(await text(p, `${D} #form-unit .dropdown-button`), ['Pool <b>Baru</b>']);
+  await p.click(`${D} button`, 'Simpan Perubahan');
+  await closed(p);
+  assert.equal(await p.eval(() => UserData.get(3).unit), 'Pool <b>Baru</b>');
+});
+
 test('email yang salah ditolak dan foto contoh terpasang', async () => {
   const p = await b.open(PAGE);
   await p.click('#user-add');

@@ -146,6 +146,10 @@ test('tata letak detail dan ponsel', async () => {
   // Dua yang pertama tidak bergaris atas, jadi 1px lebih pendek.
   const heights = await p.eval(() => [...document.querySelectorAll('.props > div')].map((n) => Math.round(n.getBoundingClientRect().height)));
   assert.equal(new Set(heights.slice(2)).size, 1, `tinggi baris ${heights}`);
+  // Di 1024px armada di kolom sebelahnya dua baris; API Key tetap segaris dengan labelnya.
+  await p.resize(1024, 900);
+  const key = await p.eval(() => { const [label, data] = document.querySelectorAll('.props > div')[2].children; const top = (n) => { const r = document.createRange(); r.selectNodeContents(n.firstChild); return r.getBoundingClientRect().top; }; return [top(label), top(data)]; });
+  assert.ok(Math.abs(key[0] - key[1]) <= 1, `label ${key[0]}, API Key ${key[1]}`);
   await p.resize(375, 812);
   assert.equal(await columns(), 1);
   assert.equal(await noSideScroll(p), true);

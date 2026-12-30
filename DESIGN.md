@@ -23,7 +23,7 @@
 
 Rancangan lengkap: [`docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md`](docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md).
 
-**Yang sudah memakai gaya baru: `admin-fleet.html`.** Halaman Admin lain, Manager, Auditor, Executive, dan Super Admin masih memakai gaya lama (bagian 7) sampai tahap perannya dikerjakan. Jangan mencampur keduanya dalam satu halaman.
+**Yang sudah memakai gaya baru: `admin-fleet.html`, `admin-device.html`, `admin-work-units.html`, `admin-users.html`.** Halaman Admin lain, Manager, Auditor, Executive, dan Super Admin masih memakai gaya lama (bagian 7) sampai tahap perannya dikerjakan. Jangan mencampur keduanya dalam satu halaman.
 
 | Berkas | Isi |
 |---|---|
@@ -32,6 +32,9 @@ Rancangan lengkap: [`docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-de
 | `assets/ui/status.js` | `NexaStatus`: label dan warna status |
 | `assets/ui/controls.js`, `controls.css` | `NexaUI`: ikon, dropdown, tab, pemberitahuan, konfirmasi, dan kelas komponen |
 | `assets/ui/shell.js`, `shell.css` | `NexaShell`: sidebar, baris atas, breadcrumb, menu profil |
+| `assets/ui/list.js` | `NexaList`: potong halaman, cocokkan pencarian, singkat catatan, tanggal. Tanpa DOM |
+| `assets/ui/form.js`, `form.css` | `NexaForm`: dialog formulir, isian, langkah, dan penjaga isian yang belum disimpan |
+| `assets/ui/data-page.js`, `data-page.css` | `NexaDataPage`: daftar, tab, kartu angka, pilih, hapus, alamat, dan kerangka halaman detail |
 | `assets/ui/tailwind-tokens.js` | Nama warna Tailwind yang menunjuk ke `tokens.css`, untuk halaman yang masih butuh kelas Tailwind |
 
 ```html
@@ -51,6 +54,8 @@ Rancangan lengkap: [`docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-de
   <script>NexaShell.mount({ role: 'admin', page: 'admin-fleet' });</script>
 </body>
 ```
+
+Halaman data (daftar dan detail) menambah `form.css` dan `data-page.css`, lalu `list.js`, `form.js`, dan `data-page.js` sesudah `shell.js`. Tiap halaman punya satu berkas data tanpa DOM (`assets/admin/<nama>-data.js`) dan satu berkas halaman (`<nama>-page.js`).
 
 * **Sidebar** 264px berupa kotak membulat, bisa diciutkan menjadi 66px. Menu tiap peran ada di `NAV` dalam `shell.js`; saat ini baru Admin.
 * **Isi halaman** langsung di atas latar, tanpa kotak dan tanpa header putih.
@@ -76,6 +81,7 @@ Label status selalu lewat `NexaStatus`, tidak ditulis sendiri. Nilai di data tid
 ```js
 NexaStatus.html(NexaStatus.vehicle('SIAP JALAN')); // <span class="status status-ok">Siap</span>
 NexaStatus.html(NexaStatus.check('KEDALUWARSA'));  // hasil cek, dokumen, SIM, kesehatan
+NexaStatus.html(NexaStatus.account('Suspended'));  // akun pengguna, driver, dan perangkat; tulisannya tetap
 ```
 
 ---
@@ -96,7 +102,7 @@ NexaStatus.html(NexaStatus.check('KEDALUWARSA'));  // hasil cek, dokumen, SIM, k
 | Tombol | `btn`, `btn btn-primary` (satu per halaman), `btn btn-danger-quiet`, `icon-btn`, `btn-link` |
 | Isian | `field`, `checkbox`. Kolom tanggal tetap `<input type="date">` |
 | Dropdown | `NexaUI.dropdown(host, { label, options, value, onChange, variant })`. `filter` di baris alat, `field` di formulir. **Tidak ada `<select>` bawaan browser** |
-| Tab | `NexaUI.tabs(host, { tabs, active, panel, onChange })`. Untuk pindah isi, bukan untuk menyaring |
+| Tab | `NexaUI.tabs(host, { tabs, active, panel, onChange })`. Untuk pindah isi, bukan untuk menyaring. Jumlah di tab boleh kosong |
 | Tabel | `<div class="panel"><table class="table">…`. Angka memakai `num` (rata kanan) |
 | Kepala halaman | `page-head` berisi judul dan `page-actions` |
 | Baris alat | `toolbar`: pencarian dan filter di kiri, `view-switch` di kanan |
@@ -107,6 +113,49 @@ NexaStatus.html(NexaStatus.check('KEDALUWARSA'));  // hasil cek, dokumen, SIM, k
 * **Tabel data:** kotak centang di kiri, lalu identitas, status, orang, tempat, dan angka di kanan. Klik baris membuka halaman detail.
 * **Hapus** selalu lewat konfirmasi yang menyebut apa yang dihapus.
 * **Teks dari input user** wajib lewat `NexaUI.esc()` sebelum masuk HTML.
+
+### Halaman data
+
+`NexaDataPage.start(config)` menggambar seluruh halaman. Daftar lengkap isi `config` ada di kepala `data-page.js`.
+
+```js
+const { name, props, panel } = NexaDataPage.parts;
+const page = NexaDataPage.start({
+  key: 'unit', title: 'Unit Kerja', subtitle: '…',              // key menjadi awalan id: #unit-list, #unit-rows, …
+  stats: () => [{ label: 'Total Unit Kerja', value: 5 }],        // kartu angka, opsional
+  add: { label: 'Tambah', run: openForm },
+  noun: 'unit kerja', empty: 'Tidak ada unit kerja yang cocok.',
+  rows: UnitData.list, id: (u) => u.id, name: (u) => u.name, texts: (u) => [u.name, u.code],
+  filters: [],
+  columns: [{ head: 'Nama Pool', html: (u) => name(u.id, u.name, u.code) }],
+  remove: { hint, title, body, run, done },                      // tanpa ini tidak ada kotak centang dan Hapus
+  detail: (u) => ({ title: u.name, actions: '…', body: panel({ title: 'Unit Kerja', span: 4, body: props([['Kode', u.code]]) }) }),
+  onAct: (act, id) => {},                                        // tombol dengan data-act; id berupa teks
+});
+page.refresh();                                                  // sesudah data berubah
+```
+
+* **Kolom** paling banyak lima. `num` rata kanan. `wide: 1` hilang di ponsel, `wide: 2` hilang lebih dulu di ≤1180px. Tautan pertama di baris adalah namanya.
+* **Tab** lewat `views`, masing-masing dengan `hash` untuk alamatnya. Saringan dan pilihan tiap tab terpisah; pencarian ikut berpindah hanya dengan `sharedSearch: true`. Tab yang bukan daftar memakai `render(host)`.
+* **Kartu angka** hanya label dan angka, tanpa ikon dan tanpa warna status.
+* **Detail** memakai kisi empat kolom: `panel` dengan `span` 1–4, `props` untuk pasangan label dan nilai, `tile` di dalam `<dl class="tiles">`.
+* Isi `html`, `body`, dan `actions` ditulis sebagai HTML, jadi teks dari user harus sudah lewat `NexaUI.esc()`. `name`, judul, dan breadcrumb di-escape sendiri.
+
+### Formulir
+
+```js
+const dialog = NexaForm.dialog({
+  title: 'Edit Unit Kerja', submit: 'Simpan',                    // sub dan wide opsional
+  body: `<div class="form-grid">${NexaForm.field({ name: 'pic', label: 'Penanggung Jawab *', value: u.pic, attrs: 'required' })}
+    ${NexaForm.selectHtml('unit', 'Unit Kerja')}</div>`,
+  onSubmit(node) { save(NexaForm.value(node, 'pic'), unit.value); page.refresh(); node.close(); },
+});
+const unit = NexaForm.select(dialog, 'unit', { label: 'Unit Kerja', value, options });
+```
+
+* `required`, `min`, dan `type="email"` diperiksa sebelum `onSubmit`, dengan pesan bawaan browser. Kesalahan lain lewat `NexaForm.fail(dialog, 'pesan', 'nama isian')`.
+* Formulir panjang memakai `NexaForm.steps(dialog, { steps, saveLabel, valid, onSave })` dengan isi tiap langkah di `[data-panel="1"]` dan seterusnya.
+* Panggil `page.refresh()` sebelum `node.close()` supaya fokus kembali ke tombol asalnya. Back tidak menutup formulir yang sudah diubah.
 
 ### Uji
 
@@ -131,7 +180,7 @@ Sebelum menyatakan halaman selesai:
 
 ## 7. Gaya lama
 
-Berlaku hanya untuk halaman yang belum masuk tahapnya: Manager, Auditor, Executive, Super Admin, beranda, simulasi Driver, dan halaman Admin selain Data Mobil Dinas. Jangan dipakai untuk halaman baru.
+Berlaku hanya untuk halaman yang belum masuk tahapnya: Manager, Auditor, Executive, Super Admin, beranda, simulasi Driver, dan halaman Admin yang tidak disebut di bagian 2. Jangan dipakai untuk halaman baru.
 
 ### 7.2 Struktur Dasar Shell Halaman (HTML Boilerplate)
 

@@ -42,6 +42,8 @@
   // ─── Tambah dan edit ───
   function openForm(user) {
     const u = user || BLANK;
+    // Unit di data bisa saja tidak ada di daftar pilihan.
+    const units = UserData.UNITS.includes(u.unit) ? UserData.UNITS : [...UserData.UNITS, u.unit];
     const dialog = NexaForm.dialog({
       title: user ? 'Edit Pengguna' : 'Tambah Pengguna Baru', wide: true, submit: user ? 'Simpan Perubahan' : 'Simpan Pengguna',
       sub: user ? `Perbarui akun & hak akses untuk ${u.name}` : 'Tambah akun pengguna beserta unit kerja & izin RBAC',
@@ -73,7 +75,7 @@
       },
     });
     const role = select(dialog, 'role', { label: 'Role', value: u.role, options: UserData.ROLES.map(option), onChange: (next) => perms.set(UserData.preset(next)) });
-    const unit = select(dialog, 'unit', { label: 'Unit Kerja', value: u.unit, options: UserData.UNITS.map(option) });
+    const unit = select(dialog, 'unit', { label: 'Unit Kerja', value: u.unit, options: units.map(option) });
     const status = select(dialog, 'status', { label: 'Status', value: u.status, options: UserData.STATUSES.map(option) });
     const perms = bindPerms(dialog, user ? user.perms : UserData.preset(u.role), () => UserData.preset(role.value));
 
