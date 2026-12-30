@@ -1,10 +1,9 @@
 /* Bagian yang hanya ada di halaman perawatan: langkah alur, foto, dan hasil Check Service. */
-.maint-kind { margin: 0; padding: 2px 16px 0; color: var(--muted); }
-.track { margin: 0; padding: 14px 16px; list-style: none; }
+.track { --track: color-mix(in srgb, var(--muted) 40%, var(--card)); margin: 0; padding: 14px 16px; list-style: none; }
 .track li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 40px; color: var(--muted); }
-.track i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 50%; background: var(--card); }
+.track i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 2px solid var(--track); border-radius: 50%; background: var(--card); }
 .track .icon { width: 13px; height: 13px; stroke-width: 3; }
-.track li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: calc(50% + 11px); width: 2px; height: calc(100% - 22px); background: var(--line); }
+.track li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: calc(50% + 11px); width: 2px; height: calc(100% - 22px); background: var(--track); }
 .track .is-done { color: var(--ink); }
 .track .is-done i { border-color: var(--ok); color: var(--ok); }
 .track .is-done:not(:last-child)::after { background: var(--ok); }

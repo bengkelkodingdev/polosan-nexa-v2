@@ -23,7 +23,7 @@
 
 Rancangan lengkap: [`docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md`](docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md).
 
-**Yang sudah memakai gaya baru: `admin-fleet.html`, `admin-device.html`, `admin-work-units.html`, `admin-users.html`.** Halaman Admin lain, Manager, Auditor, Executive, dan Super Admin masih memakai gaya lama (bagian 7) sampai tahap perannya dikerjakan. Jangan mencampur keduanya dalam satu halaman.
+**Yang sudah memakai gaya baru: `admin-fleet.html`, `admin-device.html`, `admin-work-units.html`, `admin-users.html`, `admin-repair.html`, `admin-service.html`, `admin-maintenance-history.html`, `admin-mutation.html`.** Halaman Admin lain, Manager, Auditor, Executive, dan Super Admin masih memakai gaya lama (bagian 7) sampai tahap perannya dikerjakan. Jangan mencampur keduanya dalam satu halaman.
 
 | Berkas | Isi |
 |---|---|
@@ -82,7 +82,10 @@ Label status selalu lewat `NexaStatus`, tidak ditulis sendiri. Nilai di data tid
 NexaStatus.html(NexaStatus.vehicle('SIAP JALAN')); // <span class="status status-ok">Siap</span>
 NexaStatus.html(NexaStatus.check('KEDALUWARSA'));  // hasil cek, dokumen, SIM, kesehatan
 NexaStatus.html(NexaStatus.account('Suspended'));  // akun pengguna, driver, dan perangkat; tulisannya tetap
+NexaStatus.html(NexaStatus.flow('Menunggu Verifikasi')); // alur persetujuan; kesiapan kendaraan ikut disingkat
 ```
+
+Status alur persetujuan (`Menunggu Approval`, `Menunggu Verifikasi`, `Menunggu`, `Ditolak`, `Disetujui`) tidak berganti istilah.
 
 ---
 
@@ -136,9 +139,10 @@ page.refresh();                                                  // sesudah data
 ```
 
 * **Kolom** paling banyak lima. `num` rata kanan. `wide: 1` hilang di ponsel, `wide: 2` hilang lebih dulu di ≤1180px. Tautan pertama di baris adalah namanya.
-* **Tab** lewat `views`, masing-masing dengan `hash` untuk alamatnya. Saringan dan pilihan tiap tab terpisah; pencarian ikut berpindah hanya dengan `sharedSearch: true`. Tab yang bukan daftar memakai `render(host)`.
+* **Tab** lewat `views`, masing-masing dengan `hash` untuk alamatnya. Saringan dan pilihan tiap tab terpisah; pencarian ikut berpindah hanya dengan `sharedSearch: true`. Keterangan di bawah tabel ditulis di `note` dan tetap tampil saat daftarnya kosong. Tab yang bukan daftar memakai `render(host)`.
 * **Kartu angka** hanya label dan angka, tanpa ikon dan tanpa warna status.
 * **Detail** memakai kisi empat kolom: `panel` dengan `span` 1–4, `props` untuk pasangan label dan nilai, `tile` di dalam `<dl class="tiles">`.
+* **Persetujuan** (Accept, Reject, Batalkan) ada di kepala halaman detail, bukan di baris tabel. Kalau barisnya hilang dari daftar sesudah disetujui, `page.refresh()` kembali ke daftar dengan sendirinya.
 * Isi `html`, `body`, dan `actions` ditulis sebagai HTML, jadi teks dari user harus sudah lewat `NexaUI.esc()`. `name`, judul, dan breadcrumb di-escape sendiri.
 
 ### Formulir

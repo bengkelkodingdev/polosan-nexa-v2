@@ -45,7 +45,7 @@
       body: panel({
         title: 'Status', side: status(item), span: 3, className: 'status-card',
         body: `<h2>${esc(subject(item))}</h2>
-          <p class="maint-kind">${item.kind === 'repair' ? 'Perbaikan' : 'Servis Berkala'} · Kesiapan: ${NexaStatus.html(NexaStatus.vehicle(item.readiness))}</p>
+          <p class="detail-sub">${item.kind === 'repair' ? 'Perbaikan' : 'Servis Berkala'} · Kesiapan: ${NexaStatus.html(NexaStatus.vehicle(item.readiness))}</p>
           ${item.rejectNote ? `<div class="reason reason-bad"><h3>Catatan Penolakan / Revisi Admin</h3><p>${esc(item.rejectNote)}</p></div>` : ''}
           ${props([
             ['Nama Armada', esc(item.vehicle)], ['Tipe Armada', esc(item.fleetType)], ['Tanggal', date(item.date)], ['Odometer Saat Dicatat', km(item.odo)],

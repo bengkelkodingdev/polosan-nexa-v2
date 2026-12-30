@@ -68,6 +68,8 @@
 .panel > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 43px; padding: 10px 16px; background: var(--head); }
 .panel > header h3 { margin: 0 auto 0 0; font-size: 13px; font-weight: 600; color: var(--ink); }
 .detail-grid .panel h2 { margin: 0; padding: 16px 16px 0; font-size: 17px; font-weight: 700; line-height: 25px; color: var(--ink); overflow-wrap: anywhere; }
+/* Keterangan di bawah judul besar di kotak detail. */
+.detail-sub { margin: 0; padding: 2px 16px 0; color: var(--muted); }
 /* Alasan status atau penolakan, di dalam kotak status. */
 .reason { --tone: var(--muted); margin: 11px 16px 0; padding: 11px 14px; border-radius: 9px; background: color-mix(in srgb, var(--tone) 9%, var(--card)); }
 .reason-bad { --tone: var(--bad); }

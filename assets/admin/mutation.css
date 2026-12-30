@@ -1,5 +1,4 @@
 /* Bagian yang hanya ada di Mutasi & Penghapusan: catatan panjang di detail dan ringkasan saran di formulir. */
-.detail-sub { margin: 0; padding: 2px 16px 0; color: var(--muted); }
 .text-block { padding: 14px 0; }
 .text-block + .text-block, .props + .text-block { border-top: 1px solid var(--line); }
 .text-block h4 { margin: 0; padding: 0 16px; font-size: 13px; font-weight: 600; color: var(--ink); }

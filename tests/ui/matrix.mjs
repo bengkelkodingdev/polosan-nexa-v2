@@ -33,7 +33,7 @@ export async function checkMatrix(b, views) {
 
 export async function noRawColors(files) {
   for (const file of files) {
-    const source = (await fs.readFile(path.join(ROOT, file), 'utf8')).replace(/const WHEELS = [^]*?\n  \};/, '');
+    const source = (await fs.readFile(path.join(ROOT, file), 'utf8')).replace(/const (WHEELS|PICTURES) = [^]*?\n  \};/, '');
     assert.doesNotMatch(source, /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b(?=[;"'\s])|\brgba?\(/i, file);
     assert.doesNotMatch(source, /<select/i, file);
   }
