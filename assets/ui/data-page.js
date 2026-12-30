@@ -1,8 +1,8 @@
 /* Halaman data: daftar (tabel atau kartu), pilih, hapus, alamat (#id), dan kerangka halaman detail.
    Tiap halaman hanya menyebut kolom, filter, dan isi detailnya lewat NexaDataPage.start(config).
-   Butuh list.js, controls.js, dan shell.js. Gayanya di data-page.css.
+   Butuh list.js, controls.js, form.js, dan shell.js. Gayanya di data-page.css.
 
-   config = { key, title, subtitle, crumb?, add?: { label, run() }, detail(row), onAct?(act, id), onLeave?(), ...View }
+   config = { key, title, subtitle, crumb?, add?: { label, run() }, detail(row), onAct?(act, id), ...View }
    key menjadi awalan id: #key-list, #key-rows, #key-search, #key-delete, #key-add, #key-detail.
    Tombol dengan data-act memanggil onAct(act, id); id diambil dari baris terdekat atau detail yang terbuka.
    data-act="remove" ditangani di sini memakai remove milik View.
@@ -220,7 +220,7 @@
 
     // Back atau Forward. Formulir yang sudah diubah tetap terbuka di halamannya, jadi isiannya tidak hilang.
     function onHashChange() {
-      if (config.onLeave && !config.onLeave()) {
+      if (!root.NexaForm.leave()) {
         setAddress(current ? address(idOf(current)) : '');
         return;
       }

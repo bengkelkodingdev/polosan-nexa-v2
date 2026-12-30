@@ -118,7 +118,7 @@
     <button type="button" class="btn" data-act="edit">${icon('pencil')}Edit</button>
     <button type="button" class="btn btn-danger-quiet" data-act="remove">${icon('trash-2')}Hapus</button>`;
 
-  // { onAdd(), onEdit(plate), onPlot(plate), onLeave() }; onLeave menjawab false kalau ada isian yang belum disimpan
+  // { onAdd(), onEdit(plate), onPlot(plate) }
   function start(handlers) {
     page = NexaDataPage.start({
       key: 'fleet', title: 'Mobil Dinas', subtitle: 'Kesiapan, driver, dan dokumen setiap kendaraan',
@@ -135,7 +135,6 @@
       },
       detail: (v) => ({ title: v.plate, actions, body: bodyHtml(v), tabs: tabsOf(v) }),
       onAct: (act, plate) => (act === 'plot' ? handlers.onPlot(plate) : handlers.onEdit(plate)),
-      onLeave: handlers.onLeave,
     });
   }
 

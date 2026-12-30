@@ -2,9 +2,8 @@
    Menyimpan ke FleetData, lalu memberi tahu halaman lewat onSaved. */
 (function (root) {
   const { esc, icon } = NexaUI;
+  const { field, area, selectHtml } = NexaForm;
   const listeners = [];
-  // Dialog yang sedang terbuka dan isinya saat dibuka, untuk tahu apakah ada yang belum disimpan.
-  let opened = null;
   const BLANK = {
     plate: '', brand: '', model: '', year: 2024, odo: 0, cat: 'Pool', unit: 'Pool Kantor Pusat', holder: '', vin: '', engine: '', fuel: 'Solar', reason: '', drivers: [],
     docs: { KIR: '2027-06-30', STNK: '2027-09-01', 'Pajak Tahunan': '2027-03-20', Asuransi: '2027-07-15' },
@@ -15,53 +14,6 @@
 
   const saved = (event) => listeners.forEach((fn) => fn(event));
   const plain = (value) => ({ value, label: value });
-
-  // Dialog yang hilang dari halaman saat ditutup. Fokus kembali ke tombol asal, atau ke penggantinya kalau halaman sudah digambar ulang.
-  function openDialog(className, html) {
-    const opener = document.activeElement;
-    const { id, textContent: label } = opener;
-    const act = opener.dataset.act;
-    const row = opener.closest('[data-row]')?.dataset.row;
-    const dialog = document.createElement('dialog');
-    dialog.className = `dialog ${className}`;
-    dialog.innerHTML = html;
-    dialog.setAttribute('aria-labelledby', 'form-title');
-    let pressedOutside = false;
-    // Klik di luar yang menutup dropdown tidak ikut menutup formulir, supaya isiannya tidak hilang.
-    dialog.addEventListener('pointerdown', (event) => { pressedOutside = event.target === dialog && !dialog.querySelector('.dropdown-panel:popover-open'); });
-    dialog.addEventListener('click', (event) => {
-      if (event.target.closest('[data-close]') || (pressedOutside && event.target === dialog)) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      dialog.remove();
-      opened = null;
-      // Halamannya sudah berganti dan menaruh fokus sendiri.
-      if (document.activeElement !== document.body && document.activeElement !== opener) return;
-      if (opener.isConnected && opener.getClientRects().length) { opener.focus(); return; }
-      const visible = Array.from(document.querySelectorAll('#content button, #content a, #content h1')).filter((n) => n.getClientRects().length);
-      const next = visible.find((n) => (id && n.id === id) || (act && n.dataset.act === act && n.textContent === label && n.closest('[data-row]')?.dataset.row === row)) ||
-        visible.find((n) => row && n.closest(`[data-row="${CSS.escape(row)}"]`)) || visible.find((n) => n.tagName === 'H1');
-      if (next) next.focus();
-    });
-    document.body.append(dialog);
-    return dialog;
-  }
-  const content = (dialog) => JSON.stringify([
-    Array.from(dialog.querySelectorAll('.form-body input, .form-body textarea'), (i) => (i.type === 'checkbox' ? i.checked : i.value)),
-    Array.from(dialog.querySelectorAll('.dropdown-button'), (b) => b.textContent),
-  ]);
-  function reveal(dialog) {
-    dialog.showModal();
-    opened = { dialog, before: content(dialog) };
-  }
-  // Menutup formulir yang belum diubah. Menjawab false, dan membiarkannya terbuka, kalau ada isian yang belum disimpan.
-  function leave() {
-    if (!opened) return true;
-    if (content(opened.dialog) !== opened.before) return false;
-    opened.dialog.close();
-    return true;
-  }
-  const head = (title, sub) => `<header class="form-head"><div><h2 id="form-title">${esc(title)}</h2><p>${esc(sub)}</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup">${icon('x')}</button></header>`;
 
   const driverRow = (d, checked, sub, side) => `<label class="pick-driver"><input type="checkbox" class="checkbox" name="driver" value="${esc(d.name)}"${checked ? ' checked' : ''}>
     <span><b>${esc(d.name)}</b><small>${sub}</small></span>${side}</label>`;
@@ -76,99 +28,52 @@
   function openForm(vehicle) {
     const v = vehicle || BLANK;
     const editing = Boolean(vehicle);
-    const field = (name, label, attrs, value) => `<div><label class="form-label" for="form-${name}">${label}</label><input class="field" id="form-${name}" name="${name}" value="${esc(value)}" autocomplete="off" ${attrs}></div>`;
-    const select = (name, label) => `<div><label class="form-label" for="form-${name}-button">${label}</label><div id="form-${name}"></div></div>`;
-    const dialog = openDialog('form-dialog', `${editing
-      ? head('Edit Data Mobil Dinas', 'Perbarui identitas, teknis, dokumen, dan plotting armada ' + v.plate)
-      : head('Tambah Mobil Dinas', 'Wizard pendaftaran armada baru (3 langkah)')}
-      <ol class="steps">${STEPS.map(([title, sub], i) => `<li><button type="button" data-step="${i + 1}"><i></i><span><b>${esc(title)}</b><small>${esc(sub)}</small></span></button></li>`).join('')}</ol>
-      <form novalidate><div class="form-body">
-        <div class="form-step" data-panel="1">
-          ${field('plate', 'Plat Nomor *', 'placeholder="B 1234 ABC"', v.plate)}
-          ${select('type', 'Tipe Mobil Dinas *')}
-          ${field('brand', 'Brand *', 'placeholder="Toyota, Mercedes-Benz, Hino..."', v.brand)}
-          ${field('model', 'Model *', 'placeholder="Hiace Commuter, OH 1626..."', v.model)}
-          ${field('year', 'Tahun Kendaraan *', 'type="number" min="1990" max="2030"', v.year)}
-          ${field('odo', 'Odometer (km)', 'type="number" min="0"', v.odo)}</div>
-        <div class="form-step" data-panel="2" hidden>
-          ${select('cat', 'Kategori *')}${select('unit', 'Unit Kerja *')}
-          <div class="full"><label class="form-label" for="form-holder">Pemegang <span id="holder-hint"></span></label>
-            <input class="field" id="form-holder" name="holder" value="${esc(v.cat === 'Melekat' ? v.holder : '')}" autocomplete="off" placeholder="Khusus Melekat, mis. Kepala Biro Umum"></div>
-          ${field('vin', 'No. Rangka (VIN)', 'placeholder="MHFAB8GS0P0..."', v.vin)}
-          ${field('engine', 'No. Mesin', 'placeholder="1GD-FTV..."', v.engine)}
-          ${select('fuel', 'Jenis BBM')}
-          <div class="full"><label class="form-label" for="form-note">Catatan Kondisi / Administrasi</label>
-            <textarea class="field" id="form-note" name="note" rows="2" placeholder="Catatan awal kendaraan..."></textarea></div>
+    const dialog = NexaForm.dialog({
+      title: editing ? 'Edit Data Mobil Dinas' : 'Tambah Mobil Dinas', wide: true,
+      sub: editing ? 'Perbarui identitas, teknis, dokumen, dan plotting armada ' + v.plate : 'Wizard pendaftaran armada baru (3 langkah)',
+      body: `<div class="form-grid" data-panel="1">
+          ${field({ name: 'plate', label: 'Plat Nomor *', value: v.plate, attrs: 'placeholder="B 1234 ABC"' })}
+          ${selectHtml('type', 'Tipe Mobil Dinas *')}
+          ${field({ name: 'brand', label: 'Brand *', value: v.brand, attrs: 'placeholder="Toyota, Mercedes-Benz, Hino..."' })}
+          ${field({ name: 'model', label: 'Model *', value: v.model, attrs: 'placeholder="Hiace Commuter, OH 1626..."' })}
+          ${field({ name: 'year', label: 'Tahun Kendaraan *', type: 'number', value: v.year, attrs: 'min="1990" max="2030"' })}
+          ${field({ name: 'odo', label: 'Odometer (km)', type: 'number', value: v.odo, attrs: 'min="0"' })}</div>
+        <div class="form-grid" data-panel="2">
+          ${selectHtml('cat', 'Kategori *')}${selectHtml('unit', 'Unit Kerja *')}
+          ${field({ name: 'holder', label: 'Pemegang <span id="holder-hint"></span>', value: v.cat === 'Melekat' ? v.holder : '', attrs: 'placeholder="Khusus Melekat, mis. Kepala Biro Umum"', full: true })}
+          ${field({ name: 'vin', label: 'No. Rangka (VIN)', value: v.vin, attrs: 'placeholder="MHFAB8GS0P0..."' })}
+          ${field({ name: 'engine', label: 'No. Mesin', value: v.engine, attrs: 'placeholder="1GD-FTV..."' })}
+          ${selectHtml('fuel', 'Jenis BBM')}
+          ${area({ name: 'note', label: 'Catatan Kondisi / Administrasi', value: v.reason, attrs: 'placeholder="Catatan awal kendaraan..."', full: true })}
           <p class="form-hint full">Status kesiapan (Siap / Ada catatan / Tidak siap / Maintenance) dihitung otomatis dari dokumen, checklist, dan perawatan.</p></div>
-        <div class="form-step" data-panel="3" hidden>
+        <div class="form-grid" data-panel="3">
           <h3 class="full">Masa Berlaku Dokumen Legal</h3>
-          ${DOC_FIELDS.map(([name, doc]) => field(name, `${doc} (Berlaku Sampai)`, 'type="date"', (v.docs && v.docs[doc]) || DOC_FALLBACK[doc])).join('')}
+          ${DOC_FIELDS.map(([name, doc]) => field({ name, label: `${doc} (Berlaku Sampai)`, type: 'date', value: (v.docs && v.docs[doc]) || DOC_FALLBACK[doc] })).join('')}
           <h3 class="full">Plotting Driver ke Armada <small>Pilih driver yang ditugaskan</small></h3>
-          ${FleetData.drivers.map((d) => driverRow(d, v.drivers.includes(d.name), `${esc(d.sims.join(', '))} · ${simState(d)}`, '')).join('')}</div>
-        </div>
-        <p class="form-error" role="alert"></p>
-        <footer class="form-foot"><button type="button" class="btn" data-close>Batal</button><span></span>
-          <button type="button" class="btn" data-prev>Kembali</button><button type="submit" class="btn btn-primary" data-next></button></footer></form>`);
+          ${FleetData.drivers.map((d) => driverRow(d, v.drivers.includes(d.name), `${esc(d.sims.join(', '))} · ${simState(d)}`, '')).join('')}</div>`,
+    });
 
-    const $ = (selector) => dialog.querySelector(selector);
-    const input = (name) => $(`[name=${name}]`);
-    const value = (name) => input(name).value.trim();
-    input('note').value = v.reason;
-
-    const dropdown = (name, label, options, current, more) => {
-      const control = NexaUI.dropdown($(`#form-${name}`), { label, variant: 'field', options, value: current, onChange() {}, ...more });
-      $(`#form-${name} .dropdown-button`).id = `form-${name}-button`;
-      return control;
-    };
-    const paintHolder = (cat) => { $('#holder-hint').textContent = cat === 'Melekat' ? '(wajib untuk Melekat)' : '(opsional untuk Pool)'; };
-    const cat = dropdown('cat', 'Kategori', [{ value: 'Pool', label: 'Pool (dilacak GPS, bergantian)' }, { value: 'Melekat', label: 'Melekat (ditugaskan tetap ke pejabat)' }], v.cat, { onChange: paintHolder });
-    const unit = dropdown('unit', 'Unit Kerja', FleetData.UNITS.map(plain), v.unit);
-    const fuel = dropdown('fuel', 'Jenis BBM', ['Solar', 'Bensin', 'Listrik'].map(plain), v.fuel);
-    const type = typeDropdown(dropdown, v.type || FleetData.types()[0]);
+    const value = (name) => NexaForm.value(dialog, name);
+    const paintHolder = (cat) => { dialog.querySelector('#holder-hint').textContent = cat === 'Melekat' ? '(wajib untuk Melekat)' : '(opsional untuk Pool)'; };
+    const cat = NexaForm.select(dialog, 'cat', {
+      label: 'Kategori', value: v.cat, onChange: paintHolder,
+      options: [{ value: 'Pool', label: 'Pool (dilacak GPS, bergantian)' }, { value: 'Melekat', label: 'Melekat (ditugaskan tetap ke pejabat)' }],
+    });
+    const unit = NexaForm.select(dialog, 'unit', { label: 'Unit Kerja', value: v.unit, options: FleetData.UNITS.map(plain) });
+    const fuel = NexaForm.select(dialog, 'fuel', { label: 'Jenis BBM', value: v.fuel, options: ['Solar', 'Bensin', 'Listrik'].map(plain) });
+    const type = typeDropdown(dialog, v.type || FleetData.types()[0]);
     paintHolder(v.cat);
 
-    let step = 1;
-    function fail(message, target) {
-      $('.form-error').textContent = message;
-      if (target) target.focus();
-      return false;
-    }
-    function goTo(next) {
-      step = next;
-      $('.form-error').textContent = '';
-      dialog.querySelectorAll('[data-panel]').forEach((panel) => { panel.hidden = Number(panel.dataset.panel) !== step; });
-      dialog.querySelectorAll('[data-step]').forEach((button) => {
-        const at = Number(button.dataset.step);
-        button.classList.toggle('is-done', at < step);
-        if (at === step) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current');
-        button.firstElementChild.innerHTML = at < step ? icon('check') : at;
-      });
-      $('[data-prev]').hidden = step === 1;
-      $('[data-next]').textContent = step === 3 ? 'Simpan Data' : 'Lanjut';
-      $('.form-body').scrollTop = 0;
-    }
     function valid(at) {
       if (at === 1) {
         const missing = ['plate', 'brand', 'model', 'year'].find((name) => !value(name));
-        if (missing && !input(missing).validity.badInput) return fail('Lengkapi Plat Nomor, Tipe Mobil Dinas, Brand, Model, dan Tahun Kendaraan terlebih dahulu.', input(missing));
+        if (missing && !dialog.querySelector(`[name=${missing}]`).validity.badInput) return NexaForm.fail(dialog, 'Lengkapi Plat Nomor, Tipe Mobil Dinas, Brand, Model, dan Tahun Kendaraan terlebih dahulu.', missing);
       }
-      if (at === 2 && cat.value === 'Melekat' && !value('holder')) return fail('Untuk kategori Melekat, isi nama Pemegang jabatan terlebih dahulu.', input('holder'));
-      // Batas angka dan tanggal memakai pesan bawaan browser, sama seperti formulir lama.
-      const wrong = $(`[data-panel="${at}"] :invalid`);
-      if (wrong) { fail(''); wrong.reportValidity(); return false; }
+      if (at === 2 && cat.value === 'Melekat' && !value('holder')) return NexaForm.fail(dialog, 'Untuk kategori Melekat, isi nama Pemegang jabatan terlebih dahulu.', 'holder');
       return true;
-    }
-    // Maju selangkah demi selangkah, berhenti di langkah pertama yang belum sah.
-    function advance(target) {
-      while (step < target) {
-        if (!valid(step)) return;
-        goTo(step + 1);
-      }
     }
 
     function save() {
-      // Langkah 1 dan 2 sudah sah, karena advance() memeriksanya setiap kali maju.
-      if (!valid(3)) return;
       const plate = value('plate').replace(/\s+/g, ' ').toUpperCase();
       const payload = {
         plate, type: type.value, brand: value('brand'), model: value('model'), year: Number(value('year')), odo: Number(value('odo')) || 0,
@@ -179,37 +84,24 @@
       };
       const previousPlate = v.plate;
       const result = editing ? FleetData.update(previousPlate, payload) : FleetData.add(payload);
-      if (!result.ok) { goTo(1); fail(result.error, input('plate')); return; }
+      if (!result.ok) { wizard.goTo(1); NexaForm.fail(dialog, result.error, 'plate'); return; }
       saved(editing ? { kind: 'edit', plate, previousPlate } : { kind: 'add', plate });
       dialog.close();
       NexaUI.toast(editing ? `Data mobil dinas "${plate}" berhasil diperbarui.` : `Mobil dinas "${plate}" berhasil ditambahkan.`);
     }
 
-    $('.steps').addEventListener('click', (event) => {
-      const button = event.target.closest('[data-step]');
-      if (!button) return;
-      const target = Number(button.dataset.step);
-      if (target > step) advance(target); else goTo(target);
-    });
-    $('[data-prev]').addEventListener('click', () => goTo(step - 1));
-    $('form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (step === 3) save(); else advance(step + 1);
-    });
-    goTo(1);
-    reveal(dialog);
-    input('plate').focus();
+    const wizard = NexaForm.steps(dialog, { steps: STEPS, saveLabel: 'Simpan Data', valid, onSave: save });
   }
 
   // Dropdown tipe: menampilkan jumlah pemakaian, menghapus tipe yang belum dipakai, dan menambah tipe baru di kaki daftar.
-  function typeDropdown(dropdown, current) {
+  function typeDropdown(dialog, current) {
     const options = () => FleetData.types().map((name) => {
       const used = FleetData.typeCount(name);
       const removable = !used && FleetData.types().length > 1;
       return { value: name, label: name, note: removable ? '' : used ? `${used} unit` : 'Utama', removable };
     });
-    const control = dropdown('type', 'Tipe Mobil Dinas', options(), current, {
-      removeLabel: 'tipe',
+    const control = NexaForm.select(dialog, 'type', {
+      label: 'Tipe Mobil Dinas', options: options(), value: current, removeLabel: 'tipe',
       onRemove(name) {
         const result = FleetData.removeType(name);
         control.setOptions(options());
@@ -255,28 +147,24 @@
   function openPlot(plate) {
     const v = FleetData.get(plate);
     if (!v) return;
-    const dialog = openDialog('form-dialog plot-dialog', `${head('Plotting Driver ke Armada', `${v.plate} · ${v.brand} ${v.model} (${v.cat} · ${v.unit})`)}
-      <form><div class="form-body">
-        <p class="plot-hint">Tipe <b>${esc(v.type)}</b> disarankan menggunakan <b>${esc(FleetData.REQUIRED_SIM[v.type] || 'SIM A')}</b>. ${v.cat === 'Melekat' ? 'Kategori Melekat disarankan 1 driver tetap.' : 'Kategori Pool dapat di-plot lebih dari 1 driver bergantian.'}</p>
-        ${FleetData.drivers.map((d) => driverRow(d, v.drivers.includes(d.name), `${esc(d.sims.join(', '))} · ${esc(d.unit)}`, simState(d))).join('')}</div>
-        <footer class="form-foot"><span></span><button type="button" class="btn" data-close>Batal</button><button type="submit" class="btn btn-primary">Simpan Plotting</button></footer></form>`);
-    dialog.querySelector('form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const drivers = pickedDrivers(dialog, v.drivers);
-      FleetData.setDrivers(v.plate, drivers);
-      saved({ kind: 'plot', plate: v.plate });
-      dialog.close();
-      NexaUI.toast(`Plotting driver untuk ${v.plate} disimpan (${drivers.length} driver).`);
+    NexaForm.dialog({
+      title: 'Plotting Driver ke Armada', sub: `${v.plate} · ${v.brand} ${v.model} (${v.cat} · ${v.unit})`, submit: 'Simpan Plotting',
+      body: `<p class="plot-hint">Tipe <b>${esc(v.type)}</b> disarankan menggunakan <b>${esc(FleetData.REQUIRED_SIM[v.type] || 'SIM A')}</b>. ${v.cat === 'Melekat' ? 'Kategori Melekat disarankan 1 driver tetap.' : 'Kategori Pool dapat di-plot lebih dari 1 driver bergantian.'}</p>
+        ${FleetData.drivers.map((d) => driverRow(d, v.drivers.includes(d.name), `${esc(d.sims.join(', '))} · ${esc(d.unit)}`, simState(d))).join('')}`,
+      onSubmit(dialog) {
+        const drivers = pickedDrivers(dialog, v.drivers);
+        FleetData.setDrivers(v.plate, drivers);
+        saved({ kind: 'plot', plate: v.plate });
+        dialog.close();
+        NexaUI.toast(`Plotting driver untuk ${v.plate} disimpan (${drivers.length} driver).`);
+      },
     });
-    reveal(dialog);
-    dialog.querySelector('[name=driver]').focus();
   }
 
   root.FleetForm = {
     openAdd: () => openForm(null),
     openEdit(plate) { const v = FleetData.get(plate); if (v) openForm(v); },
     openPlot,
-    leave,
     onSaved: (fn) => { listeners.push(fn); },
   };
 })(window);

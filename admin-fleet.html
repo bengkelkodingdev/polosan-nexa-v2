@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/ui/tokens.css">
   <link rel="stylesheet" href="assets/ui/controls.css">
   <link rel="stylesheet" href="assets/ui/shell.css">
+  <link rel="stylesheet" href="assets/ui/form.css">
   <link rel="stylesheet" href="assets/ui/data-page.css">
   <link rel="stylesheet" href="assets/admin/fleet.css">
   <script src="assets/auditor/lucide.min.js"></script>
@@ -20,6 +21,7 @@
   <script src="assets/ui/controls.js"></script>
   <script src="assets/ui/shell.js"></script>
   <script src="assets/ui/list.js"></script>
+  <script src="assets/ui/form.js"></script>
   <script src="assets/ui/data-page.js"></script>
   <script src="assets/admin/fleet-data.js"></script>
   <script src="assets/admin/fleet-list.js"></script>
@@ -30,7 +32,7 @@
   <main id="content"></main>
   <script>
     NexaShell.mount({ role: 'admin', page: 'admin-fleet' });
-    FleetPage.start({ onAdd: FleetForm.openAdd, onEdit: FleetForm.openEdit, onPlot: FleetForm.openPlot, onLeave: FleetForm.leave });
+    FleetPage.start({ onAdd: FleetForm.openAdd, onEdit: FleetForm.openEdit, onPlot: FleetForm.openPlot });
     FleetForm.onSaved(FleetPage.refresh);
   </script>
 </body>
