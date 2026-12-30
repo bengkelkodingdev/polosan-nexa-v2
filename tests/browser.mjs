@@ -102,7 +102,8 @@ async function openPage(cdp, origin, target, { width = 1440, height = 900, schem
   await send('Page.enable');
   await send('Runtime.enable');
   await resize(width, height);
-  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
+  const setScheme = (value) => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] });
+  await setScheme(scheme);
   // Kunci pakai lewat fokus tiruan supaya :focus-visible dan document.activeElement bekerja di semua halaman.
   await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 
@@ -124,12 +125,21 @@ async function openPage(cdp, origin, target, { width = 1440, height = 900, schem
   const page = {
     errors,
     resize,
+    scheme: setScheme,
     async eval(fn, ...args) {
       const { result, exceptionDetails } = await send('Runtime.evaluate', {
         expression: `(${fn})(...${JSON.stringify(args)})`, awaitPromise: true, returnByValue: true, userGesture: true,
       });
       if (exceptionDetails) throw new Error(errorText(exceptionDetails));
       return result.value;
+    },
+    // Menunggu sampai fn bernilai benar, paling lama 3 detik.
+    async until(fn, ...args) {
+      const deadline = Date.now() + 3000;
+      while (!(await page.eval(fn, ...args))) {
+        if (Date.now() > deadline) throw new Error(`Tidak terpenuhi dalam 3 detik: ${fn}`);
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
     },
     async key(name) {
       const spec = KEYS[name] || { code: `Key${name.toUpperCase()}`, keyCode: name.toUpperCase().charCodeAt(0), text: name };

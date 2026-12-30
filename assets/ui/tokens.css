@@ -1,0 +1,84 @@
+/* Warna, huruf, dan gaya dasar semua halaman bergaya baru.
+   Nilainya dari tabel Warna di docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../auditor/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --sidebar: #003366;
+  --page: #f5f7fa;
+  --card: #ffffff;
+  --head: #eceff4;
+  --selected: #e6eef8;
+  --line: #dde3eb;
+  --ink: #0d1b2e;
+  --body: #45556b;
+  --muted: #566376;
+  --nav: #b9c8da;
+  --ok: #11703a;
+  --warn: #a34a06;
+  --bad: #b91c1c;
+  --primary: #114d91;
+  --primary-hover: #0c71c3;
+  --on-primary: #ffffff;
+  --link: #114d91;
+  --danger: #dc2626;
+  --marker: #ff8a0d;
+  --shadow: 0 12px 32px rgb(13 27 46 / 0.16);
+  --scrim: rgb(6 15 27 / 0.5);
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: Poppins, "Plus Jakarta Sans", sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --sidebar: #0c1828;
+  --page: #060f1b;
+  --card: #0c1828;
+  --head: #13223a;
+  --selected: #2a4163;
+  --line: #1a2a40;
+  --ink: #edf2f8;
+  --body: #a9b6c7;
+  --muted: #94a1b4;
+  --nav: #94a1b4;
+  --ok: #7ce8a6;
+  --warn: #fcc65c;
+  --bad: #ff9292;
+  --primary: #1b5eab;
+  --primary-hover: #2a73c6;
+  --link: #86bbff;
+  --shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+  --scrim: rgb(0 0 0 / 0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--page); }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--body);
+  font: 400 13px/1.5 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea { font: inherit; font-variant-numeric: inherit; color: inherit; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--marker) 25%, transparent); }
+.hidden { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.status { font-weight: 600; white-space: nowrap; color: var(--ink); }
+.status-bad { color: var(--bad); }
+.status-warn { color: var(--warn); }
+.status-ok { color: var(--ok); }
+.status-idle { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+}

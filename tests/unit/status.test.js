@@ -1,0 +1,35 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const S = require('../../assets/ui/status.js');
+
+test('label kendaraan, tidak peduli kapital', () => {
+  assert.deepEqual(S.vehicle('TIDAK SIAP JALAN'), { key: 'TIDAK SIAP JALAN', label: 'Tidak siap', tone: 'bad' });
+  assert.equal(S.vehicle('Siap Dengan Catatan').label, 'Ada catatan');   // maintenance-shared.js
+  assert.equal(S.vehicle('Siap Jalan').label, 'Siap');                   // vehicle-data.js
+  assert.equal(S.vehicle('BELUM DINILAI').tone, 'idle');
+});
+
+test('label Driver', () => assert.deepEqual(
+  ['SIAP BERTUGAS', 'SIAP DENGAN PEMANTAUAN', 'TIDAK SIAP BERTUGAS', 'BELUM DEKLARASI'].map((v) => S.driver(v).label),
+  ['Siap', 'Dipantau', 'Tidak siap', 'Belum deklarasi']));
+
+test('label cek dan dokumen', () => assert.deepEqual(
+  ['LOLOS', 'CATATAN', 'GAGAL', 'LENGKAP', '≤60 HARI', 'KEDALUWARSA', 'TIDAK SEHAT', '-'].map((v) => [S.check(v).label, S.check(v).tone]),
+  [['Lolos', 'none'], ['Catatan', 'warn'], ['Gagal', 'bad'], ['Lengkap', 'none'], ['≤60 hari', 'warn'], ['Kedaluwarsa', 'bad'], ['Tidak sehat', 'bad'], ['—', 'none']]));
+
+test('label SIM dan kesehatan Driver', () => assert.deepEqual(
+  ['BERLAKU', 'SEHAT', 'IZIN'].map((v) => [S.check(v).label, S.check(v).tone]),
+  [['Berlaku', 'none'], ['Sehat', 'none'], ['Izin', 'warn']]));
+
+test('nilai asing tampil apa adanya dan aman', () => {
+  assert.equal(S.vehicle('RUSAK <b>').label, 'RUSAK <b>');
+  assert.ok(!S.html(S.vehicle('RUSAK <b>')).includes('<b>'));
+  assert.equal(S.vehicle(undefined).label, '');
+  assert.equal(S.vehicle('constructor').label, 'constructor');
+});
+
+test('html memuat label dan nada warna', () => {
+  assert.equal(S.html(S.vehicle('SIAP JALAN')), '<span class="status status-ok">Siap</span>');
+});
+
+test('urutan', () => assert.deepEqual(S.VEHICLE_ORDER, ['TIDAK SIAP JALAN', 'SIAP DENGAN CATATAN', 'BELUM DINILAI', 'SIAP JALAN']));
