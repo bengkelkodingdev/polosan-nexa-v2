@@ -82,7 +82,8 @@
   }
 
   // ─── Isian ───
-  const wrap = (name, label, control, { hint = '', full = false }) => `<div${full ? ' class="full"' : ''}><label class="form-label" for="${name}">${label}</label>${control}${hint ? `<p class="form-hint">${hint}</p>` : ''}</div>`;
+  // side: tombol kecil di kanan label. hint: keterangan di bawah isian. full: selebar formulir.
+  const wrap = (name, label, control, { hint = '', full = false, side = '' }) => `<div${full ? ' class="full"' : ''}>${side ? '<div class="form-line">' : ''}<label class="form-label" for="${name}">${label}</label>${side ? `${side}</div>` : ''}${control}${hint ? `<p class="form-hint">${hint}</p>` : ''}</div>`;
   const field = ({ name, label, value = '', type = 'text', attrs = '', ...more }) => wrap(`form-${name}`, label, `<input class="field" id="form-${name}" name="${name}" type="${type}" value="${esc(value)}" autocomplete="off" ${attrs}>`, more);
   const area = ({ name, label, value = '', attrs = '', ...more }) => wrap(`form-${name}`, label, `<textarea class="field" id="form-${name}" name="${name}" rows="2" ${attrs}>${esc(value)}</textarea>`, more);
   // Tempat dropdown; isinya dipasang select().

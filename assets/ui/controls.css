@@ -30,6 +30,8 @@
 }
 .field::placeholder { color: var(--muted); opacity: 1; }
 .field:focus { outline: 2px solid var(--link); outline-offset: -1px; }
+/* Panah bawaan browser untuk daftar saran hanya muncul saat kursor lewat; sarannya tetap tampil saat diketik. */
+.field[list]::-webkit-calendar-picker-indicator { display: none !important; }
 
 .checkbox {
   appearance: none; display: block; flex: none; width: 18px; height: 18px; margin: 0;
@@ -140,7 +142,8 @@ h1 { margin: 0; font: 700 24px/30px var(--font-display); letter-spacing: -.24px;
 }
 @media (max-width: 900px) {
   .toolbar { flex-wrap: wrap; gap: 8px 0; }
-  .search { order: 1; flex: 1 1 0; margin-right: 10px; }
+  .search { order: 1; flex: 1 1 0; margin-right: 0; }
+  .search:has(~ .view-switch) { margin-right: 10px; }
   .view-switch { order: 2; }
   .toolbar::after { content: ""; order: 3; flex: 0 0 100%; margin-top: -8px; }
   .toolbar .dropdown { order: 4; flex: 0 1 auto; }

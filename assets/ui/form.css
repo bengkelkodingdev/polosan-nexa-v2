@@ -15,6 +15,8 @@
 .form-grid h3:not(:first-child) { margin-top: 8px; }
 .form-grid h3 small, .form-label span { margin-left: 4px; font-size: 12px; font-weight: 400; color: var(--muted); }
 .form-label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.form-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.form-line .btn-link { font-size: 12px; white-space: nowrap; }
 .form-hint { margin: 0; font-size: 12px; color: var(--muted); }
 .field + .form-hint, .dropdown + .form-hint { margin-top: 5px; }
 textarea.field { display: block; resize: vertical; }

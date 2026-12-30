@@ -22,6 +22,22 @@ export const lowContrast = (p, sel) => p.eval((s) => {
   return bad;
 }, sel);
 
+// Semua tulisan di dalam sel, termasuk pilihan dropdown yang sedang tertutup, satu potongan per baris.
+export const allText = (p, sel) => p.eval((s) => {
+  const found = [];
+  const walk = (n) => { if (n.nodeType === 3) found.push(n.textContent); else if (n.tagName === 'OPTION') found.push(n.value); else n.childNodes.forEach(walk); };
+  document.querySelectorAll(s).forEach(walk);
+  return found.map((t) => t.trim()).filter(Boolean).join('\n');
+}, sel);
+// Isian formulir yang sedang terbuka.
+export const fill = async (p, values) => {
+  for (const [name, value] of Object.entries(values)) {
+    await p.eval((n) => { const i = document.querySelector(`dialog[open] [name="${n}"]`); i.focus(); if (i.select) i.select(); }, name);
+    if (value) await p.type(value); else await p.eval(() => { document.activeElement.value = ''; document.activeElement.dispatchEvent(new Event('input', { bubbles: true })); });
+  }
+};
+export const choose = async (p, name, label) => { await p.click(`dialog[open] #form-${name} .dropdown-button`); await p.click(`dialog[open] #form-${name} [role=option]`, label); };
+
 // Potret halaman lama dari tests/capture-admin.mjs.
 export const old = (name) => JSON.parse(fs.readFileSync(new URL(`../fixtures/admin-lama/${name}.json`, import.meta.url), 'utf8'));
 
@@ -39,8 +55,11 @@ export function missing(oldTexts, newText, map = {}) {
 export function page(key) {
   const row = (id) => `#${key}-rows [data-row="${id}"]`;
   const shown = (p, sel) => p.until((s) => document.querySelector(s)?.getClientRects().length > 0, sel);
+  // Membuka detail lewat nama barisnya. Alamat baru berganti sesudah klik, jadi ditunggu.
+  const open = async (p, id) => { await p.click(`${row(id)} .row-name`); await shown(p, `#${key}-detail h1`); };
   return {
     row,
+    open,
     names: (p) => text(p, `#${key}-rows .row-name`),
     heads: (p) => p.eval((k) => [...document.querySelectorAll(`#${k}-rows thead th`)].map((n) => n.textContent.trim()).filter(Boolean), key),
     async search(p, value) {
@@ -56,8 +75,7 @@ export function page(key) {
     // Semua tulisan satu baris: di daftar, di detail, dan di tiap tab detailnya. Berangkat dari dan kembali ke daftar.
     async all(p, id) {
       const found = await text(p, row(id));
-      await p.click(`${row(id)} .row-name`);
-      await shown(p, `#${key}-detail h1`);
+      await open(p, id);
       found.push(...await text(p, `#${key}-detail`));
       for (const label of await text(p, `#${key}-detail [role=tab]`)) {
         await p.click(`#${key}-detail [role=tab]`, label);
