@@ -1,0 +1,47 @@
+/* Data Mobil Dinas: tabel, kartu, dan halaman detail. */
+.fleet-table { table-layout: auto; }
+.fleet-table th:nth-child(2), .fleet-table td:nth-child(2) { padding-left: 4px; }
+.fleet-table td { height: 64px; padding-top: 0; padding-bottom: 0; }
+.fleet-table tbody tr, .card { cursor: pointer; }
+.fleet-table .col-check { width: 52px; padding: 0; }
+.fleet-table .col-open { width: 56px; padding: 0 8px 0 0; }
+.fleet-table .num { white-space: nowrap; color: var(--muted); }
+.check { display: grid; place-items: center; width: 52px; height: 100%; min-height: 42px; cursor: pointer; }
+/* Teks redup di atas warna terpilih kurang terbaca di tema gelap, jadi naik menjadi teks utama. */
+.fleet-table tbody tr:hover, .fleet-table .is-selected, .card.is-selected { --muted: var(--ink); --body: var(--ink); background: var(--selected); }
+.fleet-table tr:hover .avatar, .is-selected .avatar, .is-selected .chips span { background: var(--card); }
+.is-selected.card header { background: none; }
+.plate { font-weight: 700; white-space: nowrap; text-decoration: none; color: var(--ink); }
+.plate:hover, .card h2 a:hover { text-decoration: underline; }
+.model { display: block; font-size: 12px; line-height: 17px; color: var(--muted); overflow-wrap: anywhere; }
+.driver { display: flex; align-items: center; gap: 9px; color: var(--body); }
+.avatar { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--selected); font-size: 10px; font-style: normal; font-weight: 700; color: var(--ink); }
+.pool { color: var(--body); }
+.pool b { font-weight: 600; color: var(--ink); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.cards + .pager { margin-top: 4px; padding-inline: 0; }
+.card { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.card:hover { border-color: var(--link); }
+.card header { display: flex; align-items: center; padding-right: 14px; background: var(--head); }
+.card .check { width: 42px; min-height: 39px; padding-left: 4px; }
+.card-type { margin-right: auto; color: var(--muted); }
+.card-id { display: flex; align-items: center; gap: 14px; padding: 18px 14px 14px; }
+.card-id > div { min-width: 0; }
+.card .vehicle { flex: none; width: 68px; height: 46px; padding: 6px 8px; border-radius: 9px; background: var(--selected); }
+.card.is-selected .vehicle { background: var(--card); }
+.card h2 { margin: 0; font: 600 15px/19.5px var(--font-display); overflow-wrap: anywhere; }
+.card h2 a { text-decoration: none; color: var(--ink); }
+.card .model { font-size: 13px; line-height: 19px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; }
+.chips span { padding: 2px 9px; border-radius: 6px; background: var(--head); font-size: 12px; color: var(--body); }
+.card-line { display: flex; align-items: center; gap: 13px; min-height: 31px; padding: 0 14px; }
+.card-line > .icon { margin-left: 4px; color: var(--muted); }
+
+@media (max-width: 1180px) { .fleet-table .widest { display: none; } }
+@media (max-width: 900px) {
+  .fleet-table .wide { display: none; }
+  .fleet-table .col-check, .check { width: 48px; }
+  #fleet-delete span { display: none; }
+  #fleet-delete { padding-inline: 11px; }
+}
