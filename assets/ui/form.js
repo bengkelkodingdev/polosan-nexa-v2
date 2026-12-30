@@ -56,7 +56,8 @@
     });
     node.addEventListener('close', () => {
       node.remove();
-      opened = null;
+      // Dialog lain bisa sudah terbuka sebelum kejadian ini datang.
+      if (opened && opened.dialog === node) opened = null;
       // Kalau halamannya sudah berganti, halaman itu menaruh fokus sendiri.
       if (document.activeElement === document.body || document.activeElement === opener) returnFocus(opener, origin);
     });

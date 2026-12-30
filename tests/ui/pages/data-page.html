@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contoh halaman data</title>
+  <script src="../../../assets/ui/theme.js"></script>
+  <link rel="stylesheet" href="../../../assets/ui/tokens.css">
+  <link rel="stylesheet" href="../../../assets/ui/controls.css">
+  <link rel="stylesheet" href="../../../assets/ui/shell.css">
+  <link rel="stylesheet" href="../../../assets/ui/form.css">
+  <link rel="stylesheet" href="../../../assets/ui/data-page.css">
+  <script src="../../../assets/auditor/lucide.min.js"></script>
+  <script src="../../../assets/ui/status.js"></script>
+  <script src="../../../assets/ui/controls.js"></script>
+  <script src="../../../assets/ui/shell.js"></script>
+  <script src="../../../assets/ui/list.js"></script>
+  <script src="../../../assets/ui/form.js"></script>
+  <script src="../../../assets/ui/data-page.js"></script>
+</head>
+<body>
+  <main id="content"></main>
+  <script>
+    const { name, props, panel } = NexaDataPage.parts;
+    const { esc } = NexaUI;
+    let data = Array.from({ length: 12 }, (_, i) => ({ id: `x ${i + 1}`, title: `Baris ${i + 1}`, status: i < 7 ? 'Active' : 'Inactive', group: i % 2 ? 'genap' : 'ganjil' }));
+    const log = [];
+    const list = (more) => ({
+      noun: 'contoh', empty: 'Tidak ada contoh yang cocok.', id: (r) => r.id, name: (r) => r.title, texts: (r) => [r.id, r.title],
+      filters: [{ key: 'status', label: 'Status', options: () => ['', 'Active', 'Inactive'].map((value) => ({ value, label: value || 'Semua Status' })), test: (r, value) => r.status === value }],
+      columns: [
+        { head: 'Nama', html: (r) => name(r.id, r.title, r.group) },
+        { head: 'Status', html: (r) => NexaStatus.html(NexaStatus.account(r.status)) },
+        { head: 'Urutan', html: (r) => r.id.slice(2), num: true, wide: 1 },
+      ],
+      remove: { hint: 'Centang dulu.', title: (ids) => `Hapus ${ids.length}?`, body: (ids) => ids.join(', '), run: (ids) => { data = data.filter((r) => !ids.includes(r.id)); }, done: () => 'Dihapus.' },
+      ...more,
+    });
+    const VIEWS = {
+      // Satu tab daftar dan satu tab yang menggambar isinya sendiri.
+      bawaan: [
+        list({ key: 'satu', label: 'Pertama', count: () => data.length, rows: () => data, note: 'Keterangan <b>tab</b>.' }),
+        { key: 'dua', label: 'Kedua', hash: 'kedua', render(host) { host.innerHTML = '<p id="bebas">Isi bebas <button type="button" class="btn" data-act="simpan">Simpan</button></p>'; } },
+      ],
+      // Dua tab daftar dengan baris yang berbeda.
+      daftar: [
+        list({ key: 'ganjil', label: 'Ganjil', count: () => data.filter((r) => r.group === 'ganjil').length, rows: () => data.filter((r) => r.group === 'ganjil') }),
+        list({ key: 'genap', label: 'Genap', hash: 'genap', count: () => data.filter((r) => r.group === 'genap').length, rows: () => data.filter((r) => r.group === 'genap') }),
+      ],
+    };
+    let page;
+    function contoh({ views = 'bawaan', stats = 2, ...more } = {}) {
+      page = NexaDataPage.start({
+        key: 'contoh', title: 'Contoh', subtitle: 'Halaman untuk uji', crumb: 'Uji',
+        stats: () => [['Total', data.length], ['Aktif', data.filter((r) => r.status === 'Active').length], ['Nonaktif', data.filter((r) => r.status !== 'Active').length]].slice(0, stats).map(([label, value]) => ({ label, value })),
+        add: { label: 'Tambah', run: () => log.push('tambah') },
+        actions: () => '<button type="button" class="btn" data-act="unduh">Unduh</button>',
+        ...(views ? { views: VIEWS[views] } : list({ rows: () => data })),
+        detail: (r) => ({ title: r.title, crumb: r.id, actions: '<button type="button" class="btn" data-act="edit">Edit</button><button type="button" class="btn" data-act="remove">Hapus</button>', body: panel({ title: 'Rincian', span: 4, body: props([['Status', esc(r.status)], ['Kelompok', esc(r.group)]]) }) }),
+        onAct(act, id) {
+          log.push([act, id]);
+          if (act !== 'edit') return;
+          const row = data.find((r) => r.id === id);
+          NexaForm.dialog({
+            title: 'Edit', submit: 'Simpan', body: `<div class="form-grid">${NexaForm.field({ name: 'title', label: 'Nama *', value: row.title, attrs: 'required' })}${NexaForm.field({ name: 'status', label: 'Status', value: row.status })}${NexaForm.field({ name: 'group', label: 'Kelompok', value: row.group })}</div>`,
+            onSubmit(dialog) {
+              ['title', 'status', 'group'].forEach((key) => { row[key] = NexaForm.value(dialog, key); });
+              page.refresh();
+              dialog.close();
+            },
+          });
+        },
+        ...more,
+      });
+    }
+    NexaShell.mount({ role: 'admin', page: 'admin-device' });
+    contoh();
+  </script>
+</body>
+</html>

@@ -21,6 +21,10 @@ test('label SIM dan kesehatan Driver', () => assert.deepEqual(
   ['BERLAKU', 'SEHAT', 'IZIN'].map((v) => [S.check(v).label, S.check(v).tone]),
   [['Berlaku', 'none'], ['Sehat', 'none'], ['Izin', 'warn']]));
 
+test('label akun', () => assert.deepEqual(
+  ['Active', 'Under Review', 'Pending', 'Suspended', 'On Leave', 'Inactive'].map((v) => [S.account(v).label, S.account(v).tone]),
+  [['Active', 'ok'], ['Under Review', 'warn'], ['Pending', 'warn'], ['Suspended', 'bad'], ['On Leave', 'idle'], ['Inactive', 'idle']]));
+
 test('nilai asing tampil apa adanya dan aman', () => {
   assert.equal(S.vehicle('RUSAK <b>').label, 'RUSAK <b>');
   assert.ok(!S.html(S.vehicle('RUSAK <b>')).includes('<b>'));

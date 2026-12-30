@@ -13,6 +13,11 @@
     'BELUM DEKLARASI': ['Belum deklarasi', 'idle'],
     'SIAP BERTUGAS': ['Siap', 'ok'],
   };
+  // Akun pengguna, driver, dan perangkat.
+  var ACCOUNT = {
+    'ACTIVE': ['Active', 'ok'], 'UNDER REVIEW': ['Under Review', 'warn'], 'PENDING': ['Pending', 'warn'],
+    'SUSPENDED': ['Suspended', 'bad'], 'ON LEAVE': ['On Leave', 'idle'], 'INACTIVE': ['Inactive', 'idle'],
+  };
   // Hasil cek, dokumen, SIM, dan kesehatan. Yang normal tidak diwarnai supaya masalah menonjol.
   var CHECK = {
     'LOLOS': ['Lolos', 'none'], 'CATATAN': ['Catatan', 'warn'], 'GAGAL': ['Gagal', 'bad'],
@@ -39,6 +44,7 @@
     VEHICLE_ORDER: Object.keys(VEHICLE),
     vehicle: lookup(VEHICLE),
     driver: lookup(DRIVER),
+    account: lookup(ACCOUNT),
     check: lookup(CHECK),
     html: function (status) { return '<span class="status status-' + status.tone + '">' + esc(status.label) + '</span>'; },
   };

@@ -22,7 +22,6 @@ textarea.field { display: block; resize: vertical; }
 .form-error:not(:empty) { padding-bottom: 12px; }
 .form-foot { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
 .form-foot span { flex: 1; }
-.form-foot [hidden] { display: none; }
 
 .steps { display: flex; gap: 8px; margin: 0; padding: 0 20px 14px; list-style: none; }
 .steps li { flex: 1; min-width: 0; }

@@ -166,7 +166,7 @@
     };
   }
 
-  // { tabs: [{ key, label, count }], active, panel?, onChange }
+  // { tabs: [{ key, label, count? }], active, panel?, onChange }
   function tabs(host, config) {
     var active = config.active;
     var prefix = 'tab-' + (++lastId) + '-';
@@ -178,7 +178,7 @@
     }
     host.innerHTML = config.tabs.map(function (t) {
       return '<button type="button" role="tab" id="' + prefix + t.key + '" data-key="' + t.key + '"' + (config.panel ? ' aria-controls="' + config.panel.id + '"' : '') + '>' +
-        esc(t.label) + ' <b>' + esc(t.count) + '</b></button>';
+        esc(t.label) + (t.count === '' || t.count == null ? '' : ' <b>' + esc(t.count) + '</b>') + '</button>';
     }).join('');
     var buttons = Array.from(host.children);
 

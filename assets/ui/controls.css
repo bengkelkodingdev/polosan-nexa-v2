@@ -6,6 +6,7 @@
   min-height: 38px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--card);
   font-weight: 600; white-space: nowrap; color: var(--ink); cursor: pointer;
 }
+.btn[hidden] { display: none; }
 .btn:hover { background: var(--selected); }
 .btn-primary { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
 .btn-primary:hover { border-color: var(--primary-hover); background: var(--primary-hover); }

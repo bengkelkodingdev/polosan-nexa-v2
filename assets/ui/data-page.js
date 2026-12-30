@@ -2,12 +2,15 @@
    Tiap halaman hanya menyebut kolom, filter, dan isi detailnya lewat NexaDataPage.start(config).
    Butuh list.js, controls.js, form.js, dan shell.js. Gayanya di data-page.css.
 
-   config = { key, title, subtitle, crumb?, add?: { label, run() }, detail(row), onAct?(act, id), ...View }
+   config = { key, title, subtitle, crumb?, stats?: () => [{ label, value }], add?: { label, run() }, actions?: () => html,
+              detail(row), onAct?(act, id), views?: [View], sharedSearch? }   tanpa views, isi View ditulis langsung di config
    key menjadi awalan id: #key-list, #key-rows, #key-search, #key-delete, #key-add, #key-detail.
-   Tombol dengan data-act memanggil onAct(act, id); id diambil dari baris terdekat atau detail yang terbuka.
-   data-act="remove" ditangani di sini memakai remove milik View.
+   Tombol dengan data-act memanggil onAct(act, id); id diambil dari baris terdekat atau detail yang terbuka, null di luar itu.
+   data-act="remove" ditangani di sini memakai remove milik View. id selalu diteruskan sebagai teks.
 
-   View   = { noun, empty, rows(), id(row), name?(row), texts(row), filters, columns, card?(row, check), viewKey?, remove? }
+   View   = { key, label, count?: () => number | '', hash?, noun, empty, rows(), id(row), name?(row), texts(row),
+              filters, columns, card?(row, check), viewKey?, remove?, note? }
+          | { key, label, hash?, render(host) }   digambar tiap kali tabnya dibuka; refresh() tidak menggambarnya ulang
    Filter = { key, label, options: () => [{ value, label }], test(row, value) }
    Column = { head, html(row), num?, wide? }   wide: 1 hilang di ≤900px, 2 hilang lebih dulu di ≤1180px.
    remove = { hint, title(ids), body(ids), run(ids), done(ids) }
@@ -28,9 +31,12 @@
     const { signal } = stop;
     const { key } = config;
     const crumb = config.crumb || config.title;
-    const view = config;
-    const state = { q: '', filters: Object.fromEntries(view.filters.map((f) => [f.key, ''])), selected: new Set(), page: 1, mode: 'table' };
-    const { selected } = state;
+    const views = config.views || [config];
+    // Saringan, pilihan, dan nomor halaman tiap tab terpisah.
+    const states = new Map(views.map((v) => [v, { q: '', filters: Object.fromEntries((v.filters || []).map((f) => [f.key, ''])), selected: new Set(), page: 1, mode: 'table' }]));
+    // Tab yang sedang dibuka. Diisi activate().
+    let view = null;
+    let state = null;
     let dropdowns = {};
     let shown = null;
     // Baris yang detailnya sedang terbuka; null berarti daftar yang tampil.
@@ -38,15 +44,26 @@
     let listScroll = 0;
     const tab = { key: '', page: 1 };
 
-    try { if (view.card && localStorage.getItem(view.viewKey) === 'cards') state.mode = 'cards'; } catch (e) { /* penyimpanan diblokir: pakai tabel */ }
+    views.forEach((v) => {
+      try { if (v.card && localStorage.getItem(v.viewKey) === 'cards') states.get(v).mode = 'cards'; } catch (e) { /* penyimpanan diblokir: pakai tabel */ }
+    });
 
     const $ = (selector) => document.querySelector(selector);
     const idOf = (row) => String(view.id(row));
+    const hashOf = (v) => (v.hash ? '#' + v.hash : '');
+    // Baris pertama yang cocok di tab yang terbuka, lalu di tab lain.
+    function locate(test) {
+      for (const v of [view, ...views.filter((other) => other !== view)]) {
+        const row = v && v.rows && v.rows().find((r) => test(r, String(v.id(r))));
+        if (row) return { view: v, row };
+      }
+      return null;
+    }
     const nameOf = (row) => (view.name ? view.name(row) : idOf(row));
     const found = () => view.rows().filter((row) => matches(view.texts(row), state.q) && view.filters.every((f) => !state.filters[f.key] || f.test(row, state.filters[f.key])));
 
     // ─── Daftar ───
-    const checkbox = (row) => `<label class="check"><input type="checkbox" class="checkbox" data-pick="${esc(idOf(row))}" aria-label="Pilih ${esc(nameOf(row))}"${selected.has(idOf(row)) ? ' checked' : ''}></label>`;
+    const checkbox = (row) => `<label class="check"><input type="checkbox" class="checkbox" data-pick="${esc(idOf(row))}" aria-label="Pilih ${esc(nameOf(row))}"${state.selected.has(idOf(row)) ? ' checked' : ''}></label>`;
     const columnClass = (c) => [c.wide && 'wide', c.wide === 2 && 'widest', c.num && 'num'].filter(Boolean).join(' ');
     const cell = (tag, c, html) => `<${tag}${columnClass(c) ? ` class="${columnClass(c)}"` : ''}>${html}</${tag}>`;
 
@@ -77,9 +94,12 @@
       shown = paginate(found(), state.page, PAGE_SIZE[state.mode]);
       state.page = shown.page;
       const host = $(`#${key}-rows`);
-      if (!shown.total) host.innerHTML = `<div class="panel empty">${esc(view.empty)}</div>`;
-      else if (state.mode === 'cards') host.innerHTML = cardsHtml(shown.rows) + listPager();
-      else host.innerHTML = `<div class="panel">${tableHtml(shown.rows)}${listPager()}</div>`;
+      // Di halaman bertab, tabelnya sudah berada di dalam kotak tab.
+      const panel = (html, more = '') => (config.views ? (more ? `<div class="${more}">${html}</div>` : html) : `<div class="panel${more ? ` ${more}` : ''}">${html}</div>`);
+      const note = view.note ? `<div class="tab-note">${view.note}</div>` : '';
+      if (!shown.total) host.innerHTML = panel(esc(view.empty), 'empty');
+      else if (state.mode === 'cards') host.innerHTML = cardsHtml(shown.rows) + listPager() + note;
+      else host.innerHTML = panel(tableHtml(shown.rows) + listPager() + note);
       document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.mode)));
       paintSelection();
     }
@@ -87,6 +107,7 @@
     // Hanya memperbarui tanda pilihan, tanpa menggambar ulang baris, supaya fokus tidak lepas dari kotak centang.
     function paintSelection() {
       if (!view.remove) return;
+      const { selected } = state;
       document.querySelectorAll(`#${key}-rows [data-row]`).forEach((node) => {
         const on = selected.has(node.dataset.row);
         node.classList.toggle('is-selected', on);
@@ -111,11 +132,13 @@
       remove.querySelector('b').textContent = selected.size || '';
     }
 
-    function changeFilter(change) {
-      change();
-      state.page = 1;
-      // Pilihan dikosongkan supaya tidak ada baris yang terhapus tanpa terlihat.
-      selected.clear();
+    function changeFilter(changed, change) {
+      changed.forEach((s) => {
+        change(s);
+        s.page = 1;
+        // Pilihan dikosongkan supaya tidak ada baris yang terhapus tanpa terlihat.
+        s.selected.clear();
+      });
       renderRows();
     }
 
@@ -129,6 +152,7 @@
 
     // ─── Hapus ───
     async function removeSelected() {
+      const { selected } = state;
       if (!selected.size) { root.NexaUI.toast(view.remove.hint); return; }
       await removeRows(view.rows().map(idOf).filter((id) => selected.has(id)));
     }
@@ -139,7 +163,7 @@
       const fromDetail = Boolean(current);
       const message = view.remove.done(ids);
       view.remove.run(ids);
-      ids.forEach((id) => selected.delete(id));
+      ids.forEach((id) => state.selected.delete(id));
       refresh();
       if (fromDetail) focusRow(at);
       root.NexaUI.toast(message);
@@ -189,16 +213,21 @@
       history[replace ? 'replaceState' : 'pushState'](null, '', location.pathname + location.search + hash);
     }
     function show(id) {
-      setAddress(id === null ? '' : address(id));
+      setAddress(id === null ? hashOf(view) : address(id));
       route();
     }
 
     // Menampilkan daftar atau detail sesuai alamat. Daftar hanya disembunyikan, jadi saringan, halaman, dan pilihannya tetap.
     function route() {
-      const next = (location.hash && view.rows().find((row) => address(idOf(row)) === location.hash)) || null;
-      if (location.hash && !next) setAddress('', true);
+      const { hash } = location;
+      const tabbed = views.find((v) => hashOf(v) === hash);
+      const place = tabbed ? null : locate((row, id) => address(id) === hash);
       const from = current;
-      if (next && from && idOf(next) === idOf(from)) return;
+      const fromId = from && idOf(from);
+      const next = place && place.row;
+      if (!tabbed && !next) setAddress('', true);
+      if (next && place.view === view && idOf(next) === fromId) return;
+      activate(tabbed || (place ? place.view : views.find((v) => !v.hash) || views[0]));
       if (next && !from) listScroll = scrollY;
       current = next;
       $(`#${key}-list`).hidden = Boolean(current);
@@ -214,14 +243,14 @@
       root.NexaShell.setCrumbs([{ label: 'Admin', href: 'admin.html' }, { label: crumb }]);
       if (!from) return;
       scrollTo(0, listScroll);
-      const origin = nodeOf(idOf(from));
+      const origin = nodeOf(fromId);
       if (origin) origin.querySelector('a').focus({ preventScroll: true });
     }
 
     // Back atau Forward. Formulir yang sudah diubah tetap terbuka di halamannya, jadi isiannya tidak hilang.
     function onHashChange() {
       if (!root.NexaForm.leave()) {
-        setAddress(current ? address(idOf(current)) : '');
+        setAddress(current ? address(idOf(current)) : hashOf(view));
         return;
       }
       const confirming = $('.dialog-confirm[open]');
@@ -229,22 +258,77 @@
       route();
     }
 
-    // Dipanggil sesudah data berubah.
-    function refresh() {
+    // ─── Tab ───
+    function paintTabs() {
+      if (!config.views) return;
+      const host = $(`#${key}-tabs`);
+      const focused = host.contains(document.activeElement);
+      root.NexaUI.tabs(host, {
+        active: view.key, panel: $(`#${key}-view`), tabs: views.map((v) => ({ key: v.key, label: v.label, count: v.count ? v.count() : '' })),
+        onChange(next) { open(views.find((v) => v.key === next)); },
+      });
+      if (focused) host.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+    }
+    function open(next) {
+      setAddress(hashOf(next));
+      route();
+    }
+
+    // Menggambar tab: baris alat dan barisnya, atau isi yang digambar tab itu sendiri.
+    function activate(next) {
+      if (next === view) return;
+      view = next;
+      state = states.get(view);
+      const host = $(`#${key}-view`);
+      const remove = $(`#${key}-delete`);
+      if (remove) remove.hidden = !view.remove;
+      if (view.render) {
+        host.innerHTML = '';
+        view.render(host);
+      } else {
+        host.innerHTML = `<div class="toolbar"><div class="search">${icon('search')}<input type="search" class="field" id="${key}-search" placeholder="Cari" aria-label="Cari ${esc(view.noun)}" autocomplete="off"></div>
+          ${view.filters.map((f) => `<div id="filter-${f.key}"></div>`).join('')}
+          ${view.card ? `<div class="view-switch" role="group" aria-label="Tampilan"><button type="button" data-view="table" aria-label="Tampilan tabel">${icon('list')}</button><button type="button" data-view="cards" aria-label="Tampilan kartu">${icon('layout-grid')}</button></div>` : ''}</div>
+          <div id="${key}-rows"></div>`;
+        dropdowns = Object.fromEntries(view.filters.map((f) => [f.key, root.NexaUI.dropdown($(`#filter-${f.key}`), {
+          label: f.label, variant: 'filter', value: state.filters[f.key], options: f.options(), onChange: (value) => changeFilter([state], (s) => { s.filters[f.key] = value; }),
+        })]));
+        $(`#${key}-search`).value = state.q;
+        updateRows();
+      }
+      paintTabs();
+    }
+
+    function updateRows() {
       view.filters.forEach((f) => {
         dropdowns[f.key].setOptions(f.options());
         state.filters[f.key] = dropdowns[f.key].value;
       });
       // Yang sudah tidak ada di hasil saringan dilepas, supaya tidak ada baris yang terhapus tanpa terlihat.
       const visible = new Set(found().map(idOf));
-      selected.forEach((id) => { if (!visible.has(id)) selected.delete(id); });
+      state.selected.forEach((id) => { if (!visible.has(id)) state.selected.delete(id); });
       renderRows();
+    }
+
+    function paintHead() {
+      if (config.stats) $(`#${key}-stats`).innerHTML = config.stats().map((s) => `<div class="stat"><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('');
+      if (config.actions) $('.extra-actions').innerHTML = config.actions();
+    }
+
+    // Dipanggil sesudah data berubah.
+    function refresh() {
+      paintHead();
+      // Baris yang sama bisa berganti id (plat diubah), pindah tab, atau dibuat ulang oleh datanya.
+      const id = current && idOf(current);
+      const place = current && (locate((row) => row === current) || locate((row, other) => other === id));
+      if (place) current = place.row;
+      if (place && place.view !== view) activate(place.view);
+      else {
+        if (!view.render) updateRows();
+        paintTabs();
+      }
       if (!current) return;
-      // Baris yang sama bisa berganti id (plat diubah); data yang membuat ulang barisnya dicari lewat id.
-      const rows = view.rows();
-      const next = rows.includes(current) ? current : rows.find((row) => idOf(row) === idOf(current));
-      if (!next) { setAddress('', true); route(); return; }
-      current = next;
+      if (!place) { setAddress(hashOf(view), true); route(); return; }
       setAddress(address(idOf(current)), true);
       renderDetail();
     }
@@ -272,11 +356,13 @@
       const hit = (selector) => event.target.closest(selector);
       const row = hit('[data-row]');
       const button = hit('[data-act]');
-      if (button) { act(button.dataset.act, row.dataset.row); return; }
+      if (button) { act(button.dataset.act, row ? row.dataset.row : null); return; }
       const to = hit('[data-page]');
       if (to) { goPage(Number(to.dataset.page)); return; }
-      if (hit('[data-all]')) { found().forEach((r) => selected.add(idOf(r))); paintSelection(); return; }
-      if (hit('[data-none]')) { selected.clear(); paintSelection(); return; }
+      if (hit('[data-all]')) { found().forEach((r) => state.selected.add(idOf(r))); paintSelection(); return; }
+      if (hit('[data-none]')) { state.selected.clear(); paintSelection(); return; }
+      const mode = hit('[data-view]');
+      if (mode) { switchMode(mode.dataset.view); return; }
       if (hit('a, .check')) return;
       // Menyorot teks di baris bukan klik.
       if (row && !String(getSelection())) show(row.dataset.row);
@@ -284,48 +370,47 @@
 
     function onListChange(event) {
       const input = event.target;
+      if (!input.matches('[data-pick], [data-pick-page]')) return;
       const ids = 'pickPage' in input.dataset ? shown.rows.map(idOf) : [input.dataset.pick];
-      ids.forEach((id) => (input.checked ? selected.add(id) : selected.delete(id)));
+      ids.forEach((id) => (input.checked ? state.selected.add(id) : state.selected.delete(id)));
       paintSelection();
+    }
+
+    function switchMode(mode) {
+      if (mode === state.mode) return;
+      state.mode = mode;
+      state.page = 1;
+      try { localStorage.setItem(view.viewKey, mode); } catch (e) { /* berlaku sampai halaman ditutup */ }
+      renderRows();
     }
 
     // ─── Kerangka ───
     $('#content').innerHTML = `<section id="${key}-list">
       <div class="page-head"><div><h1 tabindex="-1">${esc(config.title)}</h1><p>${esc(config.subtitle)}</p></div>
-        <div class="page-actions">${view.remove ? `<button type="button" class="btn list-delete" id="${key}-delete">${icon('trash-2')}<span>Hapus</span><b></b></button>` : ''}
+        <div class="page-actions">${config.actions ? '<span class="extra-actions"></span>' : ''}
+          ${views.some((v) => v.remove) ? `<button type="button" class="btn list-delete" id="${key}-delete">${icon('trash-2')}<span>Hapus</span><b></b></button>` : ''}
           ${config.add ? `<button type="button" class="btn btn-primary" id="${key}-add">${icon('plus')}${esc(config.add.label)}</button>` : ''}</div></div>
-      <div class="toolbar"><div class="search">${icon('search')}<input type="search" class="field" id="${key}-search" placeholder="Cari" aria-label="Cari ${esc(view.noun)}" autocomplete="off"></div>
-        ${view.filters.map((f) => `<div id="filter-${f.key}"></div>`).join('')}
-        ${view.card ? `<div class="view-switch" role="group" aria-label="Tampilan"><button type="button" data-view="table" aria-label="Tampilan tabel">${icon('list')}</button><button type="button" data-view="cards" aria-label="Tampilan kartu">${icon('layout-grid')}</button></div>` : ''}</div>
-      <div id="${key}-rows"></div></section>
+      ${config.stats ? `<dl class="stats" id="${key}-stats"></dl>` : ''}
+      ${config.views ? `<section class="panel view-panel"><div id="${key}-tabs" aria-label="${esc(config.title)}"></div><div id="${key}-view"></div></section>` : `<div id="${key}-view"></div>`}</section>
       <section id="${key}-detail" hidden></section>`;
 
-    dropdowns = Object.fromEntries(view.filters.map((f) => [f.key, root.NexaUI.dropdown($(`#filter-${f.key}`), {
-      label: f.label, variant: 'filter', value: '', options: f.options(), onChange: (value) => changeFilter(() => { state.filters[f.key] = value; }),
-    })]));
-    $(`#${key}-search`).addEventListener('input', (event) => changeFilter(() => { state.q = event.target.value; }));
-    if (view.remove) $(`#${key}-delete`).addEventListener('click', removeSelected);
+    const list = $(`#${key}-list`);
+    list.addEventListener('click', onListClick);
+    list.addEventListener('change', onListChange);
+    list.addEventListener('input', (event) => {
+      if (event.target.id !== `${key}-search`) return;
+      changeFilter(config.sharedSearch ? [...states.values()] : [state], (s) => { s.q = event.target.value; });
+    });
+    if ($(`#${key}-delete`)) $(`#${key}-delete`).addEventListener('click', removeSelected);
     if (config.add) $(`#${key}-add`).addEventListener('click', () => config.add.run());
-    if (view.card) {
-      $('.view-switch').addEventListener('click', (event) => {
-        const button = event.target.closest('[data-view]');
-        if (!button || button.dataset.view === state.mode) return;
-        state.mode = button.dataset.view;
-        state.page = 1;
-        try { localStorage.setItem(view.viewKey, state.mode); } catch (e) { /* berlaku sampai halaman ditutup */ }
-        renderRows();
-      });
-    }
-    $(`#${key}-rows`).addEventListener('click', onListClick);
-    $(`#${key}-rows`).addEventListener('change', onListChange);
     $(`#${key}-detail`).addEventListener('click', onDetailClick);
     // Posisi gulir dikembalikan sendiri di route(), karena isi halaman berganti tanpa dimuat ulang.
     history.scrollRestoration = 'manual';
     addEventListener('hashchange', onHashChange, { signal });
-    renderRows();
+    paintHead();
     route();
 
-    return { refresh, show, current: () => current };
+    return { refresh, show, view: (name) => open(views.find((v) => v.key === name)), current: () => current };
   }
 
   // Potongan HTML yang bentuknya sama di semua halaman. Isi berupa html harus sudah lewat NexaUI.esc().

@@ -1,4 +1,14 @@
-/* Halaman data: tabel, kartu, dan kerangka halaman detail. */
+/* Halaman data: kartu angka, tab, tabel, kartu, dan kerangka halaman detail. */
+.extra-actions { display: contents; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; margin: 0 0 16px; }
+.stat { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.stat dt { font-size: 12px; }
+.stat dd { font-size: 24px; font-weight: 700; line-height: 32px; }
+.view-panel .toolbar { margin: 0; padding: 14px 16px; }
+.view-panel .cards { padding: 0 16px; }
+.view-panel .pager { border-top: 1px solid var(--line); }
+.view-panel .cards + .pager { margin-top: 16px; padding-inline: 16px; }
+
 .list-table { table-layout: auto; }
 .list-table .col-check + th, .list-table .col-check + td { padding-left: 4px; }
 .list-table td { height: 64px; padding-top: 0; padding-bottom: 0; }
@@ -35,6 +45,8 @@
 
 @media (max-width: 1180px) { .list-table .widest { display: none; } }
 @media (max-width: 900px) {
+  .stats { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .list-table .wide { display: none; }
   .list-table .col-check, .check { width: 48px; }
   .list-delete span { display: none; }
