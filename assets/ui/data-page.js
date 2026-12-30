@@ -330,7 +330,10 @@
       if (!current) return;
       if (!place) { setAddress(hashOf(view), true); route(); return; }
       setAddress(address(idOf(current)), true);
+      // Tombol yang langsung bekerja (misalnya Suspend) digambar ulang; fokusnya tetap di tombol yang sama.
+      const pressed = document.activeElement.closest(`#${key}-detail [data-act]`);
       renderDetail();
+      if (pressed) $(`#${key}-detail [data-act="${pressed.dataset.act}"]`)?.focus({ preventScroll: true });
     }
 
     // ─── Klik ───

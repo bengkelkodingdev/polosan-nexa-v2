@@ -1,0 +1,57 @@
+/* Bagian yang hanya ada di Manajemen Pengguna: foto, daftar izin, dan matriks izin. */
+.photo-line { display: flex; align-items: center; gap: 16px; }
+.photo-line .form-hint { margin-top: 6px; }
+.photo { display: grid; place-content: center; justify-items: center; gap: 3px; flex: none; width: 72px; height: 72px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--head); font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.photo:hover { background: var(--selected); }
+.photo-sample { display: block; width: 72px; height: 72px; fill: var(--on-primary); }
+.password { position: relative; }
+.password .field { padding-right: 42px; }
+.password .icon-btn { position: absolute; right: 2px; top: 1.5px; }
+
+.perm-head { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; margin-top: 8px; }
+.form-grid .perm-head h3 { margin: 0; }
+.perm-head .form-hint { grid-column: 1 / -1; }
+.perms { display: grid; gap: 12px; }
+.perm-group { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; }
+.perm-group header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--head); }
+.perm-group h4, .perm-card h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.perm-group > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding: 6px 12px; }
+.perm { display: flex; align-items: center; gap: 10px; min-height: 36px; color: var(--ink); cursor: pointer; }
+.form-foot .btn-link { font-size: 12px; }
+
+.perm-card > header { flex-wrap: wrap; gap: 2px 12px; }
+.perm-card section { padding: 14px 16px 0; }
+.perm-card section:last-child { padding-bottom: 14px; }
+.perm-card ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: 4px 0 0; padding: 0; list-style: none; }
+.perm-card li { padding: 5px 0; }
+.perm-card > p { margin: 0; padding: 16px; color: var(--muted); }
+
+/* clip memotong sudut tanpa membuat wadah gulir, jadi baris judul matriks bisa menempel di bawah baris atas. */
+.view-panel:has(.matrix) { overflow: clip; }
+.matrix-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px; padding: 16px; }
+.matrix-head h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; color: var(--ink); }
+.matrix-head p { margin: 0; color: var(--muted); }
+.matrix thead th { position: sticky; top: 66px; z-index: 1; }
+/* Yang difokuskan lewat keyboard tidak tertutup baris atas dan baris judul. */
+.matrix-head .btn, .matrix .checkbox { scroll-margin-top: 120px; }
+.matrix th:not(:first-child), .matrix td:not(:first-child) { width: 13%; text-align: center; }
+.matrix td { padding: 0 16px; }
+.matrix td:first-child { color: var(--ink); }
+.matrix label { display: grid; place-items: center; min-height: 42px; cursor: pointer; }
+.matrix label span { display: none; }
+.matrix .matrix-group th { border-top: 1px solid var(--line); background: var(--card); padding-top: 18px; font-size: 13px; color: var(--ink); text-align: left; }
+.matrix [data-perm]:hover { background: var(--selected); }
+
+@media (max-width: 900px) {
+  .matrix-head { flex-direction: column; }
+  .matrix thead { display: none; }
+  .matrix, .matrix tbody, .matrix .matrix-group, .matrix .matrix-group th { display: block; }
+  .matrix [data-perm] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px 16px; border-top: 1px solid var(--line); }
+  .matrix td, .matrix td:not(:first-child) { width: auto; padding: 0; border: 0; text-align: left; }
+  .matrix td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .matrix label { grid-template-columns: auto 1fr; justify-items: start; gap: 10px; }
+  .matrix label span { display: inline; }
+}
+@media (max-width: 560px) {
+  .perm-group > div, .perm-card ul { grid-template-columns: minmax(0, 1fr); }
+}

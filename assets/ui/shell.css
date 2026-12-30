@@ -127,6 +127,7 @@ body { display: flex; align-items: flex-start; min-height: 100vh; }
   #ui-profile { padding: 0; margin-left: 4px; border-radius: 50%; }
   #ui-profile > span { display: none; }
   #ui-crumbs { overflow: hidden; }
+  #ui-crumbs [aria-current], #ui-crumbs .ui-crumb-parent { overflow: hidden; text-overflow: ellipsis; }
   #ui-crumbs.ui-crumbs-deep { gap: 3px; }
   #ui-crumbs.ui-crumbs-deep > :not(.ui-crumb-back):not(.ui-crumb-parent) { display: none; }
   #ui-crumbs .ui-crumb-back { display: inline; }
