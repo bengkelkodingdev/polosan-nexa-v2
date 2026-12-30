@@ -7,7 +7,7 @@ let b;
 before(async () => { b = await launch(); });
 after(() => b.close());
 
-const PAGE = 'admin-driver-baru.html';
+const PAGE = 'admin-driver.html';
 const P = page('driver');
 const tabTo = async (p, label) => { await p.eval((name) => [...document.querySelectorAll('#driver-detail [role=tab]')].find((t) => t.textContent.trim().startsWith(name)).click(), label); return text(p, '#driver-detail tbody tr'); };
 const tile = (p, label) => p.eval((name) => [...document.querySelectorAll('.tile')].find((n) => n.querySelector('dt').textContent === name).querySelector('dd').innerText.replace(/\s+/g, ' ').trim(), label);

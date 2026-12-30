@@ -34,7 +34,9 @@ export const allText = (p, sel) => p.eval((s) => {
 // Isian formulir yang sedang terbuka.
 export const fill = async (p, values) => {
   for (const [name, value] of Object.entries(values)) {
-    await p.eval((n) => { const i = document.querySelector(`dialog[open] [name="${n}"]`); i.focus(); if (i.select) i.select(); }, name);
+    // Tanggal tidak bisa diketik sebagai teks biasa, jadi nilainya langsung dipasang.
+    const date = await p.eval((n, v) => { const i = document.querySelector(`dialog[open] [name="${n}"]`); i.focus(); if (i.type === 'date') { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); return true; } if (i.select) i.select(); return false; }, name, value);
+    if (date) continue;
     if (value) await p.type(value); else await p.eval(() => { document.activeElement.value = ''; document.activeElement.dispatchEvent(new Event('input', { bubbles: true })); });
   }
 };

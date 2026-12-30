@@ -19,6 +19,10 @@
 .form-line .btn-link { font-size: 12px; white-space: nowrap; }
 .form-hint { margin: 0; font-size: 12px; color: var(--muted); }
 .field + .form-hint, .dropdown + .form-hint { margin-top: 5px; }
+/* Tombol foto berbentuk lingkaran. */
+.photo { display: grid; place-content: center; justify-items: center; gap: 3px; flex: none; width: 72px; height: 72px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--head); font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.photo:hover { background: var(--selected); }
+.photo-sample { display: block; width: 72px; height: 72px; fill: var(--on-primary); }
 textarea.field { display: block; resize: vertical; }
 .form-error { margin: 0; padding: 0 20px; font-weight: 600; color: var(--bad); }
 .form-error:not(:empty) { padding-bottom: 12px; }

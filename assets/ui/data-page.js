@@ -419,9 +419,11 @@
   }
 
   // Potongan HTML yang bentuknya sama di semua halaman. Isi berupa html harus sudah lewat NexaUI.esc().
+  const initials = (person) => person.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
   const parts = {
+    initials,
     name: (id, main, sub) => `<a class="row-name" href="${address(id)}">${esc(main)}</a>${sub ? `<span class="row-sub">${esc(sub)}</span>` : ''}`,
-    avatar: (person) => `<i class="avatar" aria-hidden="true">${esc(person.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase())}</i>`,
+    avatar: (person) => `<i class="avatar" aria-hidden="true">${esc(initials(person))}</i>`,
     props: (list) => `<dl class="props">${list.map(([label, html]) => `<div><dt>${esc(label)}</dt><dd>${html}</dd></div>`).join('')}</dl>`,
     // Diletakkan di dalam <dl class="tiles">.
     tile: (name, label, html) => `<div class="tile">${icon(name)}<div><dt>${esc(label)}</dt><dd>${html}</dd></div></div>`,

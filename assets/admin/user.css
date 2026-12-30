@@ -1,9 +1,6 @@
 /* Bagian yang hanya ada di Manajemen Pengguna: foto, daftar izin, dan matriks izin. */
 .photo-line { display: flex; align-items: center; gap: 16px; }
 .photo-line .form-hint { margin-top: 6px; }
-.photo { display: grid; place-content: center; justify-items: center; gap: 3px; flex: none; width: 72px; height: 72px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--head); font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; }
-.photo:hover { background: var(--selected); }
-.photo-sample { display: block; width: 72px; height: 72px; fill: var(--on-primary); }
 .password { position: relative; }
 .password .field { padding-right: 42px; }
 .password .icon-btn { position: absolute; right: 2px; top: 1.5px; }

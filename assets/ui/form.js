@@ -101,6 +101,11 @@
     return false;
   }
 
+  // Prototipe: foto tidak benar-benar diunggah, hanya diisi contoh yang warnanya bergantian. Dipasang di tombol .photo.
+  const SAMPLES = ['--primary', '--primary-hover', '--sidebar'];
+  let uploads = 0;
+  const samplePhoto = () => `<svg class="photo-sample" viewBox="0 0 100 100" role="img" aria-label="Avatar"><rect width="100" height="100" fill="var(${SAMPLES[uploads++ % SAMPLES.length]})"/><circle cx="50" cy="38" r="17"/><path d="M16 100c0-22 15-36 34-36s34 14 34 36z"/></svg>`;
+
   // ─── Langkah ───
   // Isi tiap langkah adalah elemen [data-panel="1"], [data-panel="2"], dan seterusnya di dalam body.
   // valid(at) memeriksa aturan milik halaman; batas angka dan tanggal diperiksa di sini.
@@ -153,5 +158,5 @@
     return { goTo };
   }
 
-  root.NexaForm = { dialog, field, area, selectHtml, select, value, fail, steps, leave };
+  root.NexaForm = { dialog, field, area, selectHtml, select, value, fail, steps, leave, samplePhoto };
 })(window);

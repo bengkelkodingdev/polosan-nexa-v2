@@ -7,7 +7,39 @@
 .detail-grid .driver-id h2 { padding: 0; }
 .driver-vehicle p { display: flex; align-items: flex-start; gap: 11px; margin: 0; padding: 16px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 .driver-vehicle .icon { margin-top: 2px; color: var(--muted); }
+
+/* Formulir: satu baris per SIM. Labelnya hanya terlihat di baris pertama, kecuali di ponsel yang isiannya bertumpuk. */
+.sim-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sim-head .btn { flex: none; }
+.sim-rows { display: grid; gap: 10px; }
+.sim-row { display: grid; grid-template-columns: 128px minmax(0, 1fr) 158px 38px; align-items: end; gap: 10px; }
+.sim-row .icon-btn { width: 38px; height: 38px; }
+.sim-row .icon-btn:disabled { opacity: .4; pointer-events: none; }
+
+.plot-sims { padding: 0 0 16px; }
+.plot-note { display: grid; padding: 10px 14px; border-radius: 9px; background: var(--head); }
+.plot-note p { grid-area: 1 / 1; margin: 0; color: var(--ink); }
+.plot-note [aria-hidden] { visibility: hidden; }
+
+.form-body:has(> .queue) { padding: 0; }
+.queue td { height: 63px; vertical-align: middle; }
+.queue tr > :first-child { padding-left: 20px; }
+.queue tr > :last-child { padding-right: 20px; }
+.queue-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (min-width: 561px) {
+  .sim-row:not(:first-child) .form-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .sim-rows { gap: 16px; }
+  .sim-row { grid-template-columns: minmax(0, 1fr) 38px; }
+  .sim-row > :nth-child(2), .sim-row > :nth-child(3) { grid-column: 1 / -1; }
+  .sim-row .icon-btn { grid-area: 1 / 2; }
+}
 @media (max-width: 900px) {
+  .queue tr > td { align-items: center; height: auto; padding-inline: 20px; }
+  /* Tinggi baris keputusan tetap walaupun tombolnya sudah menjadi status. */
+  .queue td:last-child { min-height: 48px; }
   .list-verify span { display: none; }
   .list-verify { padding-inline: 11px; }
 }

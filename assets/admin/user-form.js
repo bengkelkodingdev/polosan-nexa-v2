@@ -4,13 +4,9 @@
   const { field, selectHtml, select, value } = NexaForm;
   const listeners = [];
   const BLANK = { name: '', username: '', email: '', role: 'Admin', unit: 'Semua Unit', status: 'Active' };
-  // Warna latar foto contoh, bergantian tiap kali diunggah.
-  const SAMPLES = ['--primary', '--primary-hover', '--sidebar'];
-  let uploads = 0;
 
   const saved = () => listeners.forEach((fn) => fn());
   const option = (item) => ({ value: item, label: item });
-  const initials = (name) => name.split(/\s+/).map((word) => word[0]).join('').slice(0, 2).toUpperCase();
 
   // ─── Daftar izin ───
   const RESET = '<button type="button" class="btn-link" data-reset>Reset ke Preset Role</button>';
@@ -49,7 +45,7 @@
       sub: user ? `Perbarui akun & hak akses untuk ${u.name}` : 'Tambah akun pengguna beserta unit kerja & izin RBAC',
       body: `<div class="form-grid">
         <div class="full"><span class="form-label">Foto Profil</span><div class="photo-line">
-          <button type="button" class="photo" data-photo>${user ? esc(initials(u.name)) : `${icon('upload')}<span>Foto</span>`}</button>
+          <button type="button" class="photo" data-photo>${user ? esc(NexaDataPage.parts.initials(u.name)) : `${icon('upload')}<span>Foto</span>`}</button>
           <div><button type="button" class="btn" data-photo>${icon('upload')}<span>${user ? 'Ganti Foto' : 'Unggah Foto'}</span></button><p class="form-hint">PNG, JPG maksimal 5MB. Rekomendasi rasio 1:1.</p></div></div></div>
         ${field({ name: 'name', label: 'Nama Lengkap *', value: u.name, attrs: 'required placeholder="e.g. John Doe"' })}
         ${field({ name: 'username', label: 'Username *', value: u.username, attrs: 'required placeholder="e.g. john.doe"' })}
@@ -89,10 +85,9 @@
     eye.addEventListener('click', () => { password.type = password.type === 'password' ? 'text' : 'password'; paintEye(); });
     paintEye();
 
-    // Prototipe: berkas tidak benar-benar diunggah, hanya diisi foto contoh.
     const [preview, upload] = dialog.querySelectorAll('[data-photo]');
     [preview, upload].forEach((button) => button.addEventListener('click', () => {
-      preview.innerHTML = `<svg class="photo-sample" viewBox="0 0 100 100" role="img" aria-label="Avatar"><rect width="100" height="100" fill="var(${SAMPLES[uploads++ % SAMPLES.length]})"/><circle cx="50" cy="38" r="17"/><path d="M16 100c0-22 15-36 34-36s34 14 34 36z"/></svg>`;
+      preview.innerHTML = NexaForm.samplePhoto();
       upload.querySelector('span').textContent = 'Ganti Foto';
     }));
   }
