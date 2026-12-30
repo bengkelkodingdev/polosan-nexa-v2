@@ -24,6 +24,8 @@
     'LENGKAP': ['Lengkap', 'none'], '≤60 HARI': ['≤60 hari', 'warn'], 'KEDALUWARSA': ['Kedaluwarsa', 'bad'],
     'LULUS': ['Lulus', 'none'], 'TIDAK LULUS': ['Tidak Lulus', 'bad'],
     'BERLAKU': ['Berlaku', 'none'], 'SEHAT': ['Sehat', 'none'], 'IZIN': ['Izin', 'warn'], 'TIDAK SEHAT': ['Tidak sehat', 'bad'],
+    'BELUM PRA-TRIP': ['Belum Pra-Trip', 'idle'], 'BELUM ADA': ['Belum ada', 'idle'],
+    'MENUNGGU VERIFIKASI': ['Menunggu verifikasi', 'warn'], 'DISETUJUI': ['Disetujui', 'ok'], 'DITOLAK': ['Ditolak', 'bad'],
     '-': ['—', 'none'],
   };
   // Alur persetujuan: perbaikan, servis, mutasi, dan saran Auditor.

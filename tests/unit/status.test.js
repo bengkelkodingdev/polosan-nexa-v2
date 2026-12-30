@@ -21,6 +21,10 @@ test('label SIM dan kesehatan Driver', () => assert.deepEqual(
   ['BERLAKU', 'SEHAT', 'IZIN'].map((v) => [S.check(v).label, S.check(v).tone]),
   [['Berlaku', 'none'], ['Sehat', 'none'], ['Izin', 'warn']]));
 
+test('label dokumen driver', () => assert.deepEqual(
+  ['Belum Pra-Trip', 'Belum ada', 'MENUNGGU VERIFIKASI', 'Disetujui', 'Ditolak'].map((v) => [S.check(v).label, S.check(v).tone]),
+  [['Belum Pra-Trip', 'idle'], ['Belum ada', 'idle'], ['Menunggu verifikasi', 'warn'], ['Disetujui', 'ok'], ['Ditolak', 'bad']]));
+
 test('label alur persetujuan', () => {
   assert.deepEqual(['Menunggu Approval', 'Menunggu Verifikasi', 'Menunggu', 'Ditolak', 'Disetujui'].map((v) => [S.flow(v).label, S.flow(v).tone]),
     [['Menunggu Approval', 'warn'], ['Menunggu Verifikasi', 'warn'], ['Menunggu', 'warn'], ['Ditolak', 'bad'], ['Disetujui', 'ok']]);
