@@ -1,0 +1,17 @@
+/* Bagian yang hanya ada di Mutasi & Penghapusan: catatan panjang di detail dan ringkasan saran di formulir. */
+.detail-sub { margin: 0; padding: 2px 16px 0; color: var(--muted); }
+.text-block { padding: 14px 0; }
+.text-block + .text-block, .props + .text-block { border-top: 1px solid var(--line); }
+.text-block h4 { margin: 0; padding: 0 16px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.text-block h4 span { font-weight: 400; color: var(--muted); }
+.text-block p { margin: 0; padding: 4px 16px 0; overflow-wrap: anywhere; }
+.text-block .chips { padding: 8px 16px 0; }
+.text-block .props { grid-template-columns: minmax(0, 1fr); padding-block: 4px 0; }
+.detail-sub + .text-block { margin-top: 12px; border-top: 1px solid var(--line); }
+
+.suggestion-brief { padding: 12px 14px; border-radius: 9px; background: var(--head); }
+.suggestion-brief .chips { padding: 0; }
+.suggestion-brief .chips span { background: var(--card); }
+.suggestion-brief p { margin: 8px 0 0; color: var(--ink); }
+.move-hint { margin-top: -9px; }
+.form-hint b { font-weight: 600; color: var(--ink); }
