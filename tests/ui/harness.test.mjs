@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { launch } from '../browser.mjs';
 
-test('membuka halaman lama dan membaca isinya', async (t) => {
+test('membuka halaman dan membaca isinya', async (t) => {
   const b = await launch();
   t.after(() => b.close());
   const p = await b.open('admin-fleet.html');
-  assert.equal(await p.eval(() => document.querySelectorAll('#table-body tr').length), 16);
+  assert.equal(await p.eval(() => document.querySelectorAll('#fleet-rows tbody tr').length), 10);
   assert.deepEqual(p.errors, []);
 });
 

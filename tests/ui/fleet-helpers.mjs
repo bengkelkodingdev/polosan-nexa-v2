@@ -1,7 +1,7 @@
 // Pembantu bersama untuk uji halaman Data Mobil Dinas.
 import fs from 'node:fs';
 
-export const PAGE = 'admin-fleet-baru.html';
+export const PAGE = 'admin-fleet.html';
 export const fixture = JSON.parse(fs.readFileSync(new URL('../fixtures/admin-fleet-lama.json', import.meta.url), 'utf8'));
 
 export const text = (p, sel) => p.eval((s) => [...document.querySelectorAll(s)].filter((n) => n.getClientRects().length).map((n) => n.innerText.replace(/\s+/g, ' ').trim()), sel);

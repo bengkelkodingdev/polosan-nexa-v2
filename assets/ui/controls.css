@@ -119,6 +119,7 @@ h1 { margin: 0; font: 700 24px/30px var(--font-display); letter-spacing: -.24px;
 .view-switch button { display: grid; place-items: center; width: 32px; height: 28px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; }
 .view-switch button:hover { color: var(--ink); }
 .view-switch [aria-pressed="true"] { background: var(--card); color: var(--link); }
+[data-theme="dark"] .view-switch [aria-pressed="true"] { background: var(--selected); color: var(--ink); }
 
 .pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; min-height: 58px; padding: 12px 16px; color: var(--muted); }
 .panel > .pager { border-top: 1px solid var(--line); }

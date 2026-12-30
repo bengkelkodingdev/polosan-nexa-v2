@@ -14,11 +14,126 @@
   * **Tailwind CSS via CDN:** `<script src="https://cdn.tailwindcss.com"></script>` dengan konfigurasi font `Plus Jakarta Sans` dan `JetBrains Mono`.
   * **Lucide Icons via CDN:** `<script src="https://unpkg.com/lucide@latest"></script>` dengan inisialisasi `lucide.createIcons();` di akhir body.
   * **Font Eksternal:** Google Fonts (`Plus Jakarta Sans` 400-800 dan `JetBrains Mono` 400-700).
+* **Gaya baru:** halaman yang sudah ditata ulang memakai `assets/ui/` dan tidak memuat CDN Tailwind maupun Lucide (bagian 2).
 * **Target Pengguna:** 5 Peran (Super Admin, Admin, Manager, Auditor, Executive) + Alur Driver Lapangan.
 
 ---
 
-## 2. Struktur Dasar Shell Halaman (HTML Boilerplate)
+## 2. Kerangka Halaman (gaya baru)
+
+Rancangan lengkap: [`docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md`](docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md).
+
+**Yang sudah memakai gaya baru: `admin-fleet.html`.** Halaman Admin lain, Manager, Auditor, Executive, dan Super Admin masih memakai gaya lama (bagian 7) sampai tahap perannya dikerjakan. Jangan mencampur keduanya dalam satu halaman.
+
+| Berkas | Isi |
+|---|---|
+| `assets/ui/tokens.css` | Warna kedua tema, huruf, gaya dasar |
+| `assets/ui/theme.js` | `NexaTheme`: tema mengikuti perangkat sampai user memilih |
+| `assets/ui/status.js` | `NexaStatus`: label dan warna status |
+| `assets/ui/controls.js`, `controls.css` | `NexaUI`: ikon, dropdown, tab, pemberitahuan, konfirmasi, dan kelas komponen |
+| `assets/ui/shell.js`, `shell.css` | `NexaShell`: sidebar, baris atas, breadcrumb, menu profil |
+| `assets/ui/tailwind-tokens.js` | Nama warna Tailwind yang menunjuk ke `tokens.css`, untuk halaman yang masih butuh kelas Tailwind |
+
+```html
+<head>
+  <script src="assets/ui/theme.js"></script> <!-- paling awal, supaya warna tidak berkedip -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/ui/tokens.css">
+  <link rel="stylesheet" href="assets/ui/controls.css">
+  <link rel="stylesheet" href="assets/ui/shell.css">
+  <script src="assets/auditor/lucide.min.js"></script>
+  <script src="assets/ui/status.js"></script>
+  <script src="assets/ui/controls.js"></script> <!-- sebelum shell.js -->
+  <script src="assets/ui/shell.js"></script>
+</head>
+<body>
+  <main id="content"></main>
+  <script>NexaShell.mount({ role: 'admin', page: 'admin-fleet' });</script>
+</body>
+```
+
+* **Sidebar** 264px berupa kotak membulat, bisa diciutkan menjadi 66px. Menu tiap peran ada di `NAV` dalam `shell.js`; saat ini baru Admin.
+* **Isi halaman** langsung di atas latar, tanpa kotak dan tanpa header putih.
+* **Batas lebar:** 1320px, 1180px, dan 900px (di bawahnya dianggap ponsel, sidebar menjadi laci).
+
+---
+
+## 3. Warna dan Status (gaya baru)
+
+* Pakai variabel (`var(--ink)`, `var(--card)`, `var(--line)`, dan seterusnya). **Jangan menulis kode warna langsung** di halaman, skrip, atau CSS lain. Daftar nilainya ada di `tokens.css`.
+* Biru (`--primary`, `--link`) untuk tindakan. Oranye (`--marker`) hanya untuk penanda menu aktif. Merah, kuning, dan hijau hanya untuk status.
+* Teks redup di atas `--selected` kurang terbaca di tema gelap; di sana pakai `--ink`.
+
+Label status selalu lewat `NexaStatus`, tidak ditulis sendiri. Nilai di data tidak berubah. Tulisannya tebal dan berwarna, tanpa titik, latar, atau garis tepi.
+
+| Nilai kendaraan | Tampil | Nilai Driver | Tampil |
+|---|---|---|---|
+| TIDAK SIAP JALAN | Tidak siap | TIDAK SIAP BERTUGAS | Tidak siap |
+| SIAP DENGAN CATATAN | Ada catatan | SIAP DENGAN PEMANTAUAN | Dipantau |
+| BELUM DINILAI | Belum dinilai | BELUM DEKLARASI | Belum deklarasi |
+| SIAP JALAN | Siap | SIAP BERTUGAS | Siap |
+
+```js
+NexaStatus.html(NexaStatus.vehicle('SIAP JALAN')); // <span class="status status-ok">Siap</span>
+NexaStatus.html(NexaStatus.check('KEDALUWARSA'));  // hasil cek, dokumen, SIM, kesehatan
+```
+
+---
+
+## 4. Huruf dan Ikon (gaya baru)
+
+* **Poppins** 600/700 hanya untuk judul halaman (24px) dan nama di kartu (15px).
+* **Plus Jakarta Sans** untuk teks lain dan semua angka, dengan `tabular-nums`. Isi 13px, keterangan 12px. Tidak ada huruf monospace.
+* Judul kecil tidak ditulis dengan huruf kapital semua.
+* Ikon Lucide lewat `NexaUI.icon('truck')`, 16px (18px di sidebar). Tombol ikon wajib punya `aria-label`.
+
+---
+
+## 5. Komponen (gaya baru)
+
+| Komponen | Cara pakai |
+|---|---|
+| Tombol | `btn`, `btn btn-primary` (satu per halaman), `btn btn-danger-quiet`, `icon-btn`, `btn-link` |
+| Isian | `field`, `checkbox`. Kolom tanggal tetap `<input type="date">` |
+| Dropdown | `NexaUI.dropdown(host, { label, options, value, onChange, variant })`. `filter` di baris alat, `field` di formulir. **Tidak ada `<select>` bawaan browser** |
+| Tab | `NexaUI.tabs(host, { tabs, active, panel, onChange })`. Untuk pindah isi, bukan untuk menyaring |
+| Tabel | `<div class="panel"><table class="table">…`. Angka memakai `num` (rata kanan) |
+| Kepala halaman | `page-head` berisi judul dan `page-actions` |
+| Baris alat | `toolbar`: pencarian dan filter di kiri, `view-switch` di kanan |
+| Nomor halaman | `pager` di bawah tabel |
+| Pemberitahuan | `NexaUI.toast('…')` |
+| Konfirmasi | `await NexaUI.confirm({ title, body, confirmLabel })` menjawab `true` atau `false` |
+
+* **Tabel data:** kotak centang di kiri, lalu identitas, status, orang, tempat, dan angka di kanan. Klik baris membuka halaman detail.
+* **Hapus** selalu lewat konfirmasi yang menyebut apa yang dihapus.
+* **Teks dari input user** wajib lewat `NexaUI.esc()` sebelum masuk HTML.
+
+### Uji
+
+Memakai modul bawaan Node 22 dan Edge atau Chrome yang terpasang, tanpa `npm install`:
+
+```
+node --test "tests/unit/*.test.js" "tests/ui/*.test.mjs"
+```
+
+---
+
+## 6. Checklist Kepatuhan Konsep v2
+
+Sebelum menyatakan halaman selesai:
+* [ ] **Bukan Biner:** Tidak ada badge bertuliskan "Sehat", "Sakit", atau "Driver Lelah".
+* [ ] **Hard Fail Visual:** Kendaraan dengan temuan kritis langsung tampil berstatus merah (`Tidak siap` di gaya baru, badge `TIDAK SIAP JALAN` di gaya lama) dan tombol penugasan dinonaktifkan (`disabled cursor-not-allowed`).
+* [ ] **Pemisahan Peran:** Halaman Admin **tidak memiliki tombol verifikasi/approval** servis (hanya input + simpan). Tombol verifikasi hanya ada di halaman Manager.
+* [ ] **Bebas TSX/Build:** File berekstensi murni `.html` dan dapat langsung dibuka di browser tanpa menjalankan server Node.js.
+* [ ] **Inisialisasi Ikon (gaya lama saja):** Script `<script>lucide.createIcons();</script>` berada tepat sebelum tag penutup `</body>`.
+
+---
+
+## 7. Gaya lama
+
+Berlaku hanya untuk halaman yang belum masuk tahapnya: Manager, Auditor, Executive, Super Admin, beranda, simulasi Driver, dan halaman Admin selain Data Mobil Dinas. Jangan dipakai untuk halaman baru.
+
+### 7.2 Struktur Dasar Shell Halaman (HTML Boilerplate)
 
 Setiap halaman di `polosan-nexa-v2` mengikuti pola 3 bagian: **Sidebar Navigasi Tetap (`#222845`)**, **Header Sticky Putih (`h-14`)**, dan **Canvas Konten (`bg-[#f5f7fb]`)**.
 
@@ -77,11 +192,9 @@ Setiap halaman di `polosan-nexa-v2` mengikuti pola 3 bagian: **Sidebar Navigasi 
 </html>
 ```
 
----
+### 7.3 Sistem Warna (Palet Resmi & Token Kelas)
 
-## 3. Sistem Warna (Palet Resmi & Token Kelas)
-
-### A. Palet Brand & Netral
+#### A. Palet Brand & Netral
 | Peruntukan | Kode Hex | Kelas Tailwind |
 |---|---|---|
 | Canvas Background | `#f5f7fb` | `bg-[#f5f7fb]` |
@@ -95,13 +208,11 @@ Setiap halaman di `polosan-nexa-v2` mengikuti pola 3 bagian: **Sidebar Navigasi 
 | Text Muted / Label | `#9aa3bf` / `#64748b` | `text-[#64748b]` atau `text-[#9aa3bf]` |
 | Action Blue (Brand) | `#2563eb` | `bg-[#2563eb] hover:bg-[#1d4ed8] text-white` |
 
----
-
-### B. Palet Status Kesiapan 4-Level (Wajib & Konsisten)
+#### B. Palet Status Kesiapan 4-Level (Wajib & Konsisten)
 
 Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background Lembut + Teks Pekat + Border Tipis + Indikator Titik (Dot)**.
 
-#### 1. Status Kendaraan
+##### 1. Status Kendaraan
 ```html
 <!-- 1. SIAP JALAN (Hijau) -->
 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -128,7 +239,7 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
 </span>
 ```
 
-#### 2. Status Driver
+##### 2. Status Driver
 ```html
 <!-- 1. SIAP BERTUGAS (Hijau) -->
 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -155,7 +266,7 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
 </span>
 ```
 
-#### 3. Status Dokumen & Severity Kasus Auditor
+##### 3. Status Dokumen & Severity Kasus Auditor
 * **Dokumen:**
   * `LENGKAP`: `bg-emerald-50 text-emerald-700 border-emerald-200`
   * `HAMPIR KEDALUWARSA (≤60 hari)`: `bg-amber-50 text-amber-700 border-amber-200`
@@ -166,11 +277,9 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
   * `MEDIUM`: `bg-amber-50 text-amber-700 border-amber-200 font-medium`
   * `LOW / RESOLVED`: `bg-slate-100 text-slate-600 border-slate-200`
 
----
+### 7.4 Tipografi & Ikonografi
 
-## 4. Tipografi & Ikonografi
-
-### A. Hirarki Teks
+#### A. Hirarki Teks
 * **Page Title:** `<h1 class="text-xl sm:text-2xl font-bold text-[#111827]">`
 * **Page Subtitle:** `<p class="text-xs text-[#64748b] mt-0.5">`
 * **Card Section Header:** `<h2 class="text-sm font-bold text-[#111827]">`
@@ -179,16 +288,14 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
 * **Table Header (TH):** `<th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider bg-[#f8f9fc]">`
 * **Table Cell (TD):** `<td class="px-4 py-3 text-xs text-[#4b5675]">`
 
-### B. Ukuran Lucide Icon
+#### B. Ukuran Lucide Icon
 * Menu Sidebar & Tombol Standar: `class="size-4"`
 * Icon Box pada KPI Card: `class="size-5"` di dalam wadah `size-10 rounded-lg flex items-center justify-center`
 * Action Table Icon Button: `class="size-3.5"`
 
----
+### 7.5 Katalog Komponen HTML Baku
 
-## 5. Katalog Komponen HTML Baku
-
-### 1. Kartu KPI Standar (Kesiapan Operasional)
+#### 1. Kartu KPI Standar (Kesiapan Operasional)
 ```html
 <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 sm:p-5 flex items-center justify-between shadow-xs">
   <div>
@@ -205,7 +312,7 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
 </div>
 ```
 
-### 2. Kartu KPI Peringatan Hard Fail (Merah Kritis)
+#### 2. Kartu KPI Peringatan Hard Fail (Merah Kritis)
 ```html
 <div class="bg-rose-50/50 border border-rose-200 rounded-[10px] p-4 sm:p-5 flex items-center justify-between shadow-xs">
   <div>
@@ -222,7 +329,7 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
 </div>
 ```
 
-### 3. Tabel Data Standar
+#### 3. Tabel Data Standar
 ```html
 <div class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs">
   <!-- Table Toolbar -->
@@ -295,7 +402,7 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
 </div>
 ```
 
-### 4. Tombol Standar (Buttons)
+#### 4. Tombol Standar (Buttons)
 ```html
 <!-- Primary Action -->
 <button class="px-3.5 py-2 text-xs font-semibold bg-[#2563eb] text-white rounded-md hover:bg-[#1d4ed8] transition-colors flex items-center gap-2">
@@ -313,7 +420,7 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
 </button>
 ```
 
-### 5. Formulir & Upload Bukti Fisik (Nota/Bengkel/Dokumen)
+#### 5. Formulir & Upload Bukti Fisik (Nota/Bengkel/Dokumen)
 ```html
 <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 space-y-4">
   <h3 class="text-sm font-bold text-[#111827]">Catat Perawatan Kendaraan</h3>
@@ -341,7 +448,7 @@ Hindari status biner "sehat/tidak sehat". Gunakan kombinasi badge: **Background 
 </div>
 ```
 
-### 6. Frame Mobile Simulasi Driver (`driver-mobile.html`)
+#### 6. Frame Mobile Simulasi Driver (`driver-mobile.html`)
 Khusus simulasi tampilan Driver, gunakan container bingkai smartphone di tengah layar:
 ```html
 <div class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
@@ -369,17 +476,6 @@ Khusus simulasi tampilan Driver, gunakan container bingkai smartphone di tengah 
   </div>
 </div>
 ```
-
----
-
-## 6. Checklist Kepatuhan Konsep v2
-
-Sebelum menyatakan halaman selesai:
-* [ ] **Bukan Biner:** Tidak ada badge bertuliskan "Sehat", "Sakit", atau "Driver Lelah".
-* [ ] **Hard Fail Visual:** Kendaraan dengan temuan kritis langsung tampil dengan badge merah `TIDAK SIAP JALAN` dan tombol penugasan dinonaktifkan (`disabled cursor-not-allowed`).
-* [ ] **Pemisahan Peran:** Halaman Admin **tidak memiliki tombol verifikasi/approval** servis (hanya input + simpan). Tombol verifikasi hanya ada di halaman Manager.
-* [ ] **Bebas TSX/Build:** File berekstensi murni `.html` dan dapat langsung dibuka di browser tanpa menjalankan server Node.js.
-* [ ] **Inisialisasi Ikon:** Script `<script>lucide.createIcons();</script>` berada tepat sebelum tag penutup `</body>`.
 
 ---
 *FleetTrack Nexa v2 Design System — Pure HTML Edition.*

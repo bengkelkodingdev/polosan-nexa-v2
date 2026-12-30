@@ -11,6 +11,7 @@
 .fleet-table tbody tr:hover, .fleet-table .is-selected, .card.is-selected { --muted: var(--ink); --body: var(--ink); background: var(--selected); }
 .fleet-table tr:hover .avatar, .is-selected .avatar, .is-selected .chips span { background: var(--card); }
 .is-selected.card header { background: none; }
+#fleet-delete b:empty { display: none; }
 .plate { font-weight: 700; white-space: nowrap; text-decoration: none; color: var(--ink); }
 .plate:hover, .card h2 a:hover { text-decoration: underline; }
 .model { display: block; font-size: 12px; line-height: 17px; color: var(--muted); overflow-wrap: anywhere; }
@@ -29,6 +30,7 @@
 .card-id { display: flex; align-items: center; gap: 14px; padding: 18px 14px 14px; }
 .card-id > div { min-width: 0; }
 .card .vehicle { flex: none; width: 68px; height: 46px; padding: 6px 8px; border-radius: 9px; background: var(--selected); }
+[data-theme="dark"] .card .vehicle { background: var(--head); }
 .card.is-selected .vehicle { background: var(--card); }
 .card h2 { margin: 0; font: 600 15px/19.5px var(--font-display); overflow-wrap: anywhere; }
 .card h2 a { text-decoration: none; color: var(--ink); }
