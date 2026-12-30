@@ -155,3 +155,29 @@ test('tab: panah pindah tab, garis bawah 3px, satu baris di ponsel', async () =>
   assert.equal(new Set(await p.eval(() => [...document.querySelectorAll('[role=tab]')].map((n) => n.getBoundingClientRect().top))).size, 1);
   assert.equal(await p.eval(() => document.documentElement.scrollWidth), 375);
 });
+
+test('daftar yang lebih tinggi dari layar bisa digulir sampai pilihan terakhir', async () => {
+  const p = await b.open(PAGE, { width: 667, height: 375 });
+  await p.eval(() => window.tipe.setOptions(Array.from({ length: 14 }, (_, i) => ({ value: `T${i}`, label: `Tipe ${i}` }))));
+  await p.click('#tipe button');
+  const list = () => p.eval(() => {
+    const l = document.querySelector('#tipe [role=listbox]');
+    const r = l.parentElement.getBoundingClientRect();
+    return { top: l.scrollTop, over: l.scrollHeight > l.clientHeight, inside: r.top >= 0 && r.bottom <= innerHeight };
+  });
+  const frame = () => p.eval(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await p.eval(() => { document.querySelector('#tipe [role=listbox]').scrollTop = 120; });
+  await frame();
+  assert.deepEqual(await list(), { top: 120, over: true, inside: true });
+  await p.key('End');
+  await frame();
+  const visible = await p.eval(() => {
+    const o = document.activeElement.getBoundingClientRect();
+    const l = document.querySelector('#tipe [role=listbox]').getBoundingClientRect();
+    return document.activeElement.textContent.trim() === 'Tipe 13' && o.bottom <= l.bottom + 1 && o.top >= l.top - 1;
+  });
+  assert.equal(visible, true);
+  await p.resize(667, 360);
+  await frame();
+  assert.ok((await list()).top > 120);
+});

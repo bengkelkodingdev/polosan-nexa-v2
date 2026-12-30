@@ -58,6 +58,7 @@
     function place() {
       var anchor = button.getBoundingClientRect();
       var margin = 8;
+      var scrolled = list.scrollTop;
       if (config.variant === 'field') panel.style.width = anchor.width + 'px';
       panel.style.maxHeight = '';
       var below = innerHeight - anchor.bottom - 4 - margin;
@@ -65,11 +66,14 @@
       var up = panel.offsetHeight > below && above > below;
       panel.style.maxHeight = Math.min(up ? above : below, 360) + 'px';
       panel.style.left = Math.max(margin, Math.min(anchor.left, document.documentElement.clientWidth - panel.offsetWidth - margin)) + 'px';
+      list.scrollTop = scrolled;
       panel.style.top = (up ? anchor.top - 4 - panel.offsetHeight : anchor.bottom + 4) + 'px';
     }
 
     // Isi kaki bisa berganti (misalnya menjadi formulir kecil), jadi tinggi daftarnya dihitung ulang.
     var footerWatch = config.footer ? new MutationObserver(place) : null;
+    // Guliran daftarnya sendiri tidak memindahkan daftar.
+    function follow(event) { if (!panel.contains(event.target)) place(); }
     function outside(event) { if (!host.contains(event.target)) close(false); }
     function open() {
       if (closeOpenDropdown) closeOpenDropdown(false);
@@ -84,7 +88,7 @@
       document.addEventListener('pointerdown', outside);
       addEventListener('resize', place);
       if (footerWatch) footerWatch.observe(panel.lastElementChild, { childList: true });
-      addEventListener('scroll', place, true);
+      addEventListener('scroll', follow, true);
     }
     function close(returnFocus) {
       if (!isOpen()) return;
@@ -94,7 +98,7 @@
       document.removeEventListener('pointerdown', outside);
       if (footerWatch) footerWatch.disconnect();
       removeEventListener('resize', place);
-      removeEventListener('scroll', place, true);
+      removeEventListener('scroll', follow, true);
       if (returnFocus !== false) button.focus();
     }
     function focusSelected() { items()[options.indexOf(selected())].focus({ preventScroll: true }); }

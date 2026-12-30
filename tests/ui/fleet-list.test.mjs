@@ -197,3 +197,19 @@ test('tata letak di 1440, 1024, dan 375', async () => {
   await p.click('[data-view=cards]');
   assert.equal(await noSideScroll(p), true);
 });
+
+test('pilihan tidak menyisakan kendaraan yang tidak terlihat', async () => {
+  // Plat hanya ditulis ulang: pilihan lama tidak boleh tersisa sebagai "Hapus 1" yang tidak menghapus apa-apa.
+  const p = await b.open(PAGE);
+  await p.click(`${row('B 7720 SDA')} .checkbox`);
+  await p.eval(() => { FleetData.update('B 7720 SDA', { plate: 'B-7720-SDA' }); FleetPage.refresh(); });
+  assert.equal(await p.eval(() => document.querySelector('#fleet-delete').getAttribute('aria-disabled')), 'true');
+  // Kendaraan keluar dari hasil pencarian sesudah drivernya dilepas.
+  await search(p, 'budi');
+  await p.click(`${row('B 1190 HJK')} .checkbox`);
+  await p.click(`${row('B 5521 NNO')} .checkbox`);
+  await p.eval(() => { FleetData.setDrivers('B 1190 HJK', []); FleetPage.refresh(); });
+  assert.deepEqual(await text(p, '#fleet-delete'), ['Hapus 1']);
+  await p.click('#fleet-delete');
+  assert.match((await text(p, 'dialog[open]'))[0], /^Hapus B 5521 NNO\?/);
+});

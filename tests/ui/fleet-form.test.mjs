@@ -167,7 +167,7 @@ test('plot driver dari daftar dan detail', async () => {
   await p.click(`${D} [value="Dedi Wahyu"]`);
   await p.click(`${D} button`, 'Simpan Plotting');
   await closed(p);
-  assert.deepEqual(await text(p, '.driver-card li span'), ['Dedi Wahyu', 'Gita Rahayu']);
+  assert.deepEqual(await text(p, '.driver-card li span'), ['Gita Rahayu', 'Dedi Wahyu']);
 });
 
 test('batal tidak menyimpan; ponsel tanpa geser samping; kontras', async () => {
@@ -187,4 +187,31 @@ test('batal tidak menyimpan; ponsel tanpa geser samping; kontras', async () => {
     assert.equal(await p.eval(() => document.activeElement.textContent.trim()), 'Edit');
     await p.close();
   }
+});
+
+test('klik di luar saat dropdown terbuka hanya menutup dropdown', async () => {
+  const p = await b.open(PAGE);
+  await p.click('#fleet-add');
+  await fill(p, { plate: 'b 5 abc' });
+  await p.click(`${D} #form-type .dropdown-button`);
+  await p.clickAt(20, 880);
+  assert.equal(await count(p, `${D} [role=listbox]`), 0);
+  assert.equal(await p.eval(() => document.querySelector('dialog[open] [name=plate]').value), 'b 5 abc');
+  await p.clickAt(20, 880);
+  await closed(p);
+});
+
+test('menyimpan tanpa mengubah driver tidak menukar driver utama', async () => {
+  const p = await b.open(`${PAGE}#B-7720-SDA`);
+  await p.click('#fleet-detail button', 'Edit');
+  await next(p);
+  await next(p);
+  await p.click(`${D} button`, 'Simpan Data');
+  await closed(p);
+  assert.deepEqual(await p.eval(() => FleetData.get('B 7720 SDA').drivers), ['Dedi Wahyu', 'Supardi Ardiansyah']);
+  await p.click('#fleet-detail button', 'Atur Plotting Driver');
+  await p.click(`${D} [value="Ahmad Fauzi"]`);
+  await p.click(`${D} button`, 'Simpan Plotting');
+  await closed(p);
+  assert.deepEqual(await p.eval(() => FleetData.get('B 7720 SDA').drivers), ['Dedi Wahyu', 'Supardi Ardiansyah', 'Ahmad Fauzi']);
 });

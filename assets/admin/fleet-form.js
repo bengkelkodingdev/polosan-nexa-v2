@@ -24,7 +24,8 @@
     dialog.innerHTML = html;
     dialog.setAttribute('aria-labelledby', 'form-title');
     let pressedOutside = false;
-    dialog.addEventListener('pointerdown', (event) => { pressedOutside = event.target === dialog; });
+    // Klik di luar yang menutup dropdown tidak ikut menutup formulir, supaya isiannya tidak hilang.
+    dialog.addEventListener('pointerdown', (event) => { pressedOutside = event.target === dialog && !dialog.querySelector('.dropdown-panel:popover-open'); });
     dialog.addEventListener('click', (event) => {
       if (event.target.closest('[data-close]') || (pressedOutside && event.target === dialog)) dialog.close();
     });
@@ -44,7 +45,11 @@
   const driverRow = (d, checked, sub, side) => `<label class="pick-driver"><input type="checkbox" class="checkbox" name="driver" value="${esc(d.name)}"${checked ? ' checked' : ''}>
     <span><b>${esc(d.name)}</b><small>${sub}</small></span>${side}</label>`;
   const simState = (d) => NexaStatus.html(NexaStatus.check(d.simState));
-  const pickedDrivers = (dialog) => Array.from(dialog.querySelectorAll('[name=driver]:checked')).map((c) => c.value);
+  // Urutan lama dipertahankan karena driver pertama adalah driver utama; yang baru dicentang ditaruh di belakang.
+  function pickedDrivers(dialog, before) {
+    const picked = Array.from(dialog.querySelectorAll('[name=driver]:checked')).map((c) => c.value);
+    return before.filter((name) => picked.includes(name)).concat(picked.filter((name) => !before.includes(name)));
+  }
 
   // ─── Tambah dan edit ───
   function openForm(vehicle) {
@@ -149,7 +154,7 @@
         cat: cat.value, unit: unit.value, holder: cat.value === 'Melekat' ? value('holder') : 'Bergantian (Pool)',
         vin: value('vin') || 'MHF000NEW000001', engine: value('engine') || '-', fuel: fuel.value, reason: value('note') || 'Semua dimensi normal.',
         docs: Object.fromEntries(DOC_FIELDS.map(([name, doc]) => [doc, value(name) || DOC_FALLBACK[doc]])),
-        drivers: pickedDrivers(dialog),
+        drivers: pickedDrivers(dialog, v.drivers),
       };
       const previousPlate = v.plate;
       const result = editing ? FleetData.update(previousPlate, payload) : FleetData.add(payload);
@@ -236,7 +241,7 @@
         <footer class="form-foot"><span></span><button type="button" class="btn" data-close>Batal</button><button type="submit" class="btn btn-primary">Simpan Plotting</button></footer></form>`);
     dialog.querySelector('form').addEventListener('submit', (event) => {
       event.preventDefault();
-      const drivers = pickedDrivers(dialog);
+      const drivers = pickedDrivers(dialog, v.drivers);
       FleetData.setDrivers(v.plate, drivers);
       saved({ kind: 'plot', plate: v.plate });
       dialog.close();

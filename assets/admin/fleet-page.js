@@ -256,7 +256,9 @@
   function refresh() {
     dropdowns.type.setOptions(filterOptions('type'));
     filters.type = dropdowns.type.value;
-    selected.forEach((plate) => { if (!FleetData.get(plate)) selected.delete(plate); });
+    // Yang sudah tidak ada di hasil saringan dilepas, supaya tidak ada kendaraan yang terhapus tanpa terlihat.
+    const visible = new Set(matches().map((v) => v.plate));
+    selected.forEach((plate) => { if (!visible.has(plate)) selected.delete(plate); });
     renderRows();
     if (!current) return;
     if (!FleetData.vehicles().includes(current)) { setAddress('', true); route(); return; }
