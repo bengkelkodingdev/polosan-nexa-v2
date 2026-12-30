@@ -45,3 +45,68 @@
   #fleet-delete span { display: none; }
   #fleet-delete { padding-inline: 11px; }
 }
+
+/* Detail: satu kisi empat kolom supaya tepi semua kotak segaris. */
+.detail-title { display: flex; align-items: center; gap: 6px; min-height: 38px; }
+.detail-title .icon-btn { margin-left: -9px; }
+.detail-title h1:focus { outline: none; }
+.detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.status-card { grid-column: span 3; }
+.tab-card { grid-column: 1 / -1; }
+.tiles { display: contents; }
+.panel > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 43px; padding: 10px 16px; background: var(--head); }
+.panel > header h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.status-card > header h3 { margin-right: auto; }
+.maintenance { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.status-card h2 { margin: 0; padding: 16px 16px 0; font-size: 17px; font-weight: 700; line-height: 25px; color: var(--ink); overflow-wrap: anywhere; }
+.reason { --tone: var(--muted); margin: 11px 16px 0; padding: 11px 14px; border-radius: 9px; background: color-mix(in srgb, var(--tone) 9%, var(--card)); }
+.reason-bad { --tone: var(--bad); }
+.reason-warn { --tone: var(--warn); }
+.reason-ok { --tone: var(--ok); }
+.reason h3 { margin: 0 0 3px; font-size: 12px; font-weight: 700; color: var(--tone); }
+.reason p { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.status-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 12px 16px 10px; }
+.status-card dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.status-card dl > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+dt { color: var(--muted); }
+dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.status-card dd { font-weight: 500; text-align: right; }
+.driver-card ul { margin: 0; padding: 6px 16px; list-style: none; }
+.driver-card li { display: flex; align-items: center; gap: 11px; min-height: 50px; color: var(--ink); }
+.driver-card .avatar { width: 32px; height: 32px; font-size: 11px; }
+.driver-card p { margin: 0; padding: 16px; color: var(--muted); }
+.tile { display: flex; align-items: center; gap: 13px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.tile > .icon { width: 20px; height: 20px; color: var(--muted); }
+.tile > div { min-width: 0; }
+.tile dt { font-size: 12px; }
+.tile dd { font-size: 15px; font-weight: 600; }
+.gps-on { color: var(--ok); }
+.gps-off { color: var(--muted); }
+.detail-table td { vertical-align: top; }
+.detail-table th:last-child, .detail-table td:last-child:not(.empty) { text-align: right; }
+.detail-table b { display: block; font-weight: 600; }
+.detail-table b:not(.status-warn) { color: var(--ink); }
+.detail-table .inline { display: inline; margin-right: 6px; }
+.detail-table small { display: block; font-size: 12px; color: var(--muted); }
+.detail-table .status { font-weight: 500; }
+.detail-table .status-none { color: var(--body); }
+.tab-note { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+
+@media (max-width: 1320px) {
+  .status-card, .driver-card { grid-column: span 2; }
+  .status-card dl { grid-template-columns: minmax(0, 1fr); }
+  .status-card dl > div:nth-child(2) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 1180px) { .tile { grid-column: span 2; } }
+@media (max-width: 900px) {
+  #fleet-detail .page-head { flex-direction: column; }
+  .detail-title .icon-btn { display: none; }
+  .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { grid-column: auto; }
+  .detail-table thead { display: none; }
+  .detail-table tr, .detail-table td { display: block; }
+  .detail-table tr { padding: 8px 0; border-top: 1px solid var(--line); }
+  .detail-table td { display: flex; justify-content: space-between; gap: 16px; padding: 5px 16px; border: 0; text-align: right; overflow-wrap: anywhere; }
+  .detail-table td[data-label]::before { content: attr(data-label); flex: none; max-width: 45%; text-align: left; color: var(--muted); }
+  .detail-table td.empty { display: block; padding: 32px 16px; text-align: center; }
+}

@@ -1,4 +1,4 @@
-/* Halaman Data Mobil Dinas: daftar (tabel atau kartu), pilih, dan hapus.
+/* Halaman Data Mobil Dinas: daftar (tabel atau kartu), pilih, hapus, dan detail (#B-7720-SDA).
    Data dari fleet-data.js, saringan dari fleet-list.js. */
 (function (root) {
   const { esc, icon } = NexaUI;
@@ -21,12 +21,18 @@
   let handlers = {};
   let dropdowns = {};
   let shown = null;
+  // Kendaraan yang detailnya sedang terbuka; null berarti daftar yang tampil.
+  let current = null;
+  let listScroll = 0;
+  const detail = { tab: 'docs', page: 1 };
 
   try { if (localStorage.getItem(VIEW_KEY) === 'cards') view = 'cards'; } catch (e) { /* penyimpanan diblokir: pakai tabel */ }
 
   const $ = (selector) => document.querySelector(selector);
   const km = (n) => Number(n || 0).toLocaleString('id-ID') + ' km';
   const address = (plate) => '#' + encodeURIComponent(plate.replace(/\s+/g, '-'));
+  const date = (iso) => new Date(iso + 'T00:00:00+07:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  const check = (value) => NexaStatus.html(NexaStatus.check(value));
   const initials = (name) => name.split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
   const matches = () => FleetList.sort(FleetList.filter(FleetData.vehicles(), filters));
 
@@ -84,11 +90,94 @@
     </article>`).join('')}</div>`;
   }
 
-  function pagerHtml() {
-    const go = (to, label, off) => `<button type="button" data-page="${to}"${off ? ' disabled' : ''}${to === shown.page && !off && label === String(to) ? ' aria-current="page"' : ''}>${label}</button>`;
-    const numbers = Array.from({ length: shown.pages }, (_, i) => go(i + 1, String(i + 1))).join('');
-    return `<div class="pager"><div class="pager-info"><span data-range>${shown.from}–${shown.to} dari ${shown.total} kendaraan</span><span class="pager-pick" aria-live="polite"></span></div>
-      ${shown.pages > 1 ? `<nav aria-label="Halaman">${go(shown.page - 1, 'Sebelumnya', shown.page === 1)}${numbers}${go(shown.page + 1, 'Berikutnya', shown.page === shown.pages)}</nav>` : ''}</div>`;
+  function pagerHtml(part, info) {
+    const go = (to, label, off) => `<button type="button" data-page="${to}"${off ? ' disabled' : ''}${label === String(part.page) ? ' aria-current="page"' : ''}>${label}</button>`;
+    const numbers = Array.from({ length: part.pages }, (_, i) => go(i + 1, String(i + 1))).join('');
+    return `<div class="pager"><div class="pager-info">${info}</div>
+      ${part.pages > 1 ? `<nav aria-label="Halaman">${go(part.page - 1, 'Sebelumnya', part.page === 1)}${numbers}${go(part.page + 1, 'Berikutnya', part.page === part.pages)}</nav>` : ''}</div>`;
+  }
+  const listPager = () => pagerHtml(shown, `<span data-range>${shown.from}–${shown.to} dari ${shown.total} kendaraan</span><span class="pager-pick" aria-live="polite"></span>`);
+
+  // ─── Halaman detail ───
+  function detailHtml(v) {
+    const status = NexaStatus.vehicle(v.status);
+    const tile = (name, label, value) => `<div class="tile">${icon(name)}<div><dt>${label}</dt><dd>${value}</dd></div></div>`;
+    const prop = (label, value) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`;
+    return `<div class="page-head"><div class="detail-title"><button type="button" class="icon-btn" data-back aria-label="Kembali ke daftar">${icon('arrow-left')}</button><h1 tabindex="-1">${esc(v.plate)}</h1></div>
+        <div class="page-actions"><button type="button" class="btn" data-plot="${esc(v.plate)}">${icon('user-plus')}Plot Driver</button>
+          <button type="button" class="btn" data-edit>${icon('pencil')}Edit</button>
+          <button type="button" class="btn btn-danger-quiet" data-remove>${icon('trash-2')}Hapus</button></div></div>
+      <div class="detail-grid">
+        <section class="panel status-card"><header><h3>Status</h3>${v.maintenance ? `<span class="maintenance">${icon('wrench')}Maintenance</span>` : ''}${NexaStatus.html(status)}</header>
+          <h2>${esc(v.brand)} ${esc(v.model)}</h2>
+          ${v.reason ? `<div class="reason reason-${status.tone}"><h3>Alasan status &amp; catatan</h3><p>${esc(v.reason)}</p></div>` : ''}
+          <dl>${prop('Unit Kerja', v.unit)}${prop('Kategori', v.cat)}${prop('Pemegang', v.holder)}${prop('No. Rangka', v.vin)}</dl></section>
+        <section class="panel driver-card"><header><h3>Driver Terplot</h3><button type="button" class="btn-link" data-plot="${esc(v.plate)}">Atur Plotting Driver</button></header>
+          ${v.drivers.length ? `<ul>${v.drivers.map((name) => `<li>${avatar(name)}<span>${esc(name)}</span></li>`).join('')}</ul>` : '<p>Belum ada driver terplot</p>'}</section>
+        <dl class="tiles">${tile('gauge', 'Odometer', km(v.odo))}
+          ${tile('satellite', 'Sensor GPS', v.cat === 'Melekat' ? '<span class="gps-off">Tidak dilacak</span>' : '<span class="gps-on">Online</span>')}
+          ${tile('fuel', 'Mesin / BBM', `${esc(v.engine)} · ${esc(v.fuel)}`)}${tile('truck', 'Tipe / Tahun', `${esc(v.type)} · ${esc(v.year)}`)}</dl>
+        <section class="panel tab-card"><div id="detail-tabs" aria-label="Rincian ${esc(v.plate)}"></div><div id="detail-panel"></div></section>
+      </div>`;
+  }
+
+  // Tiap tab: judul kolom, baris (isi sel berupa HTML), pesan kosong, dan keterangan di bawah tabel.
+  const TABS = {
+    docs: (v) => ({
+      heads: ['Dokumen', 'Berlaku Sampai', 'Status'],
+      rows: FleetData.docs(v).map((d) => [`<b>${esc(d.name)}</b>`, date(d.iso), check(d.state)]),
+      note: 'Batas peringatan 60 hari sebelum kedaluwarsa.',
+    }),
+    usage: (v) => ({
+      heads: ['Tanggal / Driver', 'Tujuan / KM', 'Pra / Pasca (Status Kesiapan)', 'Temuan (Catatan)'],
+      rows: FleetData.usage(v.plate).map((u) => [
+        `${date(u.date)}<b>${esc(u.driver)}</b>`,
+        `${esc(u.dest)}<small>${u.from.toLocaleString('id-ID')} – ${u.to.toLocaleString('id-ID')} km</small>`,
+        `${check(u.pre)} / ${check(u.post)}`,
+        u.finding === '-' ? '—' : `<b class="status-warn">${esc(u.finding)}</b>`,
+      ]),
+      empty: v.cat === 'Melekat' ? 'Kendaraan Melekat tidak masuk alur pra/pasca-trip. Riwayat dari inspeksi aset berkala.' : 'Belum ada perjalanan tercatat.',
+      note: 'Dari checklist pra/pasca-trip driver · read-only',
+    }),
+    service: (v) => ({
+      heads: ['Tanggal', 'Servis', 'Odometer', 'Biaya'],
+      rows: FleetData.services(v.plate).map((s) => [date(s.date), `<b>${esc(s.kind)}</b>`, km(s.odo), `Rp ${s.cost.toLocaleString('id-ID')}`]),
+      empty: 'Belum ada catatan perawatan.',
+      note: 'Verifikasi perawatan dikelola di menu Perbaikan, Servis Berkala &amp; Riwayat. <a href="admin-maintenance-history.html">Buka Riwayat Perawatan</a>',
+    }),
+    plotting: (v) => ({
+      heads: ['Driver', 'SIM & Masa Berlaku', 'Kesehatan Pra-Trip', 'Peran'],
+      rows: v.drivers.map((name, i) => {
+        const d = FleetData.drivers.find((x) => x.name === name) || { id: 'DRV', name, sims: ['-'], simState: 'BERLAKU', health: 'SEHAT' };
+        return [`<b>${esc(d.name)}</b><small>${esc(d.id)}</small>`, `<b class="inline">${esc(d.sims.join(', '))}</b> ${check(d.simState)}`, check(d.health),
+          v.cat === 'Melekat' ? 'Driver Tetap' : i === 0 ? 'Driver Utama (Pool)' : 'Driver Cadangan'];
+      }),
+      empty: 'Belum ada driver yang di-plot ke armada ini.',
+      note: `Daftar driver yang di-plot ke armada ini beserta kesesuaian SIM &amp; kesehatan Pra-Trip. <button type="button" class="btn-link" data-plot="${esc(v.plate)}">Atur Plotting</button>`,
+    }),
+  };
+
+  function renderTab() {
+    const tab = TABS[detail.tab](current);
+    const part = FleetList.paginate(tab.rows, detail.page, 10);
+    detail.page = part.page;
+    // data-label menjadi judul kolom saat baris ditumpuk di ponsel.
+    $('#detail-panel').innerHTML = `<table class="table detail-table"><thead><tr>${tab.heads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${part.rows.map((cells) => `<tr>${cells.map((cell, i) => `<td data-label="${esc(tab.heads[i])}"><div>${cell}</div></td>`).join('')}</tr>`).join('') ||
+        `<tr><td class="empty" colspan="${tab.heads.length}">${tab.empty}</td></tr>`}</tbody></table>
+      ${part.pages > 1 ? pagerHtml(part, `<span>${part.from}–${part.to} dari ${part.total}</span>`) : ''}<div class="tab-note">${tab.note}</div>`;
+  }
+
+  function renderDetail() {
+    $('#fleet-detail').innerHTML = detailHtml(current);
+    const count = (key) => TABS[key](current).rows.length;
+    NexaUI.tabs($('#detail-tabs'), {
+      active: detail.tab, panel: $('#detail-panel'),
+      tabs: [['docs', 'Dokumen'], ['usage', 'Riwayat Pemakaian'], ['service', 'Riwayat Perawatan'], ['plotting', 'Plotting Driver']].map(([key, label]) => ({ key, label, count: count(key) })),
+      onChange: (key) => { detail.tab = key; detail.page = 1; renderTab(); },
+    });
+    renderTab();
+    NexaShell.setCrumbs([{ label: 'Admin', href: 'admin.html' }, { label: 'Mobil Dinas', href: location.pathname, onClick: () => show(null) }, { label: current.plate }]);
   }
 
   // ─── Menggambar ───
@@ -97,8 +186,8 @@
     page = shown.page;
     const host = $('#fleet-rows');
     if (!shown.total) host.innerHTML = '<div class="panel empty">Tidak ada kendaraan yang cocok. Ubah pencarian atau filter.</div>';
-    else if (view === 'cards') host.innerHTML = cardsHtml(shown.rows) + pagerHtml();
-    else host.innerHTML = `<div class="panel">${tableHtml(shown.rows)}${pagerHtml()}</div>`;
+    else if (view === 'cards') host.innerHTML = cardsHtml(shown.rows) + listPager();
+    else host.innerHTML = `<div class="panel">${tableHtml(shown.rows)}${listPager()}</div>`;
     document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     paintSelection();
   }
@@ -169,9 +258,61 @@
     filters.type = dropdowns.type.value;
     selected.forEach((plate) => { if (!FleetData.get(plate)) selected.delete(plate); });
     renderRows();
+    if (!current) return;
+    if (!FleetData.vehicles().includes(current)) { setAddress('', true); route(); return; }
+    // Plat bisa saja baru diubah; alamatnya mengikuti.
+    setAddress(address(current.plate), true);
+    renderDetail();
   }
 
-  function show(plate) { location.hash = plate ? address(plate) : ''; }
+  function setAddress(hash, replace) {
+    if (location.hash === hash) return;
+    history[replace ? 'replaceState' : 'pushState'](null, '', location.pathname + location.search + hash);
+  }
+  function show(plate) {
+    setAddress(plate ? address(plate) : '');
+    route();
+  }
+
+  // Menampilkan daftar atau detail sesuai alamat. Daftar hanya disembunyikan, jadi saringan, halaman, dan pilihannya tetap.
+  function route() {
+    const next = location.hash && FleetData.vehicles().find((v) => address(v.plate) === location.hash);
+    if (location.hash && !next) setAddress('', true);
+    const from = current;
+    if (next && next === from) return;
+    if (next && !from) listScroll = scrollY;
+    current = next || null;
+    $('#fleet-list').hidden = Boolean(current);
+    $('#fleet-detail').hidden = !current;
+    if (current) {
+      detail.tab = 'docs';
+      detail.page = 1;
+      renderDetail();
+      scrollTo(0, 0);
+      $('#fleet-detail h1').focus({ preventScroll: true });
+      return;
+    }
+    $('#fleet-detail').innerHTML = '';
+    NexaShell.setCrumbs([{ label: 'Admin', href: 'admin.html' }, { label: 'Mobil Dinas' }]);
+    if (!from) return;
+    scrollTo(0, listScroll);
+    const origin = Array.from(document.querySelectorAll('#fleet-rows [data-plate]')).find((node) => node.dataset.plate === from.plate);
+    if (origin) origin.querySelector('.plate, h2 a').focus({ preventScroll: true });
+  }
+
+  function onDetailClick(event) {
+    const hit = (selector) => event.target.closest(selector);
+    const to = hit('[data-page]');
+    if (hit('[data-back]')) show(null);
+    else if (hit('[data-edit]')) handlers.onEdit(current.plate);
+    else if (hit('[data-remove]')) removePlates([current.plate]);
+    else if (hit('[data-plot]')) handlers.onPlot(current.plate);
+    else if (to) {
+      detail.page = Number(to.dataset.page);
+      renderTab();
+      $('#detail-panel .pager [aria-current]').focus({ preventScroll: true });
+    }
+  }
 
   function onListClick(event) {
     const hit = (selector) => event.target.closest(selector);
@@ -204,7 +345,8 @@
       <div class="toolbar"><div class="search">${icon('search')}<input type="search" class="field" id="fleet-search" placeholder="Cari" aria-label="Cari kendaraan" autocomplete="off"></div>
         ${FILTERS.map(([key]) => `<div id="filter-${key}"></div>`).join('')}
         <div class="view-switch" role="group" aria-label="Tampilan"><button type="button" data-view="table" aria-label="Tampilan tabel">${icon('list')}</button><button type="button" data-view="cards" aria-label="Tampilan kartu">${icon('layout-grid')}</button></div></div>
-      <div id="fleet-rows"></div></section>`;
+      <div id="fleet-rows"></div></section>
+      <section id="fleet-detail" hidden></section>`;
 
     dropdowns = Object.fromEntries(FILTERS.map(([key, label]) => [key, NexaUI.dropdown($(`#filter-${key}`), {
       label, variant: 'filter', value: filters[key], options: filterOptions(key), onChange: (value) => changeFilter(key, value),
@@ -223,8 +365,13 @@
     });
     $('#fleet-rows').addEventListener('click', onListClick);
     $('#fleet-rows').addEventListener('change', onListChange);
-    NexaShell.setCrumbs([{ label: 'Admin', href: 'admin.html' }, { label: 'Mobil Dinas' }]);
+    $('#fleet-detail').addEventListener('click', onDetailClick);
+    current = null;
+    // Posisi gulir dikembalikan sendiri di route(), karena isi halaman berganti tanpa dimuat ulang.
+    history.scrollRestoration = 'manual';
+    addEventListener('hashchange', route);
     refresh();
+    route();
   }
 
   root.FleetPage = { start, refresh, show };
