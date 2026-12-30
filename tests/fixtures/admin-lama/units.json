@@ -1,0 +1,85 @@
+{
+  "heads": [
+    "No",
+    "Nama Pool",
+    "Kode",
+    "Penanggung Jawab",
+    "Jumlah Unit Armada",
+    "Jumlah Driver",
+    "Aksi"
+  ],
+  "stats": [
+    [
+      "Total Unit Kerja",
+      "5"
+    ],
+    [
+      "Total Unit Armada",
+      "42"
+    ],
+    [
+      "Total Driver",
+      "48"
+    ]
+  ],
+  "filters": {},
+  "forms": {
+    "tambah": [
+      "Tambah Unit Kerja",
+      "Nama Pool *",
+      "Kode *",
+      "Penanggung Jawab *",
+      "Jumlah Unit Armada",
+      "Jumlah Driver",
+      "Batal",
+      "Simpan"
+    ],
+    "edit": [
+      "Edit Unit Kerja",
+      "Nama Pool *",
+      "Kode *",
+      "Penanggung Jawab *",
+      "Jumlah Unit Armada",
+      "Jumlah Driver",
+      "Batal",
+      "Simpan"
+    ]
+  },
+  "rows": {
+    "1": [
+      "Pool Kantor Pusat",
+      "PLP-01",
+      "Hendra Wijaya",
+      "14",
+      "12"
+    ],
+    "2": [
+      "Pool Operasional Regional 1",
+      "POR-01",
+      "Siti Rahmawati",
+      "10",
+      "11"
+    ],
+    "3": [
+      "Pool Operasional Regional 2",
+      "POR-02",
+      "Agus Prasetyo",
+      "8",
+      "10"
+    ],
+    "4": [
+      "Pool Transportasi VIP",
+      "PTV-01",
+      "Dewi Anggraini",
+      "4",
+      "6"
+    ],
+    "5": [
+      "Pool Bus Antar-Jemput",
+      "PBJ-01",
+      "Rudi Hartono",
+      "6",
+      "9"
+    ]
+  }
+}

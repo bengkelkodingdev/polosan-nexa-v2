@@ -1,4 +1,4 @@
-// Membuka semua halaman selain Data Mobil Dinas dan mencatat error konsolnya.
+// Membuka semua halaman yang belum bergaya baru dan mencatat error konsolnya.
 // `node tests/other-pages.mjs` menulis ulang acuannya; jalankan hanya kalau perubahan halaman lain memang disengaja.
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -7,8 +7,11 @@ import { launch, ROOT } from './browser.mjs';
 
 export const FIXTURE = path.join(ROOT, 'tests/fixtures/other-pages-errors.json');
 
+// Halaman yang sudah bergaya baru. Halaman *-baru.html adalah pengganti yang sedang dikerjakan.
+export const NEW_PAGES = ['admin-fleet.html'];
+
 export async function otherPages() {
-  return (await fs.readdir(ROOT)).filter((f) => f.endsWith('.html') && !f.startsWith('admin-fleet.')).sort();
+  return (await fs.readdir(ROOT)).filter((f) => f.endsWith('.html') && !f.endsWith('-baru.html') && !NEW_PAGES.includes(f)).sort();
 }
 
 // Alamat dan nomor baris berubah tiap kali dijalankan, jadi dibuang.
