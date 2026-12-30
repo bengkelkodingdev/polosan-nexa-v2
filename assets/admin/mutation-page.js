@@ -46,7 +46,7 @@
 
   const suggestionDetail = (s) => ({
     title: s.id,
-    actions: '',
+    actions: s.status === 'Terkirim' ? '<button type="button" class="btn btn-danger-quiet" data-act="reject">Tolak Saran</button><button type="button" class="btn btn-primary" data-act="forward">Buat Pengajuan</button>' : '',
     body: panel({ title: 'Status', side: suggestionStatus(s), span: 2, body: vehicleHtml(s) + basisHtml(s) }) + panel({ title: 'Saran Auditor', span: 2, body: notesHtml(s) }),
   });
 
@@ -57,7 +57,15 @@
     const result = SaleFlow.cancelRequest(r.id);
     NexaUI.toast(result.ok ? 'Pengajuan dibatalkan' : result.error);
   }
-  const ACTIONS = { cancel };
+  const ACTIONS = {
+    cancel,
+    forward: MutationForm.openFrom,
+    reject: MutationForm.openReject,
+    reset() {
+      SaleFlow.reset();
+      NexaUI.toast('Data contoh dikembalikan');
+    },
+  };
 
   // ─── Daftar ───
   const filter = (key, label, all, options, test) => ({ key, label, options: () => [{ value: '', label: all }, ...options], test });
@@ -92,6 +100,7 @@
       { head: 'Auditor', html: (s) => `${esc(s.auditor)}<span class="row-sub">${date(s.sentAt)}</span>`, wide: 1 },
       { head: 'Dasar', html: basis, wide: 2 },
     ],
+    note: '<span>Saran yang sudah diajukan pindah ke tab Pengajuan.</span> <button type="button" class="btn-link" data-act="reset">Setel ulang contoh</button>',
   };
 
   function start() {

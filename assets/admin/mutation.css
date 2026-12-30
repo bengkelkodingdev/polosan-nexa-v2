@@ -9,6 +9,8 @@
 .text-block .props { grid-template-columns: minmax(0, 1fr); padding-block: 4px 0; }
 .detail-sub + .text-block { margin-top: 12px; border-top: 1px solid var(--line); }
 
+.tab-note:has(> .btn-link) { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
+
 .suggestion-brief { padding: 12px 14px; border-radius: 9px; background: var(--head); }
 .suggestion-brief .chips { padding: 0; }
 .suggestion-brief .chips span { background: var(--card); }

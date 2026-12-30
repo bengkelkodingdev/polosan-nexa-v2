@@ -31,7 +31,7 @@
         ${field({ name: 'date', label: 'Tanggal Efektif *', type: 'date', value: today(), attrs: 'required' })}
         ${either(selectHtml('from', 'Dari Unit Kerja *'), field({ name: 'origin', label: 'Unit Kerja Saat Ini', attrs: 'placeholder="Unit asal"' }))}
         ${either(selectHtml('to', 'Ke Unit Kerja *'), field({ name: 'target', label: 'Tujuan / Tindak Lanjut *' }))}
-        <p class="full form-hint move-hint"><span data-kind="move">Perpindahan Unit Kerja (Dari Unit → Ke Unit)</span>&nbsp;</p>
+        ${sug ? '' : '<p class="full form-hint move-hint"><span data-kind="move">Perpindahan Unit Kerja (Dari Unit → Ke Unit)</span>&nbsp;</p>'}
         ${area({ name: 'reason', label: 'Alasan *', value: sug ? SaleFlow.reasonText(sug) : '', full: true, attrs: 'required placeholder="Jelaskan alasan pengajuan"' })}
         ${sug ? area({ name: 'note', label: 'Catatan Admin <span>(opsional, terlihat oleh Auditor dan Executive)</span>', full: true, attrs: 'placeholder="Misalnya: masuk rencana peremajaan 2027"' }) : ''}
         <p class="full form-hint">Pengajuan diteruskan ke <b>Executive</b> untuk persetujuan. Setelah disetujui Executive, unit kerja / status aset diperbarui otomatis.</p></div>`,
@@ -92,9 +92,31 @@
     }
   }
 
+  function openReject(sug) {
+    const dialog = NexaForm.dialog({
+      title: `Tolak Saran ${sug.plate}?`, sub: 'Alasan penolakan tercatat dan terlihat oleh Auditor dan Executive.', submit: 'Tolak Saran',
+      body: `<div class="form-grid">${area({ name: 'reason', label: 'Alasan penolakan *', full: true, attrs: 'placeholder="Misalnya: unit masih dibutuhkan sampai pengganti tersedia"' })}</div>`,
+      onSubmit(node) {
+        const result = SaleFlow.rejectByAdmin(sug.id, value(node, 'reason'));
+        if (!result.ok) { NexaForm.fail(node, result.error, 'reason'); return; }
+        node.close();
+        NexaUI.toast('Saran ditolak. Alasan tercatat dan terlihat oleh Auditor dan Executive');
+      },
+    });
+    dialog.querySelector('[type=submit]').classList.replace('btn-primary', 'btn-danger');
+  }
+
+  // Hanya saran yang belum diproses.
+  const waiting = (id, open) => {
+    const sug = SaleFlow.state().suggestions.find((s) => s.id === id && s.status === 'Terkirim');
+    if (sug) open(sug);
+  };
+
   root.MutationForm = {
     MOVE, TYPES, model,
     openAdd: () => openForm(null),
+    openFrom: (id) => waiting(id, openForm),
+    openReject: (id) => waiting(id, openReject),
     // Potongan saran yang tampil di formulir dan di halaman detail.
     reasons: (sug) => `<div class="chips">${sug.reasons.map((key) => `<span>${esc(SaleFlow.REASONS[key])}</span>`).join('')}</div>`,
     basis: (sug) => `${FleetMaster.fmtKm(sug.basis.odo)} · ${esc(sug.basis.age)} th · ${esc(sug.basis.serviceCount)}× servis`,

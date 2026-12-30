@@ -7,7 +7,7 @@ let b;
 before(async () => { b = await launch(); });
 after(() => b.close());
 
-const PAGE = 'admin-mutation-baru.html';
+const PAGE = 'admin-mutation.html';
 const P = page('mutation');
 const D = 'dialog[open]';
 const toast = (p) => text(p, '[role=status]');

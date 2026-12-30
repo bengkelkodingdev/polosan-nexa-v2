@@ -97,7 +97,7 @@
       // Di halaman bertab, tabelnya sudah berada di dalam kotak tab.
       const panel = (html, more = '') => (config.views ? (more ? `<div class="${more}">${html}</div>` : html) : `<div class="panel${more ? ` ${more}` : ''}">${html}</div>`);
       const note = view.note ? `<div class="tab-note">${view.note}</div>` : '';
-      if (!shown.total) host.innerHTML = panel(esc(view.empty), 'empty');
+      if (!shown.total) host.innerHTML = note ? panel(`<div class="empty">${esc(view.empty)}</div>${note}`) : panel(esc(view.empty), 'empty');
       else if (state.mode === 'cards') host.innerHTML = cardsHtml(shown.rows) + listPager() + note;
       else host.innerHTML = panel(tableHtml(shown.rows) + listPager() + note);
       document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.mode)));
