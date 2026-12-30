@@ -8,7 +8,7 @@ import { launch, ROOT } from './browser.mjs';
 export const FIXTURE = path.join(ROOT, 'tests/fixtures/other-pages-errors.json');
 
 // Halaman yang sudah bergaya baru. Halaman *-baru.html adalah pengganti yang sedang dikerjakan.
-export const NEW_PAGES = ['admin-fleet.html', 'admin-device.html'];
+export const NEW_PAGES = ['admin-fleet.html', 'admin-device.html', 'admin-work-units.html'];
 
 export async function otherPages() {
   return (await fs.readdir(ROOT)).filter((f) => f.endsWith('.html') && !f.endsWith('-baru.html') && !NEW_PAGES.includes(f)).sort();

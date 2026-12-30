@@ -5,6 +5,8 @@ export const text = (p, sel) => p.eval((s) => [...document.querySelectorAll(s)].
 export const count = (p, sel) => p.eval((s) => [...document.querySelectorAll(s)].filter((n) => n.getClientRects().length).length, sel);
 export const box = (p, sel) => p.eval((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom }; }, sel);
 export const noSideScroll = (p) => p.eval(() => document.documentElement.scrollWidth === document.documentElement.clientWidth);
+// Kotak yang isinya lebih lebar dari kotaknya, jadi terpotong walaupun halamannya tidak bergeser.
+export const cutOff = (p) => p.eval(() => [...document.querySelectorAll('.panel, .card, .form-body')].filter((n) => n.getClientRects().length && n.scrollWidth > n.clientWidth).map((n) => n.innerText.slice(0, 60)));
 
 // Teks yang kontrasnya terhadap latar terdekat di bawah 4,5:1.
 export const lowContrast = (p, sel) => p.eval((s) => {

@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { ROOT } from '../browser.mjs';
-import { count, noSideScroll, lowContrast } from './page-helpers.mjs';
+import { count, noSideScroll, cutOff, lowContrast } from './page-helpers.mjs';
 
 // Gambar tiap kombinasi untuk dilihat mata. Lokasinya bisa diganti lewat UJI_GAMBAR.
 const SHOTS = process.env.UJI_GAMBAR || path.join(os.tmpdir(), 'nexa-uji-gambar');
@@ -20,6 +20,7 @@ export async function checkMatrix(b, views) {
         await p.resize(width, width === 375 ? 812 : 900);
         await p.eval(() => Promise.all([document.fonts.ready, ...document.getAnimations().map((a) => a.finished.catch(() => {}))]).then(() => {}));
         assert.equal(await noSideScroll(p), true, label);
+        assert.deepEqual(await cutOff(p), [], label);
         assert.equal(await count(p, 'select'), 0, label);
         assert.deepEqual(await lowContrast(p, 'body *'), [], label);
         await p.screenshot(path.join(SHOTS, `${label}.png`));
