@@ -107,12 +107,13 @@
     // Dipakai kolom, filter, dan kartu angka di daftar.
     vehicle: { head: 'Kendaraan', html: (item) => name(item.id, item.plate, MaintData.model(item)) },
     status: { head: 'Status', html: status },
+    service: { head: 'Jenis Servis', html: (item) => `${esc(item.serviceType)}<span class="row-sub">${esc(item.shop)}</span>`, wide: 1 },
     statusFilter: {
       key: 'status', label: 'Status', options: () => [{ value: '', label: 'Semua Status' }, ...MaintData.STATUSES.map((value) => ({ value, label: NexaStatus.flow(value).label }))],
       test: (item, wanted) => MaintData.status(item) === wanted,
     },
     // Ditolak tidak punya kartu, sama seperti dulu.
     stats: (kind) => MaintData.STATUSES.slice(0, 4).map((value) => ({ label: NexaStatus.flow(value).label, value: MaintData.active(kind).filter((item) => MaintData.status(item) === value).length })),
-    texts: (item) => [item.id, item.vehicle, `${item.plate} ${MaintData.model(item)}`, item.fleetType, subject(item), item.shop, item.requester, date(item.date), rupiah(item.cost), NexaStatus.flow(MaintData.status(item)).label],
+    texts: (item) => [item.id, item.vehicle, `${item.plate} ${MaintData.model(item)}`, item.fleetType, subject(item), item.shop, item.requester, date(item.date), rupiah(item.cost), item.kind === 'service' ? next(item) : '', NexaStatus.flow(MaintData.status(item)).label],
   };
 })(window);
