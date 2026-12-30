@@ -1,0 +1,97 @@
+{
+  "stats": [
+    {
+      "label": "Total mobil dinas",
+      "unit": "unit aktif",
+      "href": "admin-fleet.html"
+    },
+    {
+      "label": "Armada tidak siap jalan",
+      "unit": "unit diblokir",
+      "href": "admin-fleet.html"
+    },
+    {
+      "label": "Dokumen perlu perhatian",
+      "unit": "dokumen",
+      "href": "admin-fleet.html"
+    },
+    {
+      "label": "Servis jatuh tempo",
+      "unit": "jadwal",
+      "href": "admin-service.html"
+    }
+  ],
+  "readiness": {
+    "title": "Kondisi & Administrasi Armada",
+    "center": "Total Armada",
+    "rows": [
+      {
+        "label": "Siap Jalan",
+        "note": "24 Pool · 4 Melekat"
+      },
+      {
+        "label": "Siap dengan Catatan",
+        "note": "Boleh jalan, perlu tindak lanjut"
+      },
+      {
+        "label": "Tidak Siap Jalan",
+        "note": "Diblokir dari penugasan"
+      },
+      {
+        "label": "Belum Dinilai",
+        "note": "Belum ada checklist hari ini"
+      }
+    ]
+  },
+  "actions": {
+    "title": "Tindak Lanjut Admin",
+    "rows": [
+      {
+        "label": "Kendaraan Diblokir",
+        "href": "admin-fleet.html"
+      },
+      {
+        "label": "Dokumen Kedaluwarsa",
+        "href": "admin-fleet.html"
+      },
+      {
+        "label": "Perbaikan Menunggu Approval Admin",
+        "href": "admin-repair.html"
+      },
+      {
+        "label": "Verifikasi Dokumen Driver",
+        "href": "admin-driver.html"
+      },
+      {
+        "label": "Servis Berkala Menunggu Accept Admin",
+        "href": "admin-service.html"
+      },
+      {
+        "label": "Saran Auditor Menunggu Diajukan",
+        "href": "admin-mutation.html#saran"
+      },
+      {
+        "label": "Mutasi Menunggu Persetujuan Executive",
+        "href": "admin-mutation.html"
+      }
+    ]
+  },
+  "tabs": [
+    {
+      "title": "Jatuh Tempo Dokumen & Servis",
+      "link": [
+        "Lihat Armada",
+        "admin-fleet.html"
+      ],
+      "note": "Pengingat otomatis 60 hari sebelum jatuh tempo"
+    },
+    {
+      "title": "Kondisi & Administrasi Pengemudi",
+      "link": [
+        "Lihat Driver",
+        "admin-driver.html"
+      ],
+      "note": "48 driver aktif · 38 siap bertugas"
+    }
+  ]
+}

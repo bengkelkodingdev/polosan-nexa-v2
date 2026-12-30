@@ -102,6 +102,44 @@ const PAGES = {
       return [id, words([...rowOf('#sar-body', i), ...texts(document.querySelector('#sar-modal'), '#s-actions.hidden')])];
     })),
   }) },
+  driver: { file: 'admin-driver.html', read: () => {
+    // Isian yang dipakai menyimpan, per langkah. SIM disimpan per baris: tipe, nomor, masa berlaku.
+    const values = () => ({
+      ...Object.fromEntries(['name', 'username', 'password', 'join', 'status', 'phone', 'email', 'address', 'nip', 'unit', 'assign', 'vehicle'].map((name) => [name, document.getElementById(`input-${name}`).value])),
+      sims: formSims.map((s) => [s.type, s.num, s.exp]),
+    });
+    const form = () => ({
+      judul: [document.querySelector('#modal-title').textContent, document.querySelector('#modal-sub').textContent],
+      langkah: [1, 2, 3].map((n) => texts(document.querySelector(`#driver-step-${n}`))), nilai: values(),
+    });
+    const note = () => document.querySelector('#plot-compat-note').textContent.replace(/\s+/g, ' ').trim();
+    return {
+      heads: heads(), stats: [], filters: filters(),
+      forms: {
+        tahap: texts(document.querySelector('#form-modal ol')).filter((t) => !/^\d$/.test(t)),
+        tambah: (openAddModal(), form()), edit: (openEditById('DRV-001'), form()),
+        plot: (openPlotModal('DRV-001'), texts(document.querySelector('#plot-modal'))),
+        kecocokan: Object.fromEntries(DRIVER_LIST.map((d) => {
+          openPlotModal(d.id);
+          const select = document.querySelector('#plot-vehicle');
+          return [d.id, Object.fromEntries([...select.options].map((o) => { select.value = o.value; select.onchange(); return [o.textContent, note()]; }))];
+        })),
+        verifikasi: (openQueueModal(), texts(document.querySelector('#queue-modal'))),
+      },
+      rows: Object.fromEntries(DRIVER_LIST.map((d, i) => { openDetailById(d.id); return [d.id, words([...cells(i, 2), ...texts(document.querySelector('#detail-view > div:nth-child(2)'), 'button')])]; })),
+    };
+  } },
+  // Angkanya sengaja berubah, jadi hanya label, tautan, dan urutannya yang dipotret.
+  dashboard: { file: 'admin.html', count: (r) => `${r.actions.rows.length} tindak lanjut`, read: () => {
+    const one = (node, selector) => node.querySelector(selector).textContent.replace(/\s+/g, ' ').trim();
+    const sections = [...document.querySelectorAll('main section')].slice(1);
+    return {
+      stats: [...document.querySelectorAll('main > section:first-of-type a')].map((a) => ({ label: one(a, 'p'), unit: one(a, 'p:nth-child(2) span:last-child'), href: a.getAttribute('href') })),
+      readiness: { title: one(document.querySelector('#role-donut-chart').closest('div:has(h2)'), 'h2'), center: one(document, '#donut-center-label'), rows: [...document.querySelectorAll('main [data-idx]')].map((n) => ({ label: one(n, 'div > div > span:last-child'), note: one(n, ':scope > div:last-child > span:first-child') })) },
+      actions: { title: one(sections[0], 'h2'), rows: [...sections[0].querySelectorAll('a')].map((a) => ({ label: one(a, ':scope > span > span'), href: a.getAttribute('href') })) },
+      tabs: sections.slice(1).map((n) => { const link = n.querySelector('a[href]'); return { title: one(n, 'h2'), link: [link.textContent.trim(), link.getAttribute('href')], note: texts(n.lastElementChild).join(' ') }; }),
+    };
+  } },
 };
 
 const names = process.argv.slice(2);
@@ -117,7 +155,7 @@ try {
     await page.eval(tools);
     const result = await page.eval(PAGES[name].read);
     await fs.writeFile(path.join(folder, `${name}.json`), JSON.stringify(result, null, 2) + '\n');
-    done.push(`${name} ${Object.keys(result.rows).length}`);
+    done.push(`${name} ${PAGES[name].count ? PAGES[name].count(result) : `${Object.keys(result.rows).length} baris`}`);
   }
-  console.log(`${done.join(', ')} baris ditulis`);
+  console.log(`${done.join(', ')} ditulis`);
 } finally { await browser.close(); }
