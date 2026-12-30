@@ -27,7 +27,7 @@
   <main id="content"></main>
   <script>
     NexaShell.mount({ role: 'admin', page: 'admin-fleet' });
-    FleetPage.start({ onAdd: FleetForm.openAdd, onEdit: FleetForm.openEdit, onPlot: FleetForm.openPlot });
+    FleetPage.start({ onAdd: FleetForm.openAdd, onEdit: FleetForm.openEdit, onPlot: FleetForm.openPlot, onLeave: FleetForm.leave });
     FleetForm.onSaved(FleetPage.refresh);
   </script>
 </body>

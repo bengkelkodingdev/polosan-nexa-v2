@@ -31,7 +31,8 @@
   const $ = (selector) => document.querySelector(selector);
   const km = (n) => Number(n || 0).toLocaleString('id-ID') + ' km';
   const address = (plate) => '#' + encodeURIComponent(plate.replace(/\s+/g, '-'));
-  const date = (iso) => new Date(iso + 'T00:00:00+07:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  // Zona waktu ditetapkan supaya tanggalnya tidak bergeser di perangkat yang memakai zona lain.
+  const date = (iso) => new Date(iso + 'T00:00:00+07:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' });
   const check = (value) => NexaStatus.html(NexaStatus.check(value));
   const initials = (name) => name.split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
   const matches = () => FleetList.sort(FleetList.filter(FleetData.vehicles(), filters));
@@ -246,12 +247,24 @@
       confirmLabel: 'Hapus',
     });
     if (!yes) return false;
+    const at = matches().findIndex((v) => v.plate === plates[0]);
+    const fromDetail = Boolean(current);
     FleetData.remove(plates);
     plates.forEach((plate) => selected.delete(plate));
     refresh();
+    if (fromDetail) focusRow(at);
     NexaUI.toast('Data mobil dinas berhasil dihapus. Catatan historis tetap tersimpan untuk audit.');
     return true;
   }
+
+  // Baris yang menempati urutan kendaraan yang baru dihapus; kalau tidak ada, judul halaman.
+  function focusRow(at) {
+    const list = matches();
+    const next = list[Math.min(Math.max(at, 0), list.length - 1)];
+    const node = (next && rowOf(next.plate)) || $('#fleet-rows [data-plate]');
+    (node ? node.querySelector('.plate, h2 a') : $('#fleet-list h1')).focus({ preventScroll: true });
+  }
+  const rowOf = (plate) => Array.from(document.querySelectorAll('#fleet-rows [data-plate]')).find((node) => node.dataset.plate === plate);
 
   function refresh() {
     dropdowns.type.setOptions(filterOptions('type'));
@@ -298,8 +311,19 @@
     NexaShell.setCrumbs([{ label: 'Admin', href: 'admin.html' }, { label: 'Mobil Dinas' }]);
     if (!from) return;
     scrollTo(0, listScroll);
-    const origin = Array.from(document.querySelectorAll('#fleet-rows [data-plate]')).find((node) => node.dataset.plate === from.plate);
+    const origin = rowOf(from.plate);
     if (origin) origin.querySelector('.plate, h2 a').focus({ preventScroll: true });
+  }
+
+  // Back atau Forward. Formulir yang sudah diubah tetap terbuka di halamannya, jadi isiannya tidak hilang.
+  function onHashChange() {
+    if (!handlers.onLeave()) {
+      setAddress(current ? address(current.plate) : '');
+      return;
+    }
+    const confirming = $('.dialog-confirm[open]');
+    if (confirming) confirming.close('');
+    route();
   }
 
   function onDetailClick(event) {
@@ -337,11 +361,11 @@
     paintSelection();
   }
 
-  // { onAdd(), onEdit(plate), onPlot(plate) }
+  // { onAdd(), onEdit(plate), onPlot(plate), onLeave() }; onLeave menjawab false kalau ada isian yang belum disimpan
   function start(options) {
-    handlers = options;
+    handlers = { onLeave: () => true, ...options };
     $('#content').innerHTML = `<section id="fleet-list">
-      <div class="page-head"><div><h1>Mobil Dinas</h1><p>Kesiapan, driver, dan dokumen setiap kendaraan</p></div>
+      <div class="page-head"><div><h1 tabindex="-1">Mobil Dinas</h1><p>Kesiapan, driver, dan dokumen setiap kendaraan</p></div>
         <div class="page-actions"><button type="button" class="btn" id="fleet-delete">${icon('trash-2')}<span>Hapus</span><b></b></button>
           <button type="button" class="btn btn-primary" id="fleet-add">${icon('plus')}Tambah</button></div></div>
       <div class="toolbar"><div class="search">${icon('search')}<input type="search" class="field" id="fleet-search" placeholder="Cari" aria-label="Cari kendaraan" autocomplete="off"></div>
@@ -371,7 +395,7 @@
     current = null;
     // Posisi gulir dikembalikan sendiri di route(), karena isi halaman berganti tanpa dimuat ulang.
     history.scrollRestoration = 'manual';
-    addEventListener('hashchange', route);
+    addEventListener('hashchange', onHashChange);
     refresh();
     route();
   }

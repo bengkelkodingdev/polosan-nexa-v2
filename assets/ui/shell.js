@@ -164,6 +164,9 @@
     byId('ui-theme-toggle').onclick = root.NexaTheme.toggle;
     root.NexaTheme.onChange(labelTheme);
     byId('ui-profile').onclick = function () { setProfile(byId('ui-profile-menu').hidden); };
+    main.querySelector('.ui-profile-wrap').addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setProfile(false);
+    });
     document.addEventListener('pointerdown', function (event) {
       if (!event.target.closest('.ui-profile-wrap')) setProfile(false);
     });

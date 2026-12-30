@@ -73,7 +73,7 @@ function connect(url) {
 
 const errorText = (d) => d.exception?.description || d.exception?.value || d.text;
 
-async function openPage(cdp, origin, target, { width = 1440, height = 900, scheme = 'light', storage = {}, blockStorage = false, webFonts = false } = {}) {
+async function openPage(cdp, origin, target, { width = 1440, height = 900, scheme = 'light', storage = {}, blockStorage = false, webFonts = false, timezone } = {}) {
   const { browserContextId } = await cdp.send('Target.createBrowserContext');
   const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
@@ -109,6 +109,7 @@ async function openPage(cdp, origin, target, { width = 1440, height = 900, schem
   await resize(width, height);
   const setScheme = (value) => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] });
   await setScheme(scheme);
+  if (timezone) await send('Emulation.setTimezoneOverride', { timezoneId: timezone });
   // Kunci pakai lewat fokus tiruan supaya :focus-visible dan document.activeElement bekerja di semua halaman.
   await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 

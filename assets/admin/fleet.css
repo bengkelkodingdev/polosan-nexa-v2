@@ -51,7 +51,6 @@
 /* Detail: satu kisi empat kolom supaya tepi semua kotak segaris. */
 .detail-title { display: flex; align-items: center; gap: 6px; min-height: 38px; }
 .detail-title .icon-btn { margin-left: -9px; }
-.detail-title h1:focus { outline: none; }
 .detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .status-card { grid-column: span 3; }
 .tab-card { grid-column: 1 / -1; }
@@ -73,6 +72,9 @@
 dt { color: var(--muted); }
 dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
 .status-card dd { font-weight: 500; text-align: right; }
+/* Kalau tidak muat, tautannya turun utuh ke baris berikutnya. */
+.driver-card > header { flex-wrap: wrap; gap: 2px 12px; }
+.driver-card > header > * { white-space: nowrap; }
 .driver-card ul { margin: 0; padding: 6px 16px; list-style: none; }
 .driver-card li { display: flex; align-items: center; gap: 11px; min-height: 50px; color: var(--ink); }
 .driver-card .avatar { width: 32px; height: 32px; font-size: 11px; }

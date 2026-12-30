@@ -120,6 +120,19 @@ test('menu profil', async () => {
   assert.equal(await p.eval(() => document.querySelector('#ui-profile-menu').getClientRects().length), 0);
 });
 
+test('menu profil menutup saat fokus keluar lewat Tab', async () => {
+  const p = await b.open(PAGE);
+  await p.eval(() => { const n = document.createElement('button'); n.id = 'sesudah'; n.textContent = 'x'; document.querySelector('#content').prepend(n); });
+  await p.click('#ui-profile');
+  for (let i = 0; i < 6; i++) await p.key('Tab');
+  assert.equal(await p.eval(() => document.activeElement.textContent.trim()), 'Kembali ke Beranda');
+  assert.equal(await p.eval(() => document.querySelector('#ui-profile-menu').getClientRects().length), 1);
+  await p.key('Tab');
+  assert.equal(await focusId(p), 'sesudah');
+  assert.equal(await p.eval(() => document.querySelector('#ui-profile-menu').getClientRects().length), 0);
+  assert.equal(await p.eval(() => document.querySelector('#ui-profile').getAttribute('aria-expanded')), 'false');
+});
+
 test('breadcrumb', async () => {
   const p = await b.open(PAGE);
   const text = () => p.eval(() => document.querySelector('#ui-crumbs').innerText.replace(/\s+/g, ' ').trim());

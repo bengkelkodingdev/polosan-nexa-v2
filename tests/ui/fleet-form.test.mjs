@@ -215,3 +215,38 @@ test('menyimpan tanpa mengubah driver tidak menukar driver utama', async () => {
   await closed(p);
   assert.deepEqual(await p.eval(() => FleetData.get('B 7720 SDA').drivers), ['Dedi Wahyu', 'Supardi Ardiansyah', 'Ahmad Fauzi']);
 });
+
+test('Back dengan formulir terbuka: yang belum diubah tertutup, yang sudah diubah tetap utuh', async () => {
+  const hash = (p) => p.eval(() => location.hash);
+  const back = async (p) => { await p.eval(() => new Promise((r) => { addEventListener('hashchange', () => setTimeout(r, 50), { once: true }); history.back(); })); };
+  for (const label of ['Edit', 'Plot Driver']) {
+    const p = await b.open(PAGE);
+    await p.click(`${row('B 7720 SDA')} .plate`);
+    await p.until(() => document.querySelector('#fleet-detail h1'));
+    await p.click('#fleet-detail button', label);
+    if (label === 'Edit') await fill(p, { brand: 'Belum disimpan' }); else await p.click(`${D} [value="Gita Rahayu"]`);
+    await back(p);
+    assert.equal(await count(p, D), 1, label);
+    assert.deepEqual(await text(p, 'h1'), ['B 7720 SDA']);
+    assert.equal(await hash(p), '#B-7720-SDA');
+    if (label === 'Edit') assert.equal(await p.eval(() => document.querySelector('dialog[open] [name=brand]').value), 'Belum disimpan');
+    await p.click(`${D} button`, 'Batal');
+    await closed(p);
+    await p.click('#fleet-detail button', label);
+    await back(p);
+    await closed(p);
+    assert.deepEqual(await text(p, 'h1'), ['Mobil Dinas'], label);
+    assert.equal(await hash(p), '');
+    assert.equal(await p.eval(() => document.activeElement.textContent.trim()), 'B 7720 SDA');
+    await p.close();
+  }
+  // Konfirmasi hapus ikut tertutup tanpa menghapus.
+  const p = await b.open(PAGE);
+  await p.click(`${row('B 7720 SDA')} .plate`);
+  await p.until(() => document.querySelector('#fleet-detail h1'));
+  await p.click('#fleet-detail button', 'Hapus');
+  await back(p);
+  await closed(p);
+  assert.equal(await p.eval(() => FleetData.vehicles().length), 16);
+  assert.deepEqual(await text(p, 'h1'), ['Mobil Dinas']);
+});

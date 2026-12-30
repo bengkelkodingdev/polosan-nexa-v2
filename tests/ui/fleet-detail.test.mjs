@@ -205,3 +205,50 @@ test('kontras detail', async () => {
     }
   }
 });
+
+test('kepala kartu driver tidak memecah tulisan dan tepinya tetap segaris', async () => {
+  for (const plate of ['B-7720-SDA', 'B-6602-TRE']) {
+    const p = await b.open(`${PAGE}#${plate}`);
+    for (const width of [1321, 1360, 1440, 1024]) {
+      await p.resize(width, 900);
+      const r = await p.eval(() => {
+        const lines = (n) => { const range = document.createRange(); range.selectNodeContents(n); return new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size; };
+        const head = document.querySelector('.driver-card header');
+        const [title, link] = head.children;
+        const [h, t, l] = [head, title, link].map((n) => n.getBoundingClientRect());
+        const fits = t.width + l.width + 12 <= h.width - 32;
+        return { lines: [lines(title), lines(link)], sameRow: Math.abs(t.top + t.height / 2 - l.top - l.height / 2) < 3, fits, inside: l.right <= h.right && t.right <= h.right,
+          card: document.querySelector('.driver-card').getBoundingClientRect().right, tile: [...document.querySelectorAll('.tile')].at(-1).getBoundingClientRect().right };
+      });
+      assert.deepEqual(r.lines, [1, 1], `${plate} ${width}`);
+      assert.equal(r.sameRow, r.fits, `${plate} ${width}`);
+      assert.equal(r.inside, true);
+      assert.ok(Math.abs(r.card - r.tile) <= 1, `${plate} ${width}`);
+    }
+    await p.close();
+  }
+});
+
+test('fokus pindah ke baris pengganti sesudah menghapus dari detail', async () => {
+  const active = (p) => p.eval(() => document.activeElement.textContent.trim());
+  const remove = async (p) => { await p.click('#fleet-detail button', 'Hapus'); await p.click('dialog[open] button', 'Hapus'); await isList(p); await p.until(() => !document.querySelector('dialog')); };
+  const p = await b.open(PAGE);
+  await p.click(`${row('B 1190 HJK')} .plate`);
+  await isDetail(p);
+  await remove(p);
+  assert.equal(await active(p), 'B 6602 TRE');
+  // Tidak ada baris yang tersisa: fokus ke judul halaman.
+  await p.eval(() => { FleetData.remove(FleetData.vehicles().map((v) => v.plate).filter((x) => x !== 'B 6602 TRE')); FleetPage.refresh(); FleetPage.show('B 6602 TRE'); });
+  await remove(p);
+  assert.equal(await active(p), 'Mobil Dinas');
+});
+
+test('tanggal tetap sama di zona waktu lain', async () => {
+  for (const timezone of ['America/New_York', 'Asia/Jayapura']) {
+    const p = await b.open(DETAIL, { timezone });
+    assert.match((await text(p, '#fleet-detail tbody tr'))[0], /10 Mei 2027/, timezone);
+    await openTab(p, 'Riwayat Pemakaian');
+    assert.match((await text(p, '#fleet-detail tbody tr'))[0], /^25 Nov 2026/, timezone);
+    await p.close();
+  }
+});

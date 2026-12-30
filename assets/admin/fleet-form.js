@@ -3,6 +3,8 @@
 (function (root) {
   const { esc, icon } = NexaUI;
   const listeners = [];
+  // Dialog yang sedang terbuka dan isinya saat dibuka, untuk tahu apakah ada yang belum disimpan.
+  let opened = null;
   const BLANK = {
     plate: '', brand: '', model: '', year: 2024, odo: 0, cat: 'Pool', unit: 'Pool Kantor Pusat', holder: '', vin: '', engine: '', fuel: 'Solar', reason: '', drivers: [],
     docs: { KIR: '2027-06-30', STNK: '2027-09-01', 'Pajak Tahunan': '2027-03-20', Asuransi: '2027-07-15' },
@@ -31,6 +33,9 @@
     });
     dialog.addEventListener('close', () => {
       dialog.remove();
+      opened = null;
+      // Halamannya sudah berganti dan menaruh fokus sendiri.
+      if (document.activeElement !== document.body && document.activeElement !== opener) return;
       if (opener.isConnected && opener.getClientRects().length) { opener.focus(); return; }
       const visible = Array.from(document.querySelectorAll('#content button, #content a, #content h1')).filter((n) => n.getClientRects().length);
       const next = visible.find((n) => (id && n.id === id) || (n.textContent === label && n.dataset.plot === plate)) ||
@@ -39,6 +44,21 @@
     });
     document.body.append(dialog);
     return dialog;
+  }
+  const content = (dialog) => JSON.stringify([
+    Array.from(dialog.querySelectorAll('.form-body input, .form-body textarea'), (i) => (i.type === 'checkbox' ? i.checked : i.value)),
+    Array.from(dialog.querySelectorAll('.dropdown-button'), (b) => b.textContent),
+  ]);
+  function reveal(dialog) {
+    dialog.showModal();
+    opened = { dialog, before: content(dialog) };
+  }
+  // Menutup formulir yang belum diubah. Menjawab false, dan membiarkannya terbuka, kalau ada isian yang belum disimpan.
+  function leave() {
+    if (!opened) return true;
+    if (content(opened.dialog) !== opened.before) return false;
+    opened.dialog.close();
+    return true;
   }
   const head = (title, sub) => `<header class="form-head"><div><h2 id="form-title">${esc(title)}</h2><p>${esc(sub)}</p></div><button type="button" class="icon-btn" data-close aria-label="Tutup">${icon('x')}</button></header>`;
 
@@ -176,7 +196,7 @@
       if (step === 3) save(); else advance(step + 1);
     });
     goTo(1);
-    dialog.showModal();
+    reveal(dialog);
     input('plate').focus();
   }
 
@@ -247,7 +267,7 @@
       dialog.close();
       NexaUI.toast(`Plotting driver untuk ${v.plate} disimpan (${drivers.length} driver).`);
     });
-    dialog.showModal();
+    reveal(dialog);
     dialog.querySelector('[name=driver]').focus();
   }
 
@@ -255,6 +275,7 @@
     openAdd: () => openForm(null),
     openEdit(plate) { const v = FleetData.get(plate); if (v) openForm(v); },
     openPlot,
+    leave,
     onSaved: (fn) => { listeners.push(fn); },
   };
 })(window);
