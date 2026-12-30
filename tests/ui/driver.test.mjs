@@ -130,6 +130,8 @@ test('ponsel: tombol tinggal ikon, tanpa geser samping', async () => {
   assert.deepEqual(await text(p, '#driver-list .page-actions button'), ['3', '', 'Tambah']);
   assert.deepEqual(await p.eval(() => ['[data-act=verify]', '#driver-delete'].map((s) => document.querySelector(s).getAttribute('aria-label'))), ['Verifikasi Dokumen 3', 'Hapus']);
   assert.deepEqual([await noSideScroll(p), await cutOff(p)], [true, []]);
+  // Subjudul punya barisnya sendiri di bawah tombol, bukan terjepit di sampingnya.
+  assert.equal(await p.eval(() => { const n = document.querySelector('#driver-list .page-head p'); return Math.round(n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).lineHeight)); }), 1);
   await P.open(p, 'DRV-002');
   assert.deepEqual([await noSideScroll(p), await cutOff(p)], [true, []]);
 });

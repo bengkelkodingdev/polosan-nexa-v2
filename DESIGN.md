@@ -23,7 +23,9 @@
 
 Rancangan lengkap: [`docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md`](docs/superpowers/specs/2026-12-30-redesign-tampilan-nexa-design.md).
 
-**Yang sudah memakai gaya baru: `admin-fleet.html`, `admin-device.html`, `admin-work-units.html`, `admin-users.html`, `admin-repair.html`, `admin-service.html`, `admin-maintenance-history.html`, `admin-mutation.html`.** Halaman Admin lain, Manager, Auditor, Executive, dan Super Admin masih memakai gaya lama (bagian 7) sampai tahap perannya dikerjakan. Jangan mencampur keduanya dalam satu halaman.
+**Seluruh halaman Admin sudah memakai gaya baru:** `admin.html`, `admin-fleet.html`, `admin-driver.html`, `admin-device.html`, `admin-work-units.html`, `admin-users.html`, `admin-repair.html`, `admin-service.html`, `admin-maintenance-history.html`, `admin-mutation.html`. Manager, Auditor, Executive, dan Super Admin masih memakai gaya lama (bagian 7) sampai tahap perannya dikerjakan. Jangan mencampur keduanya dalam satu halaman.
+
+Empat alamat lama hanya meneruskan: `admin-fleet-type.html`, `admin-maintenance.html`, `admin-sale-suggestions.html`, dan `admin-templates.html` (ke `manager-template.html`).
 
 | Berkas | Isi |
 |---|---|
@@ -143,7 +145,20 @@ page.refresh();                                                  // sesudah data
 * **Kartu angka** hanya label dan angka, tanpa ikon dan tanpa warna status.
 * **Detail** memakai kisi empat kolom: `panel` dengan `span` 1–4, `props` untuk pasangan label dan nilai, `tile` di dalam `<dl class="tiles">`.
 * **Persetujuan** (Accept, Reject, Batalkan) ada di kepala halaman detail, bukan di baris tabel. Kalau barisnya hilang dari daftar sesudah disetujui, `page.refresh()` kembali ke daftar dengan sendirinya.
+* **Potongan lain** di `NexaDataPage.parts`: `avatar(nama)` untuk inisial pengganti foto, dan `table(heads, rows, empty)` untuk tabel yang hanya dibaca. Tabel itu bertumpuk di ponsel.
 * Isi `html`, `body`, dan `actions` ditulis sebagai HTML, jadi teks dari user harus sudah lewat `NexaUI.esc()`. `name`, judul, dan breadcrumb di-escape sendiri.
+
+### Dashboard
+
+Contohnya `admin.html`. Hitungannya di `dashboard-data.js` (tanpa DOM), tampilannya di `dashboard-page.js` dan `dashboard.css`.
+
+* **Angka** selalu dihitung dari data halaman lain, supaya cocok saat diklik. Pengecualiannya dua jadwal servis di `SERVICES`, yang belum punya sumber data.
+* **Judul** menyebut keadaan terpenting yang masih ada: tidak siap, belum dinilai, ada catatan, lalu "Semua kendaraan siap".
+* **Susunan** dalam kisi empat kolom berjarak 16px: empat kartu angka, kotak tindak lanjut di samping kotak kesiapan, lalu satu kotak bertab selebar halaman. Di ≤900px kartunya dua kolom dan sisanya bertumpuk.
+* **Tindak lanjut** hanya tiga teratas; sisanya dibuka lewat tombol. Yang jumlahnya 0 turun ke bawah.
+* **Kotak ikon** di kartu angka melengkung di satu sudut (`corner`). Bentuk ini tidak dipakai di halaman lain.
+* **Donat** digambar dengan SVG: satu `<circle>` per status memakai `stroke-dasharray`, warnanya dari kelas `tone-ok`, `tone-warn`, `tone-bad`, dan `tone-idle`, jadi mengikuti tema tanpa dimuat ulang. Beri `role="img"` dan `aria-label` berisi semua angkanya. Tidak memakai ApexCharts.
+* **Titik warna** hanya boleh di keterangan grafik.
 
 ### Formulir
 
@@ -159,6 +174,7 @@ const unit = NexaForm.select(dialog, 'unit', { label: 'Unit Kerja', value, optio
 
 * `required`, `min`, dan `type="email"` diperiksa sebelum `onSubmit`, dengan pesan bawaan browser. Kesalahan lain lewat `NexaForm.fail(dialog, 'pesan', 'nama isian')`.
 * Formulir panjang memakai `NexaForm.steps(dialog, { steps, saveLabel, valid, onSave })` dengan isi tiap langkah di `[data-panel="1"]` dan seterusnya.
+* Tombol foto memakai kelas `photo`; isinya diganti `NexaForm.samplePhoto()` karena prototipe tidak mengunggah berkas.
 * Panggil `page.refresh()` sebelum `node.close()` supaya fokus kembali ke tombol asalnya. Back tidak menutup formulir yang sudah diubah.
 
 ### Uji
@@ -184,7 +200,7 @@ Sebelum menyatakan halaman selesai:
 
 ## 7. Gaya lama
 
-Berlaku hanya untuk halaman yang belum masuk tahapnya: Manager, Auditor, Executive, Super Admin, beranda, simulasi Driver, dan halaman Admin yang tidak disebut di bagian 2. Jangan dipakai untuk halaman baru.
+Berlaku hanya untuk halaman yang belum masuk tahapnya: Manager, Auditor, Executive, Super Admin, beranda, dan simulasi Driver. Jangan dipakai untuk halaman baru.
 
 ### 7.2 Struktur Dasar Shell Halaman (HTML Boilerplate)
 

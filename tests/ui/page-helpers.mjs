@@ -42,7 +42,7 @@ export const fill = async (p, values) => {
 };
 export const choose = async (p, name, label) => { await p.click(`dialog[open] #form-${name} .dropdown-button`); await p.click(`dialog[open] #form-${name} [role=option]`, label); };
 
-// Potret halaman lama dari tests/capture-admin.mjs.
+// Potret isi halaman lama, diambil sebelum halamannya diganti.
 export const old = (name) => JSON.parse(fs.readFileSync(new URL(`../fixtures/admin-lama/${name}.json`, import.meta.url), 'utf8'));
 
 const plain = (value) => value.replace(/\s+/g, ' ').trim().toLowerCase().replace(/\b0(\d [a-z]{3} \d{4})/g, '$1');

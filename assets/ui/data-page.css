@@ -56,6 +56,11 @@
   .row-name { white-space: normal; }
   .list-table td:not(.col-check) { padding-block: 8px; }
   .list-table .col-check, .check { width: 48px; }
+  /* Tiga tombol menyisakan sedikit tempat di samping judul, jadi subjudulnya turun ke baris sendiri. */
+  .page-head:has(.extra-actions) { flex-wrap: wrap; align-items: center; row-gap: 6px; }
+  .page-head:has(.extra-actions) > :first-child { display: contents; }
+  .page-head:has(.extra-actions) h1 { flex: 1; min-width: 0; }
+  .page-head:has(.extra-actions) p { order: 1; flex-basis: 100%; }
   .list-delete span { display: none; }
   .list-delete { padding-inline: 11px; }
 }

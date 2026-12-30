@@ -68,7 +68,7 @@
       title: driver ? 'Edit Driver' : 'Tambah Driver', wide: true,
       sub: driver ? `Perbarui data driver ${d.name}` : 'Wizard pendaftaran data driver baru (3 langkah)',
       body: `<div class="form-grid" data-panel="1">
-          <div class="full"><button type="button" class="photo" title="Klik untuk unggah foto">${driver ? esc(NexaDataPage.parts.initials(d.name)) : `${icon('camera')}<span>Upload</span>`}</button></div>
+          <div class="full"><button type="button" class="photo" title="Klik untuk unggah foto"${driver ? ' aria-label="Klik untuk unggah foto"' : ''}>${driver ? esc(NexaDataPage.parts.initials(d.name)) : `${icon('camera')}<span>Upload</span>`}</button></div>
           ${field({ name: 'name', label: 'Nama Lengkap *', value: d.name, full: true, attrs: 'placeholder="Masukkan nama lengkap"' })}
           ${field({ name: 'username', label: 'Username *', value: d.user, attrs: 'placeholder="e.g. john.doe"' })}
           ${field({ name: 'password', label: driver ? 'Password' : 'Password *', type: 'password', attrs: 'placeholder="Min. 8 karakter"' })}

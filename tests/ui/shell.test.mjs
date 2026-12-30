@@ -1,6 +1,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { NEW_PAGES } from '../other-pages.mjs';
 import { launch } from '../browser.mjs';
 
 const PAGE = 'tests/ui/pages/shell.html';
@@ -28,6 +29,16 @@ test('menu sama dengan halaman lama', async () => {
   assert.equal(await p.eval(() => getComputedStyle(document.querySelector('[data-sale-badge=admin]')).display !== 'none'), true);
   assert.equal(await p.eval(() => /pengaturan/i.test(document.documentElement.innerHTML)), false);
   assert.deepEqual(p.errors, []);
+});
+
+test('lencana saran Auditor tampil di semua halaman Admin', async () => {
+  const shown = await Promise.all(NEW_PAGES.map(async (name) => {
+    const p = await b.open(name);
+    const badge = await p.eval(() => [...document.querySelectorAll('#ui-sidebar [data-sale-badge]')].filter((n) => n.getClientRects().length).map((n) => n.textContent.trim()));
+    await p.close();
+    return [name, badge];
+  }));
+  assert.deepEqual(shown, NEW_PAGES.map((name) => [name, ['1']]));
 });
 
 test('ukuran sidebar di desktop', async () => {
