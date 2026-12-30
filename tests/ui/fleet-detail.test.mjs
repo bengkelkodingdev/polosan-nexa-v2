@@ -44,7 +44,7 @@ test('isi detail ke-16 kendaraan sama persis dengan halaman lama', async () => {
 
 test('baris, plat, dan ikon panah membuka detail yang sama', async () => {
   const p = await b.open(PAGE);
-  for (const target of [`${row('B 1190 HJK')} td:nth-child(6)`, `${row('B 1190 HJK')} .plate`, `${row('B 1190 HJK')} .icon-btn`]) {
+  for (const target of [`${row('B 1190 HJK')} td:nth-child(6)`, `${row('B 1190 HJK')} .row-name`, `${row('B 1190 HJK')} .icon-btn`]) {
     await p.click(target);
     await isDetail(p);
     assert.deepEqual(await text(p, 'h1'), ['B 1190 HJK']);
@@ -68,7 +68,7 @@ test('kembali ke daftar dalam keadaan terakhir', async () => {
     await pick(p, 'filter-cat', 'Pool');
     await p.click('.pager button', '2');
     await p.click(`${row('B 5108 GTA')} .checkbox`);
-    await p.click(`${row('B 6614 RRA')} .plate`);
+    await p.click(`${row('B 6614 RRA')} .row-name`);
     await isDetail(p);
     assert.equal(await p.eval(() => scrollY), 0);
     await go(p);
@@ -80,7 +80,7 @@ test('kembali ke daftar dalam keadaan terakhir', async () => {
   }
   const p = await b.open(PAGE, { height: 500 });
   await p.eval(() => scrollTo(0, 300));
-  await p.click(`${row('B 9014 PQR')} .plate`);
+  await p.click(`${row('B 9014 PQR')} .row-name`);
   await isDetail(p);
   await p.eval(() => history.back());
   await isList(p);
@@ -233,7 +233,7 @@ test('fokus pindah ke baris pengganti sesudah menghapus dari detail', async () =
   const active = (p) => p.eval(() => document.activeElement.textContent.trim());
   const remove = async (p) => { await p.click('#fleet-detail button', 'Hapus'); await p.click('dialog[open] button', 'Hapus'); await isList(p); await p.until(() => !document.querySelector('dialog')); };
   const p = await b.open(PAGE);
-  await p.click(`${row('B 1190 HJK')} .plate`);
+  await p.click(`${row('B 1190 HJK')} .row-name`);
   await isDetail(p);
   await remove(p);
   assert.equal(await active(p), 'B 6602 TRE');

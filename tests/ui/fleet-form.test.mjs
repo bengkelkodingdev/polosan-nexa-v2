@@ -59,7 +59,7 @@ test('langkah wajib diisi, lalu kendaraan bertambah', async () => {
   assert.equal(await p.eval(() => document.activeElement.id), 'fleet-add');
   await search(p, 'b 9 new');
   assert.match((await text(p, row('B 9 NEW')))[0], /B 9 NEW Hino RK8 Belum dinilai (GR )?Gita Rahayu Melekat Kantor Pusat 0 km/);
-  await p.click(`${row('B 9 NEW')} .plate`);
+  await p.click(`${row('B 9 NEW')} .row-name`);
   await p.until(() => document.querySelector('#fleet-detail h1'));
   assert.deepEqual(await text(p, '.reason p'), ['<img src=x onerror=alert(1)>']);
   assert.equal(await count(p, '#fleet-detail img'), 0);
@@ -221,7 +221,7 @@ test('Back dengan formulir terbuka: yang belum diubah tertutup, yang sudah diuba
   const back = async (p) => { await p.eval(() => new Promise((r) => { addEventListener('hashchange', () => setTimeout(r, 50), { once: true }); history.back(); })); };
   for (const label of ['Edit', 'Plot Driver']) {
     const p = await b.open(PAGE);
-    await p.click(`${row('B 7720 SDA')} .plate`);
+    await p.click(`${row('B 7720 SDA')} .row-name`);
     await p.until(() => document.querySelector('#fleet-detail h1'));
     await p.click('#fleet-detail button', label);
     if (label === 'Edit') await fill(p, { brand: 'Belum disimpan' }); else await p.click(`${D} [value="Gita Rahayu"]`);
@@ -242,7 +242,7 @@ test('Back dengan formulir terbuka: yang belum diubah tertutup, yang sudah diuba
   }
   // Konfirmasi hapus ikut tertutup tanpa menghapus.
   const p = await b.open(PAGE);
-  await p.click(`${row('B 7720 SDA')} .plate`);
+  await p.click(`${row('B 7720 SDA')} .row-name`);
   await p.until(() => document.querySelector('#fleet-detail h1'));
   await p.click('#fleet-detail button', 'Hapus');
   await back(p);

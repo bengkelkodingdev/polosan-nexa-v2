@@ -20,7 +20,8 @@
   function openDialog(className, html) {
     const opener = document.activeElement;
     const { id, textContent: label } = opener;
-    const plate = opener.dataset.plot;
+    const act = opener.dataset.act;
+    const row = opener.closest('[data-row]')?.dataset.row;
     const dialog = document.createElement('dialog');
     dialog.className = `dialog ${className}`;
     dialog.innerHTML = html;
@@ -38,8 +39,8 @@
       if (document.activeElement !== document.body && document.activeElement !== opener) return;
       if (opener.isConnected && opener.getClientRects().length) { opener.focus(); return; }
       const visible = Array.from(document.querySelectorAll('#content button, #content a, #content h1')).filter((n) => n.getClientRects().length);
-      const next = visible.find((n) => (id && n.id === id) || (n.textContent === label && n.dataset.plot === plate)) ||
-        visible.find((n) => plate && n.closest(`[data-plate="${CSS.escape(plate)}"]`)) || visible.find((n) => n.tagName === 'H1');
+      const next = visible.find((n) => (id && n.id === id) || (act && n.dataset.act === act && n.textContent === label && n.closest('[data-row]')?.dataset.row === row)) ||
+        visible.find((n) => row && n.closest(`[data-row="${CSS.escape(row)}"]`)) || visible.find((n) => n.tagName === 'H1');
       if (next) next.focus();
     });
     document.body.append(dialog);

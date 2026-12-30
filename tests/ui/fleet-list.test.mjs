@@ -154,7 +154,7 @@ test('teks dari input tampil sebagai tulisan, tipe tanpa ilustrasi memakai gamba
   assert.ok((await text(p, row('B 7720 SDA')))[0].includes('A<b>"& <img src=x onerror=alert(1)>'));
   assert.equal(await count(p, '#fleet-rows img, #fleet-rows u'), 0);
   await p.click('[data-view=cards]');
-  const same = await p.eval(() => document.querySelector('[data-plate="B 7720 SDA"] svg.vehicle').innerHTML === document.querySelector('[data-plate="B 6602 TRE"] svg.vehicle').innerHTML);
+  const same = await p.eval(() => document.querySelector('[data-row="B 7720 SDA"] svg.vehicle').innerHTML === document.querySelector('[data-row="B 6602 TRE"] svg.vehicle').innerHTML);
   assert.equal(same, true);
   assert.equal(await count(p, '#fleet-rows img, #fleet-rows u'), 0);
   await pick(p, 'filter-type', 'Sedan "VIP" <i>');
