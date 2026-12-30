@@ -1,0 +1,877 @@
+{
+  "menu": [
+    [
+      "Ringkasan",
+      [
+        [
+          "Dashboard",
+          "admin.html"
+        ]
+      ]
+    ],
+    [
+      "Master Data",
+      [
+        [
+          "Data Mobil Dinas",
+          "admin-fleet.html"
+        ],
+        [
+          "Data Driver",
+          "admin-driver.html"
+        ],
+        [
+          "Data Device",
+          "admin-device.html"
+        ],
+        [
+          "Unit Kerja",
+          "admin-work-units.html"
+        ],
+        [
+          "Manajemen Pengguna",
+          "admin-users.html"
+        ]
+      ]
+    ],
+    [
+      "Safety & Perawatan",
+      [
+        [
+          "Perbaikan",
+          "admin-repair.html"
+        ],
+        [
+          "Servis Berkala",
+          "admin-service.html"
+        ],
+        [
+          "Riwayat Perawatan",
+          "admin-maintenance-history.html"
+        ],
+        [
+          "Mutasi & Penghapusan",
+          "admin-mutation.html"
+        ],
+        [
+          "Simulasi Driver",
+          "driver-mobile.html"
+        ]
+      ]
+    ]
+  ],
+  "filters": {
+    "status": [
+      [
+        "",
+        "Semua Status"
+      ],
+      [
+        "SIAP JALAN",
+        "Siap Jalan"
+      ],
+      [
+        "SIAP DENGAN CATATAN",
+        "Siap dengan Catatan"
+      ],
+      [
+        "TIDAK SIAP JALAN",
+        "Tidak Siap Jalan"
+      ],
+      [
+        "MAINTENANCE",
+        "Maintenance"
+      ],
+      [
+        "BELUM DINILAI",
+        "Belum Dinilai"
+      ]
+    ],
+    "cat": [
+      [
+        "",
+        "Semua Kategori"
+      ],
+      [
+        "Pool",
+        "Pool"
+      ],
+      [
+        "Melekat",
+        "Melekat"
+      ]
+    ],
+    "type": [
+      [
+        "",
+        "Semua Tipe"
+      ],
+      [
+        "Bus",
+        "Bus"
+      ],
+      [
+        "Hiace",
+        "Hiace"
+      ],
+      [
+        "Mobil Dinas",
+        "Mobil Dinas"
+      ]
+    ],
+    "unit": [
+      [
+        "",
+        "Semua Unit Kerja"
+      ],
+      [
+        "Pool Kantor Pusat",
+        "Pool Kantor Pusat"
+      ],
+      [
+        "Pool Operasional Regional 1",
+        "Pool Regional 1"
+      ],
+      [
+        "Pool Operasional Regional 2",
+        "Pool Regional 2"
+      ],
+      [
+        "Pool Transportasi VIP",
+        "Pool Transportasi VIP"
+      ],
+      [
+        "Pool Bus Antar-Jemput",
+        "Pool Bus Antar-Jemput"
+      ]
+    ]
+  },
+  "wizardLabels": [
+    "Plat Nomor *",
+    "Tipe Mobil Dinas *",
+    "Brand *",
+    "Model *",
+    "Tahun Kendaraan *",
+    "Odometer (km)",
+    "Kategori *",
+    "Unit Kerja *",
+    "Pemegang (opsional untuk Pool)",
+    "No. Rangka (VIN)",
+    "No. Mesin",
+    "Jenis BBM",
+    "Catatan Kondisi / Administrasi",
+    "KIR (Berlaku Sampai)",
+    "STNK (Berlaku Sampai)",
+    "Pajak Tahunan (Berlaku Sampai)",
+    "Asuransi (Berlaku Sampai)"
+  ],
+  "heads": {
+    "docs": [
+      "Dokumen",
+      "Berlaku Sampai",
+      "Status"
+    ],
+    "usage": [
+      "Tanggal / Driver",
+      "Tujuan / KM",
+      "Pra / Pasca (Status Kesiapan)",
+      "Temuan (Catatan)"
+    ],
+    "service": [
+      "Tanggal",
+      "Servis",
+      "Odometer",
+      "Biaya"
+    ],
+    "plotting": [
+      "Driver",
+      "SIM & Masa Berlaku",
+      "Kesehatan Pra-Trip",
+      "Peran"
+    ]
+  },
+  "vehicles": {
+    "B 7720 SDA": {
+      "sub": "Mercedes-Benz OH 1626",
+      "maintenance": true,
+      "fields": {
+        "Unit Kerja": "Pool Bus Antar-Jemput",
+        "Odometer": "68.420 km",
+        "Tipe / Tahun": "Bus · 2022",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFAB8GS1203456P0",
+        "Mesin / BBM": "OM 906 LA · Solar"
+      },
+      "drivers": [
+        "Dedi Wahyu",
+        "Supardi Ardiansyah"
+      ],
+      "reason": "Maintenance / Perbaikan: Item kritis rem utama gagal (checklist 06:12). Diblokir dari penugasan.",
+      "counts": [
+        "4",
+        "3",
+        "2",
+        "2"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "25 Nov 2026 Dedi Wahyu Antar-jemput Rute A 68.380 – 68.420 km Gagal — Rem utama gagal uji pra-trip, perjalanan dibatalkan",
+          "24 Nov 2026 Supardi Ardiansyah Antar-jemput Rute B 68.236 – 68.380 km Lolos Catatan Pedal rem terasa dalam di akhir rute",
+          "22 Nov 2026 Dedi Wahyu Kunjungan kerja Kab. Kendal 67.994 – 68.236 km Lolos Lolos —"
+        ],
+        "service": [
+          "22 Okt 2026 Ganti Ban 67.100 km Rp 6.400.000",
+          "14 Mei 2026 Servis Berkala 60.200 km Rp 2.450.000"
+        ],
+        "plotting": [
+          "Dedi Wahyu DRV-004 SIM B2 Kedaluwarsa Sehat Driver Utama (Pool)",
+          "Supardi Ardiansyah DRV-001 SIM B2, SIM A Berlaku Sehat Driver Cadangan"
+        ]
+      }
+    },
+    "B 1190 HJK": {
+      "sub": "Toyota Hiace Commuter",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Operasional Regional 1",
+        "Odometer": "91.250 km",
+        "Tipe / Tahun": "Hiace · 2021",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFSS22P1251727P0",
+        "Mesin / BBM": "1GD-FTV · Solar"
+      },
+      "drivers": [
+        "Budi Setiadi"
+      ],
+      "reason": "Dokumen kedaluwarsa: KIR habis sejak 18 Nov 2026.",
+      "counts": [
+        "4",
+        "0",
+        "1",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 18 Nov 2026 Kedaluwarsa",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "10 Jun 2026 Servis Berkala 82.300 km Rp 2.400.000"
+        ],
+        "plotting": [
+          "Budi Setiadi DRV-002 SIM B1 Kedaluwarsa Tidak sehat Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 6602 TRE": {
+      "sub": "Toyota Innova Zenix",
+      "maintenance": true,
+      "fields": {
+        "Unit Kerja": "Pool Transportasi VIP",
+        "Odometer": "34.880 km",
+        "Tipe / Tahun": "Mobil Dinas · 2023",
+        "Sensor GPS": "Tidak dilacak",
+        "Kategori": "Melekat",
+        "Pemegang": "Kepala Biro Umum",
+        "No. Rangka": "MHFHX02P1299998P0",
+        "Mesin / BBM": "2.0L Bensin · Bensin"
+      },
+      "drivers": [],
+      "reason": "Maintenance: Perawatan berkala terlambat 23 hari dari jadwal.",
+      "counts": [
+        "4",
+        "0",
+        "1",
+        "0"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Kendaraan Melekat tidak masuk alur pra/pasca-trip. Riwayat dari inspeksi aset berkala."
+        ],
+        "service": [
+          "12 Mar 2026 Servis Berkala 22.800 km Rp 1.900.000"
+        ],
+        "plotting": [
+          "Belum ada driver yang di-plot ke armada ini."
+        ]
+      }
+    },
+    "B 1234 XY": {
+      "sub": "Mercedes-Benz OH 1626",
+      "maintenance": true,
+      "fields": {
+        "Unit Kerja": "Pool Kantor Pusat",
+        "Odometer": "105.600 km",
+        "Tipe / Tahun": "Bus · 2020",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFBZ1FB1348269P0",
+        "Mesin / BBM": "OM 906 LA · Solar"
+      },
+      "drivers": [
+        "Supardi Ardiansyah"
+      ],
+      "reason": "Dalam servis berkala (menunggu accept Admin) & lampu kabut mati.",
+      "counts": [
+        "4",
+        "2",
+        "5",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 9 Jan 2027 ≤60 hari",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "24 Nov 2026 Supardi Ardiansyah Study tour pegawai 105.310 – 105.600 km Catatan Catatan Lampu kabut kiri mati",
+          "20 Nov 2026 Supardi Ardiansyah Antar-jemput Rute C 105.170 – 105.310 km Lolos Lolos —"
+        ],
+        "service": [
+          "18 Nov 2026 Servis Berkala 105.000 km Rp 2.350.000",
+          "27 Agu 2026 Ganti Ban 103.600 km Rp 4.600.000",
+          "11 Jun 2026 Perbaikan Rem 101.800 km Rp 2.900.000",
+          "30 Mar 2026 Servis AC 99.900 km Rp 1.700.000",
+          "22 Jan 2026 Servis Berkala 98.400 km Rp 2.600.000"
+        ],
+        "plotting": [
+          "Supardi Ardiansyah DRV-001 SIM B2, SIM A Berlaku Sehat Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 8812 FAD": {
+      "sub": "Toyota Hiace Premio",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Operasional Regional 2",
+        "Odometer": "61.240 km",
+        "Tipe / Tahun": "Hiace · 2022",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFAB8GS1396540P0",
+        "Mesin / BBM": "1GD-FTV · Solar"
+      },
+      "drivers": [
+        "Ahmad Fauzi"
+      ],
+      "reason": "Servis berkala jatuh tempo dalam 9 hari.",
+      "counts": [
+        "4",
+        "0",
+        "1",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "26 Mei 2026 Servis Berkala 55.400 km Rp 2.650.000"
+        ],
+        "plotting": [
+          "Ahmad Fauzi DRV-003 SIM B2 ≤60 hari Izin Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 3307 KLM": {
+      "sub": "Toyota Camry",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Transportasi VIP",
+        "Odometer": "27.510 km",
+        "Tipe / Tahun": "Mobil Dinas · 2023",
+        "Sensor GPS": "Tidak dilacak",
+        "Kategori": "Melekat",
+        "Pemegang": "Sekretaris Daerah",
+        "No. Rangka": "MHFSS22P1444811P0",
+        "Mesin / BBM": "2.0L Bensin · Bensin"
+      },
+      "drivers": [
+        "Gita Rahayu"
+      ],
+      "reason": "Asuransi habis dalam 38 hari.",
+      "counts": [
+        "4",
+        "0",
+        "1",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 2 Jan 2027 ≤60 hari"
+        ],
+        "usage": [
+          "Kendaraan Melekat tidak masuk alur pra/pasca-trip. Riwayat dari inspeksi aset berkala."
+        ],
+        "service": [
+          "2 Jun 2026 Servis Berkala 18.900 km Rp 2.100.000"
+        ],
+        "plotting": [
+          "Gita Rahayu DRV-005 SIM A, SIM C Berlaku Sehat Driver Tetap"
+        ]
+      }
+    },
+    "B 5521 NNO": {
+      "sub": "Toyota Hiace Commuter",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Operasional Regional 1",
+        "Odometer": "88.300 km",
+        "Tipe / Tahun": "Hiace · 2021",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFHX02P1493082P0",
+        "Mesin / BBM": "1GD-FTV · Solar"
+      },
+      "drivers": [
+        "Budi Setiadi"
+      ],
+      "reason": "Telemetri tidak mengirim data lebih dari 15 menit.",
+      "counts": [
+        "4",
+        "0",
+        "5",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "5 Nov 2026 Perbaikan Rem 87.600 km Rp 1.780.000",
+          "3 Sep 2026 Perbaikan Suspensi 85.600 km Rp 3.300.000",
+          "30 Jun 2026 Ganti Aki 82.900 km Rp 2.300.000",
+          "21 Apr 2026 Servis AC 79.800 km Rp 1.450.000",
+          "9 Feb 2026 Servis Berkala 76.500 km Rp 2.150.000"
+        ],
+        "plotting": [
+          "Budi Setiadi DRV-002 SIM B1 Kedaluwarsa Tidak sehat Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 9014 PQR": {
+      "sub": "Honda CR-V",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Kantor Pusat",
+        "Odometer": "44.120 km",
+        "Tipe / Tahun": "Mobil Dinas · 2022",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFBZ1FB1541353P0",
+        "Mesin / BBM": "2.0L Bensin · Bensin"
+      },
+      "drivers": [
+        "Gita Rahayu",
+        "Ahmad Fauzi"
+      ],
+      "reason": "Kerusakan ringan: spion kiri retak.",
+      "counts": [
+        "4",
+        "3",
+        "4",
+        "2"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "24 Nov 2026 Gita Rahayu Rapat koordinasi Provinsi 44.040 – 44.120 km Lolos Catatan Spion kiri retak (terserempet di parkiran)",
+          "21 Nov 2026 Ahmad Fauzi Antar dokumen ke Bappeda 43.988 – 44.040 km Lolos Lolos —",
+          "19 Nov 2026 Budi Setiadi Monitoring lapangan Kec. Mijen 43.790 – 43.988 km Lolos Catatan Ban kanan depan aus, perlu dicek"
+        ],
+        "service": [
+          "20 Okt 2026 Ganti Ban 43.300 km Rp 5.400.000",
+          "12 Agu 2026 Perbaikan Suspensi 41.500 km Rp 2.700.000",
+          "8 Mei 2026 Servis AC 39.200 km Rp 1.250.000",
+          "16 Feb 2026 Servis Berkala 36.900 km Rp 1.450.000"
+        ],
+        "plotting": [
+          "Gita Rahayu DRV-005 SIM A, SIM C Berlaku Sehat Driver Utama (Pool)",
+          "Ahmad Fauzi DRV-003 SIM B2 ≤60 hari Izin Driver Cadangan"
+        ]
+      }
+    },
+    "B 4470 UVW": {
+      "sub": "Hino RK8",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Bus Antar-Jemput",
+        "Odometer": "132.400 km",
+        "Tipe / Tahun": "Bus · 2019",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFAB8GS1589624P0",
+        "Mesin / BBM": "OM 906 LA · Solar"
+      },
+      "drivers": [
+        "Dedi Wahyu"
+      ],
+      "reason": "Pajak tahunan habis dalam 21 hari.",
+      "counts": [
+        "4",
+        "0",
+        "6",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 16 Des 2026 ≤60 hari",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "5 Nov 2026 Servis AC 131.900 km Rp 1.950.000",
+          "16 Sep 2026 Ganti Ban 130.800 km Rp 4.800.000",
+          "8 Jul 2026 Perbaikan Suspensi 129.300 km Rp 4.200.000",
+          "19 Mei 2026 Perbaikan Rem 127.900 km Rp 3.150.000",
+          "2 Mar 2026 Ganti Aki 126.100 km Rp 3.400.000",
+          "14 Jan 2026 Servis Berkala 124.200 km Rp 2.850.000"
+        ],
+        "plotting": [
+          "Dedi Wahyu DRV-004 SIM B2 Kedaluwarsa Sehat Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 3381 OPA": {
+      "sub": "Toyota Avanza",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Operasional Regional 2",
+        "Odometer": "57.430 km",
+        "Tipe / Tahun": "Mobil Dinas · 2021",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFSS22P1637895P0",
+        "Mesin / BBM": "2.0L Bensin · Bensin"
+      },
+      "drivers": [],
+      "reason": "Belum ada checklist hari ini dan telemetri tidak mengirim data.",
+      "counts": [
+        "4",
+        "0",
+        "2",
+        "0"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "14 Sep 2026 Servis Berkala 55.800 km Rp 1.600.000",
+          "9 Apr 2026 Servis Berkala 50.200 km Rp 1.500.000"
+        ],
+        "plotting": [
+          "Belum ada driver yang di-plot ke armada ini."
+        ]
+      }
+    },
+    "B 2045 WSX": {
+      "sub": "Toyota Hiace Premio",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Operasional Regional 1",
+        "Odometer": "72.180 km",
+        "Tipe / Tahun": "Hiace · 2022",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFHX02P1686166P0",
+        "Mesin / BBM": "1GD-FTV · Solar"
+      },
+      "drivers": [],
+      "reason": "Belum ada checklist pra-trip hari ini.",
+      "counts": [
+        "4",
+        "0",
+        "1",
+        "0"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "21 Jul 2026 Servis Berkala 66.800 km Rp 2.300.000"
+        ],
+        "plotting": [
+          "Belum ada driver yang di-plot ke armada ini."
+        ]
+      }
+    },
+    "B 1023 KJA": {
+      "sub": "Toyota Hiace Commuter",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Operasional Regional 2",
+        "Odometer": "39.860 km",
+        "Tipe / Tahun": "Hiace · 2023",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFBZ1FB1734437P0",
+        "Mesin / BBM": "1GD-FTV · Solar"
+      },
+      "drivers": [
+        "Ahmad Fauzi"
+      ],
+      "reason": "Semua dimensi normal.",
+      "counts": [
+        "4",
+        "0",
+        "1",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "5 Agu 2026 Servis Berkala 34.500 km Rp 1.750.000"
+        ],
+        "plotting": [
+          "Ahmad Fauzi DRV-003 SIM B2 ≤60 hari Izin Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 7781 TQS": {
+      "sub": "Mercedes-Benz OH 1626",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Kantor Pusat",
+        "Odometer": "98.750 km",
+        "Tipe / Tahun": "Bus · 2021",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFAB8GS1782708P0",
+        "Mesin / BBM": "OM 906 LA · Solar"
+      },
+      "drivers": [
+        "Supardi Ardiansyah"
+      ],
+      "reason": "Semua dimensi normal.",
+      "counts": [
+        "4",
+        "0",
+        "2",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "9 Sep 2026 Servis Berkala 96.000 km Rp 2.750.000",
+          "18 Mar 2026 Servis Berkala 90.100 km Rp 2.700.000"
+        ],
+        "plotting": [
+          "Supardi Ardiansyah DRV-001 SIM B2, SIM A Berlaku Sehat Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 2290 PLM": {
+      "sub": "Toyota Innova Zenix",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Transportasi VIP",
+        "Odometer": "22.470 km",
+        "Tipe / Tahun": "Mobil Dinas · 2023",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFSS22P1830979P0",
+        "Mesin / BBM": "2.0L Bensin · Bensin"
+      },
+      "drivers": [
+        "Gita Rahayu"
+      ],
+      "reason": "Semua dimensi normal.",
+      "counts": [
+        "4",
+        "1",
+        "1",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "24 Nov 2026 Gita Rahayu Antar tamu dinas ke bandara 22.410 – 22.470 km Lolos Lolos —"
+        ],
+        "service": [
+          "9 Okt 2026 Servis Berkala 21.900 km Rp 1.250.000"
+        ],
+        "plotting": [
+          "Gita Rahayu DRV-005 SIM A, SIM C Berlaku Sehat Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 6614 RRA": {
+      "sub": "Mitsubishi Pajero Sport",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Operasional Regional 1",
+        "Odometer": "51.690 km",
+        "Tipe / Tahun": "Mobil Dinas · 2022",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFHX02P1879250P0",
+        "Mesin / BBM": "2.0L Bensin · Bensin"
+      },
+      "drivers": [
+        "Ahmad Fauzi"
+      ],
+      "reason": "Semua dimensi normal.",
+      "counts": [
+        "4",
+        "0",
+        "1",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "30 Jul 2026 Servis Berkala 46.200 km Rp 2.900.000"
+        ],
+        "plotting": [
+          "Ahmad Fauzi DRV-003 SIM B2 ≤60 hari Izin Driver Utama (Pool)"
+        ]
+      }
+    },
+    "B 5108 GTA": {
+      "sub": "Hino RK8",
+      "maintenance": false,
+      "fields": {
+        "Unit Kerja": "Pool Bus Antar-Jemput",
+        "Odometer": "118.320 km",
+        "Tipe / Tahun": "Bus · 2020",
+        "Sensor GPS": "Online",
+        "Kategori": "Pool",
+        "Pemegang": "Bergantian (Pool)",
+        "No. Rangka": "MHFBZ1FB1927521P0",
+        "Mesin / BBM": "OM 906 LA · Solar"
+      },
+      "drivers": [
+        "Dedi Wahyu"
+      ],
+      "reason": "Semua dimensi normal.",
+      "counts": [
+        "4",
+        "0",
+        "5",
+        "1"
+      ],
+      "tabs": {
+        "docs": [
+          "KIR 10 Mei 2027 Lengkap",
+          "STNK 1 Sep 2027 Lengkap",
+          "Pajak Tahunan 20 Mar 2027 Lengkap",
+          "Asuransi 15 Jul 2027 Lengkap"
+        ],
+        "usage": [
+          "Belum ada perjalanan tercatat."
+        ],
+        "service": [
+          "12 Nov 2026 Servis AC 117.900 km Rp 1.800.000",
+          "22 Sep 2026 Ganti Aki 116.400 km Rp 3.350.000",
+          "1 Jul 2026 Perbaikan Rem 114.500 km Rp 3.050.000",
+          "15 Apr 2026 Ganti Ban 112.000 km Rp 5.200.000",
+          "3 Feb 2026 Servis Berkala 109.800 km Rp 2.900.000"
+        ],
+        "plotting": [
+          "Dedi Wahyu DRV-004 SIM B2 Kedaluwarsa Sehat Driver Utama (Pool)"
+        ]
+      }
+    }
+  }
+}
