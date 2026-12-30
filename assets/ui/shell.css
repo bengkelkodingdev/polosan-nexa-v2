@@ -1,6 +1,5 @@
 /* Kerangka bersama. Sidebar berupa kotak membulat; isi halaman langsung di atas latar. */
 body { display: flex; align-items: flex-start; min-height: 100vh; }
-.icon { width: 16px; height: 16px; flex: none; display: block; }
 
 #ui-sidebar {
   position: sticky; top: 12px; z-index: 40;
@@ -60,11 +59,6 @@ body { display: flex; align-items: flex-start; min-height: 100vh; }
   position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 4px;
   height: 66px; padding: 4px 28px 0; background: var(--page);
 }
-.ui-icon {
-  display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0;
-  border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer;
-}
-.ui-icon:hover { background: var(--selected); color: var(--ink); }
 #ui-nav-toggle { margin-left: -9px; }
 #ui-theme-toggle .icon + .icon, [data-theme="dark"] #ui-theme-toggle .icon { display: none; }
 [data-theme="dark"] #ui-theme-toggle .icon + .icon { display: block; }

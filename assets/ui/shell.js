@@ -1,6 +1,6 @@
 /* Kerangka bersama: sidebar, baris atas, breadcrumb, dan menu profil.
    Panggil NexaShell.mount() tepat sesudah <main id="content"> supaya tersusun sebelum halaman tampil.
-   Butuh theme.js, lucide.min.js, dan icons.js. */
+   Butuh theme.js dan controls.js. Tombol ikonnya memakai gaya .icon-btn dari controls.css. */
 (function (root) {
   // Kunci yang sama dengan assets/sidebar.js, jadi pilihannya terbawa ke halaman bergaya lama.
   var KEY = 'nexa-sidebar-collapsed';
@@ -36,13 +36,9 @@
     ],
   };
 
-  function esc(text) {
-    return String(text).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  var esc = root.NexaUI.esc;
+  var icon = root.NexaUI.icon;
   function byId(id) { return document.getElementById(id); }
-  function icon(name) { return root.NexaIcon(name); }
 
   var collapsed = false;
   try { collapsed = localStorage.getItem(KEY) === '1'; } catch (e) { /* penyimpanan diblokir: mulai terbuka */ }
@@ -141,11 +137,11 @@
     main.className = 'ui-main';
     main.innerHTML =
       '<header class="ui-topbar">' +
-        '<button type="button" class="ui-icon" id="ui-nav-toggle" aria-controls="ui-sidebar">' + icon('panel-left') + '</button>' +
+        '<button type="button" class="icon-btn" id="ui-nav-toggle" aria-controls="ui-sidebar">' + icon('panel-left') + '</button>' +
         '<i class="ui-divider"></i>' +
         '<nav id="ui-crumbs" aria-label="Breadcrumb"></nav>' +
-        '<button type="button" class="ui-icon" id="ui-theme-toggle">' + icon('moon') + icon('sun') + '</button>' +
-        '<button type="button" class="ui-icon" id="ui-bell" aria-label="Notifikasi">' + icon('bell') + '</button>' +
+        '<button type="button" class="icon-btn" id="ui-theme-toggle">' + icon('moon') + icon('sun') + '</button>' +
+        '<button type="button" class="icon-btn" id="ui-bell" aria-label="Notifikasi">' + icon('bell') + '</button>' +
         '<div class="ui-profile-wrap">' +
           '<button type="button" id="ui-profile" aria-expanded="false" aria-controls="ui-profile-menu" aria-label="Profil ' + esc(role.name) + ', ' + esc(role.label) + '">' +
             '<b class="ui-avatar">' + esc(role.initials) + '</b><span>' + esc(role.name) + '<small>' + esc(role.label) + '</small></span></button>' +

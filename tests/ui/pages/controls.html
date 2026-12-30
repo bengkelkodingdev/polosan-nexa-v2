@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uji kontrol</title>
+  <script src="../../../assets/ui/theme.js"></script>
+  <link rel="stylesheet" href="../../../assets/ui/tokens.css">
+  <link rel="stylesheet" href="../../../assets/ui/controls.css">
+  <script src="../../../assets/auditor/lucide.min.js"></script>
+  <script src="../../../assets/ui/controls.js"></script>
+</head>
+<body>
+  <main style="padding: 16px">
+    <div style="display: flex; justify-content: space-between">
+      <div id="tipe"></div>
+      <div id="unit"></div>
+    </div>
+    <div id="isian" style="width: 260px; margin: 16px 0"></div>
+    <button id="lain" class="btn">Lain</button>
+    <div class="panel" style="margin-top: 16px"><div id="tab"></div><div id="isi">Isi</div></div>
+  </main>
+  <script>
+    window.dipilih = [];
+    window.pindah = [];
+    const opsi = (list) => list.map((v) => ({ value: v, label: v }));
+    window.tipe = NexaUI.dropdown(document.getElementById('tipe'), {
+      label: 'Tipe', variant: 'filter', value: '',
+      options: [{ value: '', label: 'Semua Tipe' }, ...opsi(['Bus', 'Hiace', 'Mobil Dinas', 'Pikap', '<img src=x onerror=alert(1)>'])],
+      onChange: (v) => window.dipilih.push(v),
+    });
+    window.unit = NexaUI.dropdown(document.getElementById('unit'), {
+      label: 'Unit Kerja', variant: 'filter', value: '',
+      options: [{ value: '', label: 'Semua Unit Kerja' }, ...opsi(['Pool Operasional Regional 1', 'Pool Operasional Regional 2'])],
+      onChange: () => {},
+    });
+    window.isian = NexaUI.dropdown(document.getElementById('isian'), {
+      label: 'Tipe Mobil Dinas', variant: 'field', value: 'Bus', options: opsi(['Bus', 'Hiace']), onChange: () => {},
+      footer: (host, close) => { host.innerHTML = '<button type="button" id="kaki">Tambah Tipe</button>'; host.firstChild.onclick = close; },
+    });
+    NexaUI.tabs(document.getElementById('tab'), {
+      active: 'docs', panel: document.getElementById('isi'),
+      tabs: [{ key: 'docs', label: 'Dokumen', count: 4 }, { key: 'usage', label: 'Riwayat Pemakaian', count: 3 }, { key: 'service', label: 'Riwayat Perawatan', count: 2 }, { key: 'plotting', label: 'Plotting Driver', count: 2 }],
+      onChange: (k) => window.pindah.push(k),
+    });
+  </script>
+</body>
+</html>
