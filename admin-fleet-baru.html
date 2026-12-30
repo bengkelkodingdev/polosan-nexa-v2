@@ -21,12 +21,14 @@
   <script src="assets/admin/fleet-data.js"></script>
   <script src="assets/admin/fleet-list.js"></script>
   <script src="assets/admin/fleet-page.js"></script>
+  <script src="assets/admin/fleet-form.js"></script>
 </head>
 <body>
   <main id="content"></main>
   <script>
     NexaShell.mount({ role: 'admin', page: 'admin-fleet' });
-    FleetPage.start({ onAdd() {}, onEdit() {}, onPlot() {} });
+    FleetPage.start({ onAdd: FleetForm.openAdd, onEdit: FleetForm.openEdit, onPlot: FleetForm.openPlot });
+    FleetForm.onSaved(FleetPage.refresh);
   </script>
 </body>
 </html>

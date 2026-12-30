@@ -72,6 +72,11 @@
 .dropdown-panel li[aria-selected="true"] .icon { visibility: visible; }
 .dropdown-panel li:hover, .dropdown-panel li:focus { background: var(--selected); color: var(--ink); outline: none; }
 .dropdown-panel li:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.dropdown-panel li small { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+.dropdown-panel li:hover small, .dropdown-panel li:focus small { color: var(--ink); }
+.dropdown-panel li .icon:has(~ small), .dropdown-panel li .icon:has(~ button) { order: 1; }
+.dropdown-panel li button { display: grid; place-items: center; width: 28px; height: 28px; margin: -4px -4px -4px auto; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--bad); cursor: pointer; }
+.dropdown-panel li button .icon { visibility: visible; color: inherit; }
 .dropdown-footer { flex: none; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
 
 .tabs { display: flex; gap: 4px; padding: 0 8px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }

@@ -110,3 +110,70 @@ dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
   .detail-table td[data-label]::before { content: attr(data-label); flex: none; max-width: 45%; text-align: left; color: var(--muted); }
   .detail-table td.empty { display: block; padding: 32px 16px; text-align: center; }
 }
+
+/* Formulir tiga langkah dan plot driver. */
+.form-dialog { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: hidden; }
+.form-dialog[open] { display: flex; flex-direction: column; }
+.plot-dialog { width: min(520px, calc(100vw - 32px)); }
+.form-dialog form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.form-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 14px 14px 20px; }
+.form-head > div { min-width: 0; }
+.form-head p { margin: 2px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.form-head .icon-btn { margin-top: -5px; }
+.form-body { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 20px; border-top: 1px solid var(--line); }
+.form-step { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.form-step[hidden] { display: none; }
+.form-step .full { grid-column: 1 / -1; }
+.form-step h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.form-step h3:not(:first-child) { margin-top: 8px; }
+.form-step h3 small, .form-label span { margin-left: 4px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.form-label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.form-hint { margin: 0; font-size: 12px; color: var(--muted); }
+textarea.field { display: block; resize: vertical; }
+[name="plate"] { text-transform: uppercase; }
+[name="plate"]::placeholder { text-transform: none; }
+.form-error { margin: 0; padding: 0 20px; font-weight: 600; color: var(--bad); }
+.form-error:not(:empty) { padding-bottom: 12px; }
+.form-foot { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.form-foot span { flex: 1; }
+.form-foot [hidden] { display: none; }
+
+.steps { display: flex; gap: 8px; margin: 0; padding: 0 20px 14px; list-style: none; }
+.steps li { flex: 1; min-width: 0; }
+.steps button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px; border: 0; border-radius: 9px; background: none; text-align: left; color: var(--muted); cursor: pointer; }
+.steps button:hover { background: var(--head); }
+.steps i { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--head); font-size: 12px; font-style: normal; font-weight: 700; }
+.steps b, .steps small { display: block; line-height: 17px; }
+.steps b { font-weight: 600; }
+.steps small { font-size: 12px; }
+.steps [aria-current] b { color: var(--link); }
+.steps [aria-current] i { background: var(--primary); color: var(--on-primary); }
+.steps .is-done b { color: var(--ink); }
+.steps .is-done i { color: var(--ok); }
+
+.pick-driver { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.pick-driver:hover { border-color: var(--link); }
+.pick-driver > span:not(.status) { flex: 1; min-width: 0; }
+.pick-driver b { display: block; font-weight: 600; color: var(--ink); }
+.pick-driver small { display: block; font-size: 12px; color: var(--muted); }
+.pick-driver .status { font-weight: 500; }
+.pick-driver .status-none { color: var(--body); }
+.plot-dialog .pick-driver + .pick-driver { margin-top: 8px; }
+.plot-hint { margin: 0 0 14px; padding: 10px 14px; border-radius: 9px; background: var(--head); }
+.plot-hint b { font-weight: 600; color: var(--ink); }
+
+.type-add { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; font-weight: 600; color: var(--link); cursor: pointer; }
+.type-add:hover { background: var(--selected); }
+.type-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px; padding: 4px 6px 6px; }
+.type-form label, .type-error { grid-column: 1 / -1; font-size: 12px; font-weight: 600; }
+.type-error { margin: 0; color: var(--bad); }
+
+@media (max-width: 900px) {
+  .steps { gap: 4px; }
+  .steps small { display: none; }
+}
+@media (max-width: 560px) {
+  .form-step { grid-template-columns: minmax(0, 1fr); }
+  .steps button { flex-direction: column; gap: 4px; text-align: center; }
+  .steps b { font-size: 12px; }
+}

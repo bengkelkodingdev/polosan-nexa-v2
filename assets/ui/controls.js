@@ -21,7 +21,8 @@
       }).join('') + '</svg>';
   }
 
-  // { label, options: [{ value, label }], value, onChange, variant: 'filter' | 'field', footer?(host, close) }
+  // { label, options: [{ value, label, note?, removable? }], value, onChange, variant: 'filter' | 'field', footer?(host, close), onRemove?(value) }
+  // note tampil redup di kanan pilihan; removable memberi tombol hapus (atau tekan Delete).
   function dropdown(host, config) {
     var id = 'dd-' + (++lastId);
     var options = config.options;
@@ -47,7 +48,9 @@
       button.classList.toggle('is-set', config.variant === 'filter' && !unset);
       button.setAttribute('aria-label', config.label + ': ' + text);
       list.innerHTML = options.map(function (o) {
-        return '<li role="option" tabindex="-1" aria-selected="' + (o.value === value) + '"><span>' + esc(o.label) + '</span>' + icon('check') + '</li>';
+        return '<li role="option" tabindex="-1" aria-selected="' + (o.value === value) + '"><span>' + esc(o.label) + '</span>' + icon('check') +
+          (o.note ? '<small>' + esc(o.note) + '</small>' : '') +
+          (o.removable ? '<button type="button" tabindex="-1" data-remove-option aria-label="Hapus ' + esc(config.removeLabel || 'pilihan') + ' ' + esc(o.label) + '">' + icon('trash-2') + '</button>' : '') + '</li>';
       }).join('');
     }
 
@@ -65,6 +68,8 @@
       panel.style.top = (up ? anchor.top - 4 - panel.offsetHeight : anchor.bottom + 4) + 'px';
     }
 
+    // Isi kaki bisa berganti (misalnya menjadi formulir kecil), jadi tinggi daftarnya dihitung ulang.
+    var footerWatch = config.footer ? new MutationObserver(place) : null;
     function outside(event) { if (!host.contains(event.target)) close(false); }
     function open() {
       if (closeOpenDropdown) closeOpenDropdown(false);
@@ -78,6 +83,7 @@
       closeOpenDropdown = close;
       document.addEventListener('pointerdown', outside);
       addEventListener('resize', place);
+      if (footerWatch) footerWatch.observe(panel.lastElementChild, { childList: true });
       addEventListener('scroll', place, true);
     }
     function close(returnFocus) {
@@ -86,9 +92,16 @@
       button.setAttribute('aria-expanded', 'false');
       closeOpenDropdown = null;
       document.removeEventListener('pointerdown', outside);
+      if (footerWatch) footerWatch.disconnect();
       removeEventListener('resize', place);
       removeEventListener('scroll', place, true);
       if (returnFocus !== false) button.focus();
+    }
+    function focusSelected() { items()[options.indexOf(selected())].focus({ preventScroll: true }); }
+    function remove(option) {
+      if (!option.removable) return;
+      config.onRemove(option.value);
+      if (isOpen()) { place(); focusSelected(); }
     }
     function choose(option) {
       var changed = option.value !== value;
@@ -106,7 +119,9 @@
     });
     list.addEventListener('click', function (event) {
       var item = event.target.closest('li');
-      if (item) choose(options[items().indexOf(item)]);
+      if (!item) return;
+      var option = options[items().indexOf(item)];
+      if (event.target.closest('[data-remove-option]')) remove(option); else choose(option);
     });
     list.addEventListener('keydown', function (event) {
       var all = items();
@@ -118,6 +133,7 @@
         next = all.indexOf(next);
       }
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(options[at]); return; }
+      if (event.key === 'Delete') { event.preventDefault(); remove(options[at]); return; }
       if (next === undefined) return;
       event.preventDefault();
       if (all[next]) all[next].focus();
