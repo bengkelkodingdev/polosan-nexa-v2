@@ -69,6 +69,10 @@
               <i data-lucide="car-front" class="size-4 shrink-0"></i>
               <span>Audit Kendaraan</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
             </a>
+            <a href="auditor-sale.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+              <i data-lucide="tag" class="size-4 shrink-0"></i>
+              <span>Kondisi &amp; Jual</span>
+            </a>
           </div>
         </div>
         <div>
@@ -336,6 +340,51 @@
             <div class="px-4.5 py-4 bg-[#f8f9fc] border-t border-[#e4e8f0] grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Persentase sampel</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="10%"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Radius area garasi</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="150 meter"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Selisih odometer foto vs telemetri</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="≤ 50 km"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Checklist sebelum mesin jalan</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="Wajib"></div><div><label class="block text-[12px] font-semibold text-[#111827] mb-1.5">Mesin menyala saat cek rem/lampu</label><input class="w-full h-8.5 px-3 text-[13px] border border-[#d0d6e8] rounded-[7px] bg-white focus:outline-none focus:border-[#2563eb]" value="Wajib"></div></div>
           </details>
       </div>
+
+      <!-- ================= ATURAN KONDISI & JUAL PER TENANT ================= -->
+      <section id="kc-section" class="mt-10">
+        <div class="mb-4">
+          <h2 class="text-lg sm:text-xl font-bold text-[#111827]">Aturan Kondisi &amp; Jual per Tenant</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">Menentukan bukti kerusakan dan servis yang dibaca auditor, serta cara indikasi kondisi kendaraan dihitung. Setiap tenant punya aturannya sendiri. Hasilnya dipakai di halaman Kondisi &amp; Jual.</p>
+        </div>
+
+        <div id="kc-tabs" class="flex flex-wrap gap-2 mb-4"></div>
+
+        <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+          <div class="p-4 border-b border-[#e4e8f0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fcfdfe]">
+            <div>
+              <div id="kc-title" class="text-sm font-bold text-[#111827]"></div>
+              <div id="kc-version" class="text-[11.5px] text-[#64748b]"></div>
+            </div>
+            <div class="flex gap-2">
+              <button id="kc-reset" type="button" class="px-3.5 py-2 text-xs font-semibold bg-white border border-[#d0d6e8] text-[#4b5675] rounded-md hover:bg-[#f8f9fc]">Kembalikan Default</button>
+              <button id="kc-save" type="button" class="px-3.5 py-2 text-xs font-semibold bg-[#2563eb] text-white rounded-md hover:bg-[#1d4ed8]">Simpan Perubahan</button>
+            </div>
+          </div>
+
+          <div class="p-4 border-b border-[#e4e8f0]">
+            <h3 class="text-xs font-bold text-[#111827] mb-1">Cara menentukan indikasi</h3>
+            <p class="text-[11.5px] text-[#64748b] mb-3">Aturan bertanda <b>Hard fail</b> langsung membuat Indikasi Kuat jika kritis. Aturan lain menyumbang poin, lalu total poin dibandingkan dengan ambang di bawah.</p>
+            <div id="kc-indikasi" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            <p id="kc-cara" class="text-[11.5px] text-[#4b5675] mt-3"></p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse">
+              <thead>
+                <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Aturan</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Hard fail</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Batas</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Acuan (otomatis)</th>
+                </tr>
+              </thead>
+              <tbody id="kc-rows" class="divide-y divide-[#f1f3f9] text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="kc-toast" class="hidden fixed bottom-5 right-5 z-[70] rounded-lg bg-[#111827] text-white text-[12.5px] font-semibold px-4 py-2.5 shadow-lg"></div>
+      </section>
     </main>
   </div>
 
@@ -387,6 +436,155 @@
     });
 
 
+  </script>
+  <script src="assets/kondisi-rules.js"></script>
+  <script>
+  (function () {
+    const K = window.NEXA_KONDISI;
+    let cfg = K.load();
+    let saved = JSON.parse(JSON.stringify(cfg));
+    let tenantId = 'pusat';
+    let dirty = false;
+
+    const INDIKASI_FIELDS = [
+      { key: 'bobotKritis', label: 'Poin tiap kritis' },
+      { key: 'bobotCatatan', label: 'Poin tiap catatan' },
+      { key: 'skorKuat', label: 'Kuat jika skor ≥' },
+      { key: 'skorPerhatian', label: 'Perhatian jika skor ≥' },
+    ];
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const get = (o, path) => path.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
+    function set(o, path, val) {
+      const parts = path.split('.');
+      const last = parts.pop();
+      const tgt = parts.reduce((x, k) => x[k], o);
+      tgt[last] = val;
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('kc-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._kcToast);
+      window._kcToast = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function caraText(t) {
+      const hard = t.aturan.filter(a => a.hard).map(a => a.label).join(', ') || 'tidak ada';
+      const c = t.indikasi;
+      return `Hard fail: ${hard}. Aturan lain: kritis ${c.bobotKritis} poin, catatan ${c.bobotCatatan} poin. Kuat jika ≥ ${c.skorKuat} poin, Perhatian jika ≥ ${c.skorPerhatian} poin.`;
+    }
+
+    function renderHeader() {
+      const tabs = document.getElementById('kc-tabs');
+      tabs.innerHTML = Object.entries(cfg).map(([id, t]) =>
+        `<button type="button" data-tenant="${id}" class="px-3.5 py-2 text-xs font-semibold rounded-md border ${id === tenantId ? 'bg-[#222845] text-white border-[#222845]' : 'bg-white text-[#4b5675] border-[#d0d6e8] hover:bg-[#f8f9fc]'}">${esc(t.nama)}</button>`
+      ).join('');
+      const t = cfg[tenantId];
+      document.getElementById('kc-title').textContent = t.nama;
+      document.getElementById('kc-version').textContent = `Versi ${t.versi}` + (dirty ? ' · belum disimpan' : '');
+      document.getElementById('kc-save').disabled = !dirty;
+      document.getElementById('kc-save').classList.toggle('opacity-50', !dirty);
+      document.getElementById('kc-indikasi').innerHTML = INDIKASI_FIELDS.map(f =>
+        `<label class="block"><span class="block text-[11px] font-bold text-[#4b5675] mb-1">${f.label}</span>
+          <input type="number" step="any" min="0" data-ind="${f.key}" value="${esc(t.indikasi[f.key])}" class="w-full px-3 py-2 text-xs border border-[#d0d6e8] rounded-md focus:outline-none focus:border-[#2563eb]"></label>`
+      ).join('');
+      document.getElementById('kc-cara').textContent = caraText(t);
+    }
+
+    function renderRows() {
+      const t = cfg[tenantId];
+      document.getElementById('kc-rows').innerHTML = t.aturan.map(a => {
+        const fields = K.fieldsFor(a);
+        const batasHtml = fields.length
+          ? `<div class="flex flex-wrap gap-2">${fields.map(f =>
+              `<label class="block"><span class="block text-[10.5px] text-[#64748b] mb-0.5">${f.label}</span>
+                <input type="number" step="any" min="0" data-rule="${a.id}" data-path="${f.path}" data-optional="${f.optional ? '1' : ''}" value="${esc(get(a, f.path) == null ? '' : get(a, f.path))}" class="w-28 px-2 py-1.5 text-xs font-mono border border-[#d0d6e8] rounded-md focus:outline-none focus:border-[#2563eb]"></label>`
+            ).join('')}</div>`
+          : '<span class="text-[#9aa3bf]">Tidak ada batas</span>';
+        return `<tr class="align-top hover:bg-[#f8f9fc]">
+            <td class="px-4 py-3"><div class="font-semibold text-[#111827]">${esc(a.label)}</div><div class="text-[11px] text-[#64748b]">${esc(a.satuan ? 'Satuan: ' + a.satuan : a.tipe)}</div></td>
+            <td class="px-4 py-3"><input type="checkbox" data-hard="${a.id}" ${a.hard ? 'checked' : ''} class="size-4 accent-[#2563eb]"></td>
+            <td class="px-4 py-3">${batasHtml}</td>
+            <td class="px-4 py-3 text-[#4b5675]">${esc(a.acuan)}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderRows();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function markDirty() {
+      dirty = true;
+      const t = cfg[tenantId];
+      document.getElementById('kc-version').textContent = `Versi ${t.versi} · belum disimpan`;
+      document.getElementById('kc-save').disabled = false;
+      document.getElementById('kc-save').classList.remove('opacity-50');
+    }
+
+    document.getElementById('kc-tabs').addEventListener('click', e => {
+      const b = e.target.closest('[data-tenant]');
+      if (!b) return;
+      tenantId = b.getAttribute('data-tenant');
+      renderAll();
+    });
+
+    document.getElementById('kc-rows').addEventListener('input', e => {
+      const el = e.target;
+      const t = cfg[tenantId];
+      if (el.dataset.rule) {
+        const a = t.aturan.find(x => x.id === el.dataset.rule);
+        let val;
+        if (el.value === '' && el.dataset.optional) val = null;
+        else if (el.value === '') return;
+        else val = Number(el.value);
+        if (val !== null && isNaN(val)) return;
+        set(a, el.dataset.path, val);
+        a.acuan = K.acuanText(a);
+        const row = el.closest('tr');
+        if (row) row.lastElementChild.textContent = a.acuan;
+        markDirty();
+      }
+    });
+    document.getElementById('kc-rows').addEventListener('change', e => {
+      const el = e.target;
+      if (el.dataset.hard) {
+        const a = cfg[tenantId].aturan.find(x => x.id === el.dataset.hard);
+        a.hard = el.checked;
+        markDirty();
+        document.getElementById('kc-cara').textContent = caraText(cfg[tenantId]);
+      }
+    });
+    document.getElementById('kc-indikasi').addEventListener('input', e => {
+      const el = e.target;
+      if (!el.dataset.ind) return;
+      const v = Number(el.value);
+      if (el.value === '' || isNaN(v)) return;
+      cfg[tenantId].indikasi[el.dataset.ind] = v;
+      markDirty();
+      document.getElementById('kc-cara').textContent = caraText(cfg[tenantId]);
+    });
+
+    document.getElementById('kc-save').addEventListener('click', () => {
+      cfg = K.save(cfg, saved);
+      saved = JSON.parse(JSON.stringify(cfg));
+      dirty = false;
+      renderAll();
+      toast('Aturan kondisi disimpan. Halaman Kondisi & Jual memakai aturan ini.');
+    });
+    document.getElementById('kc-reset').addEventListener('click', () => {
+      cfg = K.reset();
+      saved = JSON.parse(JSON.stringify(cfg));
+      dirty = false;
+      renderAll();
+      toast('Aturan dikembalikan ke default.');
+    });
+
+    renderAll();
+  })();
   </script>
 </body>
 </html>
