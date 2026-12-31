@@ -1,0 +1,53 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("plus-jakarta-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("jetbrains-mono.woff2") format("woff2");
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+
+:is(button, summary, select, input[type=radio], input[type=checkbox], a[href]) { cursor: pointer; }
+:is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+button:active:not(:disabled) { filter: brightness(.95); }
+
+#sidebar [aria-current=page] { color: #161e3a; }
+#sidebar .uppercase, #sidebar span.text-white\/50 { color: #bac5e0; }
+#sidebar .bg-rose-600 { background: #be123c; }
+#sidebar a[aria-current] span:last-child { color: #152040; }
+#sidebar a[title], #sidebar-close-btn { color: #cbd5e1; }
+#sidebar :focus-visible { outline-color: #f8fafc; outline-offset: -3px; }
+#user-dropdown .text-gray-400, main input::placeholder, main textarea::placeholder { color: #596682; }
+#user-menu-btn > div:first-child { background: #222845; }
+header nav :not(:last-child), #user-menu-btn .text-\[\#9aa3bf\] { color: #4b5675; }
+
+@media (min-width: 1024px) {
+  body.nav-collapsed #sidebar { transform: translateX(-100%); }
+  body.nav-collapsed #sidebar + div { padding-left: 0; }
+}
+
+@media (max-width: 1023px) {
+  #sidebar[inert] { visibility: hidden; transform: translateX(-100%); }
+}
+
+@media (max-width: 639px) {
+  #sidebar nav a, #user-dropdown a { min-height: 44px; }
+  #sidebar .uppercase.whitespace-nowrap { white-space: normal; }
+  header nav > :not(:last-child) { display: none; }
+  #sidebar-toggle-btn, #sidebar-close-btn, #user-menu-btn { min-height: 44px; min-width: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

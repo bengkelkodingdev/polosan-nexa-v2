@@ -4,29 +4,105 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Audit Kendaraan - Auditor FleetTrack Nexa v2</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: { spacing: { '1.25': '0.3125rem', '1.75': '0.4375rem', '3.25': '0.8125rem', '4.5': '1.125rem', '5.5': '1.375rem', '7.5': '1.875rem', '8.5': '2.125rem' },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="assets/auditor/tailwind.css">
+  <link rel="stylesheet" href="assets/auditor/shell.css">
+  <script defer src="assets/auditor/lucide.min.js" onload="lucide.createIcons()"></script>
   <style>
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+    .hist-table th, .hist-table td { padding:10px 12px; vertical-align:top; }
+    .hist-table :is(th,td):first-child { padding-left:20px; }
+    .hist-table :is(th,td):last-child { padding-right:20px; }
+    .hist-table thead tr, .hist-table tfoot tr { background:#f8f9fc; }
+    .sum-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:16px 20px; }
+    .sum-card { border:1px solid #e4e8f0; border-radius:10px; background:#f8f9fc; padding:12px 16px; }
+    .hist-note { min-width:200px; }
+    .unit-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+    .unit-filters button, .unit-card { background:#fff; border:1px solid #e4e8f0; border-radius:10px; box-shadow:0 1px 2px #1118270c; }
+    .unit-filters button { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#4b5675; }
+    .unit-filters strong { color:#111827; font:800 24px/1.15 "JetBrains Mono", monospace; }
+    .unit-filters button:hover, .unit-card:hover { border-color:#94a3b8; }
+    .unit-filters button[aria-pressed=true] { background:#eff6ff; border-color:#2563eb; color:#1e40af; box-shadow:0 0 0 1px #2563eb; }
+    .unit-filters [aria-pressed=true] strong { color:#1e40af; }
+    .unit-card { overflow:hidden; text-align:left; }
+    .unit-photo { position:relative; height:116px; background:#f1f3f9; }
+    #k-more dd { font-weight:600; color:#111827; }
+    #blocking-proof[hidden] { display:none; }
+    #modal-upload [role=dialog] { max-height:94dvh; overflow-y:auto; }
+    #modal-upload label:focus-within #up-prev { outline:2px solid #1d4ed8; }
+    #modal-upload .text-\[\#9aa3bf\] { color:#4b5675; }
+    .unit-decision { max-width:520px; display:flex; flex-direction:column; gap:12px; font-size:13px; font-weight:600; margin-top:18px; }
+    .unit-decision :is(select,textarea) { display:block; width:100%; border:1px solid #d0d6e8; border-radius:7px; padding:9px 12px; font-weight:500; margin-top:5px; background:#fff; }
+    main .text-\[\#9aa3bf\] { color:#4b5675; }
+    main .text-rose-600 { color:#be123c; }
+    main .text-emerald-600 { color:#047857; }
+    main .bg-rose-600 { background-color:#be123c; }
+    #blocking-proof summary, #k-more summary { color:#4b5675; }
+    #blocking-proof summary:hover, #k-more summary:hover { color:#1d4ed8; }
+    #k-docs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid #e4e8f0; font-size:13px; }
+    #k-docs dt { font-weight:600; }
+    .audit-steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:16px; }
+    .audit-steps button { width:100%; min-height:44px; padding-top:8px; border-top:4px solid #e4e8f0; text-align:left; font-size:13px; font-weight:600; color:#4b5675; }
+    .audit-steps button[data-done] { border-color:#16a34a; color:#111827; }
+    .audit-steps button[aria-current] { border-color:#2563eb; color:#1d4ed8; }
+    .audit-steps button:disabled { opacity:1; }
+    #audit-title:focus, .audit-card:focus { outline:none; }
+    .audit-stack { display:flex; flex-direction:column; gap:16px; }
+    .audit-card { background:#fff; border:1px solid #e4e8f0; border-radius:10px; padding:16px 20px; }
+    .audit-card h2 { font-size:14px; font-weight:700; }
+    .choice { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .choice label { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid #d0d6e8; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; }
+    .choice label:hover { border-color:#94a3b8; }
+    .choice label:has(:checked) { border-color:#2563eb; background:#eff6ff; color:#1e40af; }
+    .audit-note { display:block; max-width:640px; margin-top:14px; font-size:13px; font-weight:600; }
+    .audit-note textarea { display:block; width:100%; margin-top:5px; padding:9px 12px; border:1px solid #d0d6e8; border-radius:7px; background:#fff; font-weight:500; }
+    .cl-btn { min-height:44px; padding:0 14px; border:1px solid #d0d6e8; border-radius:7px; background:#fff; font-size:12.5px; font-weight:600; color:#4b5675; }
+    .cl-btn:hover { border-color:#94a3b8; }
+    .cl-btn[aria-pressed=true] { background:#ecfdf5; border-color:#047857; color:#047857; }
+    .cl-btn.is-bad[aria-pressed=true] { background:#fff1f2; border-color:#be123c; color:#be123c; }
+    .audit-foot { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:16px; }
+    #audit-error { flex:1 1 240px; text-align:right; font-size:13px; font-weight:600; color:#be123c; }
+    .btn-main, .btn-line { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:7px; font-size:13px; font-weight:600; }
+    .btn-main { background:#2563eb; color:#fff; }
+    .btn-main:hover { background:#1d4ed8; }
+    .btn-line { background:#fff; border:1px solid #d0d6e8; color:#111827; }
+    .btn-line:hover { border-color:#2563eb; }
+    .btn-line[hidden] { display:none; }
+    .log-table td { vertical-align:middle; }
+    .log-table > thead th:first-child { border-top-left-radius:10px; }
+    .log-table > thead th:last-child { border-top-right-radius:10px; }
+    .log-table > thead tr { background:none; }
+    .log-table > thead th { background:#f8f9fc; }
+    .log-detail { display:grid; grid-template-columns:110px minmax(0,1fr); gap:12px 16px; padding:14px 16px; background:#f8f9fc; border:1px solid #e4e8f0; border-radius:10px; font-size:13px; overflow-wrap:anywhere; }
+    .log-detail dt { color:#4b5675; }
+    .log-detail dd { color:#111827; min-width:0; }
+    .log-detail ul > li + li, .log-detail dd > * + * { margin-top:8px; }
+    .sale-step { display:grid; grid-template-columns:84px 16px minmax(0,1fr); column-gap:12px; }
+    .log-photo { display:block; width:160px; max-width:100%; margin-top:6px; border-radius:7px; border:1px solid #e4e8f0; }
+    @media (max-width:639px) {
+      .unit-filters { gap:6px; }
+      .unit-filters button { flex-direction:column; justify-content:space-between; gap:8px; padding:10px 4px; text-transform:none; letter-spacing:0; }
+      .unit-filters strong { font-size:20px; }
+      .vehicle-tools .ml-auto:has(#reset-filter-btn.hidden) { display:none; }
+      .unit-card { display:flex; align-items:center; gap:12px; padding:12px; }
+      .unit-photo { flex:0 0 72px; height:76px; overflow:hidden; border-radius:7px; }
+      .unit-card > div:last-child { padding:0; flex:1; }
+      .audit-steps { gap:4px; }
+      .audit-steps button { font-size:11px; }
+      .audit-steps button span { display:block; }
+      #k-docs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .audit-card { padding:14px; }
+      .log-detail { grid-template-columns:minmax(0,1fr); gap:4px; }
+      .log-table .wide-only { display:none; }
+      .log-table :is(th,td) { padding-left:8px; padding-right:8px; }
+      .log-table :is(th,td):first-child { padding-left:14px; }
+      .log-detail dd + dt { margin-top:10px; }
+      .audit-foot { justify-content:space-between; }
+      #audit-error { order:-1; flex-basis:100%; text-align:left; }
+      main button, main summary, .unit-decision select, #modal-upload button { min-height:44px; }
+      #temuan-map li { grid-template-columns:40px minmax(0,1fr); padding:10px; }
+      #temuan-map li > div:last-child { text-align:left; display:flex; grid-column:2; gap:8px; }
+      #dok-body li { grid-template-columns: minmax(0,1fr) auto; padding:10px; }
+      #dok-body li > div:first-child { display:flex; gap:8px; grid-column:1 / -1; }
+    }
   </style>
 </head>
 <body class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans">
@@ -39,7 +115,7 @@
       <!-- Logo -->
       <div class="h-14 px-4 flex items-center gap-2.5">
         <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
-          <img src="assets/nexa-logo.png" alt="Nexa" class="h-9 object-contain" onerror="this.src='https://placehold.co/72x22/222845/ffffff?text=NEXA'">
+          <img src="assets/nexa-logo.png" alt="Nexa" width="72" height="36" class="h-9 object-contain">
           <span class="text-[9px] font-bold uppercase tracking-[2px] text-white/40 whitespace-nowrap">Fleet Management</span>
         </a>
         <button id="sidebar-close-btn" class="ml-auto lg:hidden text-white/50 hover:text-white p-1">
@@ -63,11 +139,11 @@
           <div class="space-y-1.5">
             <a href="auditor-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="user-round-x" class="size-4 shrink-0"></i>
-              <span>Audit Driver</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-red-500 text-white">7</span>
+              <span>Audit Driver</span>
             </a>
             <a href="auditor-vehicle.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20" aria-current="page">
               <i data-lucide="car-front" class="size-4 shrink-0 text-white"></i>
-              <span>Audit Kendaraan</span><span class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-white text-[#FF8A0D]">7</span>
+              <span>Audit Kendaraan</span><span id="sidebar-unit-count" class="ml-auto text-[10px] font-bold rounded-full px-1.5 bg-white"></span>
             </a>
             <a href="auditor-sale.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
               <i data-lucide="tag" class="size-4 shrink-0"></i>
@@ -106,7 +182,7 @@
     </aside>
 
   <!-- ─── MAIN CONTENT WRAPPER ─── -->
-  <div class="flex-1 flex flex-col min-w-0 lg:pl-64 transition-all duration-300">
+  <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
     
     <!-- Top Site Header -->
     <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center px-4 lg:px-7 bg-white border-b border-[#e4e8f0] justify-between">
@@ -130,17 +206,6 @@
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2 shrink-0 pl-2">
-        <button class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
-          <i data-lucide="bell" class="size-4"></i>
-          <span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
-        </button>
-
-        <button title="Pengaturan" class="flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
-          <i data-lucide="settings" class="size-4"></i>
-        </button>
-
-        <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
-
         <!-- Role Switcher & Profile Dropdown -->
         <div class="relative">
           <button id="user-menu-btn" class="flex items-center gap-2 px-2.5 py-1.25 rounded-md hover:bg-[#f5f7fb] transition-colors">
@@ -155,7 +220,7 @@
           </button>
 
           <!-- Dropdown Popover -->
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
+          <div id="user-dropdown" hidden class="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#e4e8f0] shadow-lg py-2 z-50 text-xs">
             <div class="px-4 py-2 border-b border-gray-100">
               <p class="text-[11px] font-medium text-gray-400">Masuk sebagai</p>
               <p class="font-bold text-[#111827] truncate">auditor@nexa.id</p>
@@ -194,98 +259,100 @@
 
       <!-- ================= LIST ================= -->
       <div id="view-list">
-      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5.5">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Audit Kendaraan</h1>
-          <p class="text-xs sm:text-sm text-gray-500 mt-1">Memeriksa apakah kendaraan yang dinyatakan siap oleh sistem (dari checklist Driver, dokumen, dan perawatan) memang layak jalan. Auditor tidak mengubah status kesiapan.</p>
+        <h1 class="text-xl sm:text-2xl font-bold mb-5">Audit Kendaraan</h1>
+        <div class="unit-filters" role="group" aria-label="Filter kendaraan">
+          <button type="button" data-f="semua" id="kpi-card-semua" onclick="setFilter('semua')">Semua unit<strong id="kpi-total"></strong></button>
+          <button type="button" data-f="tindakan" id="kpi-card-tindakan" onclick="setFilter('tindakan')">Perlu ditinjau<strong id="kpi-tinjau"></strong></button>
+          <button type="button" data-f="kritis" id="kpi-card-kritis" onclick="setFilter('kritis')">Unit kritis<strong id="kpi-kritis-unit"></strong></button>
+          <button type="button" data-f="saran" id="kpi-card-saran" onclick="setFilter('saran')">Saran penjualan<strong id="kpi-saran"></strong></button>
         </div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-          <button type="button" onclick="setFilter('semua')" class="text-left bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Total Kendaraan</p>
-              <i data-lucide="car" class="size-4 text-[#4b5675]"></i>
-            </div>
-            <div class="mt-3 flex items-end gap-2">
-              <p id="kpi-total" class="text-4xl font-extrabold tracking-tight text-[#111827]">0</p>
-              <p class="pb-1 text-xs text-[#9aa3bf]">kendaraan</p>
-            </div>
-          </button>
-          <button type="button" onclick="setFilter('tindakan')" class="text-left bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Perlu Ditinjau</p>
-              <i data-lucide="scan-search" class="size-4 text-[#2563eb]"></i>
-            </div>
-            <div class="mt-3 flex items-end gap-2">
-              <p id="kpi-tinjau" class="text-4xl font-extrabold tracking-tight text-[#111827]">0</p>
-              <p class="pb-1 text-xs text-[#9aa3bf]">kendaraan</p>
-            </div>
-          </button>
-          <button type="button" onclick="setFilter('tindakan')" class="text-left bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 hover:shadow-md transition-all duration-200">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider text-[#9aa3bf]">Total Pelanggaran</p>
-              <i data-lucide="shield-alert" class="size-4 text-[#dc2626]"></i>
-            </div>
-            <div class="mt-3 flex items-end gap-2">
-              <p id="kpi-langgar" class="text-4xl font-extrabold tracking-tight text-[#111827]">0</p>
-              <p class="pb-1 text-xs text-[#9aa3bf]">temuan</p>
-            </div>
-          </button>
-      </div>
-
-      <div class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-[#e4e8f0] flex flex-wrap items-center gap-2.5">
-          <div class="flex items-center gap-1 rounded-[8px] bg-[#f5f7fb] p-1" role="tablist">
-            <button type="button" data-f="tindakan" onclick="setFilter('tindakan')" class="fbtn h-7 px-3 rounded-[6px] text-[12.5px] font-semibold">Perlu Tindakan <span id="cnt-tindakan" class="ml-1 text-[10.5px] font-bold">0</span></button>
-            <button type="button" data-f="semua" onclick="setFilter('semua')" class="fbtn h-7 px-3 rounded-[6px] text-[12.5px] font-semibold">Semua <span id="cnt-semua" class="ml-1 text-[10.5px] font-bold">0</span></button>
+        <div class="vehicle-tools p-3 mb-4 bg-white border border-[#e4e8f0] rounded-[10px] flex items-center flex-wrap gap-2.5">
+          <div class="relative flex-1 min-w-[180px] w-full sm:w-auto sm:max-w-xs">
+            <label for="q" class="sr-only">Cari pelat, model, atau penanggung jawab</label>
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#64748b] pointer-events-none"></i>
+            <input id="q" oninput="renderGrid()" type="text" placeholder="Cari pelat, model, atau PJ..." class="w-full min-h-[44px] sm:min-h-[38px] pl-9 pr-3 text-[13px] bg-white border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] placeholder-[#64748b] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-colors">
           </div>
-          <div class="relative flex-1 min-w-[200px] max-w-xs"><i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#9aa3bf]"></i>
-            <input id="q" oninput="renderGrid()" type="text" placeholder="Cari plat atau Manajer..." class="w-full h-9 pl-9 pr-3 text-[13px] bg-white border border-[#d0d6e8] rounded-[7px] text-[#1a1f36] placeholder-[#9aa3bf] focus:outline-none focus:border-[#2563eb] transition-colors"></div>
-          <select id="pool" onchange="renderGrid()" class="h-9 px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#52607a] focus:outline-none focus:border-[#2563eb]"><option value="">Semua Pool</option><option>Pool Bus Antar-Jemput</option><option>Pool Kantor Pusat</option><option>Pool Operasional Regional 1</option><option>Pool Operasional Regional 2</option><option>Pool Transportasi VIP</option></select>
-          <span id="filter-label" class="ml-auto text-[12px] text-[#9aa3bf]"></span>
+          <div class="w-full sm:w-auto min-w-0">
+            <label for="pool" class="sr-only">Filter pool</label>
+            <select id="pool" onchange="renderGrid()" class="w-full sm:w-auto max-w-full min-h-[44px] sm:min-h-[38px] px-3 text-[12.5px] border border-[#d0d6e8] rounded-[7px] bg-white text-[#4b5675] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20">
+              <option value="">Semua Pool</option>
+              <option>Pool Bus Antar-Jemput</option>
+              <option>Pool Kantor Pusat</option>
+              <option>Pool Operasional Regional 1</option>
+              <option>Pool Operasional Regional 2</option>
+              <option>Pool Transportasi VIP</option>
+            </select>
+          </div>
+          <div class="ml-auto flex items-center gap-2.5 flex-wrap">
+            <span id="filter-label" class="text-[12px] font-medium text-[#4b5675]"></span>
+            <button type="button" id="reset-filter-btn" onclick="resetFilters('semua')" class="hidden min-h-[44px] sm:min-h-[36px] px-2.5 rounded-[6px] text-[12px] font-semibold text-[#2563eb] hover:bg-[#eff6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]">Reset</button>
+          </div>
         </div>
-        <div id="grid" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4"></div>
-      </div>
+        <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3.5">
+          <p role="status">Memuat kendaraan…</p>
+        </div>
       </div>
 
       <!-- ================= DETAIL KENDARAAN ================= -->
       <div id="view-kendaraan" class="hidden">
-        <button onclick="showView('list')" class="mb-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="arrow-left" class="size-3.5"></i>Kembali ke daftar armada</button>
-        <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 mb-4 flex flex-col sm:flex-row gap-5">
-          <div id="k-photo" class="w-full sm:w-56 aspect-[4/3] shrink-0 rounded-xl overflow-hidden bg-[#f1f3f9]"></div>
-          <div class="flex-1 min-w-0 flex flex-col">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p id="k-type" class="text-[11px] font-bold uppercase tracking-[.5px] text-[#9aa3bf]"></p>
-                <h1 id="k-plate" class="text-xl sm:text-2xl font-bold text-[#111827] font-mono mt-0.5"></h1>
-                <p id="k-pool" class="text-[13px] text-gray-500 mt-1"></p>
+        <a id="origin-finding" class="mr-4 font-semibold text-[13px] text-[#1d4ed8] hover:underline" hidden>Kembali ke temuan driver</a>
+        <button type="button" id="btn-back-list" onclick="showView('list')" class="mb-3 min-h-[44px] px-2 -ml-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2563eb] hover:underline rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"><i data-lucide="arrow-left" class="size-4"></i>Kembali ke daftar armada</button>
+        <section class="bg-white rounded-[10px] border border-[#e4e8f0] p-4 mb-4">
+          <div class="flex gap-3 sm:gap-5">
+            <div id="k-photo" class="w-20 h-20 sm:w-32 sm:h-24 shrink-0 rounded-lg overflow-hidden bg-[#f1f3f9]"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h1 id="k-plate" class="font-mono font-bold text-lg sm:text-xl"></h1>
+                <div id="k-finding-badge"></div>
               </div>
+              <p id="k-type" class="text-[13px] mt-1 text-[#4b5675]"></p>
+              <p id="k-ready" class="text-[13px] font-semibold mt-1"></p>
             </div>
-            <div class="mt-auto pt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 text-[12.5px]">
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Status kesiapan</p><p id="k-ready" class="mt-1 font-semibold"></p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Penanggung jawab</p><p id="k-mgr" class="mt-1 font-semibold text-[#111827]"></p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Perjalanan 30 hari</p><p id="k-open" class="mt-1 font-semibold text-[#111827]"></p></div>
-              <div><p class="text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">Odometer</p><p id="k-odo" class="mt-1 font-semibold font-mono text-[#111827]"></p></div>
-              </div>
           </div>
-        </div>
+          <dl id="k-docs" aria-label="Dokumen kendaraan"></dl>
+          <details id="k-more" class="mt-3 text-[13px] border-t border-[#e4e8f0]">
+            <summary class="font-semibold text-[#4b5675] pt-3">Penanggung jawab dan rincian unit</summary>
+            <dl class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[#4b5675]">
+              <div><dt>Pool</dt><dd id="k-pool"></dd></div>
+              <div><dt>Manajer unit</dt><dd id="k-mgr-main"></dd></div>
+              <div><dt>Driver terakhir</dt><dd id="k-mgr"></dd></div>
+              <div><dt>Odometer</dt><dd id="k-odo"></dd></div>
+              <div><dt>Perjalanan 30 hari</dt><dd id="k-open"></dd></div>
+            </dl>
+            <div id="k-timeline-wrap" class="hidden mt-2.5"></div>
+          </details>
+        </section>
 
-        <div id="k-sections" class="space-y-6"></div>
+        <div id="k-sections" class="audit-stack"></div>
+      </div>
+
+      <!-- ================= TAMBAH AUDIT (STEPPER) ================= -->
+      <div id="view-audit" class="hidden">
+        <button type="button" onclick="leaveAudit()" class="mb-3 min-h-[44px] px-2 -ml-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2563eb] hover:underline rounded-md"><i data-lucide="arrow-left" class="size-4"></i>Kembali ke detail kendaraan</button>
+        <section class="audit-card mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h1 id="audit-title" tabindex="-1" class="text-lg sm:text-xl font-bold"></h1>
+              <p id="audit-sub" class="text-[13px] mt-1 text-[#4b5675]"></p>
+            </div>
+            <button type="button" id="audit-discard" onclick="discardAudit()" class="btn-line" hidden>Hapus draf</button>
+          </div>
+          <ol id="audit-steps" class="audit-steps" aria-label="Langkah audit"></ol>
+        </section>
+        <div id="audit-body" class="audit-stack"></div>
+        <div class="audit-foot">
+          <button type="button" id="audit-prev" onclick="goStep(draft.step - 1)" class="btn-line">Kembali</button>
+          <p id="audit-error" role="alert"></p>
+          <button type="button" id="audit-next" onclick="nextStep()" class="btn-main"></button>
+        </div>
       </div>
 
       <!-- ================= DETAIL TEMUAN ================= -->
       <div id="view-detail-temuan" class="hidden">
-        <button onclick="closeDetail()" class="mb-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="arrow-left" class="size-3.5"></i>Kembali ke detail kendaraan</button>
-      <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs p-5 mb-4">
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-[.5px] text-[#9aa3bf]">VEH-2026-0058 · Temuan</p>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#111827] mt-0.5">Kendaraan Ditugaskan Saat Diblokir</h1>
-            <p class="text-[13px] text-gray-500 mt-1">Bus B 7720 SDA · Pool Bus Antar-Jemput · Diputuskan oleh Manajer: Budi Santoso</p>
-          </div>
-          <div class="sm:text-right"><div class="flex gap-1.5 sm:justify-end"><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-rose-600 text-white border-rose-600">CRITICAL</span><span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap bg-blue-50 text-blue-700 border-blue-200">Baru</span></div></div>
-        </div>
-      </div>
+        <button onclick="closeDetail()" class="mb-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="arrow-left" class="size-3.5"></i><span data-back-label>Kembali ke detail kendaraan</span></button>
+        <section id="finding-body" class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 sm:p-5"></section>
+        <details id="blocking-proof" class="mt-4">
+          <summary class="text-[13px] font-semibold py-3">Kronologi, pihak terkait dan rute</summary>
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
           <div class="lg:col-span-3 flex flex-col gap-4">
           <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs flex-1 flex flex-col">
@@ -348,19 +415,15 @@
             <h2 class="text-[14px] font-bold text-[#111827]">Pihak Terkait</h2>
             <div class="mt-3 divide-y divide-[#f1f3f9]"><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Manajer yang menugaskan</span><span class="font-semibold text-[#111827] text-right">Budi Santoso</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Driver yang mengemudi</span><span class="font-semibold text-[#111827] text-right">Joko Susilo</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Pengisi precheck</span><span class="font-semibold text-[#111827] text-right">Joko Susilo (Driver)</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Work order perbaikan</span><span class="font-semibold text-[#111827] text-right">WO-031 · belum dikerjakan</span></div><div class="flex items-center justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">Riwayat Manajer (90 hari)</span><span class="font-semibold text-[#111827] text-right"><span class="text-rose-600">2 temuan serupa</span></span></div></div>
           </div>
-          <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs ">
-            <h2 class="text-[14px] font-bold text-[#111827]">Keputusan Auditor</h2>
-            <textarea class="mt-3 w-full h-20 px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-[7px] placeholder:text-[#9aa3bf] focus:outline-none focus:border-[#2563eb]" placeholder="Catatan investigasi..."></textarea>
-            <div class="mt-2.5 flex flex-wrap gap-2"><button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100">Minta Klarifikasi Manajer</button><button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-white border-[#d0d6e8] text-[#111827] hover:border-[#2563eb]">Tandai Positif Palsu</button><button class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border transition-colors bg-rose-600 border-rose-600 text-white hover:bg-rose-700">Konfirmasi Temuan</button></div><p class="text-[11px] text-[#9aa3bf] mt-2">Temuan terkonfirmasi dicatat ke Manajer penyetuju dan driver terkait. Auditor tidak mengubah status kesiapan kendaraan.</p>
-          </div>
           </div>
         </div>
         <div id="temuan-map"></div>
+        </details>
       </div>
 
       <!-- ================= DETAIL TEMUAN DOKUMEN ================= -->
       <div id="view-detail-dokumen" class="hidden">
-        <button onclick="closeDetail()" class="mb-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="arrow-left" class="size-3.5"></i>Kembali ke detail kendaraan</button>
+        <button onclick="closeDetail()" class="mb-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563eb] hover:underline"><i data-lucide="arrow-left" class="size-3.5"></i><span data-back-label>Kembali ke detail kendaraan</span></button>
         <div id="dok-body"></div>
       </div>
     </main>
@@ -389,285 +452,656 @@
     </div>
   </div>
 
+  <script src="assets/auditor/driver-data.js"></script>
+  <script src="assets/auditor/vehicle-data.js"></script>
+  <script src="assets/auditor/navigation.js"></script>
+  <script src="assets/fleet-master.js"></script>
+  <script src="assets/sale-flow.js"></script>
+  <script src="assets/auditor/vehicle-log.js"></script>
   <script>
-    lucide.createIcons();
-
-    // Sidebar Mobile Toggle
-    const sidebar = document.getElementById('sidebar');
-    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
-    const toggleBtn = document.getElementById('sidebar-toggle-btn');
-    const closeBtn = document.getElementById('sidebar-close-btn');
-
-    function openSidebar() {
-      sidebar.classList.remove('-translate-x-full');
-      sidebarBackdrop.classList.remove('hidden');
-    }
-
-    function closeSidebar() {
-      sidebar.classList.add('-translate-x-full');
-      sidebarBackdrop.classList.add('hidden');
-    }
-
-    toggleBtn?.addEventListener('click', () => {
-      if (sidebar.classList.contains('-translate-x-full')) {
-        openSidebar();
-      } else {
-        closeSidebar();
-      }
-    });
-
-    closeBtn?.addEventListener('click', closeSidebar);
-    sidebarBackdrop?.addEventListener('click', closeSidebar);
-
-    // User Dropdown Toggle
-    const userMenuBtn = document.getElementById('user-menu-btn');
-    const userDropdown = document.getElementById('user-dropdown');
-
-    userMenuBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      userDropdown.classList.toggle('hidden');
-    });
-
-    document.addEventListener('click', () => {
-      userDropdown?.classList.add('hidden');
-    });
-
-
-
-    // ── Tabs & views (prototype) ──
-    const TAB_ON = "px-3.5 py-2 text-[13px] font-semibold border-b-2 border-[#2563eb] text-[#2563eb]";
-    const TAB_OFF = "px-3.5 py-2 text-[13px] font-semibold border-b-2 border-transparent text-[#9aa3bf] hover:text-[#111827]";
-    function showTab(t) {
-      ['temuan', 'uji'].forEach(k => {
-        document.getElementById('tab-' + k).classList.toggle('hidden', k !== t);
-        document.getElementById('tab-btn-' + k).className = k === t ? TAB_ON : TAB_OFF;
-      });
-    }
+    // ── Tampilan (prototype) ──
+    const isShown = v => !document.getElementById('view-' + v).classList.contains('hidden');
     function showView(v) {
-      ['list', 'kendaraan', 'detail-temuan', 'detail-dokumen'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== v));
-      document.querySelector('main').scrollTo(0, 0);
+      ['list', 'kendaraan', 'audit', 'detail-temuan', 'detail-dokumen'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== v));
+      window.scrollTo(0, 0);
+      if (v.startsWith('detail-')) document.querySelector('#view-' + v + ' > button')?.focus();
+      if (v === 'list' && lastVehicleFocus) {
+        const target = cur ? document.querySelector(`#grid button[data-plate="${cur.plate}"]`) : null;
+        (target || document.getElementById('q'))?.focus();
+        lastVehicleFocus = null;
+      }
     }
-    function closeDetail() { showView(cur ? 'kendaraan' : 'list'); }
-
+    // Halaman temuan bisa dibuka dari detail kendaraan atau dari stepper; tombol kembali mengikuti asalnya.
+    let detailFrom = 'kendaraan';
+    function showDetail(v) {
+      if (!isShown('detail-temuan') && !isShown('detail-dokumen')) detailFrom = isShown('audit') ? 'audit' : 'kendaraan';
+      document.querySelectorAll('[data-back-label]').forEach(el => { el.textContent = detailFrom === 'audit' ? 'Kembali ke audit' : 'Kembali ke detail kendaraan'; });
+      showView(v);
+    }
+    function closeDetail() {
+      if (detailFrom === 'audit') return openStepper();
+      showView(cur ? 'kendaraan' : 'list');
+      if (cur) document.getElementById('btn-back-list').focus();
+    }
 
     // ── Data armada (dummy prototype) ──
     const IMG = {
-      Bus: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=640&q=70',
-      Hiace: 'https://images.unsplash.com/photo-1527786356703-4b100091cd2c?auto=format&fit=crop&w=640&q=70',
-      Sedan: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=640&q=70',
+      Bus: 'assets/auditor/bus.avif',
+      Hiace: 'assets/auditor/hiace.avif',
+      Sedan: 'assets/auditor/sedan.avif',
     };
-    const ICON = { Bus: 'bus-front', Hiace: 'caravan', Sedan: 'car-front' };
     const LV = { Kritis: 'bg-rose-600 text-white border-rose-600', Tinggi: 'bg-rose-50 text-rose-700 border-rose-200', Sedang: 'bg-amber-50 text-amber-700 border-amber-200' };
-    const ST = { 'Perlu Keputusan': 'bg-amber-50 text-amber-700 border-amber-200', 'Menunggu Manajer': 'bg-violet-50 text-violet-700 border-violet-200', 'Selesai': 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-    const V = [
-      { plate: 'B 7720 SDA', type: 'Bus', model: 'Mercedes-Benz OH 1626', pool: 'Pool Bus Antar-Jemput', mgr: 'Budi Santoso', ready: 'Tidak Siap Jalan', odo: '68.420 km', kir: 'Berlaku s.d. 03/2027', rank: 1,
-        audits: [{ src: 'Otomatis', cat: 'Pemakaian', why: 'Kendaraan diblokir, tetapi tetap jalan 14 km', trig: 'Status blokir dibandingkan dengan GPS dan mesin', lv: 'Kritis', st: 'Perlu Keputusan', date: '30/11 09.50', view: 'detail-temuan' }],
-        hist: [] },
-      { plate: 'B 1190 HJK', type: 'Hiace', model: 'Toyota Hiace Commuter', pool: 'Pool Operasional Regional 1', mgr: 'Siti Rahmawati', ready: 'Tidak Siap Jalan', odo: '91.250 km', kir: '<span class="text-[#dc2626]">Habis 20/11/2026</span>', rank: 2,
-        audits: [{ src: 'Otomatis', cat: 'Dokumen', why: 'KIR habis, tetap dipakai 2 trip', trig: 'Tanggal KIR dibandingkan dengan log perjalanan', lv: 'Kritis', st: 'Perlu Keputusan', date: '29/11 16.20', view: 'detail-temuan' }],
-        hist: [] },
-      { plate: 'B 3307 KLM', type: 'Sedan', model: 'Toyota Camry', pool: 'Pool Transportasi VIP', mgr: 'Budi Santoso', ready: 'Siap Jalan', odo: '27.510 km', kir: 'Berlaku s.d. 08/2027', rank: 3,
-        audits: [],
-        hist: [] },
-      { plate: 'B 9014 PQR', type: 'Sedan', model: 'Toyota Corolla Altis', pool: 'Pool Kantor Pusat', mgr: 'Budi Santoso', ready: 'Siap Jalan', odo: '44.120 km', kir: 'Berlaku s.d. 05/2027', rank: 4,
-        audits: [],
-        hist: [] },
-      { plate: 'B 6602 TRE', type: 'Sedan', model: 'Toyota Innova Zenix', pool: 'Pool Transportasi VIP', mgr: 'Dewi Anggraini', ready: 'Siap Jalan', odo: '34.880 km', kir: 'Berlaku s.d. 11/2027', rank: 5,
-        audits: [{ src: 'Otomatis', cat: 'Perawatan', why: 'Odometer nota servis beda 880 km dari telemetri', trig: 'Nota servis dibandingkan dengan odometer telemetri', lv: 'Sedang', st: 'Menunggu Manajer', date: '28/11 11.30', view: 'detail-temuan' },
-          { src: 'Otomatis', cat: 'Perawatan', why: 'Servis 40.000 km terlewat 1.200 km, tetap dinyatakan siap', trig: 'Jadwal servis dibandingkan dengan status siap', lv: 'Sedang', st: 'Perlu Keputusan', date: '30/11 06.30', view: 'detail-temuan' }],
-        hist: [] },
-      { plate: 'B 1234 XY', type: 'Bus', model: 'Mercedes-Benz OH 1626', pool: 'Pool Kantor Pusat', mgr: 'Budi Santoso', ready: 'Siap Jalan', odo: '105.600 km', kir: 'Berlaku s.d. 01/2027', rank: 6,
-        audits: [
-          { src: 'Otomatis', cat: 'Checklist', why: 'Dinyatakan siap tanpa checklist pagi', trig: 'Status siap dibandingkan dengan log checklist', lv: 'Tinggi', st: 'Perlu Keputusan', date: '30/11 06.05', view: 'detail-temuan' }], hist: [] },
-      { plate: 'B 4470 UVW', type: 'Sedan', model: 'Toyota Innova Reborn', pool: 'Pool Transportasi VIP', mgr: 'Dewi Anggraini', ready: 'Siap Jalan', odo: '52.300 km', kir: 'Berlaku s.d. 07/2027', rank: 7,
-        audits: [], hist: [] },
-      { plate: 'B 5521 NNO', type: 'Hiace', model: 'Toyota Hiace Commuter', pool: 'Pool Operasional Regional 1', mgr: 'Siti Rahmawati', ready: 'Siap Jalan', odo: '88.300 km', kir: 'Berlaku s.d. 02/2027', rank: 8,
-        audits: [], hist: [] },
-      { plate: 'B 8812 FAD', type: 'Hiace', model: 'Toyota Hiace Premio', pool: 'Pool Operasional Regional 2', mgr: 'Siti Rahmawati', ready: 'Siap Jalan', odo: '61.240 km', kir: 'Berlaku s.d. 09/2027', rank: 9, audits: [], hist: [] },
-      { plate: 'B 2207 GHT', type: 'Sedan', model: 'Toyota Camry', pool: 'Pool Kantor Pusat', mgr: 'Dewi Anggraini', ready: 'Siap Jalan', odo: '19.880 km', kir: 'Berlaku s.d. 12/2027', rank: 10, audits: [], hist: [] },
-    ];
+    const { createVehicles, readVehicles, openOf, ITEM_OF, auditKey, auditId, applyDecision, loadDecisions, updateFollowUp } = window.NEXA_VEHICLE_AUDIT;
+    const gov = window.NEXA_DRIVER_AUDIT_GOV;
+    const LOG = window.NEXA_VEHICLE_LOG;
+    let V;
+    // Model, tipe, unit kerja, dan odometer mengikuti data induk bersama (assets/fleet-master.js), sama dengan Admin.
+    function applyMaster(list) {
+      list.forEach(v => {
+        const m = FleetMaster.get(v.plate);
+        if (!m) return;
+        v.model = m.brand + ' ' + m.model;
+        v.type = m.type === 'Mobil Dinas' ? 'Sedan' : m.type;
+        v.pool = m.unit;
+        v.odo = FleetMaster.fmtKm(m.odo);
+      });
+      const uvw = list.find(v => v.plate === 'B 4470 UVW');
+      if (uvw) uvw.mgr = 'Budi Santoso';
+      return list;
+    }
+    const SALE_ST = { 'Terkirim': 'bg-blue-50 text-blue-700 border-blue-200', 'Diajukan': 'bg-violet-50 text-violet-700 border-violet-200', 'Ditolak Admin': 'bg-rose-50 text-rose-700 border-rose-200', 'Disetujui': 'bg-emerald-50 text-emerald-700 border-emerald-200', 'Ditolak Executive': 'bg-rose-50 text-rose-700 border-rose-200' };
     const pill = (t, c) => `<span class="inline-flex items-center text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${c}">${t}</span>`;
-    const openOf = v => v.audits.filter(a => a.st !== 'Selesai');
-    const photo = (v, cls) => `<img src="${IMG[v.type]}" alt="${v.type} ${v.plate}" class="${cls} w-full h-full object-cover" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'w-full h-full flex items-center justify-center text-[#9aa3bf]',innerHTML:'<i data-lucide=&quot;${ICON[v.type]}&quot; class=&quot;size-10&quot;></i>'}));lucide.createIcons()">`;
+    const salePill = v => { const s = SaleFlow.latestFor(v.plate); return s ? `<span style="position:absolute;top:8px;right:8px">${pill('Jual · ' + s.status, SALE_ST[s.status])}</span>` : ''; };
+    const photo = v => `<img src="${IMG[v.type]}" width="320" height="160" decoding="async" alt="" class="w-full h-full object-cover"
+      onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span hidden class="text-xs text-[#4b5675]">Foto tidak tersedia</span>`;
 
-    let filter = 'tindakan', cur = null, lastFocus = null;
+    const LV_ORDER = { Kritis: 0, Tinggi: 1, Sedang: 2 };
+    const topPriorityOf = list => list.slice().sort((a, b) => (LV_ORDER[a.lv] ?? 9) - (LV_ORDER[b.lv] ?? 9))[0];
+    let filter = 'tindakan', cur = null, lastFocus = null, lastVehicleFocus = null, detailIndex = -1;
     function setFilter(f) {
-      if (f === 'kritis' || f === 'keputusan') { window._sub = f; filter = 'tindakan'; } else { window._sub = null; filter = f; }
+      filter = f;
       renderGrid();
     }
+    function resetFilters(targetFilter = 'semua') {
+      document.getElementById('q').value = '';
+      document.getElementById('pool').value = '';
+      setFilter(targetFilter);
+    }
     function renderGrid() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const pool = document.getElementById('pool').value;
+      const groups = {
+        semua: V,
+        tindakan: V.filter(v => openOf(v).length),
+        kritis: V.filter(v => openOf(v).some(a => a.lv === 'Kritis')),
+        saran: V.filter(v => SaleFlow.latestFor(v.plate))
+      };
       document.getElementById('kpi-total').textContent = V.length;
-      document.getElementById('cnt-semua').textContent = V.length;
-      document.getElementById('cnt-tindakan').textContent = V.filter(v => openOf(v).length).length;
-      document.getElementById('kpi-tinjau').textContent = V.filter(v => openOf(v).length).length;
-      document.getElementById('kpi-langgar').textContent = V.reduce((n, v) => n + openOf(v).length, 0);
-      document.querySelectorAll('.fbtn').forEach(b => b.className = 'fbtn h-7 px-3 rounded-[6px] text-[12.5px] font-semibold ' + (b.dataset.f === filter ? 'bg-white text-[#111827] shadow-xs' : 'text-[#9aa3bf] hover:text-[#111827]'));
-      const q = (document.getElementById('q').value || '').toLowerCase(), pool = document.getElementById('pool').value, sub = window._sub;
-      let list = V.filter(v => (filter === 'semua' || openOf(v).length) && (!pool || v.pool === pool) && (!q || (v.plate + v.mgr).toLowerCase().includes(q)));
-      if (sub === 'kritis') list = list.filter(v => openOf(v).some(a => a.lv === 'Kritis'));
-      if (sub === 'keputusan') list = list.filter(v => openOf(v).some(a => a.st === 'Perlu Keputusan'));
-      const names = { kritis: 'Kritis', keputusan: 'Perlu Keputusan' };
-      document.getElementById('filter-label').innerHTML = sub ? `Disaring: <b class="text-[#4b5675]">${names[sub]}</b> · <button class="text-[#2563eb] hover:underline" onclick="setFilter('tindakan')">hapus</button>` : `${list.length} kendaraan`;
+      document.getElementById('kpi-tinjau').textContent = groups.tindakan.length;
+      document.getElementById('sidebar-unit-count').textContent = groups.tindakan.length;
+      document.getElementById('kpi-kritis-unit').textContent = groups.kritis.length;
+      document.getElementById('kpi-saran').textContent = groups.saran.length;
+      document.querySelectorAll('.unit-filters button').forEach(button => {
+        button.setAttribute('aria-pressed', String(filter === button.dataset.f));
+      });
+      const list = groups[filter].filter(v => (!pool || v.pool === pool) &&
+        [v.plate, v.model, v.pool, v.mgr].join(' ').toLowerCase().includes(q));
+      document.getElementById('filter-label').textContent = q || pool ? `${list.length} unit` : '';
+      document.getElementById('reset-filter-btn').classList.toggle('hidden', !q && !pool);
+
       document.getElementById('grid').innerHTML = list.sort((a, b) => a.rank - b.rank).map(v => {
-        const o = openOf(v), top = o[0];
-        return `<button type="button" onclick="openVehicle('${v.plate}')" class="text-left bg-white rounded-2xl border border-[#e4e8f0] shadow-xs overflow-hidden hover:shadow-md hover:border-[#c9d3ea] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#2563eb]/30">
-          <div class="relative aspect-[16/9] bg-[#f1f3f9]">${photo(v, '')}
-          </div>
-          <div class="p-4">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0"><p class="font-mono font-bold text-[14px] text-[#111827] whitespace-nowrap">${v.plate}</p><p class="text-[11.5px] text-[#9aa3bf] truncate">${v.model} · ${v.pool}</p></div>
+        const o = openOf(v), top = topPriorityOf(o);
+        const statusHtml = top
+          ? pill(`${top.lv} · ${o.length} temuan`, LV[top.lv] || 'bg-slate-100 text-[#4b5675] border-[#d0d6e8]')
+          : `<span class="text-[12px] font-medium text-[#4b5675]">${v.audits.length ? 'Selesai' : 'Tanpa temuan'}</span>`;
+        return `<button type="button" data-plate="${v.plate}" onclick="openVehicle('${v.plate}')" class="unit-card">
+          <div class="unit-photo relative">${photo(v)}${salePill(v)}</div>
+          <div class="p-3.5">
+            <div class="flex items-center justify-between gap-1 flex-wrap">
+              <span class="font-mono text-[14px] font-bold">${v.plate}</span>${statusHtml}
             </div>
+            <p class="text-[12px] text-[#4b5675] mt-1">${v.model}</p>
+            <p class="text-[12px] text-[#4b5675]">${v.pool}</p>
           </div>
         </button>`;
-      }).join('') || `<div class="col-span-full py-10 text-center text-[13px] text-[#9aa3bf]">Tidak ada kendaraan yang cocok dengan filter ini. Pilih <button class="text-[#2563eb] hover:underline" onclick="document.getElementById('q').value='';document.getElementById('pool').value='';setFilter('semua')">Semua</button> untuk melihat seluruh armada.</div>`;
-      lucide.createIcons();
+      }).join('') || `<div class="col-span-full py-10 px-4 text-center">
+        <p class="text-[13px] text-[#4b5675]">Tidak ada unit kendaraan yang cocok dengan filter ini.</p>
+        <button type="button" onclick="resetFilters('semua')" class="mt-3 min-h-[44px] px-4 inline-flex items-center justify-center rounded-[7px] border border-[#2563eb] text-[13px] font-semibold text-[#2563eb] hover:bg-[#eff6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]">Reset filter</button>
+      </div>`;
+      window.lucide?.createIcons();
     }
 
     // Penanggung jawab = Manajer + 2 Driver terakhir (nama Driver dari riwayat pemakaian di admin-fleet.html; sisanya contoh)
     const PJ_DRIVER = { 'B 7720 SDA': ['Dedi Wahyu', 'Supardi Ardiansyah'], 'B 9014 PQR': ['Gita Rahayu', 'Ahmad Fauzi'], 'B 1234 XY': ['Supardi Ardiansyah', 'Dedi Wahyu'], 'B 1190 HJK': ['Budi Setiadi', 'Ahmad Fauzi'], 'B 3307 KLM': ['Gita Rahayu', 'Budi Setiadi'] };
     // Jumlah perjalanan 30 hari terakhir (contoh; riwayat lengkap ada di Riwayat Pemakaian, admin-fleet.html)
-    const TRIPS = { 'B 7720 SDA': 26, 'B 1190 HJK': 19, 'B 3307 KLM': 12, 'B 9014 PQR': 9, 'B 6602 TRE': 14, 'B 1234 XY': 21, 'B 4470 UVW': 11, 'B 5521 NNO': 17, 'B 8812 FAD': 15, 'B 2207 GHT': 8 };
+    const TRIPS = { 'B 7720 SDA': 26, 'B 1190 HJK': 19, 'B 3307 KLM': 12, 'B 9014 PQR': 9, 'B 6602 TRE': 14, 'B 1234 XY': 21, 'B 4470 UVW': 11, 'B 5521 NNO': 17, 'B 8812 FAD': 15, 'B 2207 GHT': 8, 'B 5108 GTA': 16 };
     function openVehicle(plate) {
+      lastVehicleFocus = document.activeElement;
       cur = V.find(v => v.plate === plate);
-      document.getElementById('k-photo').innerHTML = photo(cur, '');
+      if (!cur) return;
+      renderVehicle();
+      document.getElementById('k-more').open = false;
+      showView('kendaraan');
+      document.getElementById('btn-back-list')?.focus();
+    }
+    function renderVehicle() {
+      cur = V.find(v => v.plate === cur.plate);
+      const origin = new URLSearchParams(location.search);
+      const back = document.getElementById('origin-finding');
+      back.hidden = !origin.has('finding') || origin.get('plate') !== cur.plate;
+      if (!back.hidden) back.href = 'auditor-driver.html?finding=' + encodeURIComponent(origin.get('finding'));
+      const o = openOf(cur), top = topPriorityOf(o);
+      document.getElementById('k-photo').innerHTML = photo(cur);
       document.getElementById('k-type').textContent = cur.type + ' · ' + cur.model;
       document.getElementById('k-plate').textContent = cur.plate;
       document.getElementById('k-pool').textContent = cur.pool;
-      document.getElementById('k-open').textContent = (TRIPS[cur.plate] ?? 0) + ' perjalanan';
-      document.getElementById('k-ready').innerHTML = `<span class="${cur.ready === 'Siap Jalan' ? 'text-emerald-600' : 'text-rose-600'}">${cur.ready}</span>`;
-      document.getElementById('k-mgr').textContent = [cur.mgr, ...(PJ_DRIVER[cur.plate] || ['Gita Rahayu', 'Ahmad Fauzi'])].join(', ');
+      document.getElementById('k-finding-badge').innerHTML = top
+        ? pill(`${top.lv} · ${o.length} temuan`, LV[top.lv] || 'bg-slate-100 text-[#4b5675] border-[#d0d6e8]')
+        : `<span class="text-[12px] font-medium text-[#4b5675]">${cur.audits.length ? 'Selesai' : 'Tanpa temuan'}</span>`;
+      document.getElementById('k-ready').innerHTML = `<span class="${cur.ready === 'Siap Jalan' ? 'text-emerald-700' : 'text-rose-600'}">${cur.ready}</span>`;
+      document.getElementById('k-mgr-main').textContent = cur.mgr;
       document.getElementById('k-odo').textContent = cur.odo;
-      kTab = 'dokumen'; renderSections(); showView('kendaraan');
+      document.getElementById('k-mgr').textContent = PJ_DRIVER[cur.plate]?.join(', ') || 'Belum tercatat';
+      document.getElementById('k-open').textContent = (TRIPS[cur.plate] ?? 0) + ' perjalanan';
+      document.getElementById('k-docs').innerHTML = DOCS.map(n => `<div><dt>${n}</dt>${subOf(n).replaceAll('<p', '<dd').replaceAll('</p>', '</dd>')}</div>`).join('');
+
+      const tlWrap = document.getElementById('k-timeline-wrap');
+      if (Array.isArray(cur.hist) && cur.hist.length) {
+        tlWrap.classList.remove('hidden');
+        tlWrap.innerHTML = `<p class="text-[11px] font-bold uppercase tracking-wide text-[#64748b] mb-1.5">Timeline Pre / Post</p>
+          <ol class="divide-y divide-[#f1f3f9] rounded-lg border border-[#e4e8f0] bg-white text-[12px]">
+            ${cur.hist.map(h => `<li class="px-3 py-2 flex flex-wrap items-baseline justify-between gap-2"><span class="font-medium text-[#111827]">${h.label || h.event || ''}</span><span class="font-mono text-[#64748b]">${h.time || h.date || ''}</span></li>`).join('')}
+          </ol>`;
+      } else {
+        tlWrap.classList.add('hidden');
+        tlWrap.innerHTML = '';
+      }
+
+      renderSections();
     }
     // Dokumen: sumber = master data Admin (admin-fleet.html). Default + pengecualian per kendaraan.
-    const TODAY = '2026-11-30';
-    const DOCS = ['KIR', 'STNK', 'Pajak Tahunan', 'Asuransi'];
+    const { TODAY } = window.NEXA_VEHICLE_AUDIT;
+    const { DOCS } = LOG;
     const DOC_DEF = { 'KIR': '2027-05-10', 'STNK': '2027-09-01', 'Pajak Tahunan': '2027-03-20', 'Asuransi': '2027-07-15' };
     const DOC_OVR = { 'B 1190 HJK': { KIR: '2026-11-18' }, 'B 1234 XY': { KIR: '2027-01-09' }, 'B 3307 KLM': { Asuransi: '2027-01-02' }, 'B 4470 UVW': { 'Pajak Tahunan': '2026-12-16' } };
     const docOf = (v, n) => (DOC_OVR[v.plate] || {})[n] || DOC_DEF[n];
     const fmtD = iso => iso.split('-').reverse().join('/');
-    // Data sistem vs sensor (GPS, telemetri, jadwal): dicocokkan otomatis, tidak perlu kunjungan lapangan
-    const CATS = [
-      ['Pemakaian', 'route', [['blokir', 'Perjalanan Anomali', () => 'Baik']], 'Dicocokkan otomatis dengan GPS dan log perjalanan'],
-      ['Perawatan', 'wrench', [['servis', 'Jadwal servis berkala', () => 'Belum jatuh tempo'], ['nota', 'Odometer nota servis', () => 'Cocok dengan telemetri']], 'Dicocokkan otomatis dengan telemetri dan jadwal servis'],
-    ];
-    // Data dummy sementara: semua kendaraan ditampilkan Terjadi Pelanggaran
-    const BLOKIR_DUMMY = { src: 'Otomatis', why: 'Kendaraan diblokir, tetapi tetap jalan', trig: 'Status blokir dibandingkan dengan GPS dan mesin', lv: 'Kritis', st: 'Perlu Keputusan', date: '30/11 09.50', view: 'detail-temuan' };
-    const AUTO_INFO = {
-      blokir: 'Sumber data: status blokir, GPS, dan log perjalanan. Tidak ada perjalanan yang tercatat saat kendaraan berstatus diblokir.',
-      servis: 'Sumber data: jadwal servis di Admin dibandingkan dengan odometer telemetri.',
-      nota: 'Sumber data: odometer pada nota servis dibandingkan dengan telemetri.',
-    };
-    const ITEM_OF = a => /KIR/.test(a.why) ? 'kir' : /diblokir/.test(a.why) ? 'blokir'
-      : /Servis/.test(a.why) ? 'servis' : /nota/.test(a.why) ? 'nota' : /checklist pagi/.test(a.why) ? 'precheck' : 'fisik';
-
-    // Item checklist = sama dengan Template Checklist di admin-templates.html
-    const CL = [
-      ['Roda', [['Kondisi ban', 1]]],
-      ['Visibilitas', [['Lampu utama', 1], ['Lampu sein', 1], ['Wiper', 1], ['Spion', 1]]],
-      ['Keselamatan Umum', [['Sabuk pengaman', 1], ['APAR', 1], ['Kotak P3K', 1]]],
-      ['Khusus Bus / Hiace', [['Pintu darurat', 1], ['Palu pemecah kaca', 1]], ['Bus', 'Hiace']],
-      ['Eksterior & Kenyamanan', [['AC', 0], ['Body baret', 0], ['Lampu kabut', 0]]],
-    ];
-    // Hasil audit checklist per kendaraan: { item: { st: 'ok'|'bad', img, note } }. Contoh terisi untuk B 3307 KLM.
-    const CLR = { 'B 3307 KLM': { 'Kondisi ban': { st: 'bad', img: '', note: 'Ban depan kanan gundul, alur < 1,6 mm' }, 'APAR': { st: 'bad', img: '', note: 'Kedaluwarsa sejak 08/2026' }, 'Lampu utama': { st: 'ok' } } };
-
     let rowSeq = 0;
     function row(label, right, sub, btn, detail, id) {
       id = id || 'r' + (rowSeq++);
-      return `<div><div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-        <div class="min-w-0"><p class="text-[13px] font-semibold text-[#111827]">${label}</p>${sub || ''}</div>
-        <div class="flex items-center gap-3 shrink-0">${right}${btn || ''}
-          <button type="button" onclick="toggleDetail('${id}')" aria-expanded="false" aria-label="Lihat detail ${label}" id="dbtn-${id}" class="size-8 inline-flex items-center justify-center rounded-[6px] text-[#4b5675] hover:bg-[#f1f3f9] transition-colors"><i data-lucide="chevron-down" class="size-4 transition-transform"></i></button>
+      return `<div><div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+        <div class="min-w-0"><p class="text-[13px] font-semibold text-[#111827] break-words">${label}</p>${sub || ''}</div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">${right}${btn || ''}
+          <button type="button" onclick="toggleDetail('${id}')" aria-expanded="false" aria-controls="det-${id}" aria-label="Lihat rincian ${label}" id="dbtn-${id}" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[7px] text-[#4b5675] hover:bg-[#f1f3f9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] transition-colors"><i data-lucide="chevron-down" class="size-4 transition-transform"></i></button>
         </div>
       </div>
-      <div id="det-${id}" class="hidden px-5 pb-4 pt-1">${detail || ''}</div></div>`;
+      <div id="det-${id}" class="hidden px-4 sm:px-5 pb-4 pt-1">${detail || ''}</div></div>`;
     }
-    // Detail item: sementara hanya foto placeholder
-    const detBox = (n, full) => `<figure><figcaption class="text-[11px] font-bold uppercase tracking-wide text-[#9aa3bf] mb-1.5">Detail ${n}</figcaption>
-      <div class="aspect-[16/9] ${full ? 'w-full' : 'max-w-sm'} rounded-lg border border-[#e4e8f0] bg-[#eef2f8] flex items-center justify-center text-[11.5px] text-[#9aa3bf]"><span class="text-center"><i data-lucide="image" class="size-5 mx-auto mb-1"></i>Foto ${n}</span></div></figure>`;
-    const infoBox = t => `<p class="rounded-lg border border-[#e4e8f0] bg-[#f8f9fc] p-3.5 text-[12.5px] text-[#4b5675] flex items-start gap-1.5"><i data-lucide="info" class="size-3.5 shrink-0 mt-0.5"></i><span>${t}</span></p>`;
-    function auditRow(label, a, pre, slim, extra) {
-      const act = a.st === 'Selesai' ? ['Lihat', 'eye', false] : ['Tinjau', 'scan-search', false];
-      const tone = a.lv === 'Kritis' || a.lv === 'Tinggi' ? 'text-rose-600' : 'text-[#4b5675]';
-      const sub = slim ? pre : (pre || '') + `<p class="mt-0.5 text-[12.5px] font-medium ${tone}">${a.why}</p><p class="mt-0.5 text-[11.5px] text-[#9aa3bf]">${a.trig} · ${a.src === 'Manual' ? 'dibuat Auditor' : 'terdeteksi sistem'} · <span class="font-mono">${a.date}</span></p>`;
-      const btn = `<button type="button" onclick="showView('${a.view}')" class="inline-flex items-center gap-1 h-8 px-3 text-[12px] font-semibold rounded-[6px] border border-[#2563eb] ${act[2] ? 'bg-[#2563eb] text-white hover:bg-[#1d4ed8]' : 'text-[#2563eb] hover:bg-[#eff6ff]'} transition-colors"><i data-lucide="${act[1]}" class="size-3.5"></i>${act[0]}</button>`;
-      const det = `<dl class="grid grid-cols-[110px_1fr] gap-x-3 gap-y-1.5 text-[12.5px] mb-3">
-          <dt class="text-[#9aa3bf]">Temuan</dt><dd class="font-medium ${tone}">${a.why}</dd>
-          <dt class="text-[#9aa3bf]">Dasar deteksi</dt><dd class="text-[#4b5675]">${a.trig}</dd>
-          <dt class="text-[#9aa3bf]">Sumber</dt><dd class="text-[#4b5675]">${a.src === 'Manual' ? 'Dibuat Auditor' : 'Terdeteksi sistem'} · <span class="font-mono">${a.date}</span></dd>
-          <dt class="text-[#9aa3bf]">Tingkat · Status</dt><dd class="text-[#4b5675]">${a.lv} · ${a.st}</dd>
-        </dl>${extra || ''}`;
-      return row(label, slim ? '' : `<span class="text-[12.5px] font-semibold text-[#4b5675]">${a.st}</span>`, sub, btn, det);
+    function escapeText(value) {
+      const node = document.createElement('span');
+      node.textContent = String(value || '');
+      return node.innerHTML;
     }
-    const section = (icon, title, body, aside) => `<section>
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5"><h2 class="flex items-center gap-2 text-[14px] font-bold text-[#111827]"><i data-lucide="${icon}" class="size-4 text-[#4b5675] self-center"></i>${title}</h2>${aside || ''}</div>
-      <div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs divide-y divide-[#f1f3f9]">${body}</div>
+    function reviewForm(a) {
+      const fu = a.followUp;
+      const report = fu.managerReport;
+      const waiting = fu.stage === 'WITH_MANAGER';
+      return `<div class="mt-3 text-[13px] break-words text-[#4b5675]">
+        <strong>${fu.stage === 'CLOSED' ? 'Ditutup' : a.st}</strong> · ${escapeText(fu.assignee)}
+        ${waiting ? ` · Tenggat ${escapeText(fu.dueAt)}
+          ${fu.returnNote ? `<p>Dikembalikan · ${escapeText(fu.returnNote)}</p>` : ''}
+          <a class="block text-[#1d4ed8] font-semibold mt-2 hover:underline" href="manager.html?finding=${encodeURIComponent(auditId(cur, a))}">Buka sebagai Manager</a>` : ''}
+        ${report ? `<p>${waiting ? 'Laporan sebelumnya' : 'Laporan Manager'} · ${escapeText(report.at)}</p>
+          <p>${escapeText(report.note)}</p><p>Bukti · ${escapeText(report.evidence)}</p>` : ''}
+        ${fu.closedAt ? `<p>${escapeText(fu.closedBy)} · ${escapeText(fu.closedAt)} · ${escapeText(fu.closeNote)}</p>` : ''}
+      </div>` + (fu.stage === 'AWAITING_CLOSURE' ? `
+        <form class="unit-decision" onsubmit="reviewFollowUp(event, ${cur.audits.indexOf(a)})">
+          <label>Catatan pemeriksaan<textarea name="note" maxlength="1000" rows="2" placeholder="Wajib diisi saat mengembalikan laporan"></textarea></label>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" value="return" class="border border-[#d0d6e8] rounded-[7px] px-4 min-h-[40px]">Kembalikan ke Manager</button>
+            <button type="submit" value="close" class="bg-[#2563eb] text-white rounded-[7px] px-4 min-h-[40px]">Tutup temuan</button>
+          </div>
+        </form>` : '');
+    }
+    function reviewFollowUp(event, idx) {
+      event.preventDefault();
+      const action = event.submitter?.value === 'close' ? gov.closeFinding : gov.returnToManager;
+      try {
+        const res = updateFollowUp(auditId(cur, cur.audits[idx]), action, event.target.elements.note.value);
+        if (!res.ok) return showToast(res.error);
+        V = applyMaster(readVehicles());
+        refreshFinding(idx);
+        showToast(action === gov.closeFinding ? 'Temuan ditutup.' : 'Laporan dikembalikan ke Manager.');
+      } catch { showToast('Data tindak lanjut tidak dapat dibaca.'); }
+    }
+    function decisionForm(a) {
+      detailIndex = cur.audits.indexOf(a);
+      const history = a.decision ? `<p class="mt-3 text-[13px] text-[#4b5675] break-words"><strong>${a.decision}</strong> · ${escapeText(a.note)}</p>`
+        : a.st === 'Menunggu Manajer' ? '<p class="mt-3 text-[13px] text-[#4b5675]">Menunggu klarifikasi Manager</p>' : '';
+      if (a.followUp) return history + reviewForm(a);
+      if (a.st === 'Selesai') return history;
+      return history + `<form class="unit-decision" onsubmit="saveDecision(event, ${cur.audits.indexOf(a)})">
+        <label>Keputusan
+          <select name="decision" required onchange="const button = this.form.querySelector('[value=clarify]'); if (button) button.disabled = !!this.value">
+            <option value="">Pilih keputusan</option>
+            <option value="confirm">Valid</option>
+            <option value="reject">Tidak Valid</option>
+            <option value="inconclusive">Tidak Dapat Disimpulkan</option>
+          </select>
+        </label>
+        <label>Catatan pemeriksaan
+          <textarea name="note" rows="2" maxlength="1000" required placeholder="Tulis alasan berdasarkan bukti"></textarea>
+        </label>
+        <div class="flex flex-wrap gap-2 justify-end">
+          ${a.st === 'Menunggu Manajer' ? '' : '<button type="submit" value="clarify" formnovalidate class="px-4 rounded-[7px] min-h-[40px] border border-[#d0d6e8]">Catat permintaan klarifikasi</button>'}
+          <button type="submit" class="px-4 rounded-[7px] min-h-[40px] bg-[#2563eb] text-white hover:bg-[#1d4ed8]">Simpan keputusan</button>
+        </div>
+      </form>`;
+    }
+    function saveDecision(event, idx) {
+      event.preventDefault();
+      const form = event.target;
+      const a = cur.audits[idx];
+      const key = event.submitter?.value === 'clarify' ? 'clarify' : form.elements.decision.value;
+      const result = { key, note: form.elements.note.value.trim() };
+      if (!result.note) {
+        showToast('Isi catatan pemeriksaan terlebih dahulu.');
+        form.elements.note.focus();
+        return;
+      }
+      try {
+        const records = loadDecisions();
+        const previous = records[auditId(cur, a)];
+        if (previous && previous.key !== 'clarify') return showToast('Temuan sudah diputuskan. Muat ulang halaman.');
+        if (previous) result.clarification = previous.note;
+        if (key === 'confirm') result.followUp = gov.startFollowUp({ unit: cur.pool }, { assignee: cur.mgr });
+        records[auditId(cur, a)] = result;
+        localStorage.setItem(auditKey, JSON.stringify(records));
+      } catch {
+        showToast('Keputusan gagal disimpan. Periksa penyimpanan browser.');
+        return;
+      }
+      applyDecision(cur, a, result);
+      refreshFinding(idx);
+      showToast(key === 'confirm' ? 'Temuan Valid masuk antrean Manager.' : key === 'clarify' ? 'Menunggu klarifikasi.' : 'Keputusan tersimpan.');
+    }
+    function refreshFinding(idx) {
+      renderGrid();
+      renderVehicle();
+      if (isShown('audit')) {
+        renderStep();
+        document.getElementById('finding-' + idx)?.focus({ preventScroll: true });
+      } else if (cur.audits[idx].cat === 'Dokumen') openDocFinding('KIR');
+      else openFinding(idx);
+    }
+    function syncVehicles() {
+      try {
+        V = applyMaster(readVehicles());
+        renderGrid();
+        const next = V.find(v => v.plate === cur?.plate);
+        if (!next || JSON.stringify(cur.audits) === JSON.stringify(next.audits)) return;
+        const inDetail = isShown('detail-temuan') || isShown('detail-dokumen');
+        const changed = inDetail && JSON.stringify(cur.audits[detailIndex]) !== JSON.stringify(next.audits[detailIndex]);
+        renderVehicle();
+        if (changed) refreshFinding(detailIndex);
+        else if (isShown('audit')) renderStep();
+      } catch { showToast('Riwayat kendaraan tidak dapat dibaca.'); }
+    }
+    // Draf atau riwayat audit berubah di tab browser lain
+    function syncLog() {
+      if (!cur) return;
+      renderSections();
+      if (!isShown('audit')) return;
+      const saved = LOG.draftFor(cur.plate);
+      if (saved && JSON.stringify(saved) !== JSON.stringify(draft)) {
+        draft = saved;
+        draftSaved = true;
+        draftDirty = false;
+        renderStep();
+      } else if (!saved && draftSaved) {
+        draftDirty = false;
+        showView('kendaraan');
+        showToast('Draf audit ini sudah diselesaikan atau dihapus di tab lain.');
+      }
+    }
+    window.addEventListener('storage', event => {
+      if (event.key === auditKey) syncVehicles();
+      if (event.key === LOG.KEY) syncLog();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) syncVehicles(); });
+    function openFinding(idx) {
+      const a = cur.audits[idx];
+      if (!a) return;
+      const blocking = cur.plate === 'B 7720 SDA' && ITEM_OF(a) === 'blokir';
+      const proof = document.getElementById('blocking-proof');
+      proof.open = false;
+      proof.hidden = !blocking;
+      const code = blocking ? 'blokir' : a.cat === 'Checklist' ? 'uji-petik' : '';
+      document.getElementById('finding-body').innerHTML = `
+        <div class="flex items-center flex-wrap gap-2 text-[12px] text-[#4b5675]">
+          <strong class="font-mono">${cur.plate}</strong> · ${a.cat} · ${a.date}
+          ${pill(a.lv, LV[a.lv])}
+          ${code ? `<a class="ml-auto text-[#1d4ed8] font-semibold hover:underline" href="auditor-rules.html#${code}">Lihat aturan</a>` : ''}
+        </div>
+        <h1 class="text-lg font-bold mt-3">${a.why}</h1>
+        <p class="text-[13px] text-[#4b5675] mt-1">${a.trig}</p>
+        ${decisionForm(a)}`;
+      showDetail('detail-temuan');
+    }
+
+    const section = (title, body, aside) => `<section>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5"><h2 class="text-[14px] font-bold text-[#111827]">${title}</h2>${aside || ''}</div>
+      <div class="bg-white rounded-[10px] border border-[#e4e8f0] divide-y divide-[#f1f3f9]">${body}</div>
     </section>`;
 
-    const BTN_S = 'h-8 px-3 text-[12px] font-semibold rounded-[6px] border transition-colors';
+    // ── Tambah Audit: stepper Dokumen, Pemakaian, Perawatan, Checklist, Kelayakan ──
+    let draft = null, draftSaved = false, draftDirty = false;
+    const LAST_STEP = LOG.STEPS.length - 1;
+    const STEP_ITEMS = { dokumen: ['kir'], pemakaian: ['blokir'], perawatan: ['servis', 'nota'], checklist: ['fisik', 'precheck'] };
+    // Temuan yang sudah selesai dan tercatat di audit sebelumnya tidak dimunculkan lagi.
+    function stepFindings(step) {
+      const recorded = LOG.historyFor(cur.plate).flatMap(h => h.findings.map(f => f.id));
+      return cur.audits.filter(a => (STEP_ITEMS[step] || []).includes(ITEM_OF(a)) && (a.st !== 'Selesai' || !recorded.includes(auditId(cur, a))));
+    }
+    const stepProblem = step => LOG.problemOf(draft, step, { type: cur.type, findings: stepFindings(step), saleLocked: SaleFlow.isLocked(cur.plate) });
+
+    function keepDraft() {
+      const res = LOG.saveDraft(draft);
+      if (!res.ok) showToast(res.error);
+      else { draftSaved = true; draftDirty = false; }
+      document.getElementById('audit-discard').hidden = !draftSaved;
+      return res.ok;
+    }
+    function startAudit() {
+      const saved = LOG.draftFor(cur.plate);
+      draft = saved || LOG.newDraft(cur.plate);
+      draftSaved = !!saved;
+      draftDirty = false;
+      openStepper();
+    }
+    function openStepper() {
+      renderStep();
+      showView('audit');
+      document.getElementById('audit-title').focus();
+    }
+    function leaveAudit() {
+      if (draftDirty) keepDraft();
+      renderSections();
+      showView('kendaraan');
+      document.getElementById('btn-audit')?.focus({ preventScroll: true });
+    }
+    function discardAudit() {
+      if (!confirm(`Hapus draf audit ${cur.plate}? Isian yang belum diselesaikan akan hilang.`)) return;
+      const res = LOG.discardDraft(cur.plate);
+      if (!res.ok) return showToast(res.error);
+      draftDirty = false;
+      leaveAudit();
+      showToast('Draf audit dihapus.');
+    }
+    window.addEventListener('pagehide', () => { if (draftDirty) LOG.saveDraft(draft); });
+
+    function setResult(step, value) {
+      draft[step].result = value;
+      keepDraft();
+      renderStep();
+      document.querySelector(`#audit-body input[name="res-${step}"]:checked`)?.focus({ preventScroll: true });
+    }
+    function setReason(box) {
+      const d = draft.kelayakan;
+      d.reasons = box.checked ? [...d.reasons, box.value] : d.reasons.filter(k => k !== box.value);
+      keepDraft();
+    }
+    function typeNote(step, value) { draft[step].note = value; draftDirty = true; }
+
+    const choices = (step, options) => `<div class="choice">${options.map(([v, label]) => `<label><input type="radio" name="res-${step}" value="${v}" ${draft[step].result === v ? 'checked' : ''} onchange="setResult('${step}', '${v}')">${label}</label>`).join('')}</div>`;
+    const noteField = (step, label, hint) => `<label class="audit-note">${label}<textarea id="note-${step}" rows="3" maxlength="1000" placeholder="${hint}" oninput="typeNote('${step}', this.value)" onchange="keepDraft()">${escapeText(draft[step].note)}</textarea></label>`;
+
+    const findingCards = step => stepFindings(step).map(a => {
+      const idx = cur.audits.indexOf(a);
+      return `<section class="audit-card" id="finding-${idx}" tabindex="-1">
+        <div class="flex flex-wrap items-center gap-2 text-[12px] text-[#4b5675]">Temuan sistem · <span class="tabular-nums">${a.date}</span> ${pill(a.lv, LV[a.lv])}</div>
+        <h2 class="mt-2">${a.why}</h2>
+        <p class="text-[13px] text-[#4b5675] mt-1">${a.trig}</p>
+        ${ITEM_OF(a) === 'kir' ? `<button type="button" onclick="openDocFinding('KIR')" class="mt-2 text-[13px] font-semibold text-[#1d4ed8] hover:underline">Lihat perjalanan setelah KIR habis</button>` : ''}
+        ${cur.plate === 'B 7720 SDA' && ITEM_OF(a) === 'blokir' ? `<button type="button" onclick="openFinding(${idx})" class="mt-2 text-[13px] font-semibold text-[#1d4ed8] hover:underline">Lihat kronologi dan rute</button>` : ''}
+        ${decisionForm(a)}
+      </section>`;
+    }).join('');
+
+    const reviewCard = step => `<section class="audit-card"><fieldset>
+      <legend class="text-[14px] font-bold">Hasil pemeriksaan ${step}</legend>
+      ${choices(step, [['sesuai', 'Sesuai'], ['catatan', 'Ada catatan']])}</fieldset>
+      ${draft[step].result === 'catatan' ? noteField(step, 'Catatan pemeriksaan', 'Tulis yang tidak sesuai dan dasarnya') : ''}
+    </section>`;
+
+    const progress = (names, items) => {
+      const bad = LOG.badOf(items).length;
+      return `<span class="text-[12px] text-[#4b5675]">Diperiksa <b class="text-[#111827]">${names.filter(n => items[n]).length}/${names.length}</b>${bad ? ` · <b class="text-rose-600">${bad} tidak sesuai</b>` : ''}</span>`;
+    };
+    const documentCard = () => section('Cocokkan dengan dokumen fisik', DOCS.map(clRow).join(''), progress(DOCS, draft.dokumen));
+    // Dokumen dan item checklist memakai baris, foto, dan tombol yang sama
+    const itemsOf = name => DOCS.includes(name) ? draft.dokumen : draft.checklist;
+
+    function checklistCard() {
+      const body = LOG.groupsFor(cur.type).map(([g, list]) => `<div><p class="px-4 sm:px-5 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-[#64748b]">${g}${list.some(i => i[1]) ? '' : ' (opsional)'}</p>
+        <div class="divide-y divide-[#f1f3f9]">${list.map(([n]) => clRow(n)).join('')}</div></div>`).join('');
+      return section('Pemeriksaan di lapangan', body, progress(LOG.requiredFor(cur.type), draft.checklist));
+    }
     function clRow(name) {
-      const r = (CLR[cur.plate] || {})[name], id = encodeURIComponent(name);
-      const label = name;
-      let right;
-      if (!r) right = `<button type="button" onclick="markOk('${id}')" class="${BTN_S} border-emerald-300 text-emerald-700 hover:bg-emerald-50">Sesuai</button>
-                       <button type="button" onclick="openUpload('${id}')" class="${BTN_S} border-rose-300 text-rose-700 hover:bg-rose-50">Tidak Sesuai</button>`;
-      else if (r.st === 'ok') right = `<span class="text-[12.5px] font-semibold text-emerald-600">Sesuai</span>`;
-      else right = `<span class="text-[12.5px] font-semibold text-rose-600">Tidak Sesuai</span>`;
-      const detail = r && r.st === 'bad' ?`<div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${detBox(name, true)}
-            <figure><figcaption class="text-[11px] font-bold uppercase tracking-wide text-[#9aa3bf] mb-1.5">Temuan Lapangan · Auditor</figcaption>
-              <div class="aspect-[16/9] w-full rounded-lg border border-[#e4e8f0] bg-[#eff6ff] overflow-hidden flex items-center justify-center text-[11.5px] text-[#9aa3bf]">${r.img ? `<img src="${r.img}" alt="Foto Auditor ${name}" class="w-full h-full object-cover">` : `<span class="text-center"><i data-lucide="image" class="size-5 mx-auto mb-1"></i>${r.st === 'bad' ? 'Foto contoh' : 'Tanpa foto'}</span>`}</div></figure>
-          </div>
-          ${r.note ? `<p class="mt-2.5 text-[12.5px] text-[#4b5675]"><b class="text-[#111827]">Catatan Auditor:</b> ${r.note}</p>` : ''}
-        </div>` : detBox(name);
-      return row(label, right, subOf(name), '', detail, id);
+      const r = itemsOf(name)[name], id = encodeURIComponent(name);
+      const right = `<button type="button" id="ok-${id}" aria-pressed="${r?.st === 'ok'}" aria-label="${name}: Sesuai" onclick="markOk('${id}')" class="cl-btn">Sesuai</button>
+        <button type="button" id="bad-${id}" aria-pressed="${r?.st === 'bad'}" aria-label="${name}: Tidak Sesuai" onclick="openUpload('${id}')" class="cl-btn is-bad">Tidak Sesuai</button>`;
+      const sysBlock = `<div class="rounded-lg border border-[#e4e8f0] bg-[#f8f9fc] p-3">${sysView(name)}</div>`;
+      const fieldBlock = r?.st === 'bad' ? `<div class="rounded-lg border border-rose-200 bg-rose-50/40 p-3">
+          <p class="text-[11px] font-bold uppercase tracking-wide text-rose-700 mb-1.5">Bukti Lapangan · Auditor</p>
+          <img src="${r.img}" alt="Foto Auditor ${name}" class="aspect-[16/9] w-full rounded-lg border border-[#e4e8f0] object-cover">
+          ${r.note ? `<p class="mt-2 text-[12.5px] text-[#4b5675]"><b class="text-[#111827]">Catatan</b> ${escapeText(r.note)}</p>` : ''}
+        </div>` : '';
+      return row(name, right, subOf(name), '', `<div class="grid grid-cols-1 ${fieldBlock ? 'sm:grid-cols-2' : ''} gap-3">${sysBlock}${fieldBlock}</div>`, id);
     }
 
-    function stat(names) { const res = CLR[cur.plate] || {}; return { done: names.filter(n => res[n]).length, bad: names.filter(n => res[n]?.st === 'bad').length }; }
-    const asideCnt = (names, extra) => { const s = stat(names); return `<span class="text-[12px] text-[#9aa3bf]">${extra ? extra + ' · ' : ''}Diaudit <b class="text-[#111827]">${s.done}/${names.length}</b>${s.bad ? ` · <b class="text-rose-600">${s.bad} tidak sesuai</b>` : ''}</span>`; };
-    // Tab kategori: tiap tab menampilkan satu daftar; angka merah = audit terbuka di kategori itu
-    let kTab = 'dokumen';
-    const KTABS = [['dokumen', 'Dokumen', ['kir']], ['pemakaian', 'Pemakaian', ['blokir']], ['perawatan', 'Perawatan', ['servis', 'nota']], ['checklist', 'Checklist', ['fisik', 'precheck']]];
-    function setKTab(t) { kTab = t; renderSections(); }
-    const panel = (aside, body) => `${aside ? `<div class="mb-2.5">${aside}</div>` : ''}<div class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs divide-y divide-[#f1f3f9]">${body}</div>`;
-    function renderSections() {
-      const docBody = DOCS.map(n => {
-        const list = n === 'KIR' ? cur.audits.filter(a => ITEM_OF(a) === 'kir') : [];
-        if (list.length) return list.map(a => docFindingRow(n, a)).join('');
-        // Dokumen berlaku tanpa temuan: cukup info. Cek fisik dilakukan saat inspeksi lapangan.
-        return row(n, '', subOf(n), '', infoBox('Sumber: master dokumen Admin. Dokumen fisik dicocokkan saat inspeksi lapangan.'));
-      }).join('');
-      const autoRows = items => items.map(([key, label, ok]) => {
-        const list = cur.audits.filter(a => ITEM_OF(a) === key);
-        if (key === 'blokir') return (list.length ? list : [BLOKIR_DUMMY]).map(a => auditRow(label, a, '<p class="mt-0.5 text-[12px] font-semibold text-rose-600">Terjadi Pelanggaran</p>', true)).join('');
-        return list.length ? list.map(a => auditRow(label, a)).join('') : row(label, '',`<p class="mt-0.5 text-[12px] text-emerald-600">${ok(cur)}</p>`, '', infoBox(AUTO_INFO[key]));
-      }).join('');
+    function saleStep() {
+      const last = SaleFlow.latestFor(cur.plate), d = draft.kelayakan;
+      const locked = SaleFlow.isLocked(cur.plate);
+      const why = !locked ? '' : last.status === 'Disetujui' ? 'Penjualan kendaraan ini sudah disetujui, jadi kelayakan tidak perlu diisi lagi.'
+        : 'Saran ini dikirim sebelum audit ini dan masih diproses. Kelayakan bisa diisi lagi jika saran ditolak.';
+      const status = last ? `<section class="audit-card"><h2>Saran penjualan sebelumnya · ${esc(last.id)} · ${esc(last.status)}</h2>
+        <p class="text-[13px] text-[#4b5675] mt-1 mb-4">${why}</p>${saleTimeline(last)}</section>` : '';
+      if (locked) return status;
+      const reasons = Object.entries(SaleFlow.REASONS).map(([k, l]) => `<label><input type="checkbox" value="${k}" ${d.reasons.includes(k) ? 'checked' : ''} onchange="setReason(this)">${l}</label>`).join('');
+      return status + `<section class="audit-card"><fieldset>
+          <legend class="text-[14px] font-bold">Kelayakan kendaraan</legend>
+          ${choices('kelayakan', [['layak', 'Layak dipakai'], ['jual', 'Sarankan dijual']])}</fieldset>
+          ${d.result === 'jual' ? `<fieldset class="mt-4"><legend class="text-[13px] font-semibold">Alasan penjualan</legend><div class="choice">${reasons}</div></fieldset>
+            ${noteField('kelayakan', 'Catatan untuk Admin', 'Jelaskan dasar saran, misalnya kilometer, usia, atau biaya servis yang berulang')}
+            <p class="mt-2 text-[12px] text-[#4b5675]">Saran terkirim ke Admin setelah audit diselesaikan.</p>` : ''}
+        </section>`;
+    }
 
-      // Wajib diaudit: odometer + item kritis. Item minor (AC, body, lampu kabut) opsional.
-      const groups = CL.filter(g => !g[2] || g[2].includes(cur.type));
-      const req = groups.filter(g => g[1].some(i => i[1])), minor = groups.filter(g => !g[1].some(i => i[1]));
-      const reqNames = ['Odometer', ...req.flatMap(g => g[1].map(i => i[0]))];
-      const grp = (g, rows) => `<div><p class="px-5 pt-3 pb-1 text-[10.5px] font-bold uppercase tracking-wide text-[#9aa3bf]">${g}</p><div class="divide-y divide-[#f1f3f9]">${rows}</div></div>`;
-      const ctx = cur.audits.filter(a => ['fisik', 'precheck'].includes(ITEM_OF(a)) && a.st !== 'Selesai')
-        .map(a => `<div class="px-5 py-3 text-[12.5px] ${a.lv ? 'text-rose-600' : 'text-[#4b5675]'} bg-[#f8f9fc]">${a.why} <span class="text-[#9aa3bf]">· ${a.src === 'Manual' ? 'dibuat Auditor' : 'terdeteksi sistem'} · ${a.date}</span></div>`).join('');
-      const body = ctx + grp('Odometer', clRow('Odometer')) + req.map(([g, items]) => grp(g, items.map(([n]) => clRow(n)).join(''))).join('')
-        + minor.map(([g, items]) => grp(g, items.map(([n]) => clRow(n)).join(''))).join('');
+    function renderStep() {
+      const at = draft.step, step = LOG.STEPS[at][0];
+      // Langkah bisa dibuka jika semua langkah sebelumnya sudah lengkap
+      const gap = LOG.STEPS.findIndex(([k]) => stepProblem(k));
+      const reach = gap < 0 ? LAST_STEP : gap;
+      document.getElementById('audit-title').textContent = 'Audit ' + cur.plate;
+      document.getElementById('audit-sub').textContent = cur.type + ' · ' + cur.model;
+      document.getElementById('audit-discard').hidden = !draftSaved;
+      document.getElementById('audit-steps').innerHTML = LOG.STEPS.map(([k, label], i) =>
+        `<li><button type="button" onclick="goStep(${i})" ${i === at ? 'aria-current="step"' : ''} ${i < at && !stepProblem(k) ? 'data-done' : ''} ${i > reach && i > at ? 'disabled' : ''}><span>${i + 1}.</span> ${label}</button></li>`).join('');
+      const body = document.getElementById('audit-body');
+      // Langkah yang sama digambar ulang: pertahankan isian keputusan temuan dan baris yang sedang terbuka
+      const same = body.dataset.at === cur.plate + step;
+      const typed = same ? [...body.querySelectorAll('.unit-decision [name]')].map(el => [el.closest('section').id, el.name, el.value]) : [];
+      const opened = same ? [...body.querySelectorAll('[aria-expanded=true]')].map(b => b.id.replace('dbtn-', '')) : [];
+      body.dataset.at = cur.plate + step;
+      body.innerHTML = {
+        dokumen: () => findingCards(step) + documentCard(),
+        pemakaian: () => findingCards(step) + usageCard() + reviewCard(step),
+        perawatan: () => findingCards(step) + serviceCard() + reviewCard(step),
+        checklist: () => findingCards(step) + checklistCard(),
+        kelayakan: saleStep,
+      }[step]();
+      typed.forEach(([id, name, value]) => {
+        const el = document.getElementById(id)?.querySelector(`.unit-decision [name=${name}]`);
+        if (!el) return;
+        el.value = value;
+        if (name === 'decision') el.onchange();
+      });
+      document.getElementById('audit-prev').hidden = at === 0;
+      document.getElementById('audit-next').textContent = at === LAST_STEP ? 'Selesaikan Audit' : 'Lanjut';
+      document.getElementById('audit-error').textContent = '';
+      window.lucide?.createIcons();
+      opened.forEach(toggleDetail);
+    }
+    // Pindah langkah. Jika langkah sebelumnya belum lengkap, berhenti di sana dan sebutkan kekurangannya.
+    function goStep(target) {
+      const gap = LOG.STEPS.findIndex(([k], i) => i < target && stepProblem(k));
+      const to = gap < 0 ? Math.min(target, LAST_STEP) : gap;
+      if (to !== draft.step) {
+        draft.step = to;
+        keepDraft();
+        renderStep();
+        window.scrollTo(0, 0);
+        document.getElementById('audit-title').focus({ preventScroll: true });
+      }
+      if (gap >= 0) document.getElementById('audit-error').textContent = stepProblem(LOG.STEPS[gap][0]);
+      return gap < 0;
+    }
+    function nextStep() {
+      const finishing = draft.step === LAST_STEP;
+      if (goStep(draft.step + 1) && finishing) finishAudit();
+    }
+    function finishAudit() {
+      const error = document.getElementById('audit-error');
+      const findings = LOG.STEPS.flatMap(([step]) => stepFindings(step).map(a => ({ id: auditId(cur, a), step })));
+      const saleLocked = SaleFlow.isLocked(cur.plate);
+      let saleId = saleLocked ? SaleFlow.latestFor(cur.plate).id : null;
+      if (!saleLocked && draft.kelayakan.result === 'jual') {
+        const sent = SaleFlow.sendSuggestion({ plate: cur.plate, reasons: draft.kelayakan.reasons, note: draft.kelayakan.note });
+        if (!sent.ok) { error.textContent = sent.error; return; }
+        saleId = sent.suggestion.id;
+      }
+      const res = LOG.complete(draft, { findings, saleId, saleLocked });
+      if (!res.ok) { error.textContent = res.error; return; }
+      draftDirty = false;
+      leaveAudit();
+      toggleDetail('log-' + res.audit.id);
+      document.getElementById('dbtn-log-' + res.audit.id).focus();
+      showToast(res.audit.kelayakan.result === 'jual' ? 'Audit tersimpan dan saran penjualan terkirim ke Admin.' : 'Audit tersimpan di riwayat.');
+    }
 
-      const note = t => `<span class="text-[12px] text-[#9aa3bf]">${t}</span>`;
-      const panels = {
-        dokumen: panel('', docBody),
-        pemakaian: panel('', autoRows(CATS[0][2])),
-        perawatan: panel('', autoRows(CATS[1][2])),
-        checklist: panel(asideCnt(reqNames), body),
+    // ── Riwayat perjalanan & servis (Pemakaian dan Perawatan) ──
+    // Pemakaian: sama dengan Riwayat Pemakaian di admin-fleet.html (checklist pra/pasca-trip + penugasan Manager). Hanya unit contoh yang terisi.
+    const USAGE = {
+      'B 7720 SDA': [
+        ['2026-11-25', 'Dedi Wahyu', 'Antar-jemput Rute A', 68380, 68420, 'GAGAL', '-', 'Rem utama gagal uji pra-trip, perjalanan dibatalkan'],
+        ['2026-11-24', 'Supardi Ardiansyah', 'Antar-jemput Rute B', 68236, 68380, 'LOLOS', 'CATATAN', 'Pedal rem terasa dalam di akhir rute'],
+        ['2026-11-22', 'Dedi Wahyu', 'Kunjungan kerja Kab. Kendal', 67994, 68236, 'LOLOS', 'LOLOS', '-'],
+      ],
+      'B 9014 PQR': [
+        ['2026-11-24', 'Gita Rahayu', 'Rapat koordinasi Provinsi', 44040, 44120, 'LOLOS', 'CATATAN', 'Spion kiri retak (terserempet di parkiran)'],
+        ['2026-11-21', 'Ahmad Fauzi', 'Antar dokumen ke Bappeda', 43988, 44040, 'LOLOS', 'LOLOS', '-'],
+        ['2026-11-19', 'Budi Setiadi', 'Monitoring lapangan Kec. Mijen', 43790, 43988, 'LOLOS', 'CATATAN', 'Ban kanan depan aus, perlu dicek'],
+      ],
+      'B 1234 XY': [
+        ['2026-11-24', 'Supardi Ardiansyah', 'Study tour pegawai', 105310, 105600, 'CATATAN', 'CATATAN', 'Lampu kabut kiri mati'],
+        ['2026-11-20', 'Supardi Ardiansyah', 'Antar-jemput Rute C', 105170, 105310, 'LOLOS', 'LOLOS', '-'],
+      ],
+      'B 2290 PLM': [
+        ['2026-11-24', 'Gita Rahayu', 'Antar tamu dinas ke bandara', 22410, 22470, 'LOLOS', 'LOLOS', '-'],
+      ],
+    };
+    const CHK_ST = { LOLOS: 'bg-emerald-50 text-emerald-700 border-emerald-200', CATATAN: 'bg-amber-50 text-amber-700 border-amber-200', GAGAL: 'bg-rose-50 text-rose-700 border-rose-200' };
+    const chk = t => t === '-' ? '<span class="text-[#64748b]">-</span>' : pill(t, CHK_ST[t]);
+    const kmFmt = n => Number(n).toLocaleString('id-ID');
+    const histCard = (title, sub, body) => `<section class="bg-white rounded-2xl border border-[#e4e8f0] shadow-xs">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-[#f1f3f9]"><h2 class="text-[14px] font-bold text-[#111827]">${title}</h2>${sub ? `<p class="text-[12px] text-[#4b5675] mt-0.5">${sub}</p>` : ''}</div>${body}</section>`;
+    const th = (t, cls = '') => `<th scope="col" class="${cls}">${t}</th>`;
+    const thead = cols => `<thead><tr class="text-[11px] font-bold uppercase tracking-wide text-[#64748b]">${cols.join('')}</tr></thead>`;
+    const td = (t, cls = '') => `<td class="${cls}">${t}</td>`;
+    function usageCard() {
+      const trips = USAGE[cur.plate] || [];
+      const sub = `${trips.length} perjalanan terakhir · dari checklist pra/pasca-trip Driver`;
+      if (!trips.length) return histCard('Riwayat perjalanan', sub, '<p class="px-4 sm:px-5 py-5 text-[12.5px] text-[#4b5675]">Belum ada rincian perjalanan untuk unit ini.</p>');
+      const rows = trips.map(t => `<tr>${td(fmtD(t[0]), 'whitespace-nowrap text-[#4b5675] tabular-nums')}${td(esc(t[1]), 'text-[#111827] font-medium whitespace-nowrap')}${td(esc(t[2]), 'text-[#4b5675]')}${td(`${kmFmt(t[3])} → ${kmFmt(t[4])}`, 'whitespace-nowrap tabular-nums text-[#4b5675]')}${td((t[4] - t[3]) + ' km', 'whitespace-nowrap tabular-nums font-semibold text-[#111827] text-right')}${td(chk(t[5]))}${td(chk(t[6]))}${td(t[7] === '-' ? '<span class="text-[#64748b]">-</span>' : esc(t[7]), 'text-[#4b5675] hist-note')}</tr>`).join('');
+      return histCard('Riwayat perjalanan', sub, `<div class="overflow-x-auto"><table class="hist-table w-full text-left text-[12.5px]">${thead([th('Tanggal'), th('Driver'), th('Keperluan'), th('Odometer (km)'), th('Jarak', 'text-right'), th('Pra-trip'), th('Pasca-trip'), th('Catatan')])}<tbody class="divide-y divide-[#f1f3f9]">${rows}</tbody></table></div>`);
+    }
+    function serviceCard() {
+      const hist = FleetMaster.service(cur.plate), st = FleetMaster.serviceStats(cur.plate);
+      const stat = (l, v) => `<div class="sum-card"><p class="text-[11px] font-bold uppercase tracking-wide text-[#64748b]">${l}</p><p class="mt-1 text-[20px] font-extrabold tabular-nums text-[#111827]">${v}</p></div>`;
+      const summary = `<div class="sum-grid">${stat('Total servis', st.count + ' kali')}${stat('Total biaya', FleetMaster.fmtRp(st.cost))}</div>`;
+      if (!hist.length) return histCard('Riwayat servis', '', summary + '<p class="px-4 sm:px-5 pb-5 text-[12.5px] text-[#4b5675]">Tidak ada servis dalam 12 bulan terakhir.</p>');
+      const rows = hist.map(r => `<tr>${td(fmtD(r.date), 'whitespace-nowrap text-[#4b5675] tabular-nums')}${td(esc(r.kind), 'text-[#111827] font-medium')}${td(FleetMaster.fmtKm(r.odo), 'whitespace-nowrap tabular-nums text-[#4b5675]')}${td(FleetMaster.fmtRp(r.cost), 'whitespace-nowrap tabular-nums text-right text-[#111827]')}</tr>`).join('');
+      return histCard('Riwayat servis', '', summary + `<div class="overflow-x-auto border-t border-[#f1f3f9]"><table class="hist-table w-full text-left text-[12.5px]">${thead([th('Tanggal'), th('Servis'), th('Odometer'), th('Biaya', 'text-right')])}<tbody class="divide-y divide-[#f1f3f9]">${rows}</tbody></table></div>`);
+    }
+
+    // ── Halaman detail: riwayat audit ──
+    function historyRow(h) {
+      const id = 'log-' + h.id;
+      const ok = '<span class="text-[#4b5675]">Sesuai</span>', note = s => `<span class="font-semibold text-rose-600">${s}</span>`;
+      const checked = items => { const n = LOG.badOf(items).length; return !items ? '-' : n ? note(n + ' tidak sesuai') : ok; };
+      const review = r => r.result === 'catatan' ? note('Ada catatan') : ok;
+      const fit = { layak: 'Layak dipakai', jual: 'Disarankan dijual', berjalan: 'Saran masih berlaku' }[h.kelayakan.result];
+      return `<tr>${td(fmtD(h.date), 'whitespace-nowrap tabular-nums font-semibold')}${td(h.id, 'whitespace-nowrap')}${td(escapeText(h.auditor), 'wide-only')}${td(checked(h.dokumen), 'wide-only')}${td(review(h.pemakaian), 'wide-only')}${td(review(h.perawatan), 'wide-only')}${td(checked(h.checklist), 'wide-only')}${td(fit)}
+        ${td(`<button type="button" id="dbtn-${id}" onclick="toggleDetail('${id}')" aria-expanded="false" aria-controls="det-${id}" aria-label="Lihat rincian audit ${h.id}" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[7px] text-[#4b5675] hover:bg-[#f1f3f9] transition-colors"><i data-lucide="chevron-down" class="size-4 transition-transform"></i></button>`, 'text-right')}</tr>
+        <tr id="det-${id}" class="hidden"><td colspan="9">${historyDetail(h)}</td></tr>`;
+    }
+    const historyTable = list => `<div class="overflow-x-auto"><table class="hist-table log-table w-full text-left text-[13px]">
+      ${thead([th('Tanggal'), th('No. audit'), th('Auditor', 'wide-only'), ...LOG.STEPS.map(([k, label]) => th(label, k === 'kelayakan' ? '' : 'wide-only')), th('<span class="sr-only">Rincian</span>')])}
+      <tbody class="divide-y divide-[#f1f3f9]">${list.map(historyRow).join('')}</tbody></table></div>`;
+    function historyDetail(h) {
+      // Status temuan dibaca langsung supaya mengikuti tindak lanjut Manager terbaru
+      const findings = step => h.findings.filter(f => f.step === step).map(f => {
+        const idx = cur.audits.findIndex(a => auditId(cur, a) === f.id), a = cur.audits[idx];
+        return a ? `<p>Temuan: ${a.why}<br><span class="text-[#4b5675]">${[a.decision, a.st].filter(Boolean).join(' · ')}</span><br>
+          <button type="button" onclick="${a.cat === 'Dokumen' ? "openDocFinding('KIR')" : `openFinding(${idx})`}" class="font-semibold text-[#1d4ed8] hover:underline">Lihat temuan</button></p>` : '';
+      }).join('');
+      const review = step => `<p>${h[step].result === 'catatan' ? escapeText(h[step].note) : 'Sesuai'}</p>${findings(step)}`;
+      const checked = step => {
+        const items = h[step], names = Object.keys(items || {}), bad = LOG.badOf(items);
+        if (!names.length) return '<p>Tidak diperiksa di audit ini</p>';
+        return `<p>${names.length - bad.length} dari ${names.length} sesuai</p>${bad.length ? `<ul>${bad.map(n => {
+          const r = items[n];
+          return `<li><b class="text-rose-600">${n} tidak sesuai</b>${r.note ? ': ' + escapeText(r.note) : ''}${r.img ? `<img src="${r.img}" alt="Foto ${n}" class="log-photo">` : ''}</li>`;
+        }).join('')}</ul>` : ''}${findings(step)}`;
       };
-      const open = keys => cur.audits.filter(a => keys.includes(ITEM_OF(a)) && a.st !== 'Selesai').length;
-      const bar = `<div class="flex gap-1 border-b border-[#e4e8f0] overflow-x-auto" role="tablist">${KTABS.map(([k, t, keys]) => `<button type="button" role="tab" aria-selected="${k === kTab}" onclick="setKTab('${k}')" class="${k === kTab ? TAB_ON : TAB_OFF} whitespace-nowrap">${t}${open(keys) ? ` <span class="ml-1 text-[10.5px] font-bold rounded-full px-1.5 py-px bg-rose-50 text-rose-700 border border-rose-200">${open(keys)}</span>` : ''}</button>`).join('')}</div>`;
-      document.getElementById('k-sections').innerHTML = bar + `<div class="mt-4">${panels[kTab]}</div>`;
-      lucide.createIcons();
+      const sug = h.kelayakan.saleId && SaleFlow.state().suggestions.find(s => s.id === h.kelayakan.saleId);
+      const fit = { layak: 'Layak dipakai', jual: 'Disarankan dijual', berjalan: 'Saran penjualan sebelumnya masih berlaku' }[h.kelayakan.result];
+      return `<dl class="log-detail">
+        <dt>Dokumen</dt><dd>${checked('dokumen')}</dd>
+        <dt>Pemakaian</dt><dd>${review('pemakaian')}</dd>
+        <dt>Perawatan</dt><dd>${review('perawatan')}</dd>
+        <dt>Checklist</dt><dd>${checked('checklist')}</dd>
+        <dt>Kelayakan</dt><dd><p>${fit}${sug ? ` · ${esc(sug.id)} · ${esc(sug.status)}` : ''}</p>${sug ? saleTimeline(sug) : ''}</dd>
+      </dl>`;
+    }
+    function renderSections() {
+      const history = LOG.historyFor(cur.plate), saved = LOG.draftFor(cur.plate);
+      const aside = `<div class="flex flex-wrap items-center gap-3">${saved ? `<span class="text-[12px] text-[#4b5675]">Draf di langkah ${saved.step + 1} dari ${LOG.STEPS.length}</span>` : ''}
+        <button type="button" id="btn-audit" onclick="startAudit()" class="btn-main"><i data-lucide="${saved ? 'pencil' : 'plus'}" class="size-4"></i>${saved ? 'Lanjutkan Audit' : 'Tambah Audit'}</button></div>`;
+      document.getElementById('k-sections').innerHTML = section('Riwayat audit', history.length ? historyTable(history) : '<p class="px-4 sm:px-5 py-5 text-[13px] text-[#4b5675]">Kendaraan ini belum pernah diaudit.</p>', aside);
+      window.lucide?.createIcons();
     }
 
+    // ── Kelayakan: saran penjualan kendaraan ke Admin (alur: Auditor -> Admin -> Executive) ──
+    const esc = SaleFlow.esc;
+    function saleTimeline(s) {
+      const dot = c => `<span class="relative mt-1.5 size-2.5 rounded-full border-2 ${c}"></span>`;
+      const step = (when, who, body, c, last) => `<li class="relative sale-step ${last ? '' : 'pb-4'}"><span class="pt-px text-[12.5px] font-semibold tabular-nums text-[#111827]">${when ? fmtD(when) : ''}</span><span class="relative flex justify-center">${last ? '' : '<span class="absolute top-4 -bottom-0 w-px bg-[#e4e8f0]"></span>'}${dot(c)}</span><div><p class="text-[13px] leading-snug text-[#4b5675]">${body}</p><p class="mt-0.5 text-[11.5px] text-[#9aa3bf]">${who}</p></div></li>`;
+      const chips = s.reasons.map(k => `<span class="inline-flex text-[10.5px] font-bold px-2 py-0.5 rounded-full border bg-[#f1f3f9] text-[#4b5675] border-[#e4e8f0]">${esc(SaleFlow.REASONS[k])}</span>`).join(' ');
+      const note = (t, who) => t ? `<span class="block mt-1 text-[12.5px] text-[#111827]">${who}: ${esc(t)}</span>` : '';
+      const OK = 'bg-emerald-500 border-emerald-500', WAIT = 'bg-white border-[#9aa3bf]', BAD = 'bg-rose-600 border-rose-600';
+      const req = s.requestId ? SaleFlow.state().requests.find(r => r.id === s.requestId) : null;
+      let out = step(s.sentAt, esc(s.auditor) + ' · Auditor', `Saran penjualan dikirim ke Admin. ${chips}${note(s.note, 'Catatan')}`, OK, false);
+      if (s.status === 'Terkirim') out += step('', 'Admin', 'Menunggu keputusan Admin.', WAIT, true);
+      else if (s.status === 'Ditolak Admin') out += step(s.adminAt, 'Administrator · Admin', `<b class="font-semibold text-rose-700">Ditolak Admin.</b>${note(s.adminNote, 'Alasan')}`, BAD, true);
+      else {
+        out += step(s.adminAt, 'Administrator · Admin', `Diajukan ke Executive${req ? ' sebagai ' + esc(req.code) : ''}.${note(s.adminNote, 'Catatan Admin')}`, OK, false);
+        if (s.status === 'Diajukan') out += step('', 'Executive', 'Menunggu keputusan Executive.', WAIT, true);
+        else out += step(s.execAt, 'Direktur Utama · Executive', `<b class="font-semibold ${s.status === 'Disetujui' ? 'text-emerald-700' : 'text-rose-700'}">${s.status === 'Disetujui' ? (req && req.type === 'Penghapusan' ? 'Disetujui dihapuskan.' : 'Disetujui dijual.') : 'Ditolak Executive.'}</b>${note(s.execNote, 'Catatan')}`, s.status === 'Disetujui' ? OK : BAD, true);
+      }
+      return `<ol>${out}</ol>`;
+    }
     // ── Aksi checklist ──
     // Hanya item yang punya pernyataan di sistem DAN bisa dicek fisik di kendaraan:
     //  - odometer: input + foto Driver (driver-mobile.html), pembanding telemetri
@@ -690,46 +1124,109 @@
     };
     function sysView(n) {
       const s = sysOf(n), late = s.kind === 'tanggal' && s.val < TODAY;
-      const val = s.kind === 'angka' ? `<p class="text-[26px] font-extrabold font-mono text-[#111827]">${s.val.toLocaleString('id-ID')} <span class="text-[13px] font-semibold text-[#9aa3bf]">${s.unit}</span></p>`
-        : s.kind === 'tanggal' ? `<p class="text-[20px] font-extrabold font-mono ${late ? 'text-rose-600' : 'text-[#111827]'}">${fmtD(s.val)}</p>${late ? '<p class="text-[11.5px] font-semibold text-rose-600">Sudah lewat masa berlaku</p>' : ''}`
-        : `<p class="text-[15px] font-bold ${s.val === 'Baik' ? 'text-emerald-600' : 'text-rose-600'}">${s.val === 'Baik' ? '✓' : '✗'} ${s.val}</p>`;
-      const img = s.img ? `<div class="mt-2 aspect-[16/9] rounded-lg border border-[#e4e8f0] bg-[#eef2f8] flex items-center justify-center text-[11.5px] text-[#9aa3bf]"><span class="text-center"><i data-lucide="image" class="size-5 mx-auto mb-1"></i>${s.img}</span></div>` : '';
-      return `<p class="text-[11.5px] text-[#9aa3bf]">${s.src}</p><div class="mt-1.5">${val}</div>${img}
-        <p class="mt-2.5 pt-2.5 border-t border-[#e4e8f0] text-[12px] text-[#4b5675] flex items-start gap-1.5"><i data-lucide="info" class="size-3.5 shrink-0 mt-px"></i><span>${s.note}</span></p>`;
+      const val = s.kind === 'angka' ? `<p class="text-[22px] font-extrabold font-mono text-[#111827]">${s.val.toLocaleString('id-ID')} <span class="text-[12.5px] font-semibold text-[#64748b]">${s.unit}</span></p>`
+        : s.kind === 'tanggal' ? `<p class="text-[18px] font-extrabold font-mono ${late ? 'text-rose-600' : 'text-[#111827]'}">${fmtD(s.val)}</p>${late ? '<p class="text-[11.5px] font-semibold text-rose-600">Sudah lewat masa berlaku</p>' : ''}`
+        : `<p class="text-[14px] font-bold ${s.val === 'Baik' ? 'text-emerald-700' : 'text-rose-600'}">${s.val === 'Baik' ? '✓' : '✗'} ${s.val}</p>`;
+      const img = s.img ? `<div class="mt-2 aspect-[16/9] rounded-lg border border-[#e4e8f0] bg-[#eef2f8] flex items-center justify-center text-[11.5px] text-[#64748b]"><span class="text-center"><i data-lucide="image" class="size-5 mx-auto mb-1"></i>${s.img}</span></div>` : '';
+      return `<p class="text-[11px] font-bold uppercase tracking-wide text-[#64748b]">${s.src}</p><div class="mt-1.5">${val}</div>${img}
+        <p class="mt-2 pt-2 border-t border-[#e4e8f0] text-[12px] text-[#4b5675] flex items-start gap-1.5"><i data-lucide="info" class="size-3.5 shrink-0 mt-px text-[#64748b]"></i><span>${s.note}</span></p>`;
     }
     // ── Aksi checklist: Sesuai / Tidak Sesuai ──
     let upItem = null, upImg = '';
-    function markOk(id) { const n = decodeURIComponent(id); (CLR[cur.plate] ||= {})[n] = { st: 'ok' }; renderSections(); }
+    function markOk(id) {
+      const n = decodeURIComponent(id);
+      if (itemsOf(n)[n]?.st === 'bad' && !confirm(`Ubah ${n} menjadi Sesuai? Foto dan catatannya akan dihapus.`)) return;
+      itemsOf(n)[n] = { st: 'ok' };
+      keepDraft();
+      renderStep();
+      document.getElementById('ok-' + id)?.focus({ preventScroll: true });
+    }
     function toggleDetail(id) {
       const d = document.getElementById('det-' + id), b = document.getElementById('dbtn-' + id);
       const open = d.classList.toggle('hidden') === false; b.setAttribute('aria-expanded', open);
       b.querySelector('svg, i')?.classList.toggle('rotate-180', open);
     }
     function openUpload(id) {
-      upItem = decodeURIComponent(id); upImg = ''; lastFocus = document.activeElement;
+      upItem = decodeURIComponent(id); lastFocus = document.activeElement;
+      const old = itemsOf(upItem)[upItem];
+      upImg = old?.img || '';
       document.getElementById('up-item').textContent = upItem;
-      document.getElementById('up-file').value = ''; document.getElementById('up-note').value = '';
-      document.getElementById('up-prev').innerHTML = '<span class="text-center"><i data-lucide="image-plus" class="size-6 mx-auto mb-1"></i>Pilih foto kondisi sebenarnya</span>';
-      document.getElementById('up-save').disabled = true;
-      document.getElementById('modal-upload').classList.remove('hidden'); lucide.createIcons();
+      document.getElementById('up-file').value = ''; document.getElementById('up-note').value = old?.note || '';
+      document.getElementById('up-prev').innerHTML = upImg ? `<img src="${upImg}" alt="Foto tersimpan" class="w-full h-full object-contain">` : '<span class="text-center"><i data-lucide="image-plus" class="size-6 mx-auto mb-1"></i>Pilih foto kondisi sebenarnya</span>';
+      document.getElementById('up-save').disabled = !upImg;
+      document.querySelector('main').parentElement.inert = true;
+      sidebar.inert = true;
+      document.getElementById('modal-upload').classList.remove('hidden'); window.lucide?.createIcons();
       document.getElementById('up-file').focus();
     }
-    function closeUpload() { document.getElementById('modal-upload').classList.add('hidden'); lastFocus?.focus(); }
+    function closeUpload() {
+      if (upImg) URL.revokeObjectURL(upImg);
+      upImg = '';
+      document.getElementById('modal-upload').classList.add('hidden');
+      document.querySelector('main').parentElement.inert = false;
+      sidebar.inert = !desktop.matches || document.body.classList.contains('nav-collapsed');
+      lastFocus?.focus();
+    }
     function pickFile(inp) {
-      const f = inp.files[0]; if (!f) return;
+      if (upImg) URL.revokeObjectURL(upImg);
+      upImg = '';
+      document.getElementById('up-save').disabled = true;
+      const f = inp.files[0];
+      if (!f?.type.startsWith('image/')) {
+        document.getElementById('up-prev').textContent = 'Pilih berkas foto.';
+        return;
+      }
       upImg = URL.createObjectURL(f);
-      document.getElementById('up-prev').innerHTML = `<img src="${upImg}" alt="Pratinjau foto" class="w-full h-full object-cover">`;
-      document.getElementById('up-save').disabled = false;
+      const img = new Image(320, 240);
+      img.alt = 'Pratinjau foto';
+      img.className = 'w-full h-full object-contain';
+      img.onload = () => { if (img.src === upImg) document.getElementById('up-save').disabled = false; };
+      img.onerror = () => { if (img.src === upImg) img.replaceWith('Foto tidak dapat dibuka. Pilih berkas lain.'); };
+      img.src = upImg;
+      document.getElementById('up-prev').replaceChildren(img);
+    }
+    // Foto diperkecil supaya muat di penyimpanan browser
+    function shrinkPhoto(img) {
+      const k = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth * k);
+      canvas.height = Math.round(img.naturalHeight * k);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/jpeg', .7);
     }
     function saveUpload() {
       if (!upImg) return;
-      (CLR[cur.plate] ||= {})[upItem] = { st: 'bad', img: upImg, note: document.getElementById('up-note').value.trim() };
-      closeUpload(); renderSections();
-      const id = encodeURIComponent(upItem); toggleDetail(id);
+      const old = itemsOf(upItem)[upItem];
+      const img = upImg.startsWith('data:') ? upImg : shrinkPhoto(document.querySelector('#up-prev img'));
+      itemsOf(upItem)[upItem] = { st: 'bad', img, note: document.getElementById('up-note').value.trim() };
+      if (!keepDraft()) {
+        if (old) itemsOf(upItem)[upItem] = old;
+        else delete itemsOf(upItem)[upItem];
+        return;
+      }
+      closeUpload();
+      renderStep();
+      document.getElementById('bad-' + encodeURIComponent(upItem))?.focus({ preventScroll: true });
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('modal-upload').classList.contains('hidden')) closeUpload(); });
 
+    try {
+      V = applyMaster(readVehicles());
+    } catch {
+      V = applyMaster(createVehicles());
+      showToast('Riwayat lokal tidak terbaca. Menampilkan data awal.');
+    }
     renderGrid();
+    // Status saran berubah (dari halaman Admin atau Executive): segarkan daftar, riwayat, dan langkah Kelayakan, kecuali saat Auditor sedang mengetik catatan.
+    SaleFlow.subscribe(() => {
+      renderGrid();
+      if (!cur) return;
+      renderSections();
+      if (isShown('audit') && draft.step === LAST_STEP && document.activeElement?.id !== 'note-kelayakan') renderStep();
+    });
 
     // ── Temuan dokumen (mis. KIR habis tetap dipakai) ──
     // Trip setelah dokumen habis, dari log penugasan + GPS
@@ -740,19 +1237,11 @@
       ],
     };
     const daysLate = iso => Math.round((new Date(TODAY) - new Date(iso)) / 864e5);
-    function docFindingRow(n, a) {
-      const exp = docOf(cur, n), trips = (DOC_TRIPS[cur.plate] || []).length;
-      const sub = `<p class="mt-0.5 text-[12.5px] text-rose-600">Habis <span class="tabular-nums">${fmtD(exp)}</span></p>`;
-      const btn = `<button type="button" onclick="openDocFinding('${n}')" class="inline-flex items-center h-8 px-3 text-[12px] font-semibold rounded-[6px] border border-[#2563eb] text-[#2563eb] hover:bg-[#eff6ff] transition-colors">${a.st === 'Selesai' ? 'Lihat' : 'Tinjau'}</button>`;
-      return row(n, `<span class="text-[12.5px] text-[#4b5675]">${a.decision || a.st}</span>`, sub, btn,
-        infoBox(`${a.trig}. Terdeteksi sistem <span class="tabular-nums">${a.date}</span>.`));
-    }
     let docN = null;
-    function openDocFinding(n) { docN = n; renderDocFinding(); showView('detail-dokumen'); }
+    function openDocFinding(n) { docN = n; renderDocFinding(); showDetail('detail-dokumen'); }
     function renderDocFinding() {
       const n = docN, a = cur.audits.find(x => ITEM_OF(x) === n.toLowerCase());
       const exp = docOf(cur, n), trips = DOC_TRIPS[cur.plate] || [], km = trips.reduce((t, x) => t + x.km, 0);
-      const done = a.st === 'Selesai' || a.st === 'Menunggu Manajer';
       const fact = (k, v) => `<div class="flex items-baseline justify-between gap-3 py-2.5 text-[12.5px]"><span class="text-[#9aa3bf]">${k}</span><span class="font-semibold text-[#111827] text-right">${v}</span></div>`;
       const stat = (k, v) => `<div><p class="text-[11px] font-bold uppercase tracking-[.5px] text-[#9aa3bf]">${k}</p><p class="mt-1 text-[13px] font-semibold text-[#111827]">${v}</p></div>`;
       document.getElementById('dok-body').innerHTML = `
@@ -781,26 +1270,11 @@
           </div>
           <div class="lg:col-span-2 bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs">
             <h2 class="text-[14px] font-bold text-[#111827]">Keputusan Auditor</h2>
-            <p class="text-[12px] text-[#4b5675] mt-1">Pastikan dulu ${n} memang belum diperpanjang. Jika sudah diperpanjang tapi master belum diperbarui, tandai positif palsu.</p>
-            ${done ? `<p class="mt-3 text-[12.5px] text-[#111827]"><b>${a.decision}</b>${a.note ? ` · ${a.note}` : ''}</p>` : `
-            <textarea id="dok-note" oninput="document.getElementById('dok-err').classList.add('hidden')" class="mt-3 w-full h-20 px-3 py-2 text-[13px] border border-[#d0d6e8] rounded-[7px] placeholder:text-[#9aa3bf] focus:outline-none focus:border-[#2563eb]" placeholder="Mis. nomor bukti perpanjangan ${n}, atau alasan Manajer tetap menugaskan..."></textarea>
-            <p id="dok-err" class="hidden mt-1 text-[11.5px] text-rose-600">Tulis catatan dulu: bukti perpanjangan atau hal yang perlu diklarifikasi.</p>
-            <div class="mt-2.5 flex flex-wrap gap-2">
-              <button type="button" onclick="decideDoc('Menunggu Manajer', 'Minta klarifikasi ${cur.mgr.split(' ')[0]}', true)" class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border bg-white border-[#d0d6e8] text-[#111827] hover:border-[#2563eb]">Minta Klarifikasi</button>
-              <button type="button" onclick="decideDoc('Selesai', 'Positif palsu', true)" class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border bg-white border-[#d0d6e8] text-[#111827] hover:border-[#2563eb]">Positif Palsu</button>
-              <button type="button" onclick="decideDoc('Selesai', 'Temuan dikonfirmasi', false)" class="h-8.5 px-3.5 text-[12.5px] font-semibold rounded-[7px] border bg-rose-600 border-rose-600 text-white hover:bg-rose-700">Konfirmasi Temuan</button>
-            </div>`}
+            ${a.decision ? '' : `<p class="text-[12px] text-[#4b5675] mt-1">Jika ${n} sudah diperpanjang sebelum perjalanan dan data belum diperbarui, pilih Tidak Valid.</p>`}
+            ${decisionForm(a)}
           </div>
         </div>`;
-      lucide.createIcons();
-    }
-    function decideDoc(st, label, needNote) {
-      const el = document.getElementById('dok-note'), note = el.value.trim();
-      if (needNote && !note) { document.getElementById('dok-err').classList.remove('hidden'); el.focus(); return; }
-      const a = cur.audits.find(x => ITEM_OF(x) === docN.toLowerCase());
-      Object.assign(a, { st, decision: label, note });
-      renderDocFinding(); renderSections();
-      showToast(label);
+      window.lucide?.createIcons();
     }
     // ── Rute saat diblokir (contoh B 7720 SDA) ──
     // Posisi titik diproyeksikan dari lat/lng asli; titik yang berjarak < 100 m digabung jadi satu lokasi.
@@ -837,7 +1311,7 @@
         const cx = others.reduce((n, o) => n + o[0], 0) / (others.length || 1), cy = others.reduce((n, o) => n + o[1], 0) / (others.length || 1);
         const dx = x - cx, dy = y - cy, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
         const lx = x + ux * (w / 2 + 8), ly = y + uy * 18 + 4, anchor = ux < -0.3 ? 'end' : ux > 0.3 ? 'start' : 'middle';
-        return `<g class="cursor-pointer" onclick="selectWaypoint(${p.idx[0]})">
+        return `<g class="cursor-pointer" aria-hidden="true" onclick="selectWaypoint(${p.idx[0]})">
           <rect x="${x - w / 2}" y="${y - 10}" width="${w}" height="20" rx="10" fill="${on ? '#111827' : '#fff'}" stroke="#111827" stroke-width="1.5" />
           <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${on ? '#fff' : '#111827'}">${label}</text>
           <text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="#4b5675">${p.w.place.replace(/ \(.*\)/, '')}</text>
@@ -852,8 +1326,8 @@
 
       const rows = wps.map((w, i) => {
         const coord = `${w.lat.toFixed(5)}, ${w.lng.toFixed(5)}`, on = i === selWp;
-        return `<li onclick="selectWaypoint(${i})" class="flex-1 content-center cursor-pointer grid grid-cols-[44px_1fr_auto] gap-3 px-4 py-3 border-l-2 ${on ? 'border-[#111827] bg-[#f8f9fc]' : 'border-transparent hover:bg-[#f8f9fc]'}">
-          <span class="text-[13px] font-semibold tabular-nums text-[#111827]">${w.time}</span>
+        return `<li class="flex-1 content-center grid grid-cols-[44px_1fr_auto] gap-3 px-4 py-3 border-l-2 ${on ? 'border-[#111827] bg-[#f8f9fc]' : 'border-transparent hover:bg-[#f8f9fc]'}">
+          <button type="button" id="waypoint-${i}" onclick="selectWaypoint(${i})" aria-pressed="${on}" aria-label="Tandai lokasi pukul ${w.time}" class="text-[13px] self-start font-semibold tabular-nums text-[#1d4ed8] hover:underline">${w.time}</button>
           <div class="min-w-0">
             <p class="text-[13px] font-semibold text-[#111827]"><span class="text-[#9aa3bf] font-medium mr-1">${w.seq}</span>${w.event}</p>
             <p class="text-[12px] text-[#4b5675]">${w.place}</p>
@@ -884,10 +1358,16 @@
         </div>
       </div>`;
     }
-    function selectWaypoint(i) { selWp = selWp === i ? null : i; renderTemuanMap(); }
-    function copyCoords(text) {
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
-      showToast(`Koordinat ${text} disalin`);
+    function selectWaypoint(i) {
+      selWp = selWp === i ? null : i;
+      renderTemuanMap();
+      document.getElementById('waypoint-' + i)?.focus({ preventScroll: true });
+    }
+    async function copyCoords(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Koordinat disalin.');
+      } catch { showToast('Gagal menyalin koordinat. Periksa akses papan klip.'); }
     }
     function showToast(msg) {
       let el = document.getElementById('app-toast');
@@ -901,9 +1381,22 @@
       el.textContent = msg;
       el.classList.remove('opacity-0');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
+      el.style.pointerEvents = 'none';
+      el.style.maxWidth = 'calc(100vw - 40px)';
+      window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2800);
     }
     renderTemuanMap();
+    const target = new URLSearchParams(location.search);
+    const targetPlate = target.get('plate');
+    if (V.some(v => v.plate === targetPlate)) {
+      openVehicle(targetPlate);
+      const idx = cur.audits.findIndex(item => auditId(cur, item) === target.get('audit'));
+      if (idx >= 0) {
+        const item = cur.audits[idx];
+        if (item.cat === 'Dokumen') openDocFinding(ITEM_OF(item).toUpperCase());
+        else openFinding(idx);
+      }
+    }
   </script>
 </body>
 </html>
