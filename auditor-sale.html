@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kondisi & Jual - Auditor FleetTrack Nexa v2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0d6e8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9aa3bf; }
+  </style>
+</head>
+<body class="bg-[#f5f7fb] text-[#111827] min-h-screen flex antialiased font-sans">
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden transition-opacity duration-300"></div>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#222845] text-slate-300 flex flex-col transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+    <div class="h-14 px-4 flex items-center gap-2.5">
+      <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+        <img src="assets/nexa-logo.png" alt="Nexa" class="h-9 object-contain" onerror="this.src='https://placehold.co/72x22/222845/ffffff?text=NEXA'">
+        <span class="text-[9px] font-bold uppercase tracking-[2px] text-white/40 whitespace-nowrap">Fleet Management</span>
+      </a>
+      <button id="sidebar-close-btn" class="ml-auto lg:hidden text-white/50 hover:text-white p-1">
+        <i data-lucide="x" class="size-5"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto pl-0 pr-3 py-3 space-y-3 text-xs font-medium">
+      <div>
+        <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Ringkasan</p>
+        <div class="space-y-1.5">
+          <a href="auditor.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+            <i data-lucide="layout-grid" class="size-4 shrink-0"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Audit Operasional</p>
+        <div class="space-y-1.5">
+          <a href="auditor-driver.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+            <i data-lucide="user-round-x" class="size-4 shrink-0"></i>
+            <span>Audit Driver</span>
+          </a>
+          <a href="auditor-vehicle.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+            <i data-lucide="car-front" class="size-4 shrink-0"></i>
+            <span>Audit Kendaraan</span>
+          </a>
+          <a href="auditor-sale.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full bg-[#FF8A0D] text-white text-[13px] font-semibold shadow-md shadow-orange-500/20" aria-current="page">
+            <i data-lucide="tag" class="size-4 shrink-0 text-white"></i>
+            <span>Kondisi &amp; Jual</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="flex h-8 shrink-0 items-center rounded-md px-6 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-[1px] text-white/55 whitespace-nowrap">Aturan &amp; Laporan</p>
+        <div class="space-y-1.5">
+          <a href="auditor-rules.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+            <i data-lucide="sliders-horizontal" class="size-4 shrink-0"></i>
+            <span>Aturan Risiko</span>
+          </a>
+          <a href="auditor-reports.html" class="flex items-center gap-3 pl-6 pr-4 py-2.5 rounded-r-full text-[13px] text-slate-300/80 hover:text-white hover:bg-white/5 transition-colors">
+            <i data-lucide="file-text" class="size-4 shrink-0"></i>
+            <span>Laporan</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-2.5 pt-0 border-t border-white/5">
+      <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/8">
+        <div class="flex size-8 shrink-0 items-center justify-center rounded-full bg-rose-600 font-bold text-white text-xs select-none shadow-xs">AU</div>
+        <div class="flex flex-col leading-tight min-w-0 flex-1">
+          <span class="text-sm font-bold text-white/90 truncate">Auditor Internal</span>
+          <span class="text-[11px] text-white/50 truncate">auditor@nexa.id</span>
+        </div>
+        <a href="index.html" title="Kembali ke Beranda" class="size-7 flex items-center justify-center text-white/40 hover:bg-red-500 hover:text-white rounded-md transition-colors">
+          <i data-lucide="log-out" class="size-4"></i>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT WRAPPER ─── -->
+  <div class="flex-1 flex flex-col min-w-0 lg:pl-64 transition-all duration-300">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center px-4 lg:px-7 bg-white border-b border-[#e4e8f0] justify-between">
+      <div class="flex items-center gap-0 min-w-0 flex-1">
+        <button id="sidebar-toggle-btn" class="size-8.5 rounded-md border border-[#e4e8f0] bg-white flex items-center justify-center text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-colors mr-3.5 shrink-0">
+          <i data-lucide="panel-left" class="size-4"></i>
+        </button>
+        <div class="w-px h-5 bg-[#e4e8f0] mr-3.5 shrink-0"></div>
+        <nav class="flex items-center gap-1.5 text-[13px] whitespace-nowrap overflow-hidden">
+          <a href="index.html" class="text-[#9aa3bf] hover:text-[#2563eb] transition-colors">FleetTrack</a>
+          <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
+          <span class="text-[#9aa3bf]">Auditor</span>
+          <i data-lucide="chevron-right" class="size-3 text-[#d0d6e8] stroke-[2.5]"></i>
+          <span class="font-bold text-[#111827]">Kondisi &amp; Jual</span>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 pl-2">
+        <button class="relative flex size-9 items-center justify-center rounded-md border border-[#e4e8f0] bg-white text-[#4b5675] hover:bg-[#f5f7fb] hover:text-[#111827] transition-all">
+          <i data-lucide="bell" class="size-4"></i>
+          <span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
+        </button>
+        <div class="w-px h-5.5 bg-[#e4e8f0] mx-1"></div>
+        <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-md">
+          <div class="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#1e2340] to-[#dc2626] text-[11px] font-black text-white">AU</div>
+          <div class="hidden sm:flex flex-col text-left leading-tight">
+            <span class="text-[12.5px] font-bold text-[#111827]">Auditor Internal</span>
+            <span class="text-[10.5px] text-[#9aa3bf]">Auditor</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7">
+
+      <!-- ================= LIST ================= -->
+      <section id="view-list">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5.5">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#111827]">Kondisi Kendaraan &amp; Indikasi Jual</h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">Auditor membaca bukti kerusakan dan servis, lalu membandingkannya dengan aturan tiap tenant. Hasilnya dikirim ke Admin dan diteruskan ke Executive. Auditor tidak mengubah status kesiapan.</p>
+          </div>
+        </div>
+
+        <!-- KPI -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <button type="button" onclick="setFilter('periksa')" class="text-left bg-white rounded-[10px] border border-[#e4e8f0] shadow-xs p-4 sm:p-5 hover:shadow-md transition-all">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#9aa3bf]">Perlu Diperiksa</span>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span id="kpi-periksa" class="text-2xl font-extrabold text-[#111827] font-mono">0</span>
+              <span class="text-[11px] text-[#64748b]">kendaraan</span>
+            </div>
+            <span class="text-[11px] text-[#64748b] mt-1 block">Menunggu pemeriksaan bukti auditor</span>
+          </button>
+          <button type="button" onclick="setFilter('dokumen')" class="text-left bg-white rounded-[10px] border border-[#e4e8f0] shadow-xs p-4 sm:p-5 hover:shadow-md transition-all">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#9aa3bf]">Menunggu Dokumen Admin</span>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span id="kpi-dokumen" class="text-2xl font-extrabold text-[#111827] font-mono">0</span>
+              <span class="text-[11px] text-[#64748b]">kendaraan</span>
+            </div>
+            <span class="text-[11px] text-[#64748b] mt-1 block">Admin melengkapi berkas</span>
+          </button>
+          <button type="button" onclick="setFilter('keputusan')" class="text-left bg-white rounded-[10px] border border-[#e4e8f0] shadow-xs p-4 sm:p-5 hover:shadow-md transition-all">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#9aa3bf]">Menunggu Keputusan Executive</span>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span id="kpi-keputusan" class="text-2xl font-extrabold text-[#111827] font-mono">0</span>
+              <span class="text-[11px] text-[#64748b]">kendaraan</span>
+            </div>
+            <span class="text-[11px] text-[#64748b] mt-1 block">Sudah diteruskan dan dikunci</span>
+          </button>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-white border border-[#e4e8f0] rounded-[10px] overflow-hidden shadow-xs">
+          <div class="p-4 border-b border-[#e4e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#fcfdfe]">
+            <div class="relative w-full sm:w-72">
+              <i data-lucide="search" class="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9aa3bf]"></i>
+              <input id="search" type="text" oninput="renderList()" placeholder="Cari plat nomor, model, tipe..." class="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-[#d0d6e8] rounded-md focus:outline-none focus:border-[#2563eb]">
+            </div>
+            <select id="filter" onchange="renderList()" class="w-full sm:w-auto px-3 py-1.5 text-xs bg-white border border-[#d0d6e8] rounded-md text-[#4b5675] focus:outline-none focus:border-[#2563eb]">
+              <option value="semua">Semua Tahap</option>
+              <option value="periksa">Perlu Diperiksa</option>
+              <option value="dokumen">Menunggu Dokumen Admin</option>
+              <option value="keputusan">Menunggu Keputusan Executive</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse">
+              <thead>
+                <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Kendaraan</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Usia &amp; Odometer</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Kerusakan (12 bln)</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Servis (12 bln)</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Indikasi Kondisi</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Tahap</th>
+                  <th class="px-4 py-3 text-right text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rows" class="divide-y divide-[#f1f3f9] text-xs"></tbody>
+            </table>
+          </div>
+          <div class="p-3 border-t border-[#e4e8f0] text-xs text-[#64748b] bg-white" id="row-count"></div>
+        </div>
+      </section>
+
+      <!-- ================= DETAIL ================= -->
+      <section id="view-detail" class="hidden">
+        <button onclick="backToList()" class="flex items-center gap-1.5 text-xs font-semibold text-[#4b5675] hover:text-[#2563eb] mb-4">
+          <i data-lucide="arrow-left" class="size-3.5"></i> Kembali ke daftar kendaraan
+        </button>
+        <div id="detail-body"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── MODAL KONFIRMASI KIRIM ─── -->
+  <div id="modal-send" class="hidden fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[10px] border border-[#e4e8f0] shadow-lg w-full max-w-md p-5">
+      <h3 class="text-sm font-bold text-[#111827] mb-1">Kirim bukti ke Admin?</h3>
+      <p class="text-xs text-[#4b5675] leading-relaxed">Setelah dikirim, hasil pemeriksaan <span id="modal-plate" class="font-semibold text-[#111827]"></span> dikunci dan tidak bisa diubah auditor. Admin melengkapi berkas, lalu meneruskannya ke Executive.</p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button onclick="closeSend()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-[#d0d6e8] text-[#4b5675] rounded-md hover:bg-[#f8f9fc] transition-colors">Batal</button>
+        <button onclick="confirmSend()" class="px-3.5 py-2 text-xs font-semibold bg-[#2563eb] text-white rounded-md hover:bg-[#1d4ed8] transition-colors flex items-center gap-2">
+          <i data-lucide="send" class="size-4"></i> Kirim ke Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/kondisi-rules.js"></script>
+  <script>
+    lucide.createIcons();
+
+    // ═══════════ ATURAN PER TENANT ═══════════
+    // Dibaca dari Aturan Risiko (auditor-rules.html) lewat assets/kondisi-rules.js.
+    const TENANTS = NEXA_KONDISI.load();
+
+    const TANGGAL_HARI_INI = '2026-12-12';
+    const TAHUN_BERJALAN = 2026;
+    const KEY = 'nexa-auditor-kondisi-v2';
+    const STAGES = [
+      { id: 'periksa', label: 'Diperiksa Auditor', pemegang: 'Auditor' },
+      { id: 'dokumen', label: 'Dokumen Admin', pemegang: 'Admin' },
+      { id: 'keputusan', label: 'Keputusan Executive', pemegang: 'Executive' },
+      { id: 'selesai', label: 'Selesai', pemegang: 'Executive' },
+    ];
+
+    // ═══════════ DATA CONTOH ═══════════
+    const VEHICLES = [
+      { id: 'v1', tenant: 'pusat', plate: 'B 7720 SDA', model: 'Hino RK8', type: 'Bus Besar', pool: 'Pool Bus Antar-Jemput', year: 2019, km: 102340, nextKm: 105000, kesiapan: 'TIDAK SIAP JALAN',
+        riwayat: [
+          { tgl: '2026-04-03', jenis: 'Kerusakan', km: 71200, ket: 'Kebocoran seal rem', nota: true, status: 'Selesai', komponen: 'Rem' },
+          { tgl: '2026-05-10', jenis: 'Berkala', km: 90000, ket: 'Servis 90.000 km', nota: true, status: 'Selesai', komponen: 'Umum' },
+          { tgl: '2026-07-18', jenis: 'Kerusakan', km: 84500, ket: 'Lampu utama mati', nota: true, status: 'Selesai', komponen: 'Lampu' },
+          { tgl: '2026-11-12', jenis: 'Berkala', km: 100000, ket: 'Servis 100.000 km', nota: true, status: 'Selesai', komponen: 'Umum' },
+          { tgl: '2026-11-26', jenis: 'Kerusakan', km: 102340, ket: 'Rem utama gagal uji pra-trip', nota: true, status: 'Terbuka', komponen: 'Rem' },
+        ] },
+      { id: 'v2', tenant: 'pusat', plate: 'B 1234 XY', model: 'Toyota Innova Zenix V', type: 'MPV / Mobil Dinas VIP', pool: 'Pool Kantor Pusat', year: 2023, km: 48500, nextKm: 55000, kesiapan: 'SIAP JALAN',
+        riwayat: [
+          { tgl: '2026-06-02', jenis: 'Berkala', km: 40000, ket: 'Ganti oli & filter', nota: true, status: 'Selesai', komponen: 'Umum' },
+          { tgl: '2026-10-05', jenis: 'Berkala', km: 45000, ket: 'Servis 45.000 km', nota: true, status: 'Selesai', komponen: 'Umum' },
+        ] },
+      { id: 'v3', tenant: 'pusat', plate: 'B 9014 PQR', model: 'Honda CR-V Turbo', type: 'SUV Operasional', pool: 'Pool Operasional Regional 1', year: 2021, km: 39800, nextKm: 45000, kesiapan: 'SIAP DENGAN CATATAN',
+        riwayat: [
+          { tgl: '2026-03-14', jenis: 'Kerusakan', km: 30100, ket: 'Spion elektrik kiri', nota: true, status: 'Selesai', komponen: 'Spion' },
+          { tgl: '2026-07-20', jenis: 'Berkala', km: 36000, ket: 'Servis 35.000 km', nota: true, status: 'Selesai', komponen: 'Umum' },
+          { tgl: '2026-09-22', jenis: 'Kerusakan', km: 39100, ket: 'Spion elektrik kiri patah lagi', nota: true, status: 'Selesai', komponen: 'Spion' },
+        ] },
+      { id: 'v4', tenant: 'logistik', plate: 'B 5521 NNO', model: 'Toyota Hiace Commuter', type: 'Van Operasional', pool: 'Pool Transportasi VIP', year: 2018, km: 61200, nextKm: 65000, kesiapan: 'SIAP DENGAN CATATAN',
+        riwayat: [
+          { tgl: '2026-05-08', jenis: 'Berkala', km: 55000, ket: 'Servis 55.000 km', nota: false, status: 'Selesai', komponen: 'Umum' },
+          { tgl: '2026-08-14', jenis: 'Kerusakan', km: 58900, ket: 'Radiator bocor', nota: true, status: 'Selesai', komponen: 'Pendingin' },
+          { tgl: '2026-11-12', jenis: 'Berkala', km: 61200, ket: 'Kampas rem depan & belakang', nota: true, status: 'Selesai', komponen: 'Rem' },
+        ] },
+      { id: 'v5', tenant: 'logistik', plate: 'B 3307 KLM', model: 'Toyota Camry', type: 'MPV / Mobil Dinas VIP', pool: 'Pool Kantor Pusat', year: 2014, km: 168000, nextKm: 170000, kesiapan: 'SIAP DENGAN CATATAN',
+        riwayat: [
+          { tgl: '2026-01-10', jenis: 'Kerusakan', km: 152000, ket: 'Kompresor AC rusak', nota: true, status: 'Selesai', komponen: 'Pendingin' },
+          { tgl: '2026-02-11', jenis: 'Berkala', km: 160000, ket: 'Servis 160.000 km', nota: true, status: 'Selesai', komponen: 'Umum' },
+          { tgl: '2026-06-22', jenis: 'Kerusakan', km: 163500, ket: 'Transmisi bergetar saat pindah gigi', nota: true, status: 'Terbuka', komponen: 'Transmisi' },
+        ] },
+      { id: 'v6', tenant: 'pusat', plate: 'B 4470 UVW', model: 'Toyota Avanza', type: 'MPV / Mobil Dinas VIP', pool: 'Pool Operasional Regional 2', year: 2020, km: null, nextKm: null, kesiapan: 'BELUM DINILAI',
+        riwayat: [] },
+    ];
+
+    // Keputusan awal (tahap & catatan) untuk data contoh
+    const SEED_DECISIONS = {
+      v1: { stage: 'periksa', catatan: '', history: [] },
+      v2: { stage: 'periksa', catatan: '', history: [] },
+      v3: { stage: 'dokumen', catatan: 'Dua kerusakan spion dalam 12 bulan dengan komponen yang sama. Work order sudah selesai; klarifikasi bengkel diminta.',
+        history: [{ t: '10 Des 2026 09:14', who: 'Auditor', text: 'Pemeriksaan selesai, dikirim ke Admin' }] },
+      v4: { stage: 'keputusan', catatan: 'Servis 8 Mei 2026 tidak punya nota. Admin sudah melampirkan nota pengganti.',
+        history: [
+          { t: '08 Des 2026 14:02', who: 'Auditor', text: 'Pemeriksaan selesai, dikirim ke Admin' },
+          { t: '09 Des 2026 10:30', who: 'Admin', text: 'Berkas lengkap, diteruskan ke Executive' },
+        ] },
+      v5: { stage: 'periksa', catatan: '', history: [] },
+      v6: { stage: 'periksa', catatan: '', history: [] },
+    };
+
+    let decisions = loadDecisions();
+    let currentId = null;
+
+    function loadDecisions() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && saved.v1) return saved;
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SEED_DECISIONS));
+    }
+    function saveDecisions() {
+      try { localStorage.setItem(KEY, JSON.stringify(decisions)); } catch (e) {}
+    }
+
+    // ═══════════ PENILAIAN BUKTI ═══════════
+    // Hasil ini bukan keputusan jual. Keputusan ada di Executive.
+    function dalamBulan(tgl, bulan) {
+      const batas = new Date(TANGGAL_HARI_INI);
+      batas.setMonth(batas.getMonth() - bulan);
+      return new Date(tgl) >= batas;
+    }
+
+    function hitungCocok(v, f) {
+      return v.riwayat.filter(r =>
+        (!f.jenis || r.jenis === f.jenis) &&
+        (!f.status || r.status === f.status) &&
+        (!f.komponen || r.komponen === f.komponen) &&
+        (!f.bulan || dalamBulan(r.tgl, f.bulan))
+      );
+    }
+
+    function evalAturan(v, a) {
+      const base = { key: a.id, label: a.label, batas: a.acuan, src: '', hard: !!a.hard };
+
+      if (a.tipe === 'hitung') {
+        const cocok = hitungCocok(v, a.filter);
+        const n = cocok.length;
+        const value = `${n} ${a.satuan}`;
+        const src = a.filter.jenis === 'Kerusakan' ? 'Work order & foto bukti' : 'Riwayat servis & nota';
+        if (!v.riwayat.length) return { ...base, value, src, st: 'data', note: 'Belum ada riwayat' };
+        if (a.kritis != null && n >= a.kritis) {
+          const terbuka = cocok.filter(r => r.status === 'Terbuka').length;
+          const note = terbuka ? `${terbuka} masih terbuka` : `${n} ${a.satuan} melewati batas kritis`;
+          return { ...base, value, src, st: 'kritis', note };
+        }
+        if (a.waspada != null && n >= a.waspada) {
+          const komp = cocok.length ? cocok[0].komponen : '';
+          return { ...base, value, src, st: 'catatan', note: `Berulang${komp ? ' di ' + komp : ''}` };
+        }
+        return { ...base, value, src, st: 'aman', note: n ? 'Masih dalam batas' : 'Tidak ada' };
+      }
+
+      if (a.tipe === 'nilai') {
+        const umur = TAHUN_BERJALAN - v.year;
+        if (a.field === 'umur') {
+          const value = `${v.year} (${umur} thn)`;
+          if (umur > a.batas) return { ...base, value, src: 'STNK', st: 'kritis', note: 'Melewati batas umur' };
+          if (umur >= a.batas - (a.waspadaSelisih || 0)) return { ...base, value, src: 'STNK', st: 'catatan', note: 'Mendekati batas umur' };
+          return { ...base, value, src: 'STNK', st: 'aman', note: 'Dalam batas umur' };
+        }
+        // field km
+        const batas = a.batasTipe ? a.batasTipe[v.type] : undefined;
+        const value = v.km == null ? '—' : `${fmt(v.km)} km`;
+        const batasTxt = batas == null ? 'Belum diatur' : `Batas ${fmt(batas)} km`;
+        if (v.km == null) return { ...base, batas: batasTxt, value, src: 'Telemetri & odometer', st: 'data', note: 'Odometer belum tercatat' };
+        if (batas == null) return { ...base, batas: batasTxt, value, src: 'Telemetri & odometer', st: 'data', note: 'Batas untuk tipe ini belum diatur tenant' };
+        if (v.km > batas) return { ...base, batas: batasTxt, value, src: 'Telemetri & odometer', st: 'kritis', note: `Melewati batas ${fmt(batas)} km` };
+        if (v.km >= batas * (a.waspadaPersen || 1)) return { ...base, batas: batasTxt, value, src: 'Telemetri & odometer', st: 'catatan', note: 'Mendekati batas kilometer' };
+        return { ...base, batas: batasTxt, value, src: 'Telemetri & odometer', st: 'aman', note: 'Dalam batas kilometer' };
+      }
+
+      if (a.tipe === 'jadwal') {
+        const value = v.nextKm != null ? `Jadwal ${fmt(v.nextKm)} km` : '—';
+        const src = 'Jadwal servis & odometer';
+        if (v.nextKm == null || v.km == null) return { ...base, value, src, st: 'data', note: 'Jadwal atau odometer belum lengkap' };
+        if (v.km > v.nextKm) return { ...base, value, src, st: 'kritis', note: `Terlewat ${fmt(v.km - v.nextKm)} km` };
+        if (v.nextKm - v.km <= a.waspadaKm) return { ...base, value, src, st: 'catatan', note: `Jatuh tempo dalam ${fmt(v.nextKm - v.km)} km` };
+        return { ...base, value, src, st: 'aman', note: `Sisa ${fmt(v.nextKm - v.km)} km` };
+      }
+
+      if (a.tipe === 'nota') {
+        const tanpa = v.riwayat.filter(r => !r.nota).length;
+        const value = `${tanpa} tanpa nota`;
+        if (tanpa) return { ...base, value, src: 'Nota bengkel', st: 'catatan', note: `${tanpa} servis tanpa nota` };
+        return { ...base, value, src: 'Nota bengkel', st: 'aman', note: 'Semua servis ada nota' };
+      }
+
+      return { ...base, value: '—', src: '', st: 'data', note: 'Tipe aturan tidak dikenal' };
+    }
+
+    function evalVehicle(v) {
+      const tenant = TENANTS[v.tenant];
+      const params = tenant.aturan.map(a => evalAturan(v, a));
+      const indikasi = hitungIndikasi(tenant, params);
+      return {
+        tenant,
+        params,
+        indikasi,
+        kerusakanCount: hitungCocok(v, { jenis: 'Kerusakan', bulan: 12 }).length,
+        servisCount: hitungCocok(v, { bulan: 12 }).length,
+      };
+    }
+
+    // Indikasi ditentukan oleh tenant: hard fail langsung Kuat, sisanya dihitung skor.
+    function hitungIndikasi(tenant, params) {
+      const cfg = tenant.indikasi;
+      if (params.some(p => p.hard && p.st === 'kritis')) return 'INDIKASI KUAT UNTUK DILEPAS';
+      if (params.some(p => p.st === 'data')) return 'BELUM DINILAI';
+      const skor = params.reduce((s, p) =>
+        s + (p.st === 'kritis' ? cfg.bobotKritis : p.st === 'catatan' ? cfg.bobotCatatan : 0), 0);
+      if (skor >= cfg.skorKuat) return 'INDIKASI KUAT UNTUK DILEPAS';
+      if (skor >= cfg.skorPerhatian) return 'PERLU PERHATIAN';
+      return 'KONDISI BAIK';
+    }
+
+    // Penjelasan cara indikasi dihitung, dibaca dari aturan tenant
+    function caraIndikasi(tenant) {
+      const cfg = tenant.indikasi;
+      const hard = tenant.aturan.filter(a => a.hard).map(a => a.label).join(', ');
+      return `Hard fail (langsung Kuat jika kritis): ${hard}. Aturan lain: kritis ${cfg.bobotKritis} poin, catatan ${cfg.bobotCatatan} poin. Kuat jika ≥ ${cfg.skorKuat} poin, Perhatian jika ≥ ${cfg.skorPerhatian} poin. Ada data kurang tanpa hard fail → Belum Dinilai.`;
+    }
+
+    // ═══════════ HELPER TAMPILAN ═══════════
+    function fmt(n) { return n == null ? '—' : Number(n).toLocaleString('id-ID'); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+    const BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    function fmtTgl(s) {
+      const d = new Date(s);
+      return `${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    const KESIAPAN_CLS = {
+      'SIAP JALAN': { cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
+      'SIAP DENGAN CATATAN': { cls: 'bg-amber-50 text-amber-700 border-amber-200', dot: 'bg-amber-500' },
+      'TIDAK SIAP JALAN': { cls: 'bg-rose-50 text-rose-700 border-rose-200', dot: 'bg-rose-500' },
+      'BELUM DINILAI': { cls: 'bg-slate-100 text-slate-600 border-slate-200', dot: 'bg-slate-400' },
+    };
+    const INDIKASI_CLS = {
+      'KONDISI BAIK': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'PERLU PERHATIAN': 'bg-amber-50 text-amber-700 border-amber-200',
+      'INDIKASI KUAT UNTUK DILEPAS': 'bg-rose-50 text-rose-700 border-rose-200',
+      'BELUM DINILAI': 'bg-slate-100 text-slate-600 border-slate-200',
+    };
+    const ST_CLS = {
+      aman: { cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500', label: 'AMAN' },
+      catatan: { cls: 'bg-amber-50 text-amber-700 border-amber-200', dot: 'bg-amber-500', label: 'CATATAN' },
+      kritis: { cls: 'bg-rose-50 text-rose-700 border-rose-200', dot: 'bg-rose-500', label: 'KRITIS' },
+      data: { cls: 'bg-slate-100 text-slate-600 border-slate-200', dot: 'bg-slate-400', label: 'DATA KURANG' },
+    };
+
+    function pill(cls, dot, text) {
+      return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-bold border ${cls}"><span class="size-1.5 rounded-full ${dot}"></span>${text}</span>`;
+    }
+    function kesiapanPill(s) {
+      const k = KESIAPAN_CLS[s] || KESIAPAN_CLS['BELUM DINILAI'];
+      return pill(k.cls, k.dot, s);
+    }
+    function indikasiPill(s) {
+      return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10.5px] font-bold border ${INDIKASI_CLS[s]}">${s}</span>`;
+    }
+    function stageIndex(id) { return STAGES.findIndex(s => s.id === id); }
+
+    function filteredVehicles() {
+      const q = (document.getElementById('search')?.value || '').toLowerCase();
+      const f = document.getElementById('filter')?.value || 'semua';
+      return VEHICLES.filter(v => {
+        const d = decisions[v.id];
+        const okStage = f === 'semua' || d.stage === f;
+        const okQ = !q || `${v.plate} ${v.model} ${v.type}`.toLowerCase().includes(q);
+        return okStage && okQ;
+      });
+    }
+
+    function renderKpi() {
+      const count = id => VEHICLES.filter(v => decisions[v.id].stage === id).length;
+      document.getElementById('kpi-periksa').textContent = count('periksa');
+      document.getElementById('kpi-dokumen').textContent = count('dokumen');
+      document.getElementById('kpi-keputusan').textContent = count('keputusan');
+    }
+
+    function renderList() {
+      renderKpi();
+      const list = filteredVehicles();
+      document.getElementById('rows').innerHTML = list.map(v => {
+        const ev = evalVehicle(v);
+        const d = decisions[v.id];
+        const si = stageIndex(d.stage);
+        const aksi = d.stage === 'periksa'
+          ? `<button onclick="openDetail('${v.id}')" class="px-3 py-1.5 text-xs font-semibold bg-[#2563eb] text-white rounded-md hover:bg-[#1d4ed8]">Periksa</button>`
+          : `<button onclick="openDetail('${v.id}')" class="px-3 py-1.5 text-xs font-semibold bg-white border border-[#d0d6e8] text-[#4b5675] rounded-md hover:bg-[#f8f9fc]">Lihat</button>`;
+        return `
+          <tr class="hover:bg-[#f8f9fc] transition-colors">
+            <td class="px-4 py-3">
+              <div class="font-semibold text-[#111827]">${esc(v.plate)}</div>
+              <div class="text-[11px] text-[#64748b]">${esc(v.model)} · ${esc(ev.tenant.nama)}</div>
+            </td>
+            <td class="px-4 py-3 text-[#4b5675]"><div class="font-mono">${v.year}</div><div class="font-mono text-[11px] text-[#64748b]">${v.km == null ? '—' : fmt(v.km) + ' km'}</div></td>
+            <td class="px-4 py-3 font-mono text-[#111827]">${ev.kerusakanCount} <span class="text-[11px] text-[#64748b] font-sans">kejadian</span></td>
+            <td class="px-4 py-3 font-mono text-[#111827]">${ev.servisCount} <span class="text-[11px] text-[#64748b] font-sans">servis</span></td>
+            <td class="px-4 py-3">${indikasiPill(ev.indikasi)}</td>
+            <td class="px-4 py-3 text-[#4b5675]">
+              <div class="font-semibold text-[#111827]">${STAGES[si].label}</div>
+              <div class="text-[11px] text-[#64748b]">Pemegang: ${STAGES[si].pemegang}</div>
+            </td>
+            <td class="px-4 py-3 text-right">${aksi}</td>
+          </tr>`;
+      }).join('') || `<tr><td colspan="7" class="px-4 py-10 text-center text-[#64748b]">Tidak ada kendaraan yang cocok dengan filter.</td></tr>`;
+      document.getElementById('row-count').textContent = `Menampilkan ${list.length} dari ${VEHICLES.length} kendaraan`;
+      lucide.createIcons();
+    }
+
+    function setFilter(id) {
+      document.getElementById('filter').value = id;
+      renderList();
+    }
+
+    // ═══════════ DETAIL ═══════════
+    function openDetail(id) {
+      currentId = id;
+      location.hash = id;
+      document.getElementById('view-list').classList.add('hidden');
+      document.getElementById('view-detail').classList.remove('hidden');
+      renderDetail();
+      window.scrollTo({ top: 0 });
+    }
+    function backToList() {
+      currentId = null;
+      history.replaceState(null, '', location.pathname);
+      document.getElementById('view-detail').classList.add('hidden');
+      document.getElementById('view-list').classList.remove('hidden');
+      renderList();
+    }
+
+    function renderDetail() {
+      const v = VEHICLES.find(x => x.id === currentId);
+      if (!v) return backToList();
+      const d = decisions[v.id];
+      const ev = evalVehicle(v);
+      const { params, indikasi, tenant } = ev;
+      const locked = d.stage !== 'periksa';
+      const si = stageIndex(d.stage);
+      const perluCatatan = indikasi !== 'KONDISI BAIK';
+      const catatanOk = !perluCatatan || d.catatan.trim().length > 0;
+      const canSend = !locked && catatanOk;
+
+      const stepper = STAGES.slice(0, 3).map((s, i) => {
+        const done = i < si, now = i === si;
+        const cls = done ? 'bg-emerald-500 text-white' : now ? 'bg-[#2563eb] text-white' : 'bg-[#e4e8f0] text-[#64748b]';
+        const label = now ? 'text-[#111827] font-bold' : done ? 'text-emerald-700 font-semibold' : 'text-[#9aa3bf]';
+        const line = i < 2 ? `<div class="flex-1 h-px ${i < si ? 'bg-emerald-400' : 'bg-[#e4e8f0]'} mx-2"></div>` : '';
+        return `<div class="flex items-center gap-2 min-w-0 ${i < 2 ? 'flex-1' : ''}">
+            <div class="size-7 shrink-0 rounded-full ${cls} flex items-center justify-center text-[11px] font-bold">${done ? '<i data-lucide="check" class="size-3.5"></i>' : i + 1}</div>
+            <div class="min-w-0"><div class="text-xs ${label} truncate">${s.label}</div><div class="text-[10.5px] text-[#9aa3bf]">${s.pemegang}</div></div>
+            ${line}
+          </div>`;
+      }).join('');
+
+      const paramCards = params.map(p => {
+        const s = ST_CLS[p.st];
+        return `<div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 shadow-xs flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#9aa3bf]">${esc(p.label)}</span>
+              ${pill(s.cls, s.dot, s.label)}
+            </div>
+            <div class="font-mono text-lg font-extrabold text-[#111827]">${esc(p.value)}</div>
+            <div class="text-[11px] text-[#64748b]">Acuan: ${esc(p.batas)} · <span class="font-bold ${p.hard ? 'text-rose-600' : 'text-[#4b5675]'}">${p.hard ? 'Hard fail' : 'Skor'}</span></div>
+            <div class="text-xs text-[#4b5675] font-medium">${esc(p.note)}</div>
+            ${p.src ? `<div class="text-[10.5px] text-[#9aa3bf] mt-auto pt-2 border-t border-[#f1f3f9]">Sumber: ${esc(p.src)}</div>` : ''}
+          </div>`;
+      }).join('');
+
+      const temuan = params.filter(p => p.st !== 'aman');
+      const temuanHtml = temuan.length
+        ? temuan.map(p => {
+            const icon = p.st === 'kritis' ? 'circle-alert' : p.st === 'data' ? 'circle-help' : 'triangle-alert';
+            const col = p.st === 'kritis' ? 'text-rose-600' : p.st === 'data' ? 'text-slate-500' : 'text-amber-600';
+            return `<li class="flex items-start gap-2.5 py-2.5"><i data-lucide="${icon}" class="size-4 mt-0.5 shrink-0 ${col}"></i><div class="text-xs"><span class="font-semibold text-[#111827]">${esc(p.label)}:</span> <span class="text-[#4b5675]">${esc(p.note)}</span></div></li>`;
+          }).join('')
+        : `<li class="flex items-center gap-2.5 py-2.5 text-xs text-emerald-700"><i data-lucide="circle-check" class="size-4"></i> Tidak ada bukti kerusakan atau servis yang perlu perhatian.</li>`;
+
+      const riwayatRows = v.riwayat.length
+        ? v.riwayat.slice().reverse().map(r => {
+            const jenisCls = r.jenis === 'Kerusakan' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-sky-50 text-sky-700 border-sky-200';
+            const stCls = r.status === 'Terbuka' ? 'text-rose-600 font-semibold' : 'text-[#4b5675]';
+            return `<tr class="hover:bg-[#f8f9fc]">
+                <td class="px-4 py-3 text-xs text-[#4b5675] whitespace-nowrap">${fmtTgl(r.tgl)}</td>
+                <td class="px-4 py-3"><span class="inline-flex px-2 py-0.5 rounded-full text-[10.5px] font-bold border ${jenisCls}">${r.jenis}</span></td>
+                <td class="px-4 py-3 text-xs text-[#111827]">${esc(r.ket)}</td>
+                <td class="px-4 py-3 font-mono text-xs text-[#111827]">${fmt(r.km)} km</td>
+                <td class="px-4 py-3 text-xs">${r.nota ? '<span class="text-emerald-700 font-semibold">Ada</span>' : '<span class="text-rose-600 font-semibold">Tidak ada</span>'}</td>
+                <td class="px-4 py-3 text-xs ${stCls}">${r.status}</td>
+              </tr>`;
+          }).join('')
+        : `<tr><td colspan="6" class="px-4 py-8 text-center text-xs text-[#64748b]">Belum ada riwayat servis atau kerusakan.</td></tr>`;
+
+      const historyRows = d.history.length
+        ? d.history.map(h => `<li class="flex gap-3 py-2">
+              <div class="size-2 mt-1.5 rounded-full bg-[#2563eb] shrink-0"></div>
+              <div class="text-xs"><div class="font-semibold text-[#111827]">${esc(h.who)} · <span class="font-normal text-[#64748b]">${esc(h.t)}</span></div><div class="text-[#4b5675]">${esc(h.text)}</div></div>
+            </li>`).join('')
+        : `<li class="text-xs text-[#64748b] py-2">Belum ada penyerahan.</li>`;
+
+      const acuanRows = tenant.aturan.map(a => `<li class="text-[11.5px] text-[#4b5675] py-1"><span class="font-semibold text-[#111827]">${esc(a.label)}:</span> ${esc(a.acuan)}</li>`).join('');
+
+      const lockBanner = locked
+        ? `<div class="flex items-start gap-2.5 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-xs text-sky-800 mb-4">
+            <i data-lucide="lock" class="size-4 shrink-0 mt-0.5"></i>
+            <div>Bukti pemeriksaan sudah dikunci dan berada di tahap <span class="font-bold">${STAGES[si].label}</span> (${STAGES[si].pemegang}). Auditor tidak bisa mengubahnya lagi.</div>
+          </div>`
+        : '';
+
+      document.getElementById('detail-body').innerHTML = `
+        ${lockBanner}
+
+        <!-- Header kendaraan -->
+        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-5 shadow-xs mb-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#9aa3bf]">${esc(v.type)} · ${esc(v.pool)}</div>
+              <h1 class="text-xl sm:text-2xl font-bold text-[#111827] mt-1">${esc(v.plate)} <span class="text-[#64748b] font-medium text-base">· ${esc(v.model)}</span></h1>
+              <div class="text-xs text-[#4b5675] mt-1.5">Tahun <span class="font-mono font-semibold">${v.year}</span> · Odometer <span class="font-mono font-semibold">${v.km == null ? '—' : fmt(v.km) + ' km'}</span> · Tenant <span class="font-semibold">${esc(tenant.nama)}</span></div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 shrink-0">
+              <div>
+                <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf] mb-1.5">Status Kesiapan <span class="normal-case font-normal">· dari sistem</span></div>
+                ${kesiapanPill(v.kesiapan)}
+              </div>
+              <div>
+                <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#9aa3bf] mb-1.5">Indikasi Kondisi <span class="normal-case font-normal">· ${esc(tenant.nama)} ${tenant.versi}</span></div>
+                ${indikasiPill(indikasi)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stepper -->
+        <div class="bg-white border border-[#e4e8f0] rounded-[10px] p-4 shadow-xs mb-4 flex items-center">
+          ${stepper}
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <!-- Kolom kiri -->
+          <div class="xl:col-span-2 space-y-4">
+            <section>
+              <h2 class="text-sm font-bold text-[#111827] mb-2">Bukti Kondisi Kendaraan</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${paramCards}</div>
+            </section>
+
+            <section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs p-4">
+              <h2 class="text-sm font-bold text-[#111827]">Temuan Utama</h2>
+              <p class="text-[11.5px] text-[#64748b] mb-1">${esc(caraIndikasi(tenant))}</p>
+              <ul class="divide-y divide-[#f1f3f9]">${temuanHtml}</ul>
+            </section>
+
+            <section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs overflow-hidden">
+              <div class="px-4 py-3 border-b border-[#e4e8f0] bg-[#fcfdfe]">
+                <h2 class="text-sm font-bold text-[#111827]">Riwayat Servis &amp; Kerusakan</h2>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                  <thead>
+                    <tr class="border-b border-[#e4e8f0] bg-[#f8f9fc]">
+                      <th class="px-4 py-2.5 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Tanggal</th>
+                      <th class="px-4 py-2.5 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Jenis</th>
+                      <th class="px-4 py-2.5 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Keterangan</th>
+                      <th class="px-4 py-2.5 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Odometer</th>
+                      <th class="px-4 py-2.5 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Nota</th>
+                      <th class="px-4 py-2.5 text-left text-[11px] font-bold text-[#64748b] uppercase tracking-wider">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#f1f3f9]">${riwayatRows}</tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Kolom kanan: catatan & penyerahan -->
+          <div class="space-y-4">
+            <section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs p-4">
+              <h2 class="text-sm font-bold text-[#111827]">Catatan Auditor</h2>
+              <p class="text-[11.5px] text-[#64748b] mb-2">Tulis temuan dan alasan jika ada yang perlu diklarifikasi.</p>
+
+              <div>
+                <label class="block text-xs font-bold text-[#4b5675] mb-1">Catatan ${perluCatatan ? '<span class="text-rose-500">*wajib, karena ada temuan</span>' : '<span class="font-normal text-[#9aa3bf]">(opsional)</span>'}</label>
+                <textarea id="catatan" rows="4" ${locked ? 'disabled' : ''} oninput="setCatatan(this.value)" placeholder="Tulis temuan, bukti yang dibaca, atau alasan lain..." class="w-full px-3 py-2 text-xs border border-[#d0d6e8] rounded-md focus:outline-none focus:border-[#2563eb] disabled:bg-[#f8f9fc] disabled:text-[#64748b]">${esc(d.catatan)}</textarea>
+              </div>
+
+              <div class="mt-4 space-y-2">
+                <button onclick="askClarify()" ${locked ? 'disabled' : ''} class="w-full px-3.5 py-2 text-xs font-semibold bg-white border border-[#d0d6e8] text-[#4b5675] rounded-md hover:bg-[#f8f9fc] hover:text-[#111827] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Minta Klarifikasi Manajer</button>
+                <button onclick="openSend()" ${canSend ? '' : 'disabled'} class="w-full px-3.5 py-2 text-xs font-semibold bg-[#2563eb] text-white rounded-md hover:bg-[#1d4ed8] transition-colors flex items-center justify-center gap-2 disabled:bg-[#9aa3bf] disabled:cursor-not-allowed">
+                  <i data-lucide="send" class="size-4"></i> Kirim ke Admin
+                </button>
+                ${!locked && !canSend ? `<p class="text-[11px] text-[#64748b] text-center">Isi catatan auditor terlebih dahulu.</p>` : ''}
+              </div>
+            </section>
+
+            <section class="bg-white border border-[#e4e8f0] rounded-[10px] shadow-xs p-4">
+              <h2 class="text-sm font-bold text-[#111827] mb-1">Riwayat Penyerahan</h2>
+              <ul class="divide-y divide-[#f1f3f9]">${historyRows}</ul>
+            </section>
+
+            <section class="bg-[#f8f9fc] border border-[#e4e8f0] rounded-[10px] p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#9aa3bf] mb-1">Aturan ${esc(tenant.nama)} ${tenant.versi}</div>
+              <ul class="divide-y divide-[#e4e8f0]">${acuanRows}</ul>
+              <a href="auditor-rules.html" class="inline-flex items-center gap-1 text-xs font-semibold text-[#2563eb] hover:underline mt-2">Kelola di Aturan Risiko</a>
+            </section>
+          </div>
+        </div>`;
+
+      lucide.createIcons();
+    }
+
+    // ═══════════ AKSI AUDITOR ═══════════
+    function setCatatan(text) {
+      const d = decisions[currentId];
+      if (d.stage !== 'periksa') return;
+      d.catatan = text;
+      saveDecisions();
+      // Perbarui tombol kirim tanpa me-render ulang textarea (agar kursor tidak lompat)
+      const v = VEHICLES.find(x => x.id === currentId);
+      const { indikasi } = evalVehicle(v);
+      const canSend = indikasi === 'KONDISI BAIK' || text.trim().length > 0;
+      const btn = [...document.querySelectorAll('#detail-body button')].find(b => b.textContent.includes('Kirim ke Admin'));
+      if (btn) btn.disabled = !canSend;
+    }
+    function askClarify() {
+      const d = decisions[currentId];
+      if (d.stage !== 'periksa') return;
+      d.history.push({ t: nowStamp(), who: 'Auditor', text: 'Klarifikasi diminta ke Manajer' });
+      saveDecisions();
+      renderDetail();
+      showToast('Permintaan klarifikasi dicatat');
+    }
+    function openSend() {
+      document.getElementById('modal-plate').textContent = VEHICLES.find(x => x.id === currentId).plate;
+      document.getElementById('modal-send').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeSend() {
+      document.getElementById('modal-send').classList.add('hidden');
+    }
+    function confirmSend() {
+      const d = decisions[currentId];
+      d.stage = 'dokumen';
+      d.history.push({ t: nowStamp(), who: 'Auditor', text: 'Pemeriksaan selesai, dikirim ke Admin' });
+      saveDecisions();
+      closeSend();
+      renderDetail();
+      showToast('Bukti dikirim ke Admin dan dikunci');
+    }
+    function nowStamp() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function showToast(msg) {
+      let el = document.getElementById('app-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'app-toast';
+        el.setAttribute('role', 'status');
+        el.className = 'fixed bottom-5 right-5 z-[70] rounded-lg bg-[#111827] text-white text-[12.5px] font-semibold px-4 py-2.5 shadow-lg transition-opacity duration-200';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2200);
+    }
+
+    // ═══════════ SIDEBAR (mobile) ═══════════
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function setSidebar(open) {
+      sidebar.classList.toggle('-translate-x-full', !open);
+      backdrop.classList.toggle('hidden', !open);
+    }
+    document.getElementById('sidebar-toggle-btn').addEventListener('click', () => setSidebar(sidebar.classList.contains('-translate-x-full')));
+    document.getElementById('sidebar-close-btn').addEventListener('click', () => setSidebar(false));
+    backdrop.addEventListener('click', () => setSidebar(false));
+
+    // ═══════════ INIT ═══════════
+    window.addEventListener('hashchange', () => {
+      const id = location.hash.replace('#', '');
+      if (VEHICLES.some(v => v.id === id)) openDetail(id);
+      else if (currentId) backToList();
+    });
+
+    (function init() {
+      const id = location.hash.replace('#', '');
+      if (VEHICLES.some(v => v.id === id)) openDetail(id);
+      else renderList();
+    })();
+  </script>
+</body>
+</html>
